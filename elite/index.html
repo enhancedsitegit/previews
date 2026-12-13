@@ -29,7 +29,7 @@ p{margin:0 0 12px}.sub{color:var(--m);font-size:17px}
 .hd .hcall{display:none;min-height:48px;padding:0 18px;font-size:16px}
 /* status, rating */
 .status{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--ln);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500;margin:0 0 14px}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--g);flex:none}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--g);flex:none}.status.off .dot{background:#c98a12}
 .rate{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--n);font-weight:500}
 .rate b{font:700 22px var(--hd)}.stars{color:#b7791f;letter-spacing:1px}
 /* hero */
@@ -43,8 +43,8 @@ p{margin:0 0 12px}.sub{color:var(--m);font-size:17px}
 .heroimg img{border-radius:var(--r);width:100%;height:auto}
 /* band */
 .band{display:flex;flex-direction:column;gap:14px;padding-top:10px;padding-bottom:10px}
-.facts{list-style:none;margin:0;padding:0;display:flex;gap:8px;overflow-x:auto}
-.facts li{flex:0 0 auto;background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;line-height:1.3}
+.facts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.facts li{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;line-height:1.3}
 .facts b{font:700 17px var(--hd)}.facts span{font-size:14px;color:var(--m)}
 .sec{padding-top:34px;padding-bottom:6px}
 /* techs */
@@ -168,7 +168,7 @@ fieldset{border:0;margin:0;padding:0}legend{font:700 22px var(--hd);margin-botto
 <p class="orcall">Faster for no heat or no cooling: <a href="tel:+19166474869" class="nw">call (916) 647-4869</a></p>
 <figure class="heroimg"><img src="img/tech-thumbsup.jpg" alt="Elite technician giving a thumbs up beside a finished install" width="640" height="480"></figure>
 </section>
-<section class="band w"><a class="rate" href="https://www.google.com/maps/place/Elite+Heating+%26+Air+Conditioning/@38.3994818,-121.3578625,17z/data=!3m1!4b1!4m6!3m5!1s0x809ac755abfd498d:0xeb08c1dcb4535e9d!8m2!3d38.3994818!4d-121.3578625!16s%2Fg%2F1q6d2y2jx" target="_blank" rel="noopener"><b>4.9</b><span class="stars" aria-hidden="true">★★★★★</span><span>470 Google reviews</span></a><ul class="facts"><li><b>Upfront prices</b><span>Before any work</span></li><li><b>1 year</b><span>Repair guarantee</span></li><li><b>26+ years</b><span>Women-owned, Elk Grove</span></li></ul></section>
+<section class="band w"><a class="rate" href="https://www.google.com/maps/place/Elite+Heating+%26+Air+Conditioning/@38.3994818,-121.3578625,17z/data=!3m1!4b1!4m6!3m5!1s0x809ac755abfd498d:0xeb08c1dcb4535e9d!8m2!3d38.3994818!4d-121.3578625!16s%2Fg%2F1q6d2y2jx" target="_blank" rel="noopener"><b>4.9</b><span class="stars" aria-hidden="true">★★★★★</span><span>470 Google reviews</span></a><ul class="facts"><li><b>Upfront</b><span>prices before work</span></li><li><b>1 year</b><span>repair guarantee</span></li><li><b>26+ years</b><span>women-owned</span></li></ul></section>
 <section class="w sec"><h2>Technicians customers name</h2><p class="sub">From Elite’s Google reviews, word for word.</p><ul class="techs" aria-label="Technicians named in Google reviews"><li class="tech"><div class="tav">A</div><b>Alex</b><span class="role">Elite technician</span><blockquote>“Alex, the technician, was very prompt and he was able to fix my 20 year old unit that same visit (less than a hour).”</blockquote><cite>Clinton Pon, Google review</cite></li><li class="tech"><div class="tav">K</div><b>Kevin</b><span class="role">Elite technician</span><blockquote>“Kevin then provided 4 options going forward, each with their price options.”</blockquote><cite>MrBert, Google review</cite></li><li class="tech"><div class="tav">B</div><b>Brian</b><span class="role">Elite technician</span><blockquote>“Brian was great! He explained everything to me before he started the work.”</blockquote><cite>Howard A, Google review</cite></li><li class="tech"><div class="tav">A</div><b>Alex</b><span class="role">Elite technician</span><blockquote>“Contacted Elite and Alex was out the same day to inspect the duct work and report on the evidence.”</blockquote><cite>Bruce Grantham, Google review</cite></li></ul></section>
 <section class="w sec two"><div class="rcpt" aria-label="How pricing works">
 <p class="rh">How a visit works</p>
@@ -301,6 +301,7 @@ fieldset{border:0;margin:0;padding:0}legend{font:700 22px var(--hd);margin-botto
 <fieldset class="step" data-step="1"><legend>What’s going on?</legend>
 <div class="opts"><label class="opt"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M4 6l16 12M20 6 4 18"/><path d="M9 3l3 3 3-3M9 21l3-3 3 3"/></svg><input type="radio" name="prob" value="AC not cooling"><span>AC not cooling</span></label><label class="opt"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-5-4-7-5-12-2 3-3 5-3 7-1-1-2-2-2-4-2 2-4 5-4 9 0 4 3 7 7 7z"/></svg><input type="radio" name="prob" value="No heat"><span>No heat</span></label><label class="opt"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/></svg><input type="radio" name="prob" value="Strange noise"><span>Strange noise</span></label><label class="opt"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><input type="radio" name="prob" value="Leaking water"><span>Leaking water</span></label><label class="opt"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/></svg><input type="radio" name="prob" value="Tune-up"><span>Tune-up</span></label><label class="opt"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><input type="radio" name="prob" value="New system quote"><span>New system quote</span></label></div></fieldset>
 <fieldset class="step" data-step="2" hidden><legend>When suits you?</legend>
+<p class="pick pk2"></p>
 <div class="opts one"><label class="opt"><input type="radio" name="when" value="As soon as possible"><span>As soon as possible</span></label><label class="opt"><input type="radio" name="when" value="Today"><span>Today</span></label><label class="opt"><input type="radio" name="when" value="This week"><span>This week</span></label><label class="opt"><input type="radio" name="when" value="I’m flexible"><span>I’m flexible</span></label></div></fieldset>
 <fieldset class="step" data-step="3" hidden><legend>Where should we call you?</legend>
 <p class="pick" id="bk-sum"></p>
@@ -324,8 +325,10 @@ window.addEventListener('hashchange',route);route();
 // open status, Sacramento time
 try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
  var d=f.find(function(x){return x.type==='weekday'}).value,hr=+f.find(function(x){return x.type==='hour'}).value%24;
- var txt=d!=='Sun'?'Open now. We answer 24 hours today':(hr>=9&&hr<17?'Open now until 5 PM':'Closed now. Open Monday, any hour');
- [].forEach.call(document.querySelectorAll('.st'),function(n){n.textContent=txt;});}catch(x){}
+ var open=d!=='Sun'||(hr>=9&&hr<17);
+ var txt=d!=='Sun'?'Open now. We answer 24 hours today':(open?'Open now until 5 PM':(hr<9?'Opens today at 9 AM. Book now, we call back':'Opens Monday, any hour. Book now'));
+ [].forEach.call(document.querySelectorAll('.st'),function(n){n.textContent=txt;});
+ if(!open)document.querySelectorAll('.status').forEach(function(n){n.classList.add('off')});}catch(x){}
 // tabs
 document.querySelectorAll('[role=tablist]').forEach(function(tl){var ts=[].slice.call(tl.querySelectorAll('[role=tab]'));
  function sel(t){ts.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);o.tabIndex=on?0:-1;document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});}
@@ -345,7 +348,7 @@ var form=document.getElementById('bk'),step=1,back=document.getElementById('bk-b
 function show(){form.querySelectorAll('.step').forEach(function(s){s.hidden=+s.getAttribute('data-step')!==step});
  back.hidden=step===1;bars.forEach(function(b,i){b.classList.toggle('on',i<step)});
  var pr=form.querySelector('[name=prob]:checked'),wh=form.querySelector('[name=when]:checked');
- document.getElementById('bk-sum').textContent=[pr&&pr.value,wh&&wh.value].filter(Boolean).join(' · ');}
+ document.getElementById('bk-sum').textContent=[pr&&pr.value,wh&&wh.value].filter(Boolean).join(' · ');form.querySelector('.pk2').textContent=pr?pr.value:'';}
 function resetBook(){form.reset();step=1;form.querySelector('.done').hidden=true;document.getElementById('bk-err').hidden=true;}
 form.addEventListener('change',function(ev){if(ev.target.name==='prob'){step=2;show();var f=form.querySelector('[data-step="2"] input');f&&f.focus();}
  else if(ev.target.name==='when'){step=3;show();form.querySelector('[name=name]').focus();}});
