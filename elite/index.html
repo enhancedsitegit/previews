@@ -109,6 +109,7 @@ p{margin:0 0 12px}.sub{color:var(--m);font-size:17px}
 .dock .call{height:52px;padding:0 18px;border-radius:999px;background:#e4eefa;color:var(--bd);display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;text-decoration:none;font-weight:500}
 .dock .pill{flex:1}
 body.typing .dock{display:none}
+body[data-at=careers] .dock .pill{display:none}body[data-at=careers] .dock .call{flex:1}
 /* sheets */
 .sheet{position:fixed;inset:0;z-index:40;background:rgba(13,27,46,.45);display:flex;align-items:flex-end}
 .sheet[hidden]{display:none}
@@ -405,7 +406,7 @@ var titles={"": "AC & Heating Repair in Elk Grove | Elite Heating & Air Conditio
 function route(){var h=location.hash.replace(/^#\/?/,'');var hit=false;
  pages.forEach(function(p){var on=p.getAttribute('data-page')===h;p.hidden=!on;if(on)hit=true;});
  if(!hit){pages[0].hidden=false;h='';}
- document.title=titles[h]||titles[''];closeAll();window.scrollTo(0,0);}
+ document.title=titles[h]||titles[''];document.body.setAttribute('data-at',h||'home');closeAll();window.scrollTo(0,0);}
 window.addEventListener('hashchange',route);route();
 // open status, Sacramento time
 try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
