@@ -10,3 +10,13 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Form without a confidence moment -> "What happens next" panel beside it -> Every form says what happens after Send.
 - Hours badge that claimed "open now" without data -> day-aware wording ("Open today until 5 PM") -> Time-sensitive claims must be computed, never hard-coded.
 - Call dock shown while the page's own Call button is visible -> show it only when the main Call is off screen -> Never show the same action twice on one screen.
+
+## Round 9
+- **Correct is not the same as beautiful.** Each round, compare the full page side by side with a top-rated competitor's screenshot before calling it done.
+- Every section had the same weight (heading, row of boxes, underlined link), so nothing stood out. Fix: one dark statement band per page (Elite financing, JTB family, FC reviews), bigger desktop h2s (36-44px), section spacing of 80-96px on desktop, body text capped at 60ch. Rule: vary the weight of sections and give each page one band that dominates.
+- Underlined "See all..." links ended every section and read like a wiki. Fix: move them into the section header, right-aligned, or make them a real button. Rule: no more than two plain end-of-section links per page.
+- Review cards had uneven heights, one card wasn't truncated when the others were, and phone meta lines wrapped with a leading "·". Fix: same structure in every card (name / job / stars + source and date / bold line / clipped text / button pinned to the bottom), stretched to equal height. Rule: never start a line with a separator. Put meta on its own lines.
+- Elite's hero did six jobs: badge, headline, call, picker, image and a 5-box stat strip. Fix: headline, day-aware subline, Call + Book, one proof line and a photo. The problem picker became its own "What's going on?" section right below. Rule: a hero gets one message, two actions and one proof line.
+- The headline hard-coded "24 hours Monday to Saturday" while the badge said "Open today until 5 PM" (Sunday). Fix: take the hours claim out of the headline and generate the subline from the day. Rule: write anything time-based once, from one source.
+- Photo gaps: when the owner hasn't supplied or cleared a photo, design the slot anyway (labelled "Photo requested from ..."), put the request on OWNER-QUESTIONS.md, and never fill it with stock.
+- A design note can conflict with the brand direction (rounded corners on a square-cornered brand). Keep the brand rule and say why.
