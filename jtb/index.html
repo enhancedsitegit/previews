@@ -14,6 +14,7 @@ h1{font-size:34px;letter-spacing:-.01em}h2{font-size:27px}h3{font-size:19px;marg
 .brand b{font:600 19px/1.1 var(--sf);display:block}.brand small{font-size:13px;color:var(--mut)}
 .tcall{display:flex;align-items:center;gap:6px;min-height:48px;padding:0 12px;border:2px solid var(--ink);text-decoration:none;font-weight:600;font-size:16px}
 .tcall span{display:none}
+.tact{display:flex;gap:8px}.test{display:none}
 .mbtn{height:48px;width:72px;border:0;background:var(--ink);color:#fff;font:600 16px var(--ss);padding:0 14px;cursor:pointer}
 .dnav{display:none}
 .menu{position:fixed;inset:0;background:var(--slate);color:#fff;z-index:30;padding:20px;overflow:auto}
@@ -81,7 +82,7 @@ body.typing .dock{display:none}
 @media (min-width:768px){h1{font-size:44px}h2{font-size:32px}.btns{flex-direction:row}.btns .b{flex:0 1 auto}
  .tcall span{display:inline}.hero{padding:48px 0 40px}.ba-w>img,.ba-b img{height:460px}.gal{grid-template-columns:1fr 1fr}
  .plist{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.prow img{height:220px}.pimg{height:380px}.fam img{height:380px}.est{padding:32px}}
-@media (min-width:1280px){.dock{display:none}.mbtn{display:none}.top{grid-template-columns:auto minmax(0,1fr) auto}.dnav{display:flex;gap:4px;justify-content:center}.dnav a{padding:12px 10px;text-decoration:none;font-weight:600;font-size:16px}
+@media (min-width:1280px){.test{display:flex;align-items:center;min-height:48px;padding:0 16px;background:var(--gold);border:2px solid var(--gold);color:var(--ink);text-decoration:none;font-weight:600;font-size:16px}.test:hover{background:var(--gold2)}body[data-at=estimate] .test{display:none}.hero .w{grid-template-rows:repeat(5,auto) 1fr}.dock{display:none}.mbtn{display:none}.top{grid-template-columns:auto minmax(0,1fr) auto}.dnav{display:flex;gap:4px;justify-content:center}.dnav a{padding:12px 10px;text-decoration:none;font-weight:600;font-size:16px}
  .top{padding:12px 32px;position:sticky;top:0;z-index:10}.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px}
  .hero .w>*{grid-column:1}h1{font-size:52px}.sl{display:none}.hero-ba{display:block}.foot{padding-bottom:40px}
  .fam{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}.fam img{height:100%;min-height:420px;margin:0}.fam .w{padding:40px}
@@ -92,7 +93,7 @@ body.typing .dock{display:none}
 </style></head><body>
 <header class="top"><a class="brand" href="#/"><img src="img/emblem.png" alt=""><span><b>J.T. Burke &amp; Sons</b><small>Family built since 1985</small></span></a>
 <nav class="dnav" aria-label="Main"><a href="#/roofing">Roofing</a><a href="#/siding">Vinyl siding</a><a href="#/windows">Windows</a><a href="#/porches">Porches & doors</a><a href="#/work">Our work</a><a href="#/reviews">Reviews</a></nav>
-<a class="tcall" href="tel:+18602899381"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call<span class="nw">&nbsp;(860) 289-9381</span></a><button class="mbtn" type="button" data-open aria-controls="menu">Menu</button></header>
+<span class="tact"><a class="tcall" href="tel:+18602899381"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call<span class="nw">&nbsp;(860) 289-9381</span></a><a class="test" href="#/estimate">Free estimate</a></span><button class="mbtn" type="button" data-open aria-controls="menu">Menu</button></header>
 <div class="menu" id="menu" hidden><button class="x" type="button" data-close>Close</button><nav aria-label="Menu"><a href="#/roofing">Roofing</a><a href="#/siding">Vinyl siding</a><a href="#/windows">Windows</a><a href="#/porches">Porches & doors</a><a href="#/work">Our work</a><a href="#/reviews">Reviews</a><a href="#/about">About the family</a><a href="#/estimate">Free estimate</a><a class="mcall" href="tel:+18602899381">Call (860) 289-9381</a></nav></div>
 <main data-page=""><section class="hero"><div class="w"><p class="kick">Family built since 1985 · West Hartford, CT</p>
 <h1>Roofs, siding and windows, done by the Burke family.</h1><a class="rate" href="https://www.google.com/maps/search/?api=1&query=J.T.+Burke+%26+Sons+1041+New+Britain+Ave+West+Hartford+CT" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span> <u>4.9 from 479 Google reviews</u></a><div class="btns"><a class="b gold" href="#/estimate">Book a free estimate</a>
