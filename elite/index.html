@@ -146,7 +146,7 @@ fieldset{border:0;margin:0;padding:0}legend{font:700 22px var(--hd);margin-botto
 .am-bg{fill:#eef4fb}.am-ln{stroke:#c9dbef;stroke-width:1.5;stroke-dasharray:3 4}
 .am-t circle{fill:#0b63c5;stroke:#fff;stroke-width:2;transition:r .15s}.am-t text{font:500 12px var(--tx);fill:var(--n)}
 .am-t.on circle{fill:#3f8f1f;r:9}.am-t.on text{font-weight:700}
-.am-shop circle{fill:var(--n)}.am-shop path{fill:#fff}.am-shop text{font:700 13px var(--hd);fill:var(--n)}
+.am-shop circle{fill:var(--n)}.am-shop.on circle{fill:#3f8f1f}.am-shop path{fill:#fff}.am-shop text{font:700 13px var(--hd);fill:var(--n)}
 .amc{font-size:14px;color:var(--m);margin:8px 4px 0}
 .tq{font-weight:500;margin:0 0 8px}
 .tlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
@@ -157,7 +157,7 @@ fieldset{border:0;margin:0;padding:0}legend{font:700 22px var(--hd);margin-botto
 .tans .lnk{border:0;background:none;color:var(--bd);font:inherit;font-weight:500;text-decoration:underline;cursor:pointer;padding:0 0 0 4px;min-height:44px}
 @media (prefers-reduced-motion:reduce){.am-t circle{transition:none}}
 .pick{color:var(--m)}.err{color:#b42318;font-weight:500}.fine{font-size:14px;color:var(--m);margin-top:10px}
-.rc{text-align:center;margin:14px 0 0}.done{text-align:center;padding:10px 0}
+.rc{text-align:center;margin:14px 0 0}.done{padding:10px 0}
 .okc{width:60px;height:60px;border-radius:50%;background:#e8f4e2;color:var(--g);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
 .okc svg{width:30px;height:30px}
 @media (min-width:768px){
@@ -411,10 +411,11 @@ form.addEventListener('change',function(ev){var n=ev.target.name;
  if(n==='prob'||n==='when'){err.hidden=true;if(Date.now()-tapAt<1500){step=n==='prob'?2:3;show();focusStep();}}
  if(n==='town'){document.getElementById('bk-town-n').hidden=ev.target.value!=='other';check(ev.target);}});
 back.addEventListener('click',function(){step=Math.max(1,step-1);show();focusStep();});
+function pretty(v){var d=digits(v);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):v;}
 function digits(v){var d=v.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d;}
-var msgs={name:'Add your name so we know who to ask for.',phone:'Check the number. It needs 10 digits, like 916 555 0123.',town:'Choose your town, or Somewhere else.'};
+var msgs={name:'Add your name so we know who to ask for.',phone:'Check the number. It needs 10 digits, like 916 555 0123.',phone0:'Add your phone number so we can confirm your time.',town:'Choose your town, or Somewhere else.'};
 function bad(x){var v=x.value.trim();if(x.name==='phone')return digits(v).length!==10;return !v;}
-function check(x){var b=bad(x),e=document.getElementById(x.id+'-e');x.setAttribute('aria-invalid',b?'true':'false');e.textContent=b?msgs[x.name]:'';e.hidden=!b;return !b;}
+function check(x){var b=bad(x),e=document.getElementById(x.id+'-e');x.setAttribute('aria-invalid',b?'true':'false');e.textContent=b?msgs[x.name==='phone'&&!x.value.trim()?'phone0':x.name]:'';if(!form.querySelector('[aria-invalid=true]'))err.hidden=true;e.hidden=!b;return !b;}
 form.addEventListener('focusout',function(ev){var x=ev.target;if(x.matches('#bk-name,#bk-phone')&&x.value.trim())check(x);});
 form.addEventListener('input',function(ev){var x=ev.target;if(x.getAttribute('aria-invalid')==='true'&&!bad(x))check(x);});
 form.addEventListener('submit',function(ev){ev.preventDefault();
@@ -422,7 +423,7 @@ form.addEventListener('submit',function(ev){ev.preventDefault();
  var fs=['bk-name','bk-phone','bk-town'].map(function(i){return document.getElementById(i)});var first=null;
  fs.forEach(function(x){if(!check(x)&&!first)first=x;});
  if(first){err.textContent='Check the field marked in red.';err.hidden=false;first.focus();return;}
- var ph=document.getElementById('bk-phone').value.trim(),tw=document.getElementById('bk-town');
+ var ph=pretty(document.getElementById('bk-phone').value.trim()),tw=document.getElementById('bk-town');
  var rows=[['Problem',val('prob')],['When',val('when')],['Town',tw.value==='other'?'Somewhere else':tw.value],['Phone',ph]];
  document.getElementById('dn-sum').innerHTML='';rows.forEach(function(r){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];document.getElementById('dn-sum').append(dt,dd);});
  document.getElementById('dn-ph').textContent=ph;var nm=document.getElementById('bk-name').value.trim().split(' ')[0];
@@ -434,7 +435,7 @@ document.getElementById('dn-edit').addEventListener('click',function(){form.clas
 document.querySelectorAll('.tcheck').forEach(function(tc){var w=tc.previousElementSibling,ans=tc.querySelector('.tans');
  tc.addEventListener('click',function(ev){var b=ev.target.closest('.tbtn');if(!b)return;var t=b.getAttribute('data-town');
   tc.querySelectorAll('.tbtn').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
-  w.querySelectorAll('.am-t').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-town')===t)});
+  w.querySelectorAll('.am-t').forEach(function(g){g.classList.toggle('on',g.getAttribute('data-town')===t)});w.querySelector('.am-shop').classList.toggle('on',t==='Elk Grove');
   ans.classList.toggle('no',!t);
   ans.innerHTML=t?'Yes, we come to '+t+'. <button type="button" class="lnk" data-open="book">Book a visit</button>':'We may still reach you. Call <a href="tel:+19166474869" class="nw">(916) 647-4869</a> and we’ll tell you straight away.';});});
 show();

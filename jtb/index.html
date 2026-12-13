@@ -299,10 +299,11 @@ function show(){var h=location.hash.replace(/^#\/?/,''),q='',i=h.indexOf('?');if
 window.addEventListener('hashchange',show);show();
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('menu');m.hidden=false;m.querySelector('a').focus()})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('menu').hidden=true})});
+function pretty(v){var d=digits(v);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):v;}
 function digits(v){var d=v.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d;}
-var msgs={name:'Add your name so we know who to ask for.',phone:'Check the number. It needs 10 digits, like 860 555 0123.'};
+var msgs={name:'Add your name so we know who to ask for.',phone:'Check the number. It needs 10 digits, like 860 555 0123.',phone0:'Add your phone number so we can call you to set a time.'};
 function bad(x){var v=x.value.trim();return x.name==='phone'?digits(v).length!==10:!v;}
-function check(x){var b=bad(x),m=document.getElementById(x.id+'-e');x.setAttribute('aria-invalid',b?'true':'false');m.textContent=b?msgs[x.name]:'';m.hidden=!b;return !b;}
+function check(x){var b=bad(x),m=document.getElementById(x.id+'-e');x.setAttribute('aria-invalid',b?'true':'false');m.textContent=b?msgs[x.name==='phone'&&!x.value.trim()?'phone0':x.name]:'';m.hidden=!b;var f=x.form;if(f&&!f.querySelector('[aria-invalid=true]'))f.querySelector('.bad').hidden=true;return !b;}
 var labels={roofing:'Roof',siding:'Siding',windows:'Windows',porches:'Porch or doors',unsure:'Not sure yet'};
 document.querySelectorAll('[data-est]').forEach(function(f){var step=1,tap=0,steps=f.querySelectorAll('.step'),bars=f.querySelectorAll('.prg i'),go=f.querySelector('.go'),bk=f.querySelector('.bk'),err=f.querySelector('.bad');
  function v(n){var c=f.querySelector('[name='+n+']:checked');return c?c.value:'';}
@@ -319,7 +320,7 @@ document.querySelectorAll('[data-est]').forEach(function(f){var step=1,tap=0,ste
   if(step<3){if(!v(step===1?'project':'when')){err.textContent='Pick one to continue.';err.hidden=false;return;}f.goStep(step+1,true);return;}
   var first=null;[f.querySelector('[name=name]'),f.querySelector('[name=phone]')].forEach(function(x){if(!check(x)&&!first)first=x;});
   if(first){err.textContent='Check the field marked in red.';err.hidden=false;first.focus();return;}
-  var ph=f.phone.value.trim(),tw=f.town.value.trim(),rows=[['Project',labels[v('project')]],['Best time',v('when')],['Phone',ph]];if(tw)rows.push(['Town',tw]);
+  var ph=pretty(f.phone.value.trim()),tw=f.town.value.trim(),rows=[['Project',labels[v('project')]],['Best time',v('when')],['Phone',ph]];if(tw)rows.push(['Town',tw]);
   var dl=f.querySelector('.dsum');dl.innerHTML='';rows.forEach(function(r){var a=document.createElement('dt'),c=document.createElement('dd');a.textContent=r[0];c.textContent=r[1];dl.append(a,c);});
   f.querySelector('.dph').textContent=ph;f.querySelector('.dh').textContent='Thanks, '+f.name.value.trim().split(' ')[0]+'. Your request is in.';
   var d=f.querySelector('.done');f.classList.add('sent');d.hidden=false;d.focus({preventScroll:true});f.scrollIntoView({block:'start'});});

@@ -290,10 +290,11 @@ function go(){var p=location.hash.replace(/^#\/?/,''),hit=false;
 window.addEventListener('hashchange',go);go();
 mt.addEventListener('click',function(){var o=menu.hidden;menu.hidden=!o;mt.setAttribute('aria-expanded',o);if(o)menu.querySelector('a').focus();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){menu.hidden=true;mt.setAttribute('aria-expanded','false');mt.focus();}});
+function pretty(v){var d=digits(v);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):v;}
 function digits(v){var d=v.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d;}
-var msgs={name:'Add your name so we know who to ask for.',phone:'Check the number. It needs 10 digits, like 865 555 0123.'};
+var msgs={name:'Add your name so we know who to ask for.',phone:'Check the number. It needs 10 digits, like 865 555 0123.',phone0:'Add your phone number so we can call you with the price.'};
 function bad(x){var v=x.value.trim();return x.name==='phone'?digits(v).length!==10:!v;}
-function check(x){var b=bad(x),e=document.getElementById(x.id+'-e');x.setAttribute('aria-invalid',b?'true':'false');e.textContent=b?msgs[x.name]:'';e.hidden=!b;return !b;}
+function check(x){var b=bad(x),e=document.getElementById(x.id+'-e');x.setAttribute('aria-invalid',b?'true':'false');e.textContent=b?msgs[x.name==='phone'&&!x.value.trim()?'phone0':x.name]:'';e.hidden=!b;var f=x.form;if(f&&!f.querySelector('[aria-invalid=true]'))f.querySelector('.bad').hidden=true;return !b;}
 document.querySelectorAll('.qf').forEach(function(f){
  var inp=f.querySelector('input[type=file]'),fn=f.querySelector('.fn'),pv=f.querySelector('.prev'),dt=f.querySelector('.dt'),dr=f.querySelector('.drop'),url=null;
  inp.addEventListener('change',function(){var fl=inp.files[0];if(!fl)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(fl);pv.src=url;pv.hidden=false;dr.classList.add('has');
@@ -303,7 +304,7 @@ document.querySelectorAll('.qf').forEach(function(f){
  f.addEventListener('submit',function(e){e.preventDefault();var first=null,b=f.querySelector('.bad');
   [f.querySelector('[name=name]'),f.querySelector('[name=phone]')].forEach(function(x){if(!check(x)&&!first)first=x;});
   if(first){b.textContent='Check the field marked in red.';b.hidden=false;first.focus();return;}b.hidden=true;
-  var job=f.querySelector('[name=job]:checked'),ph=f.phone.value.trim(),ad=f.addr.value.trim();
+  var job=f.querySelector('[name=job]:checked'),ph=pretty(f.phone.value.trim()),ad=f.addr.value.trim();
   var rows=[['Job',job?job.value:'Not chosen'],['Photo',inp.files[0]?'Added':'None'],['Phone',ph]];if(ad)rows.push(['Address',ad]);
   var dl=f.querySelector('.tsum');dl.innerHTML='';rows.forEach(function(r){var a=document.createElement('dt'),c=document.createElement('dd');a.textContent=r[0];c.textContent=r[1];dl.append(a,c);});
   f.querySelector('.tph').textContent=ph;f.querySelector('.th').textContent='Thanks, '+f.name.value.trim().split(' ')[0]+'. Your request is in.';
