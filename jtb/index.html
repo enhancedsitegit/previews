@@ -154,7 +154,7 @@ body.typing .dock{display:none}
 @media (max-width:767.98px){.trust{flex-direction:column;gap:4px}.trust li+li:before{content:none}}
 
 /* round 11 */
-.alink span[aria-hidden],.hlink span[aria-hidden]{margin-left:6px}
+.alink span[aria-hidden],.hlink span[aria-hidden]{margin-left:6px;display:inline-block}
 .seab{background:var(--stone);border-bottom:1px solid var(--line);font-size:16px}.seab .w{margin:0 auto;padding-top:10px;padding-bottom:10px}.seab .alink{margin-left:4px}
 .cgrid{display:grid;gap:20px}
 .seal{border-top:2px solid var(--ink);padding-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.seal img{width:56px;height:56px}.seal p{margin:0}.seal b{display:block;font:600 22px/1.25 var(--sf)}.lic{font-weight:600;font-size:15px;color:var(--mut)}
@@ -164,11 +164,23 @@ body.typing .dock{display:none}
 @media (min-width:1024px){.cgrid{grid-template-columns:minmax(0,1fr) 300px;gap:56px;align-items:center}.seal{border:2px solid var(--ink);padding:28px;align-items:center;text-align:center}.cl3{margin-bottom:0}.cert>.alink{margin-top:20px}}
 .seam{display:none;font-size:16px;margin:4px 0 12px}@media (max-width:767.98px){.seab{display:none}.seam{display:block}}
 @media (max-width:767.98px){.hero .cfull{display:none}.hero-ba figcaption{padding:6px 20px 0}}
+
+/* round 12: errors + selected */
+[role=alert]:not([hidden]),.fe:not([hidden]){display:flex;gap:8px;align-items:flex-start}
+[role=alert]:not([hidden])::before,.fe:not([hidden])::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23a4161a'/%3E%3Cpath d='M12 6v8M12 17v1.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.gerr{outline:2px solid #a4161a;outline-offset:6px}
+.opt:has(input:checked){border:2px solid var(--ink);background:var(--stone);font-weight:600}
+
+.menu{display:flex;flex-direction:column;padding-bottom:0}.menu .x{align-self:flex-end;float:none}.menu[hidden]{display:none}.menu nav{flex:1}
+.mlab{font:600 13px var(--ss);letter-spacing:.1em;text-transform:uppercase;color:#aab6c2;margin:22px 0 4px}
+.menu a.ms{font:400 19px/1.3 var(--ss);padding:12px 0}
+.mfoot{position:sticky;bottom:0;background:var(--slate);padding:14px 0 18px;display:flex;flex-direction:column;gap:10px;border-top:1px solid #3a4a5a;margin-top:16px}
+.mfoot a{border:0;font:600 18px var(--ss)}.mfoot .b{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 16px;text-decoration:none}.mfoot .gold{background:var(--gold);color:var(--ink)}.mfoot .mline{border:2px solid #fff!important;color:#fff;background:none}
 </style></head><body>
 <header class="top"><a class="brand" href="#/"><img src="img/emblem.png" alt=""><span><b>J.T. Burke &amp; Sons</b><small>Family built since 1985</small></span></a>
 <nav class="dnav" aria-label="Main"><a href="#/roofing">Roofing</a><a href="#/siding">Vinyl siding</a><a href="#/windows">Windows</a><a href="#/porches">More services</a><a href="#/work">Our work</a><a href="#/guarantee">Guarantee</a><a href="#/reviews">Reviews</a></nav>
 <span class="tact"><a class="tcall" href="tel:+18602899381"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>Call<span class="nw">&nbsp;(860) 289-9381</span></a><a class="test" href="#/estimate">Free estimate</a></span><button class="mbtn" type="button" data-open aria-controls="menu">Menu</button></header>
-<div class="menu" id="menu" hidden><button class="x" type="button" data-close>Close</button><nav aria-label="Menu"><a href="#/roofing">Roofing</a><a href="#/siding">Vinyl siding</a><a href="#/windows">Windows</a><a href="#/porches">More services</a><a href="#/work">Our work</a><a href="#/guarantee">Our guarantee</a><a href="#/reviews">Reviews</a><a href="#/about">About the family</a><a href="#/estimate">Free estimate</a><a class="mcall" href="tel:+18602899381">Call (860) 289-9381</a></nav></div>
+<div class="menu" id="menu" hidden><button class="x" type="button" data-close>Close</button><nav aria-label="Menu"><p class="mlab">Our work</p><a href="#/roofing">Roofing</a><a href="#/siding">Vinyl siding</a><a href="#/windows">Windows</a><a href="#/porches">More services</a><a href="#/work">Before and after</a><p class="mlab">The family</p><a class="ms" href="#/about">About the family</a><a class="ms" href="#/reviews">Reviews</a><a class="ms" href="#/guarantee">Our guarantee</a></nav><div class="mfoot"><a class="b gold" href="#/estimate">Book a free estimate</a><a class="b line mline" href="tel:+18602899381"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Call (860) 289-9381</span></a></div></div>
 <main data-page=""><div class="seab"><p class="w"><span class="sn2" data-months="12,1,2" hidden>Icicles or ceiling stains after a thaw? <a class="alink" href="tel:+18602899381">Call about ice dams <span aria-hidden="true">→</span></a></span><span class="sn2" data-months="3,4,5,6,7,8,9,10,11" hidden>Roof leaking? <a class="alink" href="tel:+18602899381">Call now <span aria-hidden="true">→</span></a>, every day <span class="nw">6:30 AM to 10 PM</span>.</span></p></div><script>(function(){var m=new Date().getMonth()+1;document.querySelectorAll('.seab .sn2,.seam .sn2').forEach(function(n){n.hidden=(','+n.getAttribute('data-months')+',').indexOf(','+m+',')<0;});})();</script><section class="hero"><div class="w"><p class="kick">Family built since 1985 · West Hartford, CT</p>
 <h1>Roofs, siding and windows, done by the Burke family.</h1><a class="rate" href="https://www.google.com/maps/search/?api=1&query=J.T.+Burke+%26+Sons+1041+New+Britain+Ave+West+Hartford+CT" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span> <u>4.9 from 479 Google reviews</u></a><figure class="ba hero-ba" data-ba><div class="ba-w"><img src="img/after-hd.jpg" alt="House after: deep blue siding, black shutters and a stone base">
 <div class="ba-b"><img src="img/before-m-hd.jpg" alt="The same house before: faded white siding and green shutters"></div><span class="ba-ln"><i class="ba-k" aria-hidden="true"></i></span><span class="ba-t ba-tb">Before</span><span class="ba-t ba-ta">After</span>
@@ -185,7 +197,7 @@ body.typing .dock{display:none}
 
 
 
-<section class="w sec gtee"><div class="cert"><p class="eyb2">J.T. Burke &amp; Sons</p><h2>Our written guarantee</h2><div class="cgrid"><ol class="cl3"><li>Defects in materials or workmanship are fixed at no cost to you during your warranty period.</li><li>If we have not fixed it within 60 days of your written notice, you can have it fixed and charge us.</li><li>The warranty length is written on the certificate you sign for your project.</li></ol><div class="seal"><img src="img/emblem.png" alt="" width="56" height="56"><p><b>A written warranty certificate</b>signed for every project</p><p class="lic">CT HIC Lic. #516729</p></div></div><a class="alink" href="#/guarantee">Read the full guarantee <span aria-hidden="true">→</span></a></div></section>
+<section class="w sec gtee"><div class="cert"><p class="eyb2">J.T. Burke &amp; Sons</p><h2>Our written guarantee</h2><div class="cgrid"><ol class="cl3"><li>Defects in materials or workmanship are fixed at no cost to you during your warranty period.</li><li>If we have not fixed it within 60 days of your written notice, you can have it fixed and charge us.</li><li>The warranty length is written on the certificate you sign for your project.</li></ol><div class="seal"><img src="img/emblem.png" alt="" width="53" height="56"><p><b>A written warranty certificate</b>signed for every project</p><p class="lic">CT HIC Lic. #516729</p></div></div><a class="alink" href="#/guarantee">Read the full guarantee <span aria-hidden="true">→</span></a></div></section>
 <section class="w sec"><h2>What our credentials mean for you</h2><ul class="cred crow"><li><b>CT HIC #516729</b><span>Licensed and insured, so you are covered if anything goes wrong.</span></li><li><b>EPA Lead-Safe</b><span>Certified to work safely on homes built before 1978.</span></li><li><b>AtlasPRO Platinum</b><span>Select roofer: Atlas-trained installer of its systems.</span></li><li><b>Owens Corning</b><span>Preferred Provider, a status you can look up with Owens Corning.</span></li><li><b>BBB Accredited</b><span>Check our record with the Better Business Bureau.</span></li></ul></section>
 <section class="mist sec"><div class="w ewrap hwrap"><form class="est" id="e-home" data-est novalidate>
 <h2>Book your free in-home estimate</h2><p class="sub">A new roof or siding is a big decision. The visit is free, with no obligation, and you get the price in writing.</p><div class="prg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -436,4 +448,13 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
 var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null;});
-d.addEventListener('close',function(){document.documentElement.style.overflow='';if(back)back.focus();});})();</script></body></html>
+d.addEventListener('close',function(){document.documentElement.style.overflow='';if(back)back.focus();});})();</script><script>(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('submit',function(ev){var f=ev.target;setTimeout(function(){
+ var al=[].slice.call(f.querySelectorAll('[role=alert]')).filter(function(x){return !x.hidden&&x.textContent.trim()});
+ var st=[].slice.call(f.querySelectorAll('fieldset')).filter(function(x){return !x.hidden&&x.offsetParent&&x.querySelector('input[type=radio]')&&!x.querySelector('input[type=radio]:checked')&&!x.closest('fieldset[hidden]')})[0];
+ if(al.length&&st&&al.some(function(a){return /^Pick/.test(a.textContent)})){var g=st.querySelector('.rad,.opts')||st;g.classList.add('gerr');g.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});var r=g.querySelector('input[type=radio]');r&&r.focus({preventScroll:true});}
+ else{var b=f.querySelector('[aria-invalid=true]');if(b&&al.length)b.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});}
+},0)},true);
+document.addEventListener('change',function(ev){var x=ev.target;if(x.type!=='radio')return;var g=x.closest('.gerr');if(g)g.classList.remove('gerr');var f=x.form;if(f)[].forEach.call(f.querySelectorAll('[role=alert]'),function(a){if(/^Pick/.test(a.textContent))a.hidden=true;});});
+})();</script></body></html>

@@ -246,6 +246,28 @@ body.typing .bar{display:none}
 .prow4{border:0;grid-template-columns:1fr 1fr 1fr}.prow4 li,.prow4 li:nth-child(2n),.prow4 li:nth-child(n+3){border:0;border-left:1px solid #b9c9bd;padding:4px 12px}.prow4 li:first-child{border-left:0;padding-left:0}
 @media (max-width:1023.98px){.prow4 span{display:none}.prow4 b{font-size:20px}}
 @media (min-width:1024px){.season .sn{padding:44px 48px}.prow4{grid-template-columns:repeat(3,minmax(0,1fr))}.prow4 li,.prow4 li:nth-child(2n){border-right:0;padding:6px 32px}.prow4 li:first-child{padding-left:0}.prow4 li:last-child{border-right:0}}
+
+/* round 12: errors + selected */
+[role=alert]:not([hidden]),.fe:not([hidden]){display:flex;gap:8px;align-items:flex-start}
+[role=alert]:not([hidden])::before,.fe:not([hidden])::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%239a1c1c'/%3E%3Cpath d='M12 6v8M12 17v1.5' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain}
+.gerr{outline:2px solid #9a1c1c;outline-offset:6px}
+.rad label:has(input:checked){border:2px solid var(--f);background:#e3ece5;font-weight:600}
+
+.menu{position:fixed;left:0;right:0;bottom:0;overflow:auto;display:flex;flex-direction:column;border-bottom:0}.menu[hidden]{display:none}.menu nav{flex:1}
+.mlab{font:700 13px var(--a);letter-spacing:.12em;text-transform:uppercase;color:#4d6655;margin:16px 16px 2px}
+.mco{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--s)}.menu .mco a{font:600 17px var(--a);color:var(--k);padding:12px 16px;min-height:48px;border-top:0;border-bottom:1px solid var(--s)}
+.mfoot{position:sticky;bottom:0;background:#fff;padding:10px 16px 16px;border-top:3px solid var(--f)}.menu .mfoot a.call{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;font:700 26px var(--c);border:0}.mfoot svg{width:24px;height:24px}
+/* R1 */
+@media (max-width:419.98px){.qf .rad{grid-template-columns:1fr}.qf .rad label{min-height:56px}}
+/* R12 */
+.prow4 li,.prow4 li:nth-child(2n),.prow4 li:nth-child(n+3),.prow4 li:first-child{padding:4px 12px;align-items:center;text-align:center}.prow4 li:first-child{border-left:0}
+@media (min-width:1024px){.prow4 li,.prow4 li:nth-child(2n),.prow4 li:first-child,.prow4 li:last-child{padding:6px 32px}}
+/* R13 */
+.town{border:0;background:var(--s);color:var(--f);font:600 17px var(--a);min-height:48px}.town:hover{background:#d5e1d8}.town[aria-pressed=true]{background:var(--f);color:#fff}
+@media (min-width:1024px){.come .town{font-size:17px}}
+.hlink span[aria-hidden],.sl span[aria-hidden]{display:inline-block;margin-left:6px}
+/* R2 */
+body.formon .bar{transform:translateY(110%)}.bar{transition:transform .2s}@media (prefers-reduced-motion:reduce){.bar{transition:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "First Choice Lawn & Tree Service", "telephone": "+1-865-934-7766", "address": {"@type": "PostalAddress", "streetAddress": "5607 Washington Pike", "addressLocality": "Knoxville", "addressRegion": "TN", "postalCode": "37918", "addressCountry": "US"}, "openingHours": "Mo-Su 08:00-22:00", "areaServed": ["Knoxville", "Anderson County", "Blount County", "Lenoir City", "Sevierville"], "sameAs": ["https://www.facebook.com/firstchoicelawntree", "https://www.instagram.com/firstchoicetreeknoxville/"]}</script>
 </head><body>
@@ -256,7 +278,7 @@ body.typing .bar{display:none}
 <a class="tc" href="tel:+18659347766" aria-label="Call (865) 934-7766"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</a>
 <button class="mt" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
 </div>
-<div class="menu" id="menu" hidden><nav aria-label="Menu"><a href="#/">Home</a><a href="#/tree-removal">Tree removal</a><a href="#/stump-grinding">Stump grinding</a><a href="#/trimming">Trimming</a><a href="#/storm">Storm damage</a><a href="#/land-clearing">Bush hogging</a><a href="#/quote">Free quote</a><a href="#/work">Our work</a><a href="#/financing">Financing</a><a href="#/areas">Service areas</a><a href="#/reviews">Reviews</a><a href="#/about">About us</a><a href="#/careers">Careers</a><a href="#/contact">Contact</a><a class="call" href="tel:+18659347766">Call (865) 934-7766</a></nav></div>
+<div class="menu" id="menu" hidden><nav aria-label="Menu"><p class="mlab">Services</p><a href="#/tree-removal">Tree removal</a><a href="#/stump-grinding">Stump grinding</a><a href="#/trimming">Trimming</a><a href="#/storm">Storm damage</a><a href="#/land-clearing">Bush hogging</a><p class="mlab">Company</p><div class="mco"><a href="#/quote">Free quote</a><a href="#/work">Our work</a><a href="#/reviews">Reviews</a><a href="#/areas">Service areas</a><a href="#/financing">Financing</a><a href="#/about">About us</a><a href="#/careers">Careers</a><a href="#/contact">Contact</a></div></nav><div class="mfoot"><a class="call" href="tel:+18659347766"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (865) 934-7766</a></div></div>
 </header>
 <main><div class="view" data-page="">
 <section class="hero"><div class="w hw">
@@ -548,4 +570,16 @@ d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.k
 var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null;});
 d.addEventListener('close',function(){document.documentElement.style.overflow='';if(back)back.focus();});})();</script>
-<script>(function(){var mq=matchMedia('(min-width:768px)');function f(){document.querySelectorAll('.fdd').forEach(function(d){d.open=mq.matches})}f();mq.addEventListener('change',f)})();</script></body></html>
+<script>(function(){var mq=matchMedia('(min-width:768px)');function f(){document.querySelectorAll('.fdd').forEach(function(d){d.open=mq.matches})}f();mq.addEventListener('change',f)})();</script><script>(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.addEventListener('submit',function(ev){var f=ev.target;setTimeout(function(){
+ var al=[].slice.call(f.querySelectorAll('[role=alert]')).filter(function(x){return !x.hidden&&x.textContent.trim()});
+ var st=[].slice.call(f.querySelectorAll('fieldset')).filter(function(x){return !x.hidden&&x.offsetParent&&x.querySelector('input[type=radio]')&&!x.querySelector('input[type=radio]:checked')&&!x.closest('fieldset[hidden]')})[0];
+ if(al.length&&st&&al.some(function(a){return /^Pick/.test(a.textContent)})){var g=st.querySelector('.rad,.opts')||st;g.classList.add('gerr');g.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});var r=g.querySelector('input[type=radio]');r&&r.focus({preventScroll:true});}
+ else{var b=f.querySelector('[aria-invalid=true]');if(b&&al.length)b.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});}
+},0)},true);
+document.addEventListener('change',function(ev){var x=ev.target;if(x.type!=='radio')return;var g=x.closest('.gerr');if(g)g.classList.remove('gerr');var f=x.form;if(f)[].forEach.call(f.querySelectorAll('[role=alert]'),function(a){if(/^Pick/.test(a.textContent))a.hidden=true;});});
+})();</script><script>(function(){var m=document.getElementById('menu'),h=document.querySelector('.tp');
+new MutationObserver(function(){if(!m.hidden){m.style.top=Math.max(0,h.getBoundingClientRect().bottom)+'px';setTimeout(function(){m.scrollTop=0},30);}}).observe(m,{attributes:true,attributeFilter:['hidden']});
+if('IntersectionObserver' in window){var on=new Set();var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)on.add(e.target);else on.delete(e.target)});document.body.classList.toggle('formon',on.size>0)},{rootMargin:'-20% 0px -20% 0px'});document.querySelectorAll('form.qf').forEach(function(f){io.observe(f)});}
+})();</script></body></html>

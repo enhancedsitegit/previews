@@ -38,3 +38,13 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - A low-resolution owner photo can be upscaled 2x (Lanczos) with light sharpening: honest, and visibly crisper at the same display size. Keep the original file.
 - Phone fold: the main button must be on the first screen. Shorten captions on phones (keep "Slide to compare") and move seasonal notes below the buttons, before you change the brief's order.
 - Brief vs reviewer: when a reviewer asks to undo something the owner explicitly keeps (JTB's before/after first), keep it, fix the reviewer's underlying complaint another way, and say so.
+
+## Round 12 (interactive states)
+- Screenshot the states nobody screenshots, every round, on a phone: menu open, empty-submit error, selected option, last step, wrong input, success.
+- Errors need more than red text: an outlined group, an icon, a scroll to the group with focus on its first option, and the message clears as soon as it's fixed. Optional groups never get the error outline.
+- The selected state must be unmistakable: tint fill, a 2px brand border, and bold text, not just a filled radio.
+- Radio tiles under 420px are one column of 56px tiles. Two columns wrap the labels.
+- Sticky call bars hide while a form is on screen, on every site, not only the one where it was first noticed.
+- Phone menus get group labels, a smaller face for company links, and the main actions pinned at the bottom. Opening a sheet from inside another sheet must close the first one.
+- Success screens should promise a response time only once the owner confirms it. Until then, state the call-back number and open hours.
+- An underline breaks under an arrow with a margin. Make the arrow inline-block so only the text is underlined, or use one border on the whole link.
