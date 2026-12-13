@@ -48,3 +48,23 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Phone menus get group labels, a smaller face for company links, and the main actions pinned at the bottom. Opening a sheet from inside another sheet must close the first one.
 - Success screens should promise a response time only once the owner confirms it. Until then, state the call-back number and open hours.
 - An underline breaks under an arrow with a margin. Make the arrow inline-block so only the text is underlined, or use one border on the whole link.
+
+## Patterns that earned a favorite
+1. A real before/after or job photo is the first image. On phones it sits above the fold, under the headline.
+2. The brand promise is written as a concrete consequence, placed beside a real team photo.
+3. For emergency trades, phones get a giant phone block with the hours directly under it.
+4. Service cards are borderless and photo-first, with all their links on a shared baseline.
+5. Financing is one big monthly figure in a dark band, with the button beside it.
+6. With no photos, use big proof numerals and typography. Never show placeholders.
+7. Problem-first rows in plain type ("What is your tree doing?") instead of a service grid.
+8. The booking sheet starts from the problem the visitor tapped and echoes their answers back on every step.
+
+## Round 13 (finish states)
+- Every interactive element needs three designed states: hover (quiet, about 200ms, a 1.03 image zoom or a border plus lift), pressed (1px down, a darker fill and an inset shadow; never `filter`, which also dims white text), and keyboard focus.
+- Focus rings must not use the error colour or the action colour. Use the brand's dark colour on light bands and white on dark bands, and check one link in each band.
+- When a field in error has focus, replace the outline with a soft halo in the error colour. Two stacked lines (border plus ring) look like a mistake.
+- Use `text-wrap: balance` on headings, legends, success titles and short card descriptions (it only works on block elements, not inline spans), and `text-wrap: pretty` on paragraphs. Keep number pairs together with a no-break space ("26+&nbsp;years") and compound words with a non-breaking hyphen ("in&#8209;home").
+- Option lists in a sheet are single-column rows of 64px or more: icon, label, hint, chevron. A 2-column grid wraps labels on phones.
+- Success screens get a check mark in the brand's shape: a square gold tile, a square orange block, or a round tint. The "this is a preview" line goes in a small muted note box at the bottom.
+- `prefers-reduced-motion`: one global rule that removes transitions and animations, plus resetting any hover transforms.
+- To take before shots, serve the previous commit from a git worktree on a second port. When screenshotting a pressed button, move the mouse off it before releasing, or the click fires and navigates away.
