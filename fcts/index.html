@@ -293,6 +293,8 @@ function go(){var p=location.hash.replace(/^#\/?/,''),hit=false;
  if(!hit){views[0].hidden=false;p=''}document.body.setAttribute('data-at',p);document.title=titles[p]||titles[''];
  menu.hidden=true;mt.setAttribute('aria-expanded','false');window.scrollTo(0,0);}
 window.addEventListener('hashchange',go);go();
+// open status, Knoxville time
+try{var tf=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).formatToParts(new Date());var th=+tf.find(function(x){return x.type==='hour'}).value%24;var msg=th>=8&&th<22?'We\u2019re answering now, until 10 PM. Storms 24/7.':'We open at 8 AM. Tree down or storm damage? Call now, we come 24/7. Or send a photo and we call you back.';[].forEach.call(document.querySelectorAll('.hrs'),function(n){n.textContent=msg});}catch(x){}
 mt.addEventListener('click',function(){var o=menu.hidden;menu.hidden=!o;mt.setAttribute('aria-expanded',o);if(o)menu.querySelector('a').focus();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!menu.hidden){menu.hidden=true;mt.setAttribute('aria-expanded','false');mt.focus();}});
 function pretty(v){var d=digits(v);return d.length===10?'('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6):v;}
