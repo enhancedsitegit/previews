@@ -5,7 +5,7 @@
 <meta name="description" content="Women-owned heating and air in Elk Grove. Book AC or furnace repair in a minute. Upfront prices, 1-year repair guarantee. (916) 647-4869.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
-<style>
+<style>[hidden]{display:none!important}
 :root{--b:#0b63c5;--bd:#084d9b;--n:#0d1b2e;--m:#4a5a70;--pg:#f5f8fc;--card:#fff;--ln:#dce4ee;--g:#3f8f1f;--r:18px;
 --hd:"Red Hat Display",system-ui,sans-serif;--tx:"Red Hat Text",system-ui,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -416,7 +416,7 @@ function digits(v){var d=v.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.sl
 var msgs={name:'Add your name so we know who to ask for.',phone:'Check the number. It needs 10 digits, like 916 555 0123.',phone0:'Add your phone number so we can confirm your time.',town:'Choose your town, or Somewhere else.'};
 function bad(x){var v=x.value.trim();if(x.name==='phone')return digits(v).length!==10;return !v;}
 function check(x){var b=bad(x),e=document.getElementById(x.id+'-e');x.setAttribute('aria-invalid',b?'true':'false');e.textContent=b?msgs[x.name==='phone'&&!x.value.trim()?'phone0':x.name]:'';if(!form.querySelector('[aria-invalid=true]'))err.hidden=true;e.hidden=!b;return !b;}
-form.addEventListener('focusout',function(ev){var x=ev.target;if(x.matches('#bk-name,#bk-phone')&&x.value.trim())setTimeout(function(){if(x.value.trim())check(x);},300);});
+form.addEventListener('focusout',function(ev){var x=ev.target;if(x.matches('#bk-name,#bk-phone')&&x.value.trim())setTimeout(function(){if(x.value.trim()&&check(x)&&x.type==='tel')x.value=pretty(x.value);},300);});
 form.addEventListener('input',function(ev){var x=ev.target;if(x.getAttribute('aria-invalid')==='true'&&!bad(x))check(x);});
 form.addEventListener('submit',function(ev){ev.preventDefault();
  if(step<3){if(!val(step===1?'prob':'when')){err.textContent='Pick one to continue.';err.hidden=false;return;}step++;show();focusStep();return;}
