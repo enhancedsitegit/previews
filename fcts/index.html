@@ -131,6 +131,8 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;margin-bottom
 .bar .bp svg{width:26px;height:26px}
 body[data-at=quote] .bar .bp{display:none}
 body.typing .bar{display:none}
+.bar{transform:translateY(110%);transition:transform .18s ease-out}body.barup .bar{transform:none}
+@media (prefers-reduced-motion:reduce){.bar{transition:none}}
 .fin{background:var(--s);border-top:10px solid var(--f);padding:26px 0 30px;margin-top:36px}
 .fin .sacts{margin-top:12px}
 .area{border-top:3px solid var(--s);padding-top:18px}
@@ -401,7 +403,10 @@ function go(){var p=location.hash.replace(/^#\/?/,''),hit=false,qj='',qi=p.index
  menu.hidden=true;mt.setAttribute('aria-expanded','false');window.scrollTo(0,0);
  document.querySelectorAll('.dd[open]').forEach(function(d){d.open=false});
  if(qj){var qf=document.getElementById('qf-page'),r=qf&&qf.querySelector('[name=job][value="'+qj+'"]');if(r){r.checked=true;}}}
-window.addEventListener('hashchange',go);go();
+var bw=null;function watchBar(){if(bw){bw.disconnect();bw=null}var v=document.querySelector('.view:not([hidden])'),big=v&&v.querySelector('.big');
+ if(!big||!window.IntersectionObserver){document.body.classList.add('barup');return}document.body.classList.remove('barup');
+ bw=new IntersectionObserver(function(e){var x=e[e.length-1];document.body.classList.toggle('barup',!x.isIntersecting&&x.boundingClientRect.bottom<0)});bw.observe(big)}
+window.addEventListener('hashchange',function(){go();watchBar()});go();watchBar();
 // open status, Knoxville time
 try{var tf=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).formatToParts(new Date());var th=+tf.find(function(x){return x.type==='hour'}).value%24;var msg=th>=8&&th<22?'We\u2019re answering now, until 10 PM. Storms 24/7.':'We open at 8 AM. Tree down or storm damage? Call now, we come 24/7. Or send a photo and we call you back.';[].forEach.call(document.querySelectorAll('.hrs'),function(n){n.textContent=msg});}catch(x){}
 mt.addEventListener('click',function(){var o=menu.hidden;menu.hidden=!o;mt.setAttribute('aria-expanded',o);if(o)menu.querySelector('a').focus();});
