@@ -416,13 +416,13 @@ function digits(v){var d=v.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.sl
 var msgs={name:'Add your name so we know who to ask for.',phone:'Check the number. It needs 10 digits, like 916 555 0123.',phone0:'Add your phone number so we can confirm your time.',town:'Choose your town, or Somewhere else.'};
 function bad(x){var v=x.value.trim();if(x.name==='phone')return digits(v).length!==10;return !v;}
 function check(x){var b=bad(x),e=document.getElementById(x.id+'-e');x.setAttribute('aria-invalid',b?'true':'false');e.textContent=b?msgs[x.name==='phone'&&!x.value.trim()?'phone0':x.name]:'';if(!form.querySelector('[aria-invalid=true]'))err.hidden=true;e.hidden=!b;return !b;}
-form.addEventListener('focusout',function(ev){var x=ev.target;if(x.matches('#bk-name,#bk-phone')&&x.value.trim())check(x);});
+form.addEventListener('focusout',function(ev){var x=ev.target;if(x.matches('#bk-name,#bk-phone')&&x.value.trim())setTimeout(function(){if(x.value.trim())check(x);},300);});
 form.addEventListener('input',function(ev){var x=ev.target;if(x.getAttribute('aria-invalid')==='true'&&!bad(x))check(x);});
 form.addEventListener('submit',function(ev){ev.preventDefault();
  if(step<3){if(!val(step===1?'prob':'when')){err.textContent='Pick one to continue.';err.hidden=false;return;}step++;show();focusStep();return;}
- var fs=['bk-name','bk-phone','bk-town'].map(function(i){return document.getElementById(i)});var first=null;
- fs.forEach(function(x){if(!check(x)&&!first)first=x;});
- if(first){err.textContent='Check the field marked in red.';err.hidden=false;first.focus();return;}
+ var fs=['bk-name','bk-phone','bk-town'].map(function(i){return document.getElementById(i)});var first=null,n=0;
+ fs.forEach(function(x){if(!check(x)){n++;if(!first)first=x;}});
+ if(first){err.textContent=(n>1?'Check the '+n+' fields marked in red.':'Check the field marked in red.');err.hidden=false;first.focus();return;}
  var ph=pretty(document.getElementById('bk-phone').value.trim()),tw=document.getElementById('bk-town');
  var rows=[['Problem',val('prob')],['When',val('when')],['Town',tw.value==='other'?'Somewhere else':tw.value],['Phone',ph]];
  document.getElementById('dn-sum').innerHTML='';rows.forEach(function(r){var dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=r[0];dd.textContent=r[1];document.getElementById('dn-sum').append(dt,dd);});

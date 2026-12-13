@@ -299,11 +299,11 @@ document.querySelectorAll('.qf').forEach(function(f){
  var inp=f.querySelector('input[type=file]'),fn=f.querySelector('.fn'),pv=f.querySelector('.prev'),dt=f.querySelector('.dt'),dr=f.querySelector('.drop'),url=null;
  inp.addEventListener('change',function(){var fl=inp.files[0];if(!fl)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(fl);pv.src=url;pv.hidden=false;dr.classList.add('has');
   dt.textContent='Photo added';fn.textContent='Looks good. Tap to change it.';});
- f.addEventListener('focusout',function(e){var x=e.target;if(x.matches('[name=name],[name=phone]')&&x.value.trim())check(x);});
+ f.addEventListener('focusout',function(e){var x=e.target;if(x.matches('[name=name],[name=phone]')&&x.value.trim())setTimeout(function(){if(x.value.trim())check(x);},300);});
  f.addEventListener('input',function(e){var x=e.target;if(x.getAttribute('aria-invalid')==='true'&&!bad(x))check(x);});
- f.addEventListener('submit',function(e){e.preventDefault();var first=null,b=f.querySelector('.bad');
-  [f.querySelector('[name=name]'),f.querySelector('[name=phone]')].forEach(function(x){if(!check(x)&&!first)first=x;});
-  if(first){b.textContent='Check the field marked in red.';b.hidden=false;first.focus();return;}b.hidden=true;
+ f.addEventListener('submit',function(e){e.preventDefault();var first=null,n=0,b=f.querySelector('.bad');
+  [f.querySelector('[name=name]'),f.querySelector('[name=phone]')].forEach(function(x){if(!check(x)){n++;if(!first)first=x;}});
+  if(first){b.textContent=(n>1?'Check the '+n+' fields marked in red.':'Check the field marked in red.');b.hidden=false;first.focus();return;}b.hidden=true;
   var job=f.querySelector('[name=job]:checked'),ph=pretty(f.phone.value.trim()),ad=f.addr.value.trim();
   var rows=[['Job',job?job.value:'Not chosen'],['Photo',inp.files[0]?'Added':'None'],['Phone',ph]];if(ad)rows.push(['Address',ad]);
   var dl=f.querySelector('.tsum');dl.innerHTML='';rows.forEach(function(r){var a=document.createElement('dt'),c=document.createElement('dd');a.textContent=r[0];c.textContent=r[1];dl.append(a,c);});
