@@ -57,7 +57,7 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 5. Financing is one big monthly figure in a dark band, with the button beside it.
 6. With no photos, use big proof numerals and typography. Never show placeholders.
 7. Problem-first rows in plain type ("What is your tree doing?") instead of a service grid.
-8. The booking sheet starts from the problem the visitor tapped and echoes their answers back on every step.
+8. The booking sheet starts from the problem the visitor tapped and echoes their answers back on every step. Choice steps are tap-to-advance chevron rows with no Continue button: one interaction model per flow, with Enter/Space for keyboard users.
 
 ## Round 13 (finish states)
 - Every interactive element needs three designed states: hover (quiet, about 200ms, a 1.03 image zoom or a border plus lift), pressed (1px down, a darker fill and an inset shadow; never `filter`, which also dims white text), and keyboard focus.
@@ -68,3 +68,7 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Success screens get a check mark in the brand's shape: a square gold tile, a square orange block, or a round tint. The "this is a preview" line goes in a small muted note box at the bottom.
 - `prefers-reduced-motion`: one global rule that removes transitions and animations, plus resetting any hover transforms.
 - To take before shots, serve the previous commit from a git worktree on a second port. When screenshotting a pressed button, move the mouse off it before releasing, or the click fires and navigates away.
+
+## Round 14
+- Don't mix interaction models in one flow. If rows advance on tap, the step has no Continue button and no "pick one" error. Size the sheet so every option shows without scrolling on a 664px-tall visible phone screen.
+- A pressed state has to differ from hover: move it 1px, darken it further and add an inset shadow.
