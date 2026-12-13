@@ -51,6 +51,7 @@ h1{font-size:40px}h2{font-size:32px}p{margin:0 0 14px}
 /* blocks */
 .blk{padding-top:36px;padding-bottom:4px}
 .sit{list-style:none;margin:0;padding:0;border-top:3px solid var(--f)}
+.aint{font-size:18px;line-height:1.5;margin:0 0 16px;max-width:60ch}
 .sit a{display:block;padding:14px 40px 14px 0;border-bottom:3px solid var(--f);text-decoration:none;color:var(--k);position:relative}
 .sit a::after{content:"";position:absolute;right:8px;top:50%;width:12px;height:12px;border-top:3px solid var(--o);border-right:3px solid var(--o);transform:translateY(-50%) rotate(45deg)}
 .sit b{display:block;font:700 27px/1.1 var(--c);color:var(--f)}.sit span{font-size:17px;color:var(--m)}
@@ -314,7 +315,7 @@ body.typing .bar{display:none}
 <section class="w blk top"><p class="crumb"><a href="#/">Home</a> / Service areas</p>
 <h1>Where we work</h1><p class="lede">From our yard at 5607 Washington Pike, Knoxville, our crews work in these five areas, for homes, businesses and municipal clients. Not on the list? <a href="tel:+18659347766" class="nw">Call (865) 934-7766</a> and ask.</p>
 </section>
-<section class="w blk"><ul class="sit arealist"><li><a href="#/quote"><b>Knoxville</b><span>Removal, stump grinding, trimming, storm cleanup and bush hogging. Tap for a free quote.</span></a></li><li><a href="#/quote"><b>Anderson County</b><span>Removal, stump grinding, trimming, storm cleanup and bush hogging. Tap for a free quote.</span></a></li><li><a href="#/quote"><b>Blount County</b><span>Removal, stump grinding, trimming, storm cleanup and bush hogging. Tap for a free quote.</span></a></li><li><a href="#/quote"><b>Lenoir City</b><span>Removal, stump grinding, trimming, storm cleanup and bush hogging. Tap for a free quote.</span></a></li><li><a href="#/quote"><b>Sevierville</b><span>Removal, stump grinding, trimming, storm cleanup and bush hogging. Tap for a free quote.</span></a></li></ul>
+<section class="w blk"><p class="aint">Every service, in every area: removal, stump grinding, trimming, storm cleanup and bush hogging. Tap your area to start a free quote.</p><ul class="sit arealist"><li><a href="#/quote" data-area="Knoxville"><b>Knoxville</b></a></li><li><a href="#/quote" data-area="Anderson County"><b>Anderson County</b></a></li><li><a href="#/quote" data-area="Blount County"><b>Blount County</b></a></li><li><a href="#/quote" data-area="Lenoir City"><b>Lenoir City</b></a></li><li><a href="#/quote" data-area="Sevierville"><b>Sevierville</b></a></li></ul>
 <div class="sacts"><a class="sbtn" href="#/quote"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg>Send a photo</a><a class="sbtn call" href="tel:+18659347766">Call (865) 934-7766</a></div></section>
 <section class="green"><div class="w"><h2>Why people choose First Choice</h2><ul class="ticks"><li>Certified arborists</li><li>Full range of tree services</li><li>Safety first, licensed and insured</li><li>Clear, upfront pricing</li><li>Local crews who know East Tennessee trees</li><li>Satisfaction guaranteed</li></ul><a class="rt" href="https://www.google.com/maps/search/?api=1&query=First+Choice+Lawn+%26+Tree+Service+5607+Washington+Pike+Knoxville+TN" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span> 4.8 from 476 Google reviews</a></div></section>
 </div><div class="view" data-page="careers" hidden>
@@ -398,9 +399,10 @@ document.querySelectorAll('.cf').forEach(function(f){
   var t=f.querySelector('.thx');f.classList.add('sent');t.hidden=false;t.focus();t.scrollIntoView({block:'start'});});
  f.querySelector('.edit').addEventListener('click',function(){f.classList.remove('sent');f.querySelector('.thx').hidden=true;f.querySelector('[name=name]').focus();});});
 document.querySelectorAll('.towns').forEach(function(tw){var ans=tw.nextElementSibling;
+ document.addEventListener('click',function(e){var a=e.target.closest('a[data-area]');if(!a)return;var f=document.getElementById('qf-page-addr');if(f&&!f.value)f.value=a.getAttribute('data-area')+', TN';});
  tw.addEventListener('click',function(e){var b=e.target.closest('.town');if(!b)return;var t=b.getAttribute('data-town');
   tw.querySelectorAll('.town').forEach(function(x){x.setAttribute('aria-pressed',x===b)});ans.classList.toggle('no',!t);
-  ans.innerHTML=t?'Yes, we work in '+t+'. <a href="#/quote">Send a photo</a> or <a href="tel:+18659347766" class="nw">call (865) 934-7766</a>.':'We may still come out. <a href="tel:+18659347766" class="nw">Call (865) 934-7766</a> and ask. We answer every day, 8 AM to 10 PM.';});});
+  ans.innerHTML=t?'Yes, we work in '+t+'. <a href="#/quote" data-area="'+t+'">Send a photo</a> or <a href="tel:+18659347766" class="nw">call (865) 934-7766</a>.':'We may still come out. <a href="tel:+18659347766" class="nw">Call (865) 934-7766</a> and ask. We answer every day, 8 AM to 10 PM.';});});
 document.addEventListener('focusin',function(e){if(e.target.matches('input:not([type=file]):not([type=radio])'))document.body.classList.add('typing')});
 document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!(a&&a.matches&&a.matches('input:not([type=radio]):not([type=range]):not([type=file]),select,textarea')))document.body.classList.remove('typing');},450);});
 })();
