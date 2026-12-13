@@ -322,7 +322,7 @@ function show(){var h=location.hash.replace(/^#\/?/,''),q='',i=h.indexOf('?');if
  var m=/p=(\w+)/.exec(q);if(m){var f=document.querySelector('[data-page="'+h+'"] [data-est]');if(f){var r=f.querySelector('input[value="'+m[1]+'"]');if(r){r.checked=true;if(f.goStep)f.goStep(2,false)}}}
  var mn=document.getElementById('menu');if(mn)mn.hidden=true}
 var io=null;function dockWatch(){if(io)io.disconnect();var pg=document.querySelector('[data-page]:not([hidden])'),t=pg&&pg.querySelector('.btns');if(!t||!('IntersectionObserver' in window)){document.body.classList.add('dock-on');return}
- document.body.classList.remove('dock-on');io=new IntersectionObserver(function(es){es.forEach(function(x){document.body.classList.toggle('dock-on',!x.isIntersecting&&x.boundingClientRect.top<0)})});io.observe(t)}
+ document.body.classList.remove('dock-on');io=new IntersectionObserver(function(es){es.forEach(function(x){document.body.classList.toggle('dock-on',!x.isIntersecting)})});io.observe(t)}
 window.addEventListener('hashchange',function(){show();dockWatch()});show();dockWatch();
 document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){var m=document.getElementById('menu');m.hidden=false;m.querySelector('a').focus()})});
 document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){document.getElementById('menu').hidden=true})});
