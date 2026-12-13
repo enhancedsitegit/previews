@@ -90,7 +90,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;margin-bottom
 .thx{outline:none}.th{display:block;font:700 30px/1.1 var(--c);color:var(--f);margin-bottom:10px}
 .tsum{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:17px}.tsum dt{color:var(--m)}.tsum dd{margin:0;font-weight:700}
 .edit{min-height:48px;border:3px solid var(--f);background:#fff;color:var(--f);font:700 21px var(--c);padding:0 16px;cursor:pointer;margin-bottom:12px}
-.pvn{font-size:15px;color:var(--m)}
+.pvn{font-size:15px;color:var(--m)}.priv{font-size:16px;color:var(--m)}
 .go[hidden]{display:none}
 .top .crumb{color:var(--m)}
 /* town check */
@@ -183,6 +183,7 @@ body.typing .bar{display:none}
 <div class="fl"><label for="qf-home-name">Your name</label><input id="qf-home-name" name="name" autocomplete="name" required aria-describedby="qf-home-name-e"><p class="fe" id="qf-home-name-e" hidden></p></div>
 <div class="fl"><label for="qf-home-phone">Phone</label><span class="why" id="qf-home-phone-h">We call this number with your free price.</span><input id="qf-home-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="qf-home-phone-h qf-home-phone-e"><p class="fe" id="qf-home-phone-e" hidden></p></div>
 <div class="fl"><label for="qf-home-addr">Address of the job</label><span class="why" id="qf-home-addr-h">Optional. Tells us where the tree is.</span><input id="qf-home-addr" name="addr" autocomplete="street-address" aria-describedby="qf-home-addr-h"></div>
+<p class="priv">We only use your number to call you about this job.</p>
 <p class="bad" role="alert" hidden></p>
 <button type="submit" class="go">Send for a free quote</button>
 <div class="thx" hidden tabindex="-1"><b class="th">Thanks. Your request is in.</b>
@@ -251,6 +252,7 @@ body.typing .bar{display:none}
 <div class="fl"><label for="qf-page-name">Your name</label><input id="qf-page-name" name="name" autocomplete="name" required aria-describedby="qf-page-name-e"><p class="fe" id="qf-page-name-e" hidden></p></div>
 <div class="fl"><label for="qf-page-phone">Phone</label><span class="why" id="qf-page-phone-h">We call this number with your free price.</span><input id="qf-page-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="qf-page-phone-h qf-page-phone-e"><p class="fe" id="qf-page-phone-e" hidden></p></div>
 <div class="fl"><label for="qf-page-addr">Address of the job</label><span class="why" id="qf-page-addr-h">Optional. Tells us where the tree is.</span><input id="qf-page-addr" name="addr" autocomplete="street-address" aria-describedby="qf-page-addr-h"></div>
+<p class="priv">We only use your number to call you about this job.</p>
 <p class="bad" role="alert" hidden></p>
 <button type="submit" class="go">Send for a free quote</button>
 <div class="thx" hidden tabindex="-1"><b class="th">Thanks. Your request is in.</b>
