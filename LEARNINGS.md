@@ -30,3 +30,11 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Phone footers: contact and hours first; long link lists collapse into accordions (open by default on desktop).
 - Check class names before adding one: JTB already used `.sl` for the slider section, and a new `.sl` link turned into a dark block.
 - An inline script that toggles content must run after that content. Moving an element below its script silently broke the seasonal note.
+
+## Round 11
+- Strong section boxes lose their meaning when they repeat. FC had three 3px boxes in a row. Fix: keep the heavy box for the form only; the seasonal note became a solid sage band; the trust row uses thin dividers. Rule: one heavy-box component per page, and it marks the main action.
+- One page-tone change gives rhythm: Elite's problem tiles now sit on a white band across a pale page.
+- Count how often the page states hours and phone number (FC said 24/7 or hours 10 times). Keep header or dock, hero and footer, and cut the rest.
+- A low-resolution owner photo can be upscaled 2x (Lanczos) with light sharpening: honest, and visibly crisper at the same display size. Keep the original file.
+- Phone fold: the main button must be on the first screen. Shorten captions on phones (keep "Slide to compare") and move seasonal notes below the buttons, before you change the brief's order.
+- Brief vs reviewer: when a reviewer asks to undo something the owner explicitly keeps (JTB's before/after first), keep it, fix the reviewer's underlying complaint another way, and say so.
