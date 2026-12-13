@@ -20,3 +20,13 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - The headline hard-coded "24 hours Monday to Saturday" while the badge said "Open today until 5 PM" (Sunday). Fix: take the hours claim out of the headline and generate the subline from the day. Rule: write anything time-based once, from one source.
 - Photo gaps: when the owner hasn't supplied or cleared a photo, design the slot anyway (labelled "Photo requested from ..."), put the request on OWNER-QUESTIONS.md, and never fill it with stock.
 - A design note can conflict with the brand direction (rounded corners on a square-cornered brand). Keep the brand rule and say why.
+
+## Round 10
+- **A missing asset never shows as a placeholder to the public. Design the no-photo state to look finished.** Round 9's "Job photo to come" boxes made First Choice look worse than having no slots at all. Fix: First Choice went back to typographic rows; Elite technicians got monogram circles. Requests go on OWNER-QUESTIONS.md only.
+- Without photos, a page wins on type and colour: a 72px condensed headline, the two actions side by side, and a proof column (rating, 24/7, years, licensed) behind an orange rule.
+- Don't repeat a fact in two places in the same view (Elite: badge and subline both said "open until 5 PM"). Each piece of hero copy gets its own job.
+- Show a low-resolution image no bigger than its native size, in a frame, rather than blown up and blurry.
+- Each brand gets one secondary-link style (weight, colour, arrow or gold underline) instead of browser underlines, and review headers get one right-aligned link on the score's baseline.
+- Phone footers: contact and hours first; long link lists collapse into accordions (open by default on desktop).
+- Check class names before adding one: JTB already used `.sl` for the slider section, and a new `.sl` link turned into a dark block.
+- An inline script that toggles content must run after that content. Moving an element below its script silently broke the seasonal note.
