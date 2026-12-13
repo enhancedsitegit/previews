@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex, nofollow"><title>Roofing, Siding & Windows Since 1985 | J.T. Burke & Sons, West Hartford CT</title>
 <meta name="description" content="Roofing, vinyl siding, windows and porches for Connecticut homes from the Burke family since 1985. Free in-home estimates. Call (860) 289-9381.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
-<style>[hidden]{display:none!important}
+<style>[hidden]{display:none!important}html{scroll-padding-bottom:96px}
 :root{--ink:#1d2125;--mut:#4a525c;--line:#cfd6dd;--stone:#eef0f2;--slate:#1e2a35;--gold:#f8b828;--gold2:#e3a40c;--sf:"Source Serif 4",Georgia,serif;--ss:"Public Sans",Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:400 18px/1.6 var(--ss);color:var(--ink);background:#fff}
 img{max-width:100%;display:block}a{color:inherit}h1,h2,h3{font-family:var(--sf);font-weight:600;line-height:1.15;margin:0 0 16px}
@@ -311,6 +311,7 @@ document.querySelectorAll('[data-est]').forEach(function(f){var step=1,tap=0,ste
   bars.forEach(function(b,i){b.classList.toggle('on',i<step)});bk.hidden=step===1;err.hidden=true;go.textContent=step===3?'Request my free estimate':'Next';
   var p=[labels[v('project')],v('when')].filter(Boolean).join(', ');f.querySelectorAll('.picked').forEach(function(x){x.textContent=p?'You picked: '+p:''});
   if(move){var r=f.getBoundingClientRect();if(r.top<0||r.top>window.innerHeight*0.4)f.scrollIntoView({block:'start'});var l=f.querySelector('[data-step="'+step+'"] legend');l&&l.focus({preventScroll:true});}};
+ f.goStep(1,false);
  f.addEventListener('pointerdown',function(ev){if(ev.target.closest('.opt'))tap=Date.now();});
  f.addEventListener('change',function(ev){var n=ev.target.name;if((n==='project'||n==='when')&&Date.now()-tap<1500){err.hidden=true;f.goStep(n==='project'?2:3,true);}});
  bk.addEventListener('click',function(){f.goStep(Math.max(1,step-1),true);});
@@ -329,6 +330,6 @@ if(/\?p=/.test(location.hash))show();
 document.querySelectorAll('[data-ba]').forEach(function(b){var r=b.querySelector('input'),f=b.querySelector('.ba-b'),ln=b.querySelector('.ba-ln');
  r.addEventListener('input',function(){f.style.clipPath='inset(0 '+(100-r.value)+'% 0 0)';ln.style.left=r.value+'%'})});
 document.addEventListener('focusin',function(ev){if(ev.target.matches('input:not([type=radio]):not([type=range])'))document.body.classList.add('typing')});
-document.addEventListener('focusout',function(){document.body.classList.remove('typing')});
+document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!(a&&a.matches&&a.matches('input:not([type=radio]):not([type=range]):not([type=file]),select,textarea')))document.body.classList.remove('typing');},450);});
 })();
 </script></body></html>

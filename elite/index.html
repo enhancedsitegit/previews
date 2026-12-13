@@ -5,7 +5,7 @@
 <meta name="description" content="Women-owned heating and air in Elk Grove. Book AC or furnace repair in a minute. Upfront prices, 1-year repair guarantee. (916) 647-4869.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500&display=swap" rel="stylesheet">
-<style>[hidden]{display:none!important}
+<style>[hidden]{display:none!important}html{scroll-padding-bottom:96px}
 :root{--b:#0b63c5;--bd:#084d9b;--n:#0d1b2e;--m:#4a5a70;--pg:#f5f8fc;--card:#fff;--ln:#dce4ee;--g:#3f8f1f;--r:18px;
 --hd:"Red Hat Display",system-ui,sans-serif;--tx:"Red Hat Text",system-ui,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -440,6 +440,6 @@ document.querySelectorAll('.tcheck').forEach(function(tc){var w=tc.previousEleme
   ans.innerHTML=t?'Yes, we come to '+t+'. <button type="button" class="lnk" data-open="book">Book a visit</button>':'We may still reach you. Call <a href="tel:+19166474869" class="nw">(916) 647-4869</a> and we’ll tell you straight away.';});});
 show();
 document.addEventListener('focusin',function(ev){if(ev.target.matches('input'))document.body.classList.add('typing')});
-document.addEventListener('focusout',function(){document.body.classList.remove('typing')});
+document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!(a&&a.matches&&a.matches('input:not([type=radio]):not([type=range]):not([type=file]),select,textarea')))document.body.classList.remove('typing');},450);});
 })();
 </script></body></html>
