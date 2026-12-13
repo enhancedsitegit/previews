@@ -382,7 +382,7 @@ try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekda
  [].forEach.call(document.querySelectorAll('.st'),function(n){n.textContent=txt;});
  var soon=d!=='Sun'?'We are answering now, 24 hours today.':(isOpen?'We are open until 5 PM today.':(hr<9?'We open at 9 AM today.':'We open again at midnight.'));
  [].forEach.call(document.querySelectorAll('.soonh'),function(n){n.textContent=soon;});
- if(!isOpen)document.querySelectorAll('.status').forEach(function(n){n.classList.add('off')});}catch(x){}
+ if(!isOpen){document.querySelectorAll('.status').forEach(function(n){n.classList.add('off')});var when=hr<9?'9 AM':'midnight';[].forEach.call(document.querySelectorAll('.orcall'),function(n){var a=n.querySelector('a');n.textContent='Closed right now. Book above and we call you back after '+when+', or call ';a.textContent='(916) 647-4869';n.appendChild(a);n.appendChild(document.createTextNode(' then.'))});[].forEach.call(document.querySelectorAll('.rc'),function(n){n.appendChild(document.createTextNode(' We open at '+when+'.'))});}}catch(x){}
 // tabs
 document.querySelectorAll('[role=tablist]').forEach(function(tl){var ts=[].slice.call(tl.querySelectorAll('[role=tab]'));
  function sel(t){ts.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);o.tabIndex=on?0:-1;document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});}
