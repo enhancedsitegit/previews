@@ -156,7 +156,7 @@ body.typing .bar{display:none}
  .bar{display:none}.ft{padding-bottom:40px}
  .sit{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
-.lbx{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100vw;height:100dvh;background:#16211b;color:#fff}.lbx::backdrop{background:rgba(0,0,0,.8)}.lbx[open]{display:flex;flex-direction:column}.lbt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;font-size:16px}.lbx img{flex:1;min-height:0;width:100%;object-fit:contain;cursor:default}.lbcap{margin:0;padding:8px 16px;font-size:16px;line-height:1.4}.lbnav{display:flex;gap:10px;padding:8px 12px 16px}.lbnav button{flex:1}.lbx button{min-height:48px;padding:0 18px;font:600 16px inherit;background:#fff;color:#163a28;border:0;cursor:pointer}.lbx button:focus-visible{outline:3px solid #fff;outline-offset:2px}@media (min-width:1024px){.lbnav{justify-content:center}.lbnav button{flex:0 0 160px}}</style>
+.lbx{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;inset:0;background:#16211b;color:#fff}.lbx::backdrop{background:rgba(0,0,0,.8)}.lbx[open]{display:flex;flex-direction:column}.lbt{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;font-size:16px}.lbx img{flex:1;min-height:0;width:100%;object-fit:contain;cursor:default}.lbcap{margin:0;padding:8px 16px;font-size:16px;line-height:1.4}.lbnav{display:flex;gap:10px;padding:8px 12px 16px}.lbnav button{flex:1}.lbx button{min-height:48px;padding:0 18px;font:600 16px inherit;background:#fff;color:#163a28;border:0;cursor:pointer}.lbx button:focus-visible{outline:3px solid #fff;outline-offset:2px}@media (min-width:1024px){.lbnav{justify-content:center}.lbnav button{flex:0 0 160px}.lbcap{text-align:center}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "First Choice Lawn & Tree Service", "telephone": "+1-865-934-7766", "address": {"@type": "PostalAddress", "streetAddress": "5607 Washington Pike", "addressLocality": "Knoxville", "addressRegion": "TN", "postalCode": "37918", "addressCountry": "US"}, "openingHours": "Mo-Su 08:00-22:00", "areaServed": ["Knoxville", "Anderson County", "Blount County", "Lenoir City", "Sevierville"], "sameAs": ["https://www.facebook.com/firstchoicelawntree", "https://www.instagram.com/firstchoicetreeknoxville/"]}</script>
 </head><body>
 <p class="storm w"><b>Storm damage?</b> We come 24/7. Tree on a power line? Stay away and call the power company first.</p>
@@ -411,7 +411,7 @@ d.innerHTML='<div class="lbt"><span class="lbn"></span><button type="button" cla
 document.body.appendChild(d);var L=[],i=0,back=null;
 function vis(){return all.filter(function(x){return x.offsetParent!==null})}
 function show(k){i=(k+L.length)%L.length;var im=L[i],v=d.querySelector('img');v.src=im.currentSrc||im.src;v.alt=im.alt;var f=im.closest('figure'),c=f&&f.querySelector('figcaption');d.querySelector('.lbcap').textContent=c?c.textContent:im.alt;d.querySelector('.lbn').textContent=(i+1)+' of '+L.length;}
-function open(im){back=im;L=vis();show(Math.max(0,L.indexOf(im)));d.showModal();d.querySelector('.lbc').focus();}
+function open(im){back=im;L=vis();show(Math.max(0,L.indexOf(im)));document.documentElement.style.overflow='hidden';d.showModal();d.querySelector('.lbc').focus();}
 all.forEach(function(im){im.tabIndex=0;im.setAttribute('role','button');im.setAttribute('aria-label','See larger: '+im.alt);im.style.cursor='zoom-in';
  im.addEventListener('click',function(){open(im)});im.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(im);}});});
 d.querySelector('.lbc').addEventListener('click',function(){d.close()});
@@ -420,5 +420,5 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()});
 d.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);});
 var x0=null;d.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
 d.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)show(i+(dx<0?1:-1));x0=null;});
-d.addEventListener('close',function(){if(back)back.focus();});})();</script>
+d.addEventListener('close',function(){document.documentElement.style.overflow='';if(back)back.focus();});})();</script>
 </body></html>
