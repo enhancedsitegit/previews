@@ -47,3 +47,8 @@ Things that are genuinely good enough to keep and reuse. Being added here doesn'
 
 12. **Elite: reviews header that names the people** (`favorites/12-elite-reviews-header.png`)
    "Customers name Alex, Kevin and Brian again and again." It replaced a header that repeated the rating three times. The numbers (4.9 from 470 Google reviews, 4.9 on Angi) move to a quiet stats column, and the lede says exactly what the page holds and when the ratings were read. A local service business is bought on who comes to the door, and this says it in the H1. Reusable rule: *on a reviews page, lead with what customers keep saying, not the star count. The stars are the evidence, not the headline.*
+
+## Round R6 (commit 07d401c)
+
+13. **J.T. Burke: the guarantee page as one typeset sheet** (`favorites/13-jtb-guarantee-sheet.png`)
+   A single ~760px paper-toned sheet centred on slate, with a hairline double frame. A small-caps org line, then "General Warranty & Guarantee" in the serif, then clauses I–IV word for word under spaced small-caps headings, an italic note on where the length is written, "How a claim works" in three steps already stated in the warranty, and the CT contractor licence as the only official mark at the foot. There's no fake signature, seal or badge, and no rail. It replaced a two-column page whose sidebar ended a third of the way down. This is what premium means for a trade: calm, exact, nothing to prove. Reusable rule: *when the product is a promise, set it like a document someone would keep, and let real details (clause numbers, licence) do the work decorations usually fake.*
