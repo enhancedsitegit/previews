@@ -83,7 +83,8 @@
 }
 .fmain .rt{display:inline-flex;align-items:center;gap:8px;min-height:48px}
 .fmain .rt .st,.fmain .st{color:#b45309}
-@media (max-width:1000px){.frail .f-call{display:none}.frail .frh{margin:0}}
+@media (max-width:1000px){.frail .f-call,.frail .frh{display:none}}
+.fhrs{display:none}@media (max-width:1000px){.fhrs{display:block;margin:14px 0 0;font-size:17px;font-weight:600;line-height:1.4;color:#fff}}
 /* R3: header ticket stub + full-width work */
 .fh.hs .f-w{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
 .fstub{position:relative;background:var(--s);color:var(--k);border:3px solid #fff;padding:34px 26px 22px;transform:rotate(-1.2deg)}

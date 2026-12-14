@@ -68,7 +68,7 @@ def rewrite_assets(s, prefix):
     if not prefix:
         return s
     s = re.sub(r'((?:src|href|poster)=")(img/)', r'\1' + prefix + r'\2', s)
-    s = re.sub(r'(srcset="[^"]*)', lambda m: re.sub(r'(^|, ?)(img/)', r'\1' + prefix + r'\2', m.group(1)), s)
+    s = re.sub(r'(srcset=")([^"]*)', lambda m: m.group(1) + re.sub(r'(^|,\s*)(img/)', r'\1' + prefix + r'\2', m.group(2)), s)
     s = re.sub(r"url\((['\"]?)img/", r"url(\1" + prefix + "img/", s)
     return s
 

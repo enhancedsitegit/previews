@@ -39,7 +39,7 @@ body{background:var(--pg)}
 .rq{margin:0}
 .rq blockquote{margin:0;font:500 21px/1.5 var(--tx);color:var(--n)}
 .rq figcaption{display:flex;flex-direction:column;gap:2px;margin-top:16px;font-size:15px;color:var(--m)}
-.rq figcaption .s{color:#d08700;letter-spacing:2px}
+.rq figcaption .s{color:#a86b00;letter-spacing:2px}
 .rq figcaption b{color:var(--n)}
 .faq3 details{border-top:1px solid var(--ln)}
 .faq3 details:first-of-type{border-top:0}
@@ -150,7 +150,7 @@ body{background:var(--pg)}
 .sh .tbtn{min-height:44px;padding:0 16px;border-radius:999px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);font:500 16px var(--tx);cursor:pointer}
 .sh .tbtn:hover{background:rgba(255,255,255,.12)}
 .sh .tbtn[aria-pressed=true]{background:#fff;color:var(--n);border-color:#fff}
-.sh .tans{margin:14px 0 0;font-size:18px;color:#fff;min-height:1.4em}.sh .tans a{color:#fff;font-weight:700}
+.sh .tans{margin:14px 0 0;font-size:18px;color:#0f2742;min-height:1.4em;text-wrap:wrap}.sh .tans a{color:#0b4f9e;font-weight:700}
 @media (max-width:900px){
  .sh-o .e-w{grid-template-columns:1fr}
  .hobj{justify-self:stretch;max-width:none;margin-top:12px}
@@ -164,4 +164,4 @@ body{background:var(--pg)}
 .hobj .tk-amt{white-space:nowrap}
 .hobj .ticket::before,.hobj .ticket::after{display:none}
 .fine,.fine2,.disc2 p{max-width:50ch}.disc2 p{font-size:14px}
-.conc .cl{display:block;font:600 13px var(--tx);color:var(--m);margin:14px 0 -4px}
+.conc .cl{display:block;font:600 14px var(--tx);color:var(--m);margin:14px 0 -4px}

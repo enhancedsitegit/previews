@@ -469,12 +469,12 @@ p,li,dd,small{text-wrap:pretty}
 .f-stm span{font-size:17px;line-height:1.5;color:var(--k);max-width:34ch}
 .f-stm-call{margin-top:16px;display:inline-flex;align-items:center;min-height:52px;padding:0 18px;background:var(--o);color:#fff;text-decoration:none;font:800 28px var(--c);transition:background-color .14s var(--snap)}
 .f-stm-call:hover{background:var(--od)}
-.f-cty{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;column-gap:.9em;font:800 44px/1.25 var(--c);text-transform:uppercase;color:var(--f)}
-.f-cty li{white-space:nowrap;position:relative}
-.f-cty li+li::before{content:"/";color:var(--o);position:absolute;left:-.66em}
+.f-area .f-cty,.f-cty{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:0 .35em;font:800 44px/1.25 var(--c);text-transform:uppercase;color:var(--f)}
+.f-area .f-cty li,.f-cty li{white-space:nowrap;position:relative;font:inherit;padding:0;margin:0;background:none;border:0}
+.f-cty li+li::before{content:"/";color:var(--o);margin-right:.35em}
 .f-cty li.ls::before{content:none}
-@media (max-width:640px){.f-cty{display:block}.f-cty li{padding:6px 0 6px 14px;border-left:4px solid var(--o);margin-bottom:6px}.f-cty li+li::before{content:none}}
-@media (max-width:1023px){.f-stm{grid-template-columns:1fr}.f-stm li{border-left:0;border-top:3px solid var(--f);padding:22px 20px}.f-stm li:first-child{border-top:0}.f-stm b{font-size:26px}.f-cty{font-size:30px}}
+@media (max-width:640px){.f-area .f-cty{display:block;font-size:32px;line-height:1.2;border-left:4px solid var(--o);padding-left:18px}.f-area .f-cty li{padding:4px 0}.f-cty li+li::before{content:none}}
+@media (max-width:1023px){.f-stm{grid-template-columns:1fr}.f-stm li{border-left:0;border-top:3px solid var(--f);padding:22px 20px}.f-stm li:first-child{border-top:0}.f-stm b{font-size:26px}.f-area .f-cty{font-size:30px}}
 
 /* R3: bars */
 body:has(#menu:not([hidden])) .bar,body:has(dialog[open]) .bar{display:none!important}
@@ -567,7 +567,8 @@ body:has(#menu:not([hidden])) .bar,body:has(dialog[open]) .bar{display:none!impo
 }
 .fmain .rt{display:inline-flex;align-items:center;gap:8px;min-height:48px}
 .fmain .rt .st,.fmain .st{color:#b45309}
-@media (max-width:1000px){.frail .f-call{display:none}.frail .frh{margin:0}}
+@media (max-width:1000px){.frail .f-call,.frail .frh{display:none}}
+.fhrs{display:none}@media (max-width:1000px){.fhrs{display:block;margin:14px 0 0;font-size:17px;font-weight:600;line-height:1.4;color:#fff}}
 /* R3: header ticket stub + full-width work */
 .fh.hs .f-w{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
 .fstub{position:relative;background:var(--s);color:var(--k);border:3px solid #fff;padding:34px 26px 22px;transform:rotate(-1.2deg)}

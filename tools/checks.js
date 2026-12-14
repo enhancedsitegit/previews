@@ -9,6 +9,9 @@
 //   sep      no line starts or ends with a separator glyph (/ · | •), text or ::before
 //   bar      on phones, tapping a town, FAQ or filter never leaves the result under the bottom bar
 //   edge     no visible text starts at x<16 at 1440
+//   srcset   every src and srcset candidate on every page returns 200; no visible <img> is broken at 1x, 2x or 3x
+//   tapcon   after each scripted tap, the revealed text has contrast 4.5:1 (3:1 for large text)
+//   border   no visible text touches its own box's border (gap under 4px)
 const {chromium, devices} = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -67,6 +70,41 @@ const SEP_SCAN = () => {
   return bad;
 };
 
+const CONTRAST = el => {
+  const lum = c => { const v = c.match(/[\d.]+/g).map(Number); const f = x => (x /= 255) <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; return [.2126 * f(v[0]) + .7152 * f(v[1]) + .0722 * f(v[2]), v[3] === undefined ? 1 : v[3]]; };
+  const bgOf = e => { for (; e; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.backgroundImage !== 'none' && !/gradient/.test(cs.backgroundImage)) return null; const c = cs.backgroundColor; const a = (c.match(/[\d.]+/g) || [])[3]; if (a === undefined || +a > .9) return c; } return 'rgb(255,255,255)'; };
+  const out = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    if (!n.textContent.trim() || !n.parentElement.offsetParent) continue;
+    const e = n.parentElement, cs = getComputedStyle(e), bg = bgOf(e); if (!bg) continue;
+    const [lf] = lum(cs.color), [lb] = lum(bg), r = (Math.max(lf, lb) + .05) / (Math.min(lf, lb) + .05);
+    const big = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700);
+    if (r < (big ? 3 : 4.5)) out.push(`"${n.textContent.trim().slice(0, 30)}" ${r.toFixed(2)}:1`);
+  }
+  return out;
+};
+const BORDER_SCAN = () => {
+  const out = [];
+  for (const e of document.body.querySelectorAll('*')) {
+    if (!e.offsetParent || e.closest('[hidden],[aria-hidden=true],svg,script,style,input,select,textarea,.skip,.f-skip')) continue;
+    const cs = getComputedStyle(e), side = k => parseFloat(cs['border' + k + 'Width']) > 0 && cs['border' + k + 'Style'] !== 'none' && !/rgba\(.*, 0\)$/.test(cs['border' + k + 'Color']);
+    const L = side('Left'), R = side('Right'), T = side('Top'), B = side('Bottom'), box = L && R && T && B;
+    if (!L && !R && !box) continue;
+    const q = e.getBoundingClientRect();
+    const il = q.left + parseFloat(cs.borderLeftWidth), ir = q.right - parseFloat(cs.borderRightWidth), it = q.top + parseFloat(cs.borderTopWidth), ib = q.bottom - parseFloat(cs.borderBottomWidth);
+    for (const n of e.childNodes) {
+      if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      for (const t of rg.getClientRects()) {
+        if (!t.width) continue;
+        const g = Math.min(L ? t.left - il : 99, R ? ir - t.right : 99, box ? t.top - it : 99, box ? ib - t.bottom : 99);
+        if (g < 4) { out.push(`"${n.textContent.trim().slice(0, 30)}" ${Math.round(g)}px from its border`); break; }
+      }
+    }
+  }
+  return out;
+};
+
 (async () => {
   // 1. count-ups
   for (const f of walk(ROOT).filter(f => !f.includes('node_modules') && !f.includes(`${path.sep}src${path.sep}`)))
@@ -85,13 +123,30 @@ const SEP_SCAN = () => {
     if (!/not found/i.test(live)) fail('title404', s, `runtime title "${live}"`);
   }
 
-  // 3-4, 6. per route, desktop and phone
-  for (const vp of [{w: 1440, h: 900, d: 2}, {w: 390, h: 844, d: 3}]) {
+  // srcset: every candidate URL returns 200
+  {
+    const p = await b.newPage(), seen = new Map();
+    for (const u of [...urls, ...SITES.map(s => s + '/404.html')]) {
+      await p.goto(BASE + u, {waitUntil: 'domcontentloaded'});
+      const list = await p.evaluate(() => [...document.querySelectorAll('img[src],img[srcset],source[srcset]')].flatMap(i => [i.getAttribute('src'), ...(i.getAttribute('srcset') || '').split(',').map(c => c.trim().split(/\s+/)[0])]).filter(Boolean).map(x => new URL(x, document.baseURI).href));
+      for (const x of list) {
+        if (!seen.has(x)) seen.set(x, (await p.request.get(x).catch(() => ({status: () => 0}))).status());
+        if (seen.get(x) !== 200) fail('srcset', u, `${x.replace(BASE, '')} -> ${seen.get(x)}`);
+      }
+    }
+    await p.close();
+  }
+
+  // 3-4, 6. per route, desktop and phone (the 1x pass only looks for broken images)
+  for (const vp of [{w: 1440, h: 900, d: 2}, {w: 390, h: 844, d: 3}, {w: 1280, h: 800, d: 1, lite: true}, {w: 390, h: 844, d: 1, lite: true}, {w: 390, h: 844, d: 2, lite: true}]) {
     const p = await b.newPage({viewport: {width: vp.w, height: vp.h}, deviceScaleFactor: vp.d});
     for (const u of [...urls, ...SITES.map(s => s + '/404.html')]) {
       await p.goto(BASE + u, {waitUntil: 'networkidle'});
       await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 700) { scrollTo(0, y); await new Promise(r => setTimeout(r, 25)); } scrollTo(0, 0); });
       await p.waitForTimeout(250);
+      (await p.evaluate(() => [...document.images].filter(i => i.offsetParent && !i.closest('[hidden]') && i.complete && !i.naturalWidth).map(i => i.currentSrc || i.src))).forEach(m => fail('srcset', `${u} @${vp.w}x${vp.d}`, `broken image ${m}`));
+      if (vp.lite) continue;
+      (await p.evaluate(BORDER_SCAN)).forEach(m => fail('border', `${u} @${vp.w}`, m));
       const imgs = await p.evaluate(async () => {
         const out = [];
         for (const i of document.images) {
@@ -151,6 +206,13 @@ const SEP_SCAN = () => {
         return r.top < br.top - 8 ? null : `result "${res.textContent.trim().slice(0, 30)}" at y${Math.round(r.top)} under bar at y${Math.round(br.top)}`;
       }, i);
       if (hit) fail('bar', u, hit);
+      const con = await p.evaluate(([i, src]) => {
+        const CON = eval('(' + src + ')');
+        const t = document.querySelectorAll('.tbtn, details > summary, .filt button')[i];
+        const res = t.matches('.tbtn') ? t.closest('.tcheck') && t.closest('.tcheck').querySelector('[aria-live]') : t.matches('summary') ? (t.parentElement.open ? t.parentElement : null) : t.closest('[role=group]') || t;
+        return res ? CON(res) : [];
+      }, [i, CONTRAST.toString()]);
+      con.forEach(m => fail('tapcon', u, m));
       await p.evaluate(i => { const t = document.querySelectorAll('.tbtn, details > summary, .filt button')[i]; if (t.matches('summary') && t.parentElement.open) t.parentElement.open = false; }, i);
     }
   }

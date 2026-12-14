@@ -111,3 +111,13 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Line length is in characters, not `ch`: a narrow face at 14px fits about 80 characters in 58ch. Measure characters per rendered line.
 - Links inside sentences get vertical padding (14px top and bottom) so their tap area reaches 48px without moving any text.
 - tools/checks.js now runs count, title404, img, sep, bar and edge checks over every route. Run it before every send.
+
+## Round R4 (path rewrites, revealed text, honest pixels)
+- A path rewriter has to handle every candidate in a srcset, not just the first match after `srcset="`. Test what each density actually downloads (1x, 2x and 3x): a 2x desktop and 3x phone pass never request the 1x file, so a broken first candidate stays hidden. checks.js now requests every src/srcset URL on every page and fails on anything that isn't a 200.
+- Text revealed by a tap (town answers, accordions) inherits its colour from wherever the widget is placed. Moving a widget into a dark header turned a dark answer white on its pale box (1.1:1). Set the colour on the answer itself, and check contrast after every scripted tap, not only on page load.
+- When a list gets a new look, check for older rules on the parent section (`.f-area li`) that still match. A more specific old selector silently wins. Look at the result on both widths before saying it's done.
+- A screenshot tool may cache by file name. Save each new capture under a new name, or you'll review the old image and think a fix did nothing.
+- Upscaled photos are fine for sharpness at the size they were shot for, but they aren't real detail. Show them no wider than the original's width and ask the owner for the originals. Don't let an image-size check pass on invented pixels.
+- Don't repeat one number in the H1, the lede and a stat block. Let the H1 make a claim in words and the stat block carry the numbers.
+- Information that sits in a rail on desktop (hours) disappears or floats loose when the rail collapses on phones. Move it into the header as a meta line instead.
+- `text-wrap: balance` must go on the base rule. Putting it only inside a media query does nothing at other widths.
