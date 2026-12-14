@@ -311,6 +311,29 @@ p,li,dd,small{text-wrap:pretty}
 .tkts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important}
 @media (max-width:1023px){.tkts{grid-template-columns:1fr!important}}
 .tkt blockquote{font-size:20px!important;line-height:1.45!important;flex:none!important}.tkt .tkb{margin-top:auto}
+
+/* shared chrome on the new grid */
+.w{max-width:1240px!important;padding-left:24px!important;padding-right:24px!important}
+.tp .tnav>a,.tp .tnav summary{font-family:var(--c);font-weight:700;font-size:19px;letter-spacing:.02em;text-transform:uppercase}
+.nf2{background:var(--f)!important;color:#e6ede7;padding:0!important;margin:0;border:0}
+.nfx-w{max-width:1240px;margin:0 auto;padding:0 24px}
+.nfx-band{background:var(--o);color:#fff}
+.nfx-band .nfx-w{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.nfx-band p{margin:0;font-size:18px}.nfx-band b{font:800 26px var(--c);text-transform:uppercase;margin-right:8px}
+.nfx-call{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px;border:3px solid #fff;color:#fff;text-decoration:none;font:800 30px var(--c);white-space:nowrap;transition:background-color .14s}
+.nfx-call:hover{background:var(--od)}.nfx-call svg{width:22px;height:22px}
+.nfx-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-top:56px;padding-bottom:40px}
+.nfx-co img{display:block;width:180px;height:auto;background:#fff;padding:8px 10px;margin-bottom:18px}
+.nf2 p{margin:0 0 12px;font-size:17px;line-height:1.55}
+.nfx-h{font:700 16px var(--c)!important;letter-spacing:.1em;text-transform:uppercase;color:#ffb38a;margin:0 0 6px!important}
+.nf2 nav{display:flex;flex-direction:column;align-items:flex-start}
+.nf2 a{color:#fff;text-decoration:none}
+.nf2 nav a,.nfx-co p a{display:inline-flex;align-items:center;min-height:48px;font-size:17px}
+.nf2 a:hover{text-decoration:underline;text-decoration-color:#ffb38a;text-decoration-thickness:2px;text-underline-offset:4px}
+.nfx-fb{display:flex;justify-content:space-between;gap:24px;border-top:1px solid rgba(230,237,231,.2);padding-top:20px;padding-bottom:28px}
+.nfx-fb p{font-size:15px!important;color:#c5d3c9;margin:0!important}
+@media (max-width:1023px){.nfx-cols{grid-template-columns:1fr 1fr;gap:8px 24px;padding-top:36px}.nfx-co{grid-column:1/-1;margin-bottom:12px}.nf2 nav a{min-height:48px}.nfx-fb{flex-direction:column;gap:8px;padding-bottom:110px}.nfx-band b{display:block;margin-bottom:4px}.nfx-call{font-size:26px;width:100%;justify-content:center}}
+.qf.tap1 .rad.jt label::after{content:'';position:absolute;right:10px;top:10px;width:8px;height:8px;border-top:2.5px solid var(--o);border-right:2.5px solid var(--o);transform:rotate(45deg)}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "First Choice Lawn & Tree Service", "telephone": "+1-865-934-7766", "address": {"@type": "PostalAddress", "streetAddress": "5607 Washington Pike", "addressLocality": "Knoxville", "addressRegion": "TN", "postalCode": "37918", "addressCountry": "US"}, "openingHours": "Mo-Su 08:00-22:00", "areaServed": ["Knoxville", "Anderson County", "Blount County", "Lenoir City", "Sevierville"], "sameAs": ["https://www.facebook.com/firstchoicelawntree", "https://www.instagram.com/firstchoicetreeknoxville/"]}</script>
 <link rel="canonical" href="https://enhancedsitegit.github.io/previews/fcts/storm/">
@@ -340,12 +363,13 @@ p,li,dd,small{text-wrap:pretty}
 <section class="w blk"><h2>Questions people ask</h2><dl class="qa"><dt>A tree is on a power line. What do I do?</dt><dd>Stay away from it and call the power company first. Then call us.</dd><dt>Do you come at night?</dt><dd>Yes. Storm emergencies are 24/7.</dd></dl></section>
 <section class="w blk"><h2>Other jobs we do</h2><ul class="other"><li><a href="../tree-removal/">Tree removal</a></li><li><a href="../stump-grinding/">Stump grinding</a></li><li><a href="../trimming/">Trimming</a></li><li><a href="../land-clearing/">Bush hogging & land clearing</a></li></ul></section>
 </div></main>
-<footer class="ft"><div class="w">
-<div><b>First Choice Lawn &amp; Tree Service</b><p>5607 Washington Pike<br>Knoxville, TN 37918<br><a href="tel:+18659347766" class="nw">(865) 934-7766</a></p><p><a href="https://www.google.com/maps/dir/?api=1&destination=5607%20Washington%20Pike%2C%20Knoxville%2C%20TN%2037918" target="_blank" rel="noopener">Directions</a></p></div>
-<div><b>Hours</b><p>Every day, 8 AM to 10 PM<br>Storm emergencies 24/7</p></div>
-<details class="fdd"><summary>More</summary><p><a href="../work/">Our work</a><br><a href="../financing/">Financing</a><br><a href="../areas/">Service areas</a><br><a href="../careers/">Careers</a><br><a href="../contact/">Contact</a></p></details>
-<details class="fdd"><summary>Follow us</summary><p><a href="https://www.facebook.com/firstchoicelawntree" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/firstchoicetreeknoxville/" target="_blank" rel="noopener">Instagram</a><br><a href="https://g.page/r/CRZcewbjK2QvEAg/review" target="_blank" rel="noopener">Leave a Google review</a></p></details>
-</div><div class="w fb"><p class="pv">Serving Knoxville, Anderson County, Blount County, Lenoir City, Sevierville.</p><p class="pv">Preview of a proposed new website. Forms on this preview don’t send anything.</p></div></footer>
+<footer class="ft nf2"><div class="nfx-band"><div class="nfx-w"><p><b>Tree down or in the way?</b> We answer every day, 8 AM to 10 PM. Storms 24/7.</p><a class="nfx-call" href="tel:+18659347766"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>(865) 934-7766</a></div></div>
+<div class="nfx-w nfx-cols">
+<div class="nfx-co"><img src="../img/logo.png" alt="First Choice Lawn &amp; Tree Service" width="210" height="96" loading="lazy"><p>5607 Washington Pike<br>Knoxville, TN 37918</p><p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=5607%20Washington%20Pike%2C%20Knoxville%2C%20TN%2037918" target="_blank" rel="noopener">Get directions</a></p></div>
+<nav aria-label="Services"><p class="nfx-h">Services</p><a href="../tree-removal/">Tree removal</a><a href="../stump-grinding/">Stump grinding</a><a href="../trimming/">Trimming</a><a href="../storm/">Storm damage</a><a href="../land-clearing/">Bush hogging</a></nav>
+<nav aria-label="Company"><p class="nfx-h">Company</p><a href="../quote/">Free quote</a><a href="../work/">Our work</a><a href="../reviews/">Reviews</a><a href="../areas/">Service areas</a><a href="../financing/">Financing</a><a href="../about/">About us</a><a href="../careers/">Careers</a><a href="../contact/">Contact</a></nav>
+<nav aria-label="Follow us"><p class="nfx-h">Follow us</p><a href="https://www.facebook.com/firstchoicelawntree" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/firstchoicetreeknoxville/" target="_blank" rel="noopener">Instagram</a><a href="https://g.page/r/CRZcewbjK2QvEAg/review" target="_blank" rel="noopener">Leave a Google review</a></nav>
+</div><div class="nfx-w nfx-fb"><p>Serving Knoxville, Anderson County, Blount County, Lenoir City and Sevierville.</p><p>Preview of a proposed new website. Forms on this preview don’t send anything.</p></div></footer>
 <div class="bar"><a class="bc" href="tel:+18659347766"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (865) 934-7766</a><a class="bp" href="../quote/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Photo quote</span></a></div>
 <script>
 (function(){
@@ -379,9 +403,11 @@ document.querySelectorAll('.qf:not(.cf)').forEach(function(f){
  var st=1,tap=0,qs=f.querySelectorAll('.qs'),bars=f.querySelectorAll('.qbar i'),gob=f.querySelector('.go'),bk=f.querySelector('.qback'),bd=f.querySelector('.bad');
  function sum(){var j=f.querySelector('[name=job]:checked'),p=[];if(j)p.push(j.value);if(inp.files[0])p.push('photo added');var ad=f.querySelector('[name=addr]').value.trim();if(ad&&st===3)p.push(ad);return p.length?'So far: '+p.join(', '):'';}
  function step(n,move){st=n;qs.forEach(function(q){q.hidden=+q.getAttribute('data-s')!==n});bars.forEach(function(b,i){b.classList.toggle('on',i<n)});bk.hidden=n===1;bd.hidden=true;
-  gob.textContent=n===3?'Send for a free quote':'Next';f.querySelectorAll('.qp').forEach(function(x){x.textContent=sum()});
+  gob.textContent=n===3?'Send for a free quote':'Next';gob.hidden=n===1;f.classList.toggle('tap1',n===1);f.querySelectorAll('.qp').forEach(function(x){x.textContent=sum()});
   if(move){var r=f.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.4)f.scrollIntoView({block:'start'});var l=f.querySelector('[data-s="'+n+'"] legend');l&&l.focus({preventScroll:true});}}
  step(1,false);f.goStep=step;
+ f.addEventListener('change',function(e){if(st===1&&e.target.name==='job'&&Date.now()-tap<800)setTimeout(function(){step(2,true)},200);});
+ f.addEventListener('keyup',function(e){if(st===1&&e.target.name==='job'&&(e.key==='Enter'||e.key===' '))step(2,true);});
  f.addEventListener('pointerdown',function(e){if(e.target.closest('.rad'))tap=Date.now();});
  bk.addEventListener('click',function(){step(Math.max(1,st-1),true);});
  f.addEventListener('submit',function(e){e.preventDefault();var first=null,n=0,b=bd;

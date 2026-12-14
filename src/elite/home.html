@@ -149,6 +149,35 @@ var s=m>=5&&m<=9?'cool':(m>=11||m<=2)?'heat':m===10?'tune-cold':'tune-heat';var 
  .e-fin{grid-template-columns:1fr;padding:32px 24px;gap:20px}.e-fin .amt{font-size:60px}.e-fin .acts{align-items:stretch}
 }
 .logo{min-height:48px;justify-content:center}.ft a[href*="maps/dir"]{display:inline-flex;align-items:center;min-height:48px}@media (min-width:1024px){.hnav>a{min-height:48px;display:inline-flex;align-items:center}}
+
+/* house cutaway */
+@media (min-width:1024px){.e-hero .e-art{max-width:600px!important;margin-right:-24px}}
+.e-house{--air:#bfe3ff;--room:rgba(255,255,255,.05)}
+[data-season=heat] .e-house,[data-season=tune-cold] .e-house{--air:#ffc49a;--room:rgba(255,178,122,.09)}
+.e-house .h-room{fill:var(--room)}
+.e-house .h-air{stroke:var(--air)}
+.e-house .h-glow{opacity:0}
+[data-season=heat] .e-house .h-glow,[data-season=tune-cold] .e-house .h-glow{opacity:1}
+.e-house [data-s]{display:none}
+.e-house .fanr{transform-origin:472px 376px;transform-box:view-box}
+.js .e-house .h-air path{animation:air 1.8s var(--ez) .6s 1 both}
+@keyframes air{from{stroke-dashoffset:64;opacity:0}30%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.js .e-house .h-glow{animation:glowin 1.2s ease-out .4s 1 both}
+@keyframes glowin{from{opacity:0}}
+@media (max-width:1023px){.e-hero .e-art{order:0!important;max-width:340px!important;justify-self:center;margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.e-house *{animation:none!important}}
+
+/* R2: strip, tickets, chips, timeline */
+@media (min-width:1024px){.e-strip ul{flex-wrap:nowrap!important;justify-content:center}}
+.ticket{border:1px solid var(--ln)}
+.tk-r{background:#fff!important}
+.e-offers{grid-template-columns:1fr!important;gap:20px}
+.tk2 .tk-amt small{margin-left:4px}
+.pill.ol2{background:#fff;color:var(--b);box-shadow:inset 0 0 0 2px var(--b)}.pill.ol2:hover{background:var(--bl,#eaf2fc)}
+.e-tm{display:flex;flex-direction:column;gap:2px;margin:16px 0 0!important;font-size:15px!important;line-height:1.4}
+.e-tm b{color:var(--n);font-weight:700}
+.e-tm span:last-child{white-space:nowrap}
+@media (min-width:1024px){.e-tl::before,.e-tl::after{right:auto!important;width:calc(75% + 18px)!important}}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="hd"><div class="w">
@@ -165,26 +194,52 @@ var s=m>=5&&m<=9?'cool':(m>=11||m<=2)?'heat':m===10?'tune-cold':'tune-heat';var 
 <div>
 <p class="status" data-h style="--i:0"><span class="dot"></span><span class="st">Monday to Saturday 24 hours, Sunday 9 AM to 5 PM</span></p>
 <h1 data-h style="--i:1"><span data-s="cool">AC blowing warm? Tell us what’s wrong and we’ll book a time.</span><span data-s="heat">No heat? Tell us what’s wrong and we’ll book a time.</span><span data-s="tune-heat">Tune-up before the heat. Book it in a minute.</span><span data-s="tune-cold">Tune-up before the cold. Book it in a minute.</span></h1>
-<p class="e-hsub" data-h style="--i:2">Women-owned, in Elk Grove for 26+&nbsp;years. Upfront prices before any work, and a 1-year guarantee on every repair.</p>
+<p class="e-hsub" data-h style="--i:2">Women-owned, in Elk Grove for 26+&nbsp;years. Upfront prices before any work, and a 1&#8209;year guarantee on every repair.</p>
 <div class="e-hacts btns" data-h style="--i:3"><button type="button" class="pill wh" data-open="book">Book a visit</button><a class="pill ol" href="tel:+19166474869">Call (916) 647-4869</a></div>
 <a class="e-rate" href="#/reviews" data-h style="--i:4"><span class="s" aria-hidden="true">★★★★★</span><span><b>4.9</b> from <span data-count="470">470</span> Google reviews</span></a>
 <p class="e-tip" data-s="cool tune-heat"><b>AC blowing warm?</b> Check the thermostat is on Cool and the breaker is on, then call.</p>
 <p class="e-tip" data-s="heat tune-cold"><b>Smell gas?</b> Get everyone outside, then call your gas company from outside.</p>
 </div>
 <div class="e-art" aria-hidden="true">
-<svg data-s="cool tune-heat" viewBox="0 0 420 380" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M70 330h300" opacity=".5"/><rect x="92" y="96" width="240" height="214" rx="18"/><path d="M92 136h240" opacity=".5"/>
-<g opacity=".55"><path d="M112 156v136M128 156v136M144 156v136M160 156v136M176 156v136"/></g>
-<circle cx="258" cy="222" r="58"/><circle cx="258" cy="222" r="44" opacity=".45"/>
-<g class="fanr"><path d="M258 222c-4-18 2-34 18-38 6 14 0 30-18 38z" fill="#fff" fill-opacity=".2"/><path d="M258 222c18-4 34 2 38 18-14 6-30 0-38-18z" fill="#fff" fill-opacity=".2"/><path d="M258 222c4 18-2 34-18 38-6-14 0-30 18-38z" fill="#fff" fill-opacity=".2"/><path d="M258 222c-18 4-34-2-38-18 14-6 30 0 38 18z" fill="#fff" fill-opacity=".2"/><circle cx="258" cy="222" r="6" fill="#fff"/></g>
-<path d="M120 112h28M300 112h12" opacity=".7"/><path d="M110 310v20M314 310v20"/>
-<g opacity=".8"><path d="M352 70c10 8 10 20 0 28M368 58c18 14 18 38 0 52"/></g>
-</svg>
-<svg data-s="heat tune-cold" viewBox="0 0 420 380" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M70 350h300" opacity=".5"/><path d="M188 20v44M232 20v44" opacity=".6"/><rect x="130" y="64" width="160" height="286" rx="14"/>
-<path d="M130 116h160M130 270h160" opacity=".5"/><rect x="168" y="150" width="84" height="88" rx="10"/>
-<g class="flm"><path d="M210 226c-16 0-24-10-24-22 0-14 14-20 14-34 10 6 12 16 10 24 6-4 8-10 8-16 10 8 16 18 16 26 0 12-8 22-24 22z" fill="#ffb27a" fill-opacity=".9" stroke="#ffd9b8"/></g>
-<g opacity=".55"><path d="M150 292h120M150 306h120M150 320h120"/></g><circle cx="270" cy="92" r="6" fill="#fff"/>
+<svg class="e-house" viewBox="0 0 520 440" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><radialGradient id="hg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(196 142) scale(190 150)"><stop offset="0" stop-color="#ffb27a" stop-opacity=".75"/><stop offset=".45" stop-color="#ff9a5c" stop-opacity=".22"/><stop offset="1" stop-color="#ff9a5c" stop-opacity="0"/></radialGradient></defs>
+<path d="M20 400h480" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+<!-- house -->
+<path class="h-roof" d="M38 166 230 58l192 108z" fill="#fff" fill-opacity=".10" stroke="#fff" stroke-width="3"/>
+<rect class="h-room" x="62" y="166" width="168" height="114"/><rect class="h-room" x="230" y="166" width="168" height="114"/>
+<rect class="h-room" x="62" y="280" width="168" height="120"/><rect class="h-room" x="230" y="280" width="168" height="120"/>
+<path d="M62 166v234M398 166v234M62 166h336M62 280h336M230 166v234" stroke="#fff" stroke-width="3"/>
+<ellipse class="h-glow" cx="196" cy="142" rx="190" ry="150" fill="url(#hg)"/>
+<!-- attic air handler + ducts -->
+<g stroke="#fff" stroke-width="3"><rect x="150" y="124" width="92" height="34" rx="4" fill="#fff" fill-opacity=".16"/></g>
+<g stroke="#fff" stroke-width="1.5" stroke-opacity=".8"><path d="M160 132v18M168 132v18M176 132v18M184 132v18"/><circle cx="222" cy="141" r="9"/><path d="M222 136v10M217 141h10"/></g>
+<g stroke="#fff" stroke-width="2" fill="#fff" fill-opacity=".08"><path d="M242 136h104v12H242zM98 136h52v12H98z"/><path d="M98 148v18M334 148v18"/><path d="M224 166v108h12V166"/></g>
+<g stroke="#fff" stroke-width="1.5" stroke-opacity=".9"><path d="M88 166h22M322 166h24M206 286h18M236 286h18"/></g>
+<!-- refrigerant line to condenser -->
+<path d="M452 352v-22h-38V146h-68" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 5" stroke-opacity=".7"/>
+<!-- condenser -->
+<g stroke="#fff" stroke-width="3"><rect x="424" y="352" width="72" height="48" rx="4" fill="#fff" fill-opacity=".12"/></g>
+<g stroke="#fff" stroke-width="1.5" stroke-opacity=".7"><path d="M432 362v30M438 362v30M444 362v30"/></g>
+<g class="fanr"><circle cx="472" cy="376" r="15" stroke="#fff" stroke-width="2"/><path d="M472 376l0-12M472 376l11 6M472 376l-11 6" stroke="#fff" stroke-width="2"/></g>
+<!-- rooms: furniture and windows (detail weight) -->
+<g stroke="#fff" stroke-width="1.5" stroke-opacity=".6">
+<rect x="100" y="196" width="54" height="40" rx="2"/><path d="M127 196v40M100 216h54"/>
+<path d="M78 268v-24h70v24M78 252h70M78 244v-10h16v10"/>
+<rect x="300" y="196" width="54" height="40" rx="2"/><path d="M327 196v40"/>
+<path d="M262 268v-22h58v22M262 246h58M330 268v-30M330 238h20"/>
+<path d="M84 392v-30h104v30M84 372h104M92 362v-10h88v10"/>
+<rect x="124" y="304" width="40" height="34" rx="2"/>
+<path d="M300 392v-44h84v44M300 360h84"/><path d="M318 330h48M342 316v14"/>
+<rect x="250" y="324" width="16" height="22" rx="3"/><circle cx="258" cy="335" r="4"/>
+</g>
+<!-- moving air -->
+<g class="h-air" stroke-width="3" stroke-dasharray="7 9">
+<path d="M99 172c-6 14 8 22 0 36s6 24 0 38"/><path d="M334 172c-6 14 8 22 0 36s6 24 0 38"/>
+<path d="M215 292c-14 6-24 14-40 12s-24 8-36 4"/><path d="M245 292c14 6 24 14 40 12s24 8 36 4"/>
+</g>
+<!-- tune-up checks -->
+<g data-s="tune-heat"><circle cx="496" cy="344" r="16" fill="#3f8f1f" stroke="#fff" stroke-width="2.5"/><path d="M488 344l6 6 10-12" stroke="#fff" stroke-width="3"/></g>
+<g data-s="tune-cold"><circle cx="252" cy="116" r="16" fill="#3f8f1f" stroke="#fff" stroke-width="2.5"/><path d="M244 116l6 6 10-12" stroke="#fff" stroke-width="3"/></g>
 </svg>
 </div>
 </div></section>
@@ -192,7 +247,6 @@ var s=m>=5&&m<=9?'cool':(m>=11||m<=2)?'heat':m===10?'tune-cold':'tune-heat';var 
 <div class="e-strip"><div class="e-w"><ul>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg>Women-owned</li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Elk Grove, 26+ years</li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg>Your Comfort Concierge™</li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/></svg>Better Business Bureau member</li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Financing through GreenSky</li>
 </ul></div></div>
@@ -213,7 +267,7 @@ var s=m>=5&&m<=9?'cool':(m>=11||m<=2)?'heat':m===10?'tune-cold':'tune-heat';var 
 <ul class="e-prom" data-rv>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg><b>Upfront pricing</b><span>You see the price before we start. No hidden fees.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Two-hour arrival windows</b><span>So you are not waiting in all day.</span></li>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><b>1-year guarantee</b><span>On every repair.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><b>1&#8209;year guarantee</b><span>On every repair.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M6 20V10l6-6 6 6v10"/></svg><b>Clean homes</b><span>Drop cloths down, and we clean up before we leave.</span></li>
 </ul>
 </div></section>
@@ -221,18 +275,19 @@ var s=m>=5&&m<=9?'cool':(m>=11||m<=2)?'heat':m===10?'tune-cold':'tune-heat';var 
 <section class="e-sec"><div class="e-w">
 <div data-rv><span class="e-lab">Specials</span><h2 class="e-h2">Going electric? Start with an offer.</h2></div>
 <div class="e-offers" data-rv>
-<div class="ticket"><div class="tk-l"><span class="tk-k">New electric HVAC system</span><p class="tk-amt">$3,500 <small>off, up to</small></p><p class="tk-t">On a new electric HVAC system, like a heat pump.</p>
+<div class="ticket"><div class="tk-l"><span class="tk-k">New electric HVAC system</span><p class="tk-amt"><small>Up to</small> $3,500 <small>off</small></p><p class="tk-t">On a new electric HVAC system, like a heat pump.</p>
 <details><summary>Details</summary><p>Ask about this offer when you book a free in-home consultation. We confirm which homes qualify, and until when, before you commit.</p></details></div>
 <div class="tk-r"><button type="button" class="pill" data-prob="New system quote">Book with this offer</button><small>Free in-home consultation</small></div></div>
-<div class="e-guar"><span class="e-lab">On every repair</span><p class="big">1-year guarantee</p><p>And you see the price first. <a href="#/specials">See all specials</a></p></div>
+<div class="ticket tk2"><div class="tk-l"><span class="tk-k">On every repair</span><p class="tk-amt">1&#8209;year <small>guarantee</small></p><p class="tk-t">And you see the price before any work starts.</p></div>
+<div class="tk-r"><a class="pill ol2" href="#/specials">See all specials</a><small>Current offers and rebates</small></div></div>
 </div></div></section>
 
 <section class="e-sec" style="background:#fff;padding-top:96px"><div class="e-w">
 <div data-rv style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><div><span class="e-lab">From Google reviews</span><h2 class="e-h2">Customers ask for them by name</h2></div><a class="e-more" href="#/reviews">Read all reviews →</a></div>
 <ul class="e-techs" data-rv>
-<li class="e-tc"><div class="e-tch"><span class="e-av" aria-hidden="true">A</span><span><b>Alex</b><small>Technician</small></span></div><blockquote>“Alex, the technician, was very prompt and he was able to fix my 20 year old unit that same visit.”</blockquote><p><span class="s" aria-label="5 out of 5 stars">★★★★★</span> Clinton P. · Google review · AC repair</p></li>
-<li class="e-tc"><div class="e-tch"><span class="e-av" aria-hidden="true">K</span><span><b>Kevin</b><small>Technician</small></span></div><blockquote>“Kevin then provided 4 options going forward, each with their price options.”</blockquote><p><span class="s" aria-label="5 out of 5 stars">★★★★★</span> MrBert · Google review · AC diagnosis</p></li>
-<li class="e-tc"><div class="e-tch"><span class="e-av" aria-hidden="true">B</span><span><b>Brian</b><small>Technician</small></span></div><blockquote>“Brian was great! He explained everything to me before he started the work.”</blockquote><p><span class="s" aria-label="5 out of 5 stars">★★★★★</span> Howard A. · Google review · Service visit</p></li>
+<li class="e-tc"><div class="e-tch"><span class="e-av" aria-hidden="true">A</span><span><b>Alex</b><small>Technician</small></span></div><blockquote>“Alex, the technician, was very prompt and he was able to fix my 20 year old unit that same visit.”</blockquote><p class="e-tm"><span class="s" aria-label="5 out of 5 stars">★★★★★</span><b>Clinton P.</b><span>AC repair · Google review</span></p></li>
+<li class="e-tc"><div class="e-tch"><span class="e-av" aria-hidden="true">K</span><span><b>Kevin</b><small>Technician</small></span></div><blockquote>“Kevin then provided 4 options going forward, each with their price options.”</blockquote><p class="e-tm"><span class="s" aria-label="5 out of 5 stars">★★★★★</span><b>MrBert</b><span>AC diagnosis · Google review</span></p></li>
+<li class="e-tc"><div class="e-tch"><span class="e-av" aria-hidden="true">B</span><span><b>Brian</b><small>Technician</small></span></div><blockquote>“Brian was great! He explained everything to me before he started the work.”</blockquote><p class="e-tm"><span class="s" aria-label="5 out of 5 stars">★★★★★</span><b>Howard A.</b><span>Service visit · Google review</span></p></li>
 </ul></div></section>
 
 <section class="e-sec"><div class="e-w">
@@ -241,7 +296,7 @@ var s=m>=5&&m<=9?'cool':(m>=11||m<=2)?'heat':m===10?'tune-cold':'tune-heat';var 
 <li><span class="e-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><b>Book or call</b><span>We call to confirm a two-hour arrival window.</span></div></li>
 <li><span class="e-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4-4"/></svg></span><div><b>We find the problem</b><span>A technician checks the system and tells you what is wrong.</span></div></li>
 <li><span class="e-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h9"/></svg></span><div><b>You see options and prices</b><span>Upfront, before any work starts.</span></div></li>
-<li><span class="e-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><b>We fix it</b><span>Every repair comes with a 1-year guarantee.</span></div></li>
+<li><span class="e-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><b>We fix it</b><span>Every repair comes with a 1&#8209;year guarantee.</span></div></li>
 </ol>
 <div class="e-fin" data-rv style="margin-top:96px"><div><span class="k">Pay over time</span><p class="amt">$151.68<small>/month</small></p><p>Elite’s example: $10,000 is 96 monthly payments of $151.68 at 9.99% APR through GreenSky, subject to credit approval.</p></div>
 <div class="acts"><a class="pill wh" href="#/financing">See both financing plans</a></div></div>
@@ -255,7 +310,7 @@ var s=m>=5&&m<=9?'cool':(m>=11||m<=2)?'heat':m===10?'tune-cold':'tune-heat';var 
 <!--@legacy-scripts-->
 <script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
-if(rm||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(e){io.observe(e)})}
+(function(){var L=[].slice.call(rv),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H*0.94){e.classList.add('in');return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
 var c=document.querySelector('[data-count]');if(c&&!rm){var n=+c.getAttribute('data-count'),t0=null;setTimeout(function(){requestAnimationFrame(function s(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})},300)}
 })();</script>
 </body></html>

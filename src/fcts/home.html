@@ -5,6 +5,7 @@
 <meta name="description" content="Family-owned tree service in Knoxville. Tree removal, stump grinding, trimming, storm damage 24/7 and land clearing. Call (865) 934-7766 or send a photo for a free quote.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&text=0123456789&display=swap" rel="stylesheet">
 <script>document.documentElement.className='js';(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute('data-sn',m===12||m<3?'w':m<6?'sp':m<9?'su':'f')})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"First Choice Lawn & Tree Service","telephone":"+1-865-934-7766","address":{"@type":"PostalAddress","streetAddress":"5607 Washington Pike","addressLocality":"Knoxville","addressRegion":"TN","postalCode":"37918","addressCountry":"US"},"areaServed":["Knoxville","Anderson County","Blount County","Lenoir City","Sevierville"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","reviewCount":"476"},"sameAs":["https://www.facebook.com/firstchoicelawntree","https://www.instagram.com/firstchoicetreeknoxville/"]}</script>
 <style><!--@legacy-style-->
@@ -129,6 +130,22 @@
  .f-qg{grid-template-columns:1fr}.f-qside{position:static}.f-q .qf{padding:20px 16px;margin:0 -24px;border-left:0;border-right:0}
  .f-area li{font-size:26px;padding:10px 12px}
 }
+
+/* R2: storm guide + county line */
+.f-storm{background:var(--s)}
+.f-stm-head{max-width:720px}
+.f-stm{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:3px solid var(--f);background:#fff}
+.f-stm li{padding:28px 28px 30px;border-left:3px solid var(--f);display:flex;flex-direction:column;align-items:flex-start}
+.f-stm li:first-child{border-left:0}
+.f-stm svg{width:44px;height:44px;color:var(--o);margin-bottom:18px}
+.f-stm b{font:800 30px/1 var(--c);text-transform:uppercase;color:var(--f);margin-bottom:10px}
+.f-stm span{font-size:17px;line-height:1.5;color:var(--k);max-width:34ch}
+.f-stm-call{margin-top:16px;display:inline-flex;align-items:center;min-height:52px;padding:0 18px;background:var(--o);color:#fff;text-decoration:none;font:800 28px var(--c);transition:background-color .14s var(--snap)}
+.f-stm-call:hover{background:var(--od)}
+.f-cty{margin:24px 0 0;font:800 44px/1.25 var(--c);text-transform:uppercase;color:var(--f)}
+.f-cty span{white-space:nowrap}
+.f-cty i{font-style:normal;color:var(--o);margin:0 .28em 0 .2em}
+@media (max-width:1023px){.f-stm{grid-template-columns:1fr}.f-stm li{border-left:0;border-top:3px solid var(--f);padding:22px 20px}.f-stm li:first-child{border-top:0}.f-stm b{font-size:26px}.f-cty{font-size:30px}}
 </style></head><body>
 <a class="f-skip" href="#main">Skip to content</a>
 <p class="storm w"><b>Storm damage?</b> We come 24/7. Tree on a power line? Stay away and call the power company first.</p>
@@ -158,12 +175,13 @@
 <li data-wipe><a href="#/land-clearing"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M4 40h40"/><path d="M6 34h22l4-8h8v14"/><circle cx="12" cy="40" r="4"/><circle cx="34" cy="40" r="4"/><path d="M40 26v-6"/><path d="M10 26l2-8 2 8M18 26l2-10 2 10"/></svg><b>I have land to clear</b><span>Bush hogging, land clearing and forestry mulching.</span></a></li>
 </ul></div></section>
 
-<section class="f-sec f-nums" aria-label="By the numbers"><div class="f-w"><ul>
-<li><b><span data-count="4.8" data-dec="1">4.8</span><small>★</small></b><span class="nl">Google rating</span></li>
-<li><b data-count="476">476</b><span class="nl">Google reviews</span></li>
-<li><b><span data-count="20">20</span><small>+</small></b><span class="nl">Years in Knoxville</span></li>
-<li><b data-count="5">5</b><span class="nl">Counties and cities served</span></li>
-</ul></div></section>
+<section class="f-sec f-storm" aria-labelledby="stm-h"><div class="f-w">
+<div class="f-stm-head"><span class="f-lab">Storm ready</span><h2 class="f-h2" id="stm-h" data-wipe>A tree came down. Here’s what to do.</h2></div>
+<ol class="f-stm">
+<li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M6 44V10M6 12h36M42 10v34"/><path d="M14 12c4 10 16 10 20 0" /><path d="M26 22l-4 8h6l-4 8"/></svg><b>Stay away from lines</b><span>If a power line is down or touching the tree, keep everyone back and call the power company first.</span></li>
+<li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="M8 34l8-8 6 6 12-12"/><rect x="4" y="8" width="40" height="32"/><path d="M14 4v8M34 4v8"/></svg><b>Take photos</b><span>Before anything is moved, take a few photos from a safe distance. Your insurer may ask for them.</span></li>
+<li><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M13.2 21.6a30.2 30.2 0 0 0 13.2 13.2l4.4-4.4a2 2 0 0 1 2-.5 22.8 22.8 0 0 0 7.2 1.14 2 2 0 0 1 2 2V40a2 2 0 0 1-2 2A34 34 0 0 1 6 8a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2c0 2.5.4 4.9 1.14 7.14a2 2 0 0 1-.5 2z"/></svg><b>Call us, any hour</b><span>Storm work is 24/7. We cut it up, haul it off and clean up.</span><a class="f-stm-call" href="tel:+18659347766">(865) 934-7766</a></li>
+</ol></div></section>
 
 <section class="f-sec"><div class="f-w">
 <span class="f-lab">Jobs from our reviews</span><h2 class="f-h2" data-wipe>What the crew did, in customers’ words.</h2>
@@ -196,7 +214,7 @@
 
 <section class="f-sec f-area"><svg class="f-topo" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M-20 420c160-60 260 20 420-30s240-140 420-110 260 90 420 40"/><path d="M-20 360c170-50 250 10 410-40s250-120 420-100 260 80 410 30"/><path d="M-20 300c180-40 240 0 400-50s260-100 420-90 250 70 420 20"/><path d="M-20 240c170-30 250-10 390-60s270-80 420-80 240 60 430 10"/><path d="M-20 180c160-20 260-20 380-70s280-60 420-70 230 50 440 0"/><path d="M-20 120c160-10 270-30 370-80s290-40 420-60 220 40 450-10"/></svg>
 <div class="f-w"><span class="f-lab">Where we work</span><h2 class="f-h2" data-wipe>Knoxville and the counties around it.</h2>
-<ul><li>Knoxville</li><li>Anderson County</li><li>Blount County</li><li>Lenoir City</li><li>Sevierville</li></ul>
+<p class="f-cty"><span>Knoxville</span><i aria-hidden="true">/</i> <span>Anderson County</span><i aria-hidden="true">/</i> <span>Blount County</span><i aria-hidden="true">/</i> <span>Lenoir City</span><i aria-hidden="true">/</i> <span>Sevierville</span></p>
 <div class="f-links"><a class="f-a" href="#/areas">See the service areas →</a></div></div></section>
 </div></main>
 <!--@legacy:ft-->
@@ -204,7 +222,7 @@
 <!--@legacy-scripts-->
 <script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var w=[].slice.call(document.querySelectorAll('[data-wipe]'));
-if(rm||!('IntersectionObserver' in window)){w.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=[].indexOf.call(x.target.parentNode.children,x.target);setTimeout(function(){x.target.classList.add('in')},x.target.matches('li')?Math.min(i,5)*70:0);io.unobserve(x.target)}})},{rootMargin:'0px 0px -6% 0px'});w.forEach(function(e){io.observe(e)})}
+(function(){var L=[].slice.call(w),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H*0.94){(function(e){var i=e.matches('li')?[].indexOf.call(e.parentNode.children,e):0;if(e.getBoundingClientRect().bottom<0)e.classList.add('in');else setTimeout(function(){e.classList.add('in')},Math.min(i,5)*70)})(e);return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
 var cs=[].slice.call(document.querySelectorAll('[data-count]'));if(!rm&&cs.length&&'IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;co.unobserve(x.target);var el=x.target,n=+el.getAttribute('data-count'),d=+(el.getAttribute('data-dec')||0),t0=null;requestAnimationFrame(function s(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/800);el.textContent=(n*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(s)})})},{threshold:.5});cs.forEach(function(e){co.observe(e)})}
 })();</script>
 </body></html>

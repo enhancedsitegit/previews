@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
 <link rel="preload" as="image" href="img/after.jpg">
-<script>document.documentElement.className='js'</script>
+<script>document.documentElement.className='js';(function(){var d=document.documentElement,g=function(){d.classList.add('go')};setTimeout(g,700);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(g)})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RoofingContractor","name":"J.T. Burke & Sons","telephone":"+1-860-289-9381","foundingDate":"1985","address":{"@type":"PostalAddress","streetAddress":"1041 New Britain Ave","addressLocality":"West Hartford","addressRegion":"CT","postalCode":"06110","addressCountry":"US"},"areaServed":["West Hartford","Berlin","Avon","Farmington","West Haven","Connecticut"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"479"}}</script>
 <style>
 [hidden]{display:none!important}[tabindex='-1']:focus{outline:none}
@@ -216,7 +216,7 @@ p{margin:0;text-wrap:pretty}
 
 /* motion */
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.js .hero [data-h]{animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
+.js .hero [data-h]{opacity:0}.js.go .hero [data-h]{opacity:1;animation:rise .6s var(--ease) both;animation-delay:calc(var(--i,0)*80ms)}
 .js [data-rv]{opacity:0;transform:translateY(16px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .js [data-rv].in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js [data-rv]{opacity:1;transform:none}.spread:hover .ph img{transform:none}}
@@ -254,6 +254,21 @@ p{margin:0;text-wrap:pretty}
 }
 .fgrid li a{display:inline-flex;align-items:center;min-height:48px}.fgrid ul{margin:0;padding:0}
 [data-est] .go{white-space:nowrap}@media (max-width:600px){[data-est] .nav{flex-wrap:wrap;gap:4px}[data-est] .go{flex:1 1 100%}[data-est] .bk{flex:0 0 auto;min-height:48px;padding:0 4px;background:none!important;box-shadow:none!important;border:0!important;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-weight:600}}
+
+/* R2 polish */
+:focus-visible{outline-offset:4px!important}
+.sec{padding:112px 0}
+.spreads{gap:88px}
+.spread .cap{align-self:end!important;padding-bottom:0!important}
+.rate u{white-space:nowrap}
+@media (min-width:1024px){
+ .hero{padding:56px 0 72px}
+ .hgrid{grid-template-columns:minmax(0,1fr) 670px!important;gap:56px!important;align-items:center!important}
+ .hero h1{font-size:58px!important;line-height:1.04!important;max-width:none!important;margin:16px 0 24px!important;text-wrap:balance}
+ .hero .ba-w{aspect-ratio:16/9}
+}
+@media (max-width:1023px){.sec{padding:80px 0}.hcopy .lab,.hcopy h1{padding:0!important}.hcopy{padding:0 20px}}
+@media (prefers-reduced-motion:reduce){.js .hero [data-h]{opacity:1!important}}
 </style><script>(function(){var h=location.hash;if(/^#\/./.test(h)){var r=h.slice(2),q="",i=r.indexOf("?");if(i>-1){q=r.slice(i);r=r.slice(0,i)}if(["roofing", "siding", "windows", "porches", "work", "guarantee", "reviews", "about", "estimate"].indexOf(r)>-1)location.replace(r+"/"+q)}})()</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
@@ -264,19 +279,17 @@ p{margin:0;text-wrap:pretty}
 <div class="menu" id="menu" hidden><button class="x" type="button" data-close>Close</button><nav aria-label="Menu"><p class="mlab">Our work</p><a href="roofing/">Roofing</a><a href="siding/">Vinyl siding</a><a href="windows/">Windows</a><a href="porches/">More services</a><a href="work/">Before and after</a><p class="mlab">The family</p><a class="ms" href="about/">About the family</a><a class="ms" href="reviews/">Reviews</a><a class="ms" href="guarantee/">Our guarantee</a></nav><div class="mfoot"><a class="b gold" href="estimate/">Book a free estimate</a><a class="b line mline" href="tel:+18602899381"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>Call (860) 289-9381</span></a></div></div>
 <main data-page="" id="main">
 <section class="hero"><div class="w">
-<span class="lab" data-h style="--i:0">Family-run since 1985 · West Hartford, Connecticut</span>
-<h1 data-h style="--i:1">Roofs, siding and windows, done by the Burke family.</h1>
 <div class="hgrid">
-<div class="hcopy" data-h style="--i:2"><p class="hlead">When you call, you reach the family. A Burke comes to your home for the estimate, and the price comes in writing.</p>
+<div class="hcopy"><span class="lab" data-h style="--i:0">Family-run since 1985 · West Hartford, Connecticut</span>
+<h1 data-h style="--i:1">Roofs, siding and windows, done by the Burke family.</h1><div data-h style="--i:2"><p class="hlead">When you call, you reach the family. A Burke comes to your home for the estimate, and the price comes in writing.</p>
 <div class="hacts btns"><a class="b gold" href="estimate/">Book a free estimate</a><a class="hcall" href="tel:+18602899381">Or call (860) 289-9381</a></div>
-<a class="rate" href="reviews/"><span class="st" aria-hidden="true">★★★★★</span><u>4.9 from 479 Google reviews</u></a></div>
+<a class="rate" href="reviews/"><span class="st" aria-hidden="true">★★★★★</span><u>4.9 from 479 Google reviews</u></a></div></div>
 <section class="sl" data-h style="--i:3" aria-label="Before and after"><figure class="ba" data-ba><div class="ba-w"><img src="img/after.jpg" width="876" height="377" alt="House after: deep blue siding, black shutters and a stone base">
 <div class="ba-b"><img src="img/before-m.jpg" width="876" height="377" alt="The same house before: faded white siding and green shutters"></div><span class="ba-ln"><i class="ba-k" aria-hidden="true"></i></span><span class="ba-t ba-tb">Before</span><span class="ba-t ba-ta">After</span>
 <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
 <figcaption><span>New siding, shutters and a stone base, by J.T. Burke &amp; Sons.</span><b>Drag to compare</b></figcaption></figure></section>
 </div></div></section>
 
-<div class="ledger"><div class="w"><ul><li>Since 1985</li><li>Family-run</li><li>CT HIC Lic. #516729</li><li>Owens Corning Preferred</li><li>BBB Accredited</li></ul></div></div>
 
 <section class="sec"><div class="w">
 <div class="shead" data-rv><span class="lab">What we do</span><h2>What are you planning for the house?</h2><p>Four kinds of work, each done by the same family crew and backed by a written warranty.</p></div>
@@ -296,7 +309,7 @@ p{margin:0;text-wrap:pretty}
 <figure data-q hidden><blockquote>J.T. Burke &amp; Sons replaced my roof in just one day and left my property spotless.</blockquote><figcaption><b>Darlene B.</b> Roof, Berlin · Testimonial on jtburkeandsons.com</figcaption></figure>
 </div>
 <div class="pqbar"><span class="pqn" aria-hidden="true"><span data-qi>1</span> of <span data-qn>4</span></span><button class="pqb" type="button" data-qp aria-label="Previous review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="pqb" type="button" data-qx aria-label="Next review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<a class="alink" href="reviews/">Read 11 reviews, by project <i aria-hidden="true">→</i></a><span class="pqr"><span class="st" aria-hidden="true">★★★★★</span> 4.9 from <span data-count="479">479</span> Google reviews</span></div>
+<a class="alink" href="reviews/">Read 11 reviews, by project <i aria-hidden="true">→</i></a><span class="pqr"><span class="st" aria-hidden="true">★★★★★</span> 4.9 from 479 Google reviews</span></div>
 </div></div></section>
 
 <section class="sec fam"><div class="w">
@@ -437,7 +450,7 @@ document.addEventListener('change',function(ev){var x=ev.target;if(x.type!=='rad
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // reveals, once
 var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
-if(rm||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px'});rv.forEach(function(e){io.observe(e)})}
+(function(){var L=[].slice.call(rv),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H*0.94){e.classList.add('in');return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
 // pull quotes: one at a time, never autoplay
 var qs=[].slice.call(document.querySelectorAll('[data-q]')),qi=0,qn=document.querySelector('[data-qi]');
 function q(n){qi=(n+qs.length)%qs.length;qs.forEach(function(f,i){f.hidden=i!==qi});qn.textContent=qi+1}

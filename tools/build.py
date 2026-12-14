@@ -138,7 +138,8 @@ def expand(doc, src):
     def by_id(m):
         i = src.find('id="%s"' % m.group(1))
         if i < 0:
-            i = src.find('class="%s"' % m.group(1))
+            mm = re.search(r'class="(?:[^"]*\s)?%s(?:\s[^"]*)?"' % re.escape(m.group(1)), src)
+            i = mm.start() if mm else -1
         return elem_at(src, src.rfind('<', 0, i))
     return re.sub(r'<!--@legacy:([\w-]+)-->', by_id, doc)
 
