@@ -9,7 +9,7 @@
 .fh h1{font:800 76px/.95 var(--c);text-transform:uppercase;margin:0 0 20px;max-width:16ch;text-wrap:balance}
 .fh .lede{font-size:20px;line-height:1.5;color:#e3ece5;max-width:58ch;margin:0}
 .fh .lede a{color:#fff}
-.fh .danger{display:inline-flex;gap:10px;align-items:center;margin:20px 0 0;padding:12px 16px;background:#fff;color:#7c2d12;font-weight:700;border-left:6px solid var(--o)}
+.fh .danger{display:flex;width:fit-content;max-width:100%;margin-bottom:6px;gap:10px;align-items:center;margin:20px 0 0;padding:12px 16px;background:#fff;color:#7c2d12;font-weight:700;border-left:6px solid var(--o)}
 .fh .hrt{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:48px;color:#fff;font:700 20px var(--c);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;border-bottom:3px solid var(--o)}
 .fh .hrt .st{color:#fbbf24;letter-spacing:2px}
 .fh .hcall{margin-top:26px}
@@ -82,3 +82,16 @@
  .fpq{padding:18px}
 }
 .fmain .rt{display:inline-flex;align-items:center;gap:8px;min-height:48px}
+.fmain .rt .st,.fmain .st{color:#b45309}
+@media (max-width:1000px){.frail .f-call{display:none}.frail .frh{margin:0}}
+/* R3: header ticket stub + full-width work */
+.fh.hs .f-w{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
+.fstub{position:relative;background:var(--s);color:var(--k);border:3px solid #fff;padding:34px 26px 22px;transform:rotate(-1.2deg)}
+.fstub::before{content:"";position:absolute;left:10px;right:10px;top:10px;border-top:3px dashed var(--f);opacity:.35}
+.fstub .tkl{margin:0 0 10px;font:700 14px var(--c);letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.fstub .sq{margin:0 0 14px;font:700 27px/1.15 var(--c);color:var(--f)}
+.fstub .tkb{margin:0;font-weight:700;font-size:16px}.fstub .tkb .st{color:#b45309;font-size:18px;letter-spacing:1px}
+.fb.full .fmain .tkts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.fh.hs .f-w{grid-template-columns:1fr}.fstub{display:none}.fb.full .fmain .tkts{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.fb.full .fmain .tkts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fstub{transform:none}}

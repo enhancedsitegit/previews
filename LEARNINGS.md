@@ -97,3 +97,17 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Reuse the business's own wording for subpage copy and check each claim against the source with grep before publishing.
 - A width cap added for content (`.w{max-width}`) also caps full-bleed bands that share the class. Look at every band edge-to-edge on a wide screen after a layout change.
 - Check every route for text at the window edge (x<16 at 1440): a partial cut from a larger page can leave a loose line outside its band. tools/check_edges.js does this and found 4 leaks on an old build that the other checks missed.
+
+## Round R3 (bars, retina, separators, checks as code)
+- Remove every count-up on every site in one pass and grep for the hook (`data-count`). Fixing one site and forgetting the others is how it came back.
+- Sticky phone bars: show them only after the hero's own buttons have scrolled away, and hide them while a closing call-to-action or the footer is in view. If the brand is call-first and the bar is always on, remove the other call buttons from the first screen (header Call, rail call block). Hide the bar whenever a menu, sheet or dialog is open.
+- Anything that answers a tap (town check, FAQ, filter) must land above the bar. Scroll the answer to mid-screen if it would end up in the bottom 110px.
+- Retina: every photo file must be at least 1.5× its CSS width. With srcset, `naturalWidth` is divided by the density, so measure the real file width (load `currentSrc` into a new Image). If no bigger file exists, show the photo smaller rather than soft, and ask the owner for a bigger one.
+- Separators (/ · |) belong to the item after them, drawn absolutely in the gap so hiding one never re-flows the line. A small script hides the separator on any item that starts a new line.
+- The router sets `document.title` from a route table; a 404 has no entry and fell back to the home title. Check titles after scripts run, not just in the HTML.
+- A class name used on one page (`.creds`) collides with the shell's styles on another. Prefix new subpage classes, and look at every new component on a page that has the shell CSS.
+- Header bands need their page's own object on the right (the offer ticket, the payment figure, the map, the photo). If a page has nothing real to show, use a compact strip.
+- Customer quotes with typos: show a verbatim excerpt and mark skipped text with an ellipsis. Never correct the customer's words.
+- Line length is in characters, not `ch`: a narrow face at 14px fits about 80 characters in 58ch. Measure characters per rendered line.
+- Links inside sentences get vertical padding (14px top and bottom) so their tap area reaches 48px without moving any text.
+- tools/checks.js now runs count, title404, img, sep, bar and edge checks over every route. Run it before every send.

@@ -500,7 +500,7 @@ form.tap .sfoot .err{display:none}
 .e-house{--air:#bfe3ff;--room:rgba(255,255,255,.05)}
 [data-season=heat] .e-house,[data-season=tune-cold] .e-house{--air:#ffc49a;--room:rgba(255,178,122,.09)}
 .e-house .h-room{fill:var(--room)}
-.e-house .h-air{stroke:var(--air)}
+.e-house .h-air,.e-house .h-tk{stroke:var(--air)}
 .e-house .h-glow{opacity:0}
 [data-season=heat] .e-house .h-glow,[data-season=tune-cold] .e-house .h-glow{opacity:1}
 .e-house [data-s]{display:none}
@@ -523,6 +523,20 @@ form.tap .sfoot .err{display:none}
 .e-tm b{color:var(--n);font-weight:700}
 .e-tm span:last-child{white-space:nowrap}
 @media (min-width:1024px){.e-tl::before,.e-tl::after{right:auto!important;width:calc(75% + 18px)!important}}
+
+/* R3: bars */
+body:has(.sheet:not([hidden])) .dock,body:has(dialog[open]) .dock{display:none!important}
+@media (max-width:1279px){.ft{padding-bottom:96px}}
+@media (max-width:900px){.e-hacts,.sh .acts{flex-direction:column}.e-hacts .pill.ol,.sh .acts .pill.ol{order:-1;background:#fff;color:var(--n);box-shadow:none}.e-hacts .pill.wh,.sh .acts .pill.wh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}}
+
+.e-grt{margin:0;padding:18px 22px;border-radius:var(--r);background:#fff;border:1px solid var(--ln);font-size:18px;color:var(--n)}.e-grt b{font-family:var(--hd)}
+
+@media (max-width:640px){.e-strip ul{flex-wrap:wrap!important;overflow:visible;margin:0;padding:14px 0;justify-content:flex-start}}
+
+.e-areas p{max-width:68ch}
+
+/* R3: links inside sentences get a 48px tap area without moving the text */
+:where(p,dd,figcaption,cite,blockquote)>a:not([class]),:where(p,dd,figcaption,cite,blockquote)>a.nw{padding-top:14px;padding-bottom:14px}
 </style><link rel="canonical" href="https://enhancedsitegit.github.io/previews/elite/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://enhancedsitegit.github.io/previews/elite/"><meta property="og:title" content="AC &amp; Heating Repair in Elk Grove | Elite Heating &amp; Air Conditioning"><meta property="og:description" content="Women-owned heating and air in Elk Grove. Book AC or furnace repair in a minute. Upfront prices, 1-year repair guarantee. (916) 647-4869."><meta property="og:image" content="https://enhancedsitegit.github.io/previews/elite/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -547,7 +561,7 @@ form.tap .sfoot .err{display:none}
 <h1 data-h style="--i:1"><span data-s="cool">AC blowing warm? Tell us what’s wrong and we’ll book a time.</span><span data-s="heat">No heat? Tell us what’s wrong and we’ll book a time.</span><span data-s="tune-heat">Tune-up before the heat. Book it in a minute.</span><span data-s="tune-cold">Tune-up before the cold. Book it in a minute.</span></h1>
 <p class="e-hsub" data-h style="--i:2">Women-owned, in Elk Grove for 26+&nbsp;years. Upfront prices before any work, and a 1&#8209;year guarantee on every repair.</p>
 <div class="e-hacts btns" data-h style="--i:3"><button type="button" class="pill wh" data-open="book">Book a visit</button><a class="pill ol" href="tel:+19166474869">Call (916) 647-4869</a></div>
-<a class="e-rate" href="reviews/" data-h style="--i:4"><span class="s" aria-hidden="true">★★★★★</span><span><b>4.9</b> from <span data-count="470">470</span> Google reviews</span></a>
+<a class="e-rate" href="reviews/" data-h style="--i:4"><span class="s" aria-hidden="true">★★★★★</span><span><b>4.9</b> from <span>470</span> Google reviews</span></a>
 <p class="e-tip" data-s="cool tune-heat"><b>AC blowing warm?</b> Check the thermostat is on Cool and the breaker is on, then call.</p>
 <p class="e-tip" data-s="heat tune-cold"><b>Smell gas?</b> Get everyone outside, then call your gas company from outside.</p>
 </div>
@@ -565,30 +579,14 @@ form.tap .sfoot .err{display:none}
 <g stroke="#fff" stroke-width="3"><rect x="150" y="124" width="92" height="34" rx="4" fill="#fff" fill-opacity=".16"/></g>
 <g stroke="#fff" stroke-width="1.5" stroke-opacity=".8"><path d="M160 132v18M168 132v18M176 132v18M184 132v18"/><circle cx="222" cy="141" r="9"/><path d="M222 136v10M217 141h10"/></g>
 <g stroke="#fff" stroke-width="2" fill="#fff" fill-opacity=".08"><path d="M242 136h104v12H242zM98 136h52v12H98z"/><path d="M98 148v18M334 148v18"/><path d="M224 166v108h12V166"/></g>
-<g stroke="#fff" stroke-width="1.5" stroke-opacity=".9"><path d="M88 166h22M322 166h24M206 286h18M236 286h18"/></g>
+<g fill="#fff" stroke="none"><rect x="88" y="168" width="22" height="4" rx="1"/><rect x="323" y="168" width="22" height="4" rx="1"/><rect x="198" y="282" width="22" height="4" rx="1"/><rect x="240" y="282" width="22" height="4" rx="1"/></g>
 <!-- refrigerant line to condenser -->
 <path d="M452 352v-22h-38V146h-68" stroke="#fff" stroke-width="1.5" stroke-dasharray="2 5" stroke-opacity=".7"/>
 <!-- condenser -->
 <g stroke="#fff" stroke-width="3"><rect x="424" y="352" width="72" height="48" rx="4" fill="#fff" fill-opacity=".12"/></g>
 <g stroke="#fff" stroke-width="1.5" stroke-opacity=".7"><path d="M432 362v30M438 362v30M444 362v30"/></g>
-<g class="fanr"><circle cx="472" cy="376" r="15" stroke="#fff" stroke-width="2"/><path d="M472 376l0-12M472 376l11 6M472 376l-11 6" stroke="#fff" stroke-width="2"/></g>
-<!-- rooms: furniture and windows (detail weight) -->
-<g stroke="#fff" stroke-width="1.5" stroke-opacity=".6">
-<rect x="100" y="196" width="54" height="40" rx="2"/><path d="M127 196v40M100 216h54"/>
-<path d="M78 268v-24h70v24M78 252h70M78 244v-10h16v10"/>
-<rect x="300" y="196" width="54" height="40" rx="2"/><path d="M327 196v40"/>
-<path d="M262 268v-22h58v22M262 246h58M330 268v-30M330 238h20"/>
-<path d="M84 392v-30h104v30M84 372h104M92 362v-10h88v10"/>
-<rect x="124" y="304" width="40" height="34" rx="2"/>
-<path d="M300 392v-44h84v44M300 360h84"/><path d="M318 330h48M342 316v14"/>
-<rect x="250" y="324" width="16" height="22" rx="3"/><circle cx="258" cy="335" r="4"/>
-</g>
-<!-- moving air -->
-<g class="h-air" stroke-width="3" stroke-dasharray="7 9">
-<path d="M99 172c-6 14 8 22 0 36s6 24 0 38"/><path d="M334 172c-6 14 8 22 0 36s6 24 0 38"/>
-<path d="M215 292c-14 6-24 14-40 12s-24 8-36 4"/><path d="M245 292c14 6 24 14 40 12s24 8 36 4"/>
-</g>
-<!-- tune-up checks -->
+<circle cx="472" cy="376" r="17" stroke="#fff" stroke-width="2"/><circle cx="472" cy="376" r="11.5" stroke="#fff" stroke-width="1" stroke-opacity=".5"/><g class="fanr"><path transform="rotate(0 472 376)" d="M472 376c1-6 6-10 11-9-1 5-5 9-11 9z" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="1.2"/><path transform="rotate(72 472 376)" d="M472 376c1-6 6-10 11-9-1 5-5 9-11 9z" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="1.2"/><path transform="rotate(144 472 376)" d="M472 376c1-6 6-10 11-9-1 5-5 9-11 9z" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="1.2"/><path transform="rotate(216 472 376)" d="M472 376c1-6 6-10 11-9-1 5-5 9-11 9z" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="1.2"/><path transform="rotate(288 472 376)" d="M472 376c1-6 6-10 11-9-1 5-5 9-11 9z" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="1.2"/><circle cx="472" cy="376" r="2.5" fill="#fff"/></g>
+<!-- rooms: windows on outside walls, one piece per room on the floor --><g stroke="#fff" stroke-width="1.5" stroke-opacity=".75"><rect x="57" y="194" width="10" height="44" fill="#fff" fill-opacity=".12"/><path d="M57 216h10"/><rect x="393" y="194" width="10" height="44" fill="#fff" fill-opacity=".12"/><path d="M393 216h10"/><rect x="57" y="310" width="10" height="48" fill="#fff" fill-opacity=".12"/><path d="M57 334h10"/><rect x="393" y="310" width="10" height="48" fill="#fff" fill-opacity=".12"/><path d="M393 334h10"/></g><g stroke="#fff" stroke-width="1.5" stroke-opacity=".6"><path d="M136 280v-26h78v26M136 262h78M136 254v-12h20v12"/><path d="M254 280v-40h50v40M254 253h50M254 266h50M276 247h6M276 260h6M276 273h6"/><path d="M82 400v-28h104v28M82 380h104M90 372v-10h88v10"/><path d="M292 370h96M300 370v30M380 370v30"/></g><!-- moving air: register into the room, ends in ticks --><g class="h-air" stroke-width="3" stroke-dasharray="7 9"><path d="M99 176c0 14 6 20 4 34"/><path d="M334 176c0 14-6 20-4 34"/><path d="M209 290c0 14-8 22-20 30"/><path d="M251 290c0 14 8 22 20 30"/></g><g class="h-tk" stroke-width="2"><path d="M95 220l-4 5M103 222v6M111 220l4 5"/><path d="M322 220l-4 5M330 222v6M338 220l4 5"/><path d="M178 322l-6 2M184 328l-2 6M192 330l3 5"/><path d="M282 322l6 2M276 328l2 6M268 330l-3 5"/></g><!-- tune-up checks -->
 <g data-s="tune-heat"><circle cx="496" cy="344" r="16" fill="#3f8f1f" stroke="#fff" stroke-width="2.5"/><path d="M488 344l6 6 10-12" stroke="#fff" stroke-width="3"/></g>
 <g data-s="tune-cold"><circle cx="252" cy="116" r="16" fill="#3f8f1f" stroke="#fff" stroke-width="2.5"/><path d="M244 116l6 6 10-12" stroke="#fff" stroke-width="3"/></g>
 </svg>
@@ -596,7 +594,6 @@ form.tap .sfoot .err{display:none}
 </div></section>
 
 <div class="e-strip"><div class="e-w"><ul>
-<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c1-4 4-6 7-6s6 2 7 6"/></svg>Women-owned</li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>Elk Grove, 26+ years</li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-4 8-8 9-4-1-8-4-8-9V7z"/></svg>Better Business Bureau member</li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Financing through GreenSky</li>
@@ -614,7 +611,7 @@ form.tap .sfoot .err{display:none}
 </div></div></section>
 
 <section class="e-sec e-own"><div class="e-w">
-<div data-rv><span class="e-lab">Who comes to your door</span><h2>Women-owned. Local. <em>Your Comfort Concierge™.</em></h2><p>Elite Heating &amp; Air Conditioning is a women-owned company in Elk Grove with over 26 years of experience. We do the job right and treat you well.</p></div>
+<div data-rv><span class="e-lab">Who comes to your door</span><h2>How we treat <em>your home.</em></h2><p>Elite Heating &amp; Air Conditioning is a women-owned company in Elk Grove with over 26 years of experience. We do the job right and treat you well.</p></div>
 <ul class="e-prom" data-rv>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg><b>Upfront pricing</b><span>You see the price before we start. No hidden fees.</span></li>
 <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Two-hour arrival windows</b><span>So you are not waiting in all day.</span></li>
@@ -629,8 +626,7 @@ form.tap .sfoot .err{display:none}
 <div class="ticket"><div class="tk-l"><span class="tk-k">New electric HVAC system</span><p class="tk-amt"><small>Up to</small> $3,500 <small>off</small></p><p class="tk-t">On a new electric HVAC system, like a heat pump.</p>
 <details><summary>Details</summary><p>Ask about this offer when you book a free in-home consultation. We confirm which homes qualify, and until when, before you commit.</p></details></div>
 <div class="tk-r"><button type="button" class="pill" data-prob="New system quote">Book with this offer</button><small>Free in-home consultation</small></div></div>
-<div class="ticket tk2"><div class="tk-l"><span class="tk-k">On every repair</span><p class="tk-amt">1&#8209;year <small>guarantee</small></p><p class="tk-t">And you see the price before any work starts.</p></div>
-<div class="tk-r"><a class="pill ol2" href="specials/">See all specials</a><small>Current offers and rebates</small></div></div>
+<p class="e-grt"><b>1&#8209;year guarantee</b> on every repair, and you see the price before any work starts.</p>
 </div></div></section>
 
 <section class="e-sec" style="background:#fff;padding-top:96px"><div class="e-w">
@@ -650,7 +646,7 @@ form.tap .sfoot .err{display:none}
 <li><span class="e-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span><div><b>We fix it</b><span>Every repair comes with a 1&#8209;year guarantee.</span></div></li>
 </ol>
 <div class="e-fin" data-rv style="margin-top:96px"><div><span class="k">Pay over time</span><p class="amt">$151.68<small>/month</small></p><p>Elite’s example: $10,000 is 96 monthly payments of $151.68 at 9.99% APR through GreenSky, subject to credit approval.</p></div>
-<div class="acts"><a class="pill wh" href="financing/">See both financing plans</a></div></div>
+<div class="acts"><a class="pill wh" href="financing/">See the 3 financing plans</a></div></div>
 <div class="e-areas" data-rv><p><b>We come to you.</b> Technicians drive out from our shop on Dino Drive in Elk Grove to 14 towns around Sacramento.</p><a class="e-more" href="areas/">See the towns we serve →</a></div>
 </div></section>
 </article></main>
@@ -693,6 +689,7 @@ form.tap .sfoot .err{display:none}
 </div>
 <div class="sfoot"><p class="err" id="bk-err" role="alert" hidden></p><button class="pill wide" type="submit" id="bk-go">Continue</button><p class="rc">Rather call? <a href="tel:+19166474869" class="nw">(916) 647-4869</a></p></div>
 </form></div></div>
+<script>document.addEventListener('click',function(e){if(!e.target.closest('.tbtn'))return;setTimeout(function(){var a=e.target.closest('.tcheck');a=a&&a.querySelector('.tans');if(!a||!a.textContent.trim())return;var r=a.getBoundingClientRect(),lim=innerHeight-110;if(r.bottom>lim||r.top<70)a.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},60)});</script>
 <script>
 (function(){
 var pages=[].slice.call(document.querySelectorAll('[data-page]'));
@@ -700,9 +697,8 @@ var titles={"": "AC & Heating Repair in Elk Grove | Elite Heating & Air Conditio
 function route(){var h=(window.__R!=null?window.__R+location.search:location.hash.replace(/^#\/?/,''));var hit=false;
  pages.forEach(function(p){var on=p.getAttribute('data-page')===h;p.hidden=!on;if(on)hit=true;});
  if(!hit){pages[0].hidden=false;h='';}
- document.title=titles[h]||titles[''];document.body.setAttribute('data-at',h||'home');closeAll();window.scrollTo(0,0);}
-var io=null;function dockWatch(){if(io)io.disconnect();var pg=document.querySelector('[data-page]:not([hidden])'),t=pg&&pg.querySelector('.bigcall,.shead .acts');if(!t||!('IntersectionObserver' in window)){document.body.classList.add('dock-on');return}
- document.body.classList.remove('dock-on');io=new IntersectionObserver(function(es){es.forEach(function(x){document.body.classList.toggle('dock-on',!x.isIntersecting)})});io.observe(t)}
+ document.title=titles[h]||(h==='__404'?document.title:titles['']);document.body.setAttribute('data-at',h||'home');closeAll();window.scrollTo(0,0);}
+var dw=null;function dockWatch(){if(!dw){dw=function(){var pg=document.querySelector('[data-page]:not([hidden])')||document,h=pg.querySelector('.e-hacts,.sh .acts'),on=!h||h.getBoundingClientRect().bottom<8;if(on){var cs=document.querySelectorAll('.ft,.conc .card');for(var i=0;i<cs.length;i++){var r=cs[i].getBoundingClientRect();if(r.height&&r.top<innerHeight-60&&r.bottom>0){on=false;break}}}document.body.classList.toggle('dock-on',on)};addEventListener('scroll',dw,{passive:true});addEventListener('resize',dw)}dw()}
 window.addEventListener('hashchange',function(){route();dockWatch()});route();dockWatch();
 document.addEventListener('click',function(ev){var m=ev.target.closest('.more-rv');if(!m)return;var c=m.closest('.tech');var open=c.classList.toggle('open');m.setAttribute('aria-expanded',String(open));m.textContent=open?'Show less':'Read the full review'});
 document.querySelectorAll('.filt').forEach(function(g){var pg=g.closest('[data-page]');g.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var k=b.getAttribute('data-f');
@@ -794,7 +790,6 @@ document.addEventListener('change',function(ev){var x=ev.target;if(x.type!=='rad
 })();</script>
 <script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
-(function(){var L=[].slice.call(rv),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H*0.94){e.classList.add('in');return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
-var c=document.querySelector('[data-count]');if(c&&!rm){var n=+c.getAttribute('data-count'),t0=null;setTimeout(function(){requestAnimationFrame(function s(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})},300)}
+(function(){var L=[].slice.call(rv),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H){e.classList.add('in');return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
 })();</script>
 </body></html>

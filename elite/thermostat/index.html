@@ -500,7 +500,7 @@ form.tap .sfoot .err{display:none}
 .e-house{--air:#bfe3ff;--room:rgba(255,255,255,.05)}
 [data-season=heat] .e-house,[data-season=tune-cold] .e-house{--air:#ffc49a;--room:rgba(255,178,122,.09)}
 .e-house .h-room{fill:var(--room)}
-.e-house .h-air{stroke:var(--air)}
+.e-house .h-air,.e-house .h-tk{stroke:var(--air)}
 .e-house .h-glow{opacity:0}
 [data-season=heat] .e-house .h-glow,[data-season=tune-cold] .e-house .h-glow{opacity:1}
 .e-house [data-s]{display:none}
@@ -523,6 +523,20 @@ form.tap .sfoot .err{display:none}
 .e-tm b{color:var(--n);font-weight:700}
 .e-tm span:last-child{white-space:nowrap}
 @media (min-width:1024px){.e-tl::before,.e-tl::after{right:auto!important;width:calc(75% + 18px)!important}}
+
+/* R3: bars */
+body:has(.sheet:not([hidden])) .dock,body:has(dialog[open]) .dock{display:none!important}
+@media (max-width:1279px){.ft{padding-bottom:96px}}
+@media (max-width:900px){.e-hacts,.sh .acts{flex-direction:column}.e-hacts .pill.ol,.sh .acts .pill.ol{order:-1;background:#fff;color:var(--n);box-shadow:none}.e-hacts .pill.wh,.sh .acts .pill.wh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}}
+
+.e-grt{margin:0;padding:18px 22px;border-radius:var(--r);background:#fff;border:1px solid var(--ln);font-size:18px;color:var(--n)}.e-grt b{font-family:var(--hd)}
+
+@media (max-width:640px){.e-strip ul{flex-wrap:wrap!important;overflow:visible;margin:0;padding:14px 0;justify-content:flex-start}}
+
+.e-areas p{max-width:68ch}
+
+/* R3: links inside sentences get a 48px tap area without moving the text */
+:where(p,dd,figcaption,cite,blockquote)>a:not([class]),:where(p,dd,figcaption,cite,blockquote)>a.nw{padding-top:14px;padding-bottom:14px}
 </style><style>/* Elite subpages: blue header block, content cards + sticky concierge card */
 body{background:var(--pg)}
 .sh{position:relative;overflow:hidden;background:var(--b);color:#fff}
@@ -549,8 +563,8 @@ body{background:var(--pg)}
 .card{background:#fff;border:1px solid var(--ln);border-radius:var(--r);padding:36px 36px 32px}
 .card>h2{font:700 30px/1.15 var(--hd);letter-spacing:-.015em;color:var(--n);margin:0 0 6px}
 .card>.e-lead{margin:0 0 24px;font-size:17px}
-.jobs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-.jobs .prob{min-height:96px}
+.jobs.e-probs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.jobs .prob:last-child:nth-child(odd){grid-column:1/-1}
+
 .vt{list-style:none;margin:22px 0 0;padding:0;position:relative}
 .vt::before{content:"";position:absolute;left:23px;top:24px;bottom:24px;width:2px;background:var(--ln)}
 .vt li{position:relative;display:grid;grid-template-columns:48px 1fr;gap:18px;padding:10px 0}
@@ -634,13 +648,62 @@ body{background:var(--pg)}
  .sh .e-art{display:none}
  .sb{padding:24px 0 72px}.sb .e-w{grid-template-columns:1fr;gap:20px}
  .card{padding:24px 20px 22px}.card>h2{font-size:24px}
- .jobs{grid-template-columns:1fr}.jobs .prob{min-height:72px}
+ .jobs.e-probs{grid-template-columns:1fr;gap:8px}.jobs .prob{min-height:72px}
  .conc{position:static}
  .rowsb{grid-template-columns:1fr}.plans{grid-template-columns:1fr}
  .facts2 li{grid-template-columns:1fr;gap:2px}
  .rvg{columns:1}
- .filt{flex-wrap:nowrap;overflow-x:auto;margin-left:-24px;margin-right:-24px;padding:0 24px;scrollbar-width:none}.filt button{flex:none}
+.filt button{flex:none}
 }
+/* R3: tap targets */
+.facts2 a{display:inline-flex;align-items:center;min-height:48px;min-width:48px}
+.rowsb a,.checks a,.fine2 a{padding:13px 0;margin:-13px 0}
+/* R3: header objects */
+.hobj{justify-self:end;width:100%;max-width:480px}
+.sh-o .e-w{align-items:center}
+.hobj .ticket{margin:0}
+.fig{background:#fff;color:var(--n);border-radius:var(--r);padding:30px 32px;box-shadow:0 18px 40px rgba(13,27,46,.25)}
+.fig small{display:block;font:600 14px var(--tx);color:var(--b);text-transform:uppercase;letter-spacing:.08em}
+.fig b{display:block;font:800 76px/1 var(--hd);letter-spacing:-.03em;margin:8px 0 10px;font-variant-numeric:lining-nums}
+.fig b span{font-size:26px;letter-spacing:0;color:var(--m);margin-left:4px}
+.fig p{margin:0 0 14px;font-size:17px;color:var(--m);max-width:36ch}
+.fig a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;color:var(--b)}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-left:3px solid rgba(255,255,255,.35);padding-left:28px}
+.nums b{display:block;font:800 84px/1 var(--hd);letter-spacing:-.03em}
+.nums span{display:block;margin-top:6px;font-size:17px;color:#dbe8f7}
+.nums p{grid-column:1/-1;margin:6px 0 0;font-size:18px;color:#dbe8f7}.nums p b{display:inline;font:700 18px var(--tx);color:#fff;letter-spacing:0}
+.sh .vanph{border-radius:var(--r);box-shadow:0 18px 40px rgba(13,27,46,.3)}
+.seas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.seas li{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:var(--r);padding:24px}
+.seas svg{width:34px;height:34px;color:#fff;margin-bottom:18px}
+.seas b{display:block;font:800 24px/1.1 var(--hd)}.seas span{display:block;margin-top:6px;color:#dbe8f7;font-size:17px}
+.tstat{display:block;width:100%;max-width:280px;margin-left:auto}
+.ocard{background:#fff;color:var(--n);border-radius:var(--r);padding:26px 28px;box-shadow:0 18px 40px rgba(13,27,46,.25)}
+.ocard dl{margin:16px 0 18px;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:17px}
+.ocard dt{font-weight:700}.ocard dd{margin:0;color:var(--m)}
+.ocard .pill{width:100%}
+.sh .amw{background:#fff;border-radius:var(--r);padding:14px;color:var(--n)}
+.sh .tcheck{margin-top:24px}
+.sh .tq{color:#dbe8f7;font-weight:600;margin:0 0 10px}
+.sh .tlist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sh .tbtn{min-height:44px;padding:0 16px;border-radius:999px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.6);font:500 16px var(--tx);cursor:pointer}
+.sh .tbtn:hover{background:rgba(255,255,255,.12)}
+.sh .tbtn[aria-pressed=true]{background:#fff;color:var(--n);border-color:#fff}
+.sh .tans{margin:14px 0 0;font-size:18px;color:#fff;min-height:1.4em}.sh .tans a{color:#fff;font-weight:700}
+@media (max-width:900px){
+ .sh-o .e-w{grid-template-columns:1fr}
+ .hobj{justify-self:stretch;max-width:none;margin-top:12px}
+ .tstat{display:none}
+ .fig b{font-size:56px}.nums b{font-size:60px}
+ .seas{grid-template-columns:1fr 1fr}.seas li{padding:18px}
+ .sh .tbtn{min-height:48px}
+}
+.hobj .ticket{display:grid;grid-template-columns:1fr;-webkit-mask:none;mask:none}
+.hobj .tk-r{width:auto;border-left:0;border-top:2px dashed var(--ln);border-radius:0 0 18px 18px;padding:20px 32px 24px}
+.hobj .tk-amt{white-space:nowrap}
+.hobj .ticket::before,.hobj .ticket::after{display:none}
+.fine,.fine2,.disc2 p{max-width:50ch}.disc2 p{font-size:14px}
+.conc .cl{display:block;font:600 13px var(--tx);color:var(--m);margin:14px 0 -4px}
 </style>
 <link rel="canonical" href="https://enhancedsitegit.github.io/previews/elite/thermostat/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://enhancedsitegit.github.io/previews/elite/thermostat/"><meta property="og:title" content="Smart Thermostat | Elite Heating &amp; Air Conditioning"><meta property="og:description" content="A thermostat built for your Elite system, with a free in-home demo."><meta property="og:image" content="https://enhancedsitegit.github.io/previews/elite/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -659,8 +722,8 @@ body{background:var(--pg)}
 <button type="button" class="ib mb" data-open="menu" aria-label="Open menu"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
 </div></header>
 <main id="main"><article data-page="thermostat" class="pg">
-<section class="sh np"><div class="e-w"><div><a class="back" href="../">Home</a><h1>Elite smart thermostat</h1><p class="sub">A thermostat built for your Elite system, with a free in-home demo.</p><div class="acts"><button type="button" class="pill wh" data-open="book" data-prob="New system quote">Book a free demo</button><a class="pill ol" href="tel:+19166474869">Call (916) 647-4869</a></div></div></div></section>
-<div class="sb"><div class="e-w"><div class="smain"><section class="card" data-rv><span class="e-lab">What it does</span><h2>Built for your Elite system.</h2><ul class="checks"><li>Air quality and CO2 monitoring</li><li>Alerts when your system needs maintenance</li><li>Away mode to save energy</li><li>Control it from the Elite app on iPhone or Android</li><li>Works with furnaces, heat pumps and ductless mini splits, including multi-zone homes</li></ul></section></div><aside class="conc" aria-label="Book with Elite"><div class="card"><p class="status"><span class="dot"></span><span class="st">Monday to Saturday 24 hours, Sunday 9 AM to 5 PM</span></p><h2>Your Comfort Concierge™</h2><p>Tell us what’s wrong. We call you to confirm a two-hour arrival window.</p><button type="button" class="pill" data-open="book">Book a visit</button><a class="pill ol3" href="tel:+19166474869">Call (916) 647-4869</a><ul><li>1&#8209;year repair guarantee</li><li>Upfront prices</li><li>Financing from 9.99% APR</li></ul></div><a class="minioff" href="../specials/"><small>This season’s offer</small><b>Up to $3,500 off</b><span>A new electric HVAC system, like a heat pump.</span><em>See the offer</em></a></aside></div></div>
+<section class="sh sh-o"><div class="e-w"><div><a class="back" href="../">Home</a><h1>Elite smart thermostat</h1><p class="sub">A thermostat built for your Elite system, with a free in-home demo.</p><div class="acts"><button type="button" class="pill wh" data-open="book" data-prob="New system quote">Book a free demo</button><a class="pill ol" href="tel:+19166474869">Call (916) 647-4869</a></div></div><div class="hobj"><svg class="tstat" viewBox="0 0 240 240" aria-hidden="true" fill="none" stroke="#fff" stroke-linecap="round"><rect x="40" y="30" width="160" height="180" rx="28" stroke-width="3" fill="#fff" fill-opacity=".08"/><circle cx="120" cy="112" r="54" stroke-width="3"/><circle cx="120" cy="112" r="40" stroke-width="1.5" stroke-opacity=".6"/><path d="M81 151a54 54 0 0 1 0-78" stroke="#ffc49a" stroke-width="6"/><path d="M159 73a54 54 0 0 1 0 78" stroke="#bfe3ff" stroke-width="6"/><circle cx="120" cy="58" r="6" fill="#fff"/><path d="M106 112h28M120 98v28" stroke-width="3" stroke-opacity=".8"/><path d="M84 186h72" stroke-width="2" stroke-opacity=".6"/><circle cx="96" cy="186" r="4" fill="#3f8f1f" stroke="none"/></svg></div></div></section>
+<div class="sb"><div class="e-w"><div class="smain"><section class="card" data-rv><span class="e-lab">What it does</span><h2>Built for your Elite system.</h2><ul class="checks"><li>Air quality and CO2 monitoring</li><li>Alerts when your system needs maintenance</li><li>Away mode to save energy</li><li>Control it from the Elite app on iPhone or Android</li><li>Works with furnaces, heat pumps and ductless mini splits, including multi-zone homes</li></ul></section></div><aside class="conc" aria-label="Book with Elite"><div class="card"><p class="status"><span class="dot"></span><span class="st">Monday to Saturday 24 hours, Sunday 9 AM to 5 PM</span></p><span class="cl">Your Comfort Concierge™</span><h2>Book with Elite</h2><p>Tell us what’s wrong. We call you to confirm a two-hour arrival window.</p><button type="button" class="pill" data-open="book">Book a visit</button><a class="pill ol3" href="tel:+19166474869">Call (916) 647-4869</a><ul><li>1&#8209;year repair guarantee</li><li>Upfront prices</li><li>Financing from 9.99% APR</li></ul></div><a class="minioff" href="../specials/"><small>This season’s offer</small><b>Up to $3,500 off</b><span>A new electric HVAC system, like a heat pump.</span><em>See the offer</em></a></aside></div></div>
 </article>
 </main>
 <footer class="ft ef2"><div class="efx-w efx-top"><div class="efx-co"><p class="efx-logo"><b>ELITE</b> Heating &amp; Air Conditioning</p><p>Women-owned heating and air in Elk Grove, with over 26 years of experience.</p><div class="efx-acts"><a class="efx-p" href="tel:+19166474869"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>(916) 647-4869</a><button type="button" class="efx-p efx-o" data-open="book">Book a visit</button></div></div>
@@ -702,6 +765,7 @@ body{background:var(--pg)}
 </div>
 <div class="sfoot"><p class="err" id="bk-err" role="alert" hidden></p><button class="pill wide" type="submit" id="bk-go">Continue</button><p class="rc">Rather call? <a href="tel:+19166474869" class="nw">(916) 647-4869</a></p></div>
 </form></div></div>
+<script>document.addEventListener('click',function(e){if(!e.target.closest('.tbtn'))return;setTimeout(function(){var a=e.target.closest('.tcheck');a=a&&a.querySelector('.tans');if(!a||!a.textContent.trim())return;var r=a.getBoundingClientRect(),lim=innerHeight-110;if(r.bottom>lim||r.top<70)a.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})},60)});</script>
 <script>
 (function(){
 var pages=[].slice.call(document.querySelectorAll('[data-page]'));
@@ -709,9 +773,8 @@ var titles={"": "AC & Heating Repair in Elk Grove | Elite Heating & Air Conditio
 function route(){var h=(window.__R!=null?window.__R+location.search:location.hash.replace(/^#\/?/,''));var hit=false;
  pages.forEach(function(p){var on=p.getAttribute('data-page')===h;p.hidden=!on;if(on)hit=true;});
  if(!hit){pages[0].hidden=false;h='';}
- document.title=titles[h]||titles[''];document.body.setAttribute('data-at',h||'home');closeAll();window.scrollTo(0,0);}
-var io=null;function dockWatch(){if(io)io.disconnect();var pg=document.querySelector('[data-page]:not([hidden])'),t=pg&&pg.querySelector('.bigcall,.shead .acts');if(!t||!('IntersectionObserver' in window)){document.body.classList.add('dock-on');return}
- document.body.classList.remove('dock-on');io=new IntersectionObserver(function(es){es.forEach(function(x){document.body.classList.toggle('dock-on',!x.isIntersecting)})});io.observe(t)}
+ document.title=titles[h]||(h==='__404'?document.title:titles['']);document.body.setAttribute('data-at',h||'home');closeAll();window.scrollTo(0,0);}
+var dw=null;function dockWatch(){if(!dw){dw=function(){var pg=document.querySelector('[data-page]:not([hidden])')||document,h=pg.querySelector('.e-hacts,.sh .acts'),on=!h||h.getBoundingClientRect().bottom<8;if(on){var cs=document.querySelectorAll('.ft,.conc .card');for(var i=0;i<cs.length;i++){var r=cs[i].getBoundingClientRect();if(r.height&&r.top<innerHeight-60&&r.bottom>0){on=false;break}}}document.body.classList.toggle('dock-on',on)};addEventListener('scroll',dw,{passive:true});addEventListener('resize',dw)}dw()}
 window.addEventListener('hashchange',function(){route();dockWatch()});route();dockWatch();
 document.addEventListener('click',function(ev){var m=ev.target.closest('.more-rv');if(!m)return;var c=m.closest('.tech');var open=c.classList.toggle('open');m.setAttribute('aria-expanded',String(open));m.textContent=open?'Show less':'Read the full review'});
 document.querySelectorAll('.filt').forEach(function(g){var pg=g.closest('[data-page]');g.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;var k=b.getAttribute('data-f');
@@ -803,7 +866,6 @@ document.addEventListener('change',function(ev){var x=ev.target;if(x.type!=='rad
 })();</script>
 <script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
-(function(){var L=[].slice.call(rv),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H*0.94){e.classList.add('in');return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
-var c=document.querySelector('[data-count]');if(c&&!rm){var n=+c.getAttribute('data-count'),t0=null;setTimeout(function(){requestAnimationFrame(function s(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/900);c.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(s)})},300)}
+(function(){var L=[].slice.call(rv),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H){e.classList.add('in');return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
 })();</script>
 </body></html>

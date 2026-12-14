@@ -554,13 +554,11 @@ p,li,dd,small{text-wrap:pretty}
 var views=[].slice.call(document.querySelectorAll('.view')),titles={"": "Tree Removal & Tree Service in Knoxville, TN | First Choice Lawn & Tree Service", "tree-removal": "Tree Removal in Knoxville, TN | First Choice Lawn & Tree Service", "stump-grinding": "Stump Grinding in Knoxville, TN | First Choice Lawn & Tree Service", "trimming": "Tree Trimming in Knoxville, TN | First Choice Lawn & Tree Service", "storm": "24/7 Storm Damage Tree Service, Knoxville | First Choice Lawn & Tree Service", "land-clearing": "Bush Hogging & Land Clearing, Knoxville | First Choice Lawn & Tree Service", "quote": "Free Tree Service Quote | First Choice Lawn & Tree Service", "about": "About Us | First Choice Lawn & Tree Service, Knoxville", "work": "Our Work Gallery | First Choice Lawn & Tree Service", "financing": "Tree Service Financing | First Choice Lawn & Tree Service", "areas": "Service Areas: Knoxville, Anderson & Blount County, Lenoir City, Sevierville | First Choice", "careers": "Careers: Tree Climber, Ground Crew & CDL Jobs | First Choice Lawn & Tree Service", "contact": "Contact | First Choice Lawn & Tree Service, Knoxville", "reviews": "Reviews | First Choice Lawn & Tree Service, Knoxville"},mt=document.querySelector('.mt'),menu=document.getElementById('menu');
 function go(){var p=location.hash.replace(/^#\/?/,''),hit=false,qj='',qi=p.indexOf('?');if(qi>-1){qj=decodeURIComponent((/job=([^&]*)/.exec(p.slice(qi))||['',''])[1]);p=p.slice(0,qi);}
  views.forEach(function(v){var on=v.getAttribute('data-page')===p;v.hidden=!on;if(on)hit=true});
- if(!hit){views[0].hidden=false;p=''}document.body.setAttribute('data-at',p);document.title=titles[p]||titles[''];
+ if(!hit){views[0].hidden=false;p=''}document.body.setAttribute('data-at',p);document.title=titles[p]||(p==='__404'?document.title:titles['']);
  menu.hidden=true;mt.setAttribute('aria-expanded','false');window.scrollTo(0,0);
  document.querySelectorAll('.dd[open]').forEach(function(d){d.open=false});
  if(qj){var qf=document.getElementById('qf-page'),r=qf&&qf.querySelector('[name=job][value="'+qj+'"]');if(r){r.checked=true;}}}
-var bw=null;function watchBar(){if(bw){bw.disconnect();bw=null}var v=document.querySelector('.view:not([hidden])'),big=v&&v.querySelector('.big');
- if(!big||!window.IntersectionObserver){document.body.classList.add('barup');return}document.body.classList.remove('barup');
- bw=new IntersectionObserver(function(e){var x=e[e.length-1];document.body.classList.toggle('barup',!x.isIntersecting)});bw.observe(big)}
+function watchBar(){document.body.classList.add('barup')}
 window.addEventListener('hashchange',function(){go();watchBar()});go();watchBar();
 [].forEach.call(document.querySelectorAll('.rtog'),function(t){t.addEventListener('click',function(){var card=t.parentNode,isOpen=card.classList.toggle('open');t.setAttribute('aria-expanded',isOpen?'true':'false');t.textContent=isOpen?'Show less':'Read the full review'})});
 // open status, Knoxville time

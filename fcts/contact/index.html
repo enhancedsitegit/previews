@@ -368,7 +368,7 @@ p,li,dd,small{text-wrap:pretty}
 .f-proof li{padding:14px 0 14px 24px;border-bottom:1px solid rgba(230,237,231,.18)}.f-proof li:last-child{border-bottom:0}
 .f-proof b{display:block;font:800 52px/1 var(--c);color:#fff}
 .f-proof span{display:block;line-height:1.2;font:700 16px/1.2 var(--c);letter-spacing:.06em;text-transform:uppercase;color:#cfe0d4}
-.f-proof a{color:#fff}
+.f-proof a{color:#fff;padding:14px 0}
 
 /* problem posters */
 .f-posters{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:3px solid var(--f);border-left:3px solid var(--f)}
@@ -469,10 +469,19 @@ p,li,dd,small{text-wrap:pretty}
 .f-stm span{font-size:17px;line-height:1.5;color:var(--k);max-width:34ch}
 .f-stm-call{margin-top:16px;display:inline-flex;align-items:center;min-height:52px;padding:0 18px;background:var(--o);color:#fff;text-decoration:none;font:800 28px var(--c);transition:background-color .14s var(--snap)}
 .f-stm-call:hover{background:var(--od)}
-.f-cty{margin:24px 0 0;font:800 44px/1.25 var(--c);text-transform:uppercase;color:var(--f)}
-.f-cty span{white-space:nowrap}
-.f-cty i{font-style:normal;color:var(--o);margin:0 .28em 0 .2em}
+.f-cty{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;column-gap:.9em;font:800 44px/1.25 var(--c);text-transform:uppercase;color:var(--f)}
+.f-cty li{white-space:nowrap;position:relative}
+.f-cty li+li::before{content:"/";color:var(--o);position:absolute;left:-.66em}
+.f-cty li.ls::before{content:none}
+@media (max-width:640px){.f-cty{display:block}.f-cty li{padding:6px 0 6px 14px;border-left:4px solid var(--o);margin-bottom:6px}.f-cty li+li::before{content:none}}
 @media (max-width:1023px){.f-stm{grid-template-columns:1fr}.f-stm li{border-left:0;border-top:3px solid var(--f);padding:22px 20px}.f-stm li:first-child{border-top:0}.f-stm b{font-size:26px}.f-cty{font-size:30px}}
+
+/* R3: bars */
+body:has(#menu:not([hidden])) .bar,body:has(dialog[open]) .bar{display:none!important}
+@media (max-width:1023px){.tp .tc{display:none!important}.ft{padding-bottom:80px}}
+
+/* R3: links inside sentences get a 48px tap area without moving the text */
+:where(p,dd,figcaption,cite,blockquote)>a:not([class]),:where(p,dd,figcaption,cite,blockquote)>a.nw{padding-top:14px;padding-bottom:14px}
 </style><style>/* ===== FC subpages: job sheet ===== */
 .fh{position:relative;background:var(--f);color:#fff;overflow:hidden}
 .fh .f-rings{right:-320px;width:760px;height:760px;opacity:.12}
@@ -484,7 +493,7 @@ p,li,dd,small{text-wrap:pretty}
 .fh h1{font:800 76px/.95 var(--c);text-transform:uppercase;margin:0 0 20px;max-width:16ch;text-wrap:balance}
 .fh .lede{font-size:20px;line-height:1.5;color:#e3ece5;max-width:58ch;margin:0}
 .fh .lede a{color:#fff}
-.fh .danger{display:inline-flex;gap:10px;align-items:center;margin:20px 0 0;padding:12px 16px;background:#fff;color:#7c2d12;font-weight:700;border-left:6px solid var(--o)}
+.fh .danger{display:flex;width:fit-content;max-width:100%;margin-bottom:6px;gap:10px;align-items:center;margin:20px 0 0;padding:12px 16px;background:#fff;color:#7c2d12;font-weight:700;border-left:6px solid var(--o)}
 .fh .hrt{display:inline-flex;align-items:center;gap:10px;margin-top:22px;min-height:48px;color:#fff;font:700 20px var(--c);text-transform:uppercase;letter-spacing:.03em;text-decoration:none;border-bottom:3px solid var(--o)}
 .fh .hrt .st{color:#fbbf24;letter-spacing:2px}
 .fh .hcall{margin-top:26px}
@@ -557,6 +566,19 @@ p,li,dd,small{text-wrap:pretty}
  .fpq{padding:18px}
 }
 .fmain .rt{display:inline-flex;align-items:center;gap:8px;min-height:48px}
+.fmain .rt .st,.fmain .st{color:#b45309}
+@media (max-width:1000px){.frail .f-call{display:none}.frail .frh{margin:0}}
+/* R3: header ticket stub + full-width work */
+.fh.hs .f-w{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center}
+.fstub{position:relative;background:var(--s);color:var(--k);border:3px solid #fff;padding:34px 26px 22px;transform:rotate(-1.2deg)}
+.fstub::before{content:"";position:absolute;left:10px;right:10px;top:10px;border-top:3px dashed var(--f);opacity:.35}
+.fstub .tkl{margin:0 0 10px;font:700 14px var(--c);letter-spacing:.08em;text-transform:uppercase;color:var(--m)}
+.fstub .sq{margin:0 0 14px;font:700 27px/1.15 var(--c);color:var(--f)}
+.fstub .tkb{margin:0;font-weight:700;font-size:16px}.fstub .tkb .st{color:#b45309;font-size:18px;letter-spacing:1px}
+.fb.full .fmain .tkts{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1000px){.fh.hs .f-w{grid-template-columns:1fr}.fstub{display:none}.fb.full .fmain .tkts{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.fb.full .fmain .tkts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.fstub{transform:none}}
 </style>
 <link rel="canonical" href="https://enhancedsitegit.github.io/previews/fcts/contact/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://enhancedsitegit.github.io/previews/fcts/contact/"><meta property="og:title" content="Contact | First Choice Lawn &amp; Tree Service, Knoxville"><meta property="og:description" content="The fastest way is a call. For a price, send a photo of the tree."><meta property="og:image" content="https://enhancedsitegit.github.io/previews/fcts/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -576,7 +598,7 @@ p,li,dd,small{text-wrap:pretty}
 <div class="menu" id="menu" hidden><nav aria-label="Menu"><p class="mlab">Services</p><a href="../tree-removal/">Tree removal</a><a href="../stump-grinding/">Stump grinding</a><a href="../trimming/">Trimming</a><a href="../storm/">Storm damage</a><a href="../land-clearing/">Bush hogging</a><p class="mlab">Company</p><div class="mco"><a href="../quote/">Free quote</a><a href="../work/">Our work</a><a href="../reviews/">Reviews</a><a href="../areas/">Service areas</a><a href="../financing/">Financing</a><a href="../about/">About us</a><a href="../careers/">Careers</a><a href="../contact/">Contact</a></div></nav><div class="mfoot"><a class="call" href="tel:+18659347766"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (865) 934-7766</a></div></div>
 </header>
 <main id="main"><div class="view" data-page="contact">
-<section class="fh"><svg class="f-rings" viewBox="0 0 900 900" aria-hidden="true"><circle cx="450" cy="450" r="40" style="--i:0;--l:252"/><circle cx="450" cy="450" r="78" style="--i:1;--l:491"/><circle cx="452" cy="446" r="118" style="--i:2;--l:742"/><circle cx="448" cy="452" r="160" style="--i:3;--l:1006"/><circle cx="452" cy="448" r="200" style="--i:4;--l:1257"/><circle cx="446" cy="452" r="244" style="--i:5;--l:1534"/><circle cx="452" cy="446" r="290" style="--i:6;--l:1823"/><circle cx="448" cy="450" r="334" style="--i:7;--l:2099"/><circle cx="452" cy="452" r="382" style="--i:8;--l:2401"/><circle cx="450" cy="448" r="430" style="--i:9;--l:2702"/></svg><div class="f-w"><p class="fcr"><a href="../">Home</a> / Contact</p><h1>Contact First Choice</h1><p class="lede">The fastest way is a call. For a price, send a photo of the tree.</p></div></section>
+<section class="fh"><svg class="f-rings" viewBox="0 0 900 900" aria-hidden="true"><circle cx="450" cy="450" r="40" style="--i:0;--l:252"/><circle cx="450" cy="450" r="78" style="--i:1;--l:491"/><circle cx="452" cy="446" r="118" style="--i:2;--l:742"/><circle cx="448" cy="452" r="160" style="--i:3;--l:1006"/><circle cx="452" cy="448" r="200" style="--i:4;--l:1257"/><circle cx="446" cy="452" r="244" style="--i:5;--l:1534"/><circle cx="452" cy="446" r="290" style="--i:6;--l:1823"/><circle cx="448" cy="450" r="334" style="--i:7;--l:2099"/><circle cx="452" cy="452" r="382" style="--i:8;--l:2401"/><circle cx="450" cy="448" r="430" style="--i:9;--l:2702"/></svg><div class="f-w"><div><p class="fcr"><a href="../">Home</a> / Contact</p><h1>Contact First Choice</h1><p class="lede">The fastest way is a call. For a price, send a photo of the tree.</p></div></div></section>
 <div class="fb"><div class="f-w"><div class="fmain"><section class="cols"><div><h2>Our yard</h2><p>First Choice Lawn &amp; Tree Service<br>5607 Washington Pike<br>Knoxville, TN 37918</p><p><a href="https://www.google.com/maps/dir/?api=1&destination=5607%20Washington%20Pike%2C%20Knoxville%2C%20TN%2037918" target="_blank" rel="noopener">Directions</a></p>
 <h2>Hours</h2><p>Every day, 8 AM to 10 PM<br>Storm emergencies 24/7</p></div>
 <div><h2>Reviews and social</h2><p><a class="rt" href="https://www.google.com/maps/search/?api=1&query=First+Choice+Lawn+%26+Tree+Service+5607+Washington+Pike+Knoxville+TN" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span> 4.8 from 476 Google reviews</a></p><p><a href="https://g.page/r/CRZcewbjK2QvEAg/review" target="_blank" rel="noopener">Leave us a Google review</a><br><a href="https://www.facebook.com/firstchoicelawntree" target="_blank" rel="noopener">Facebook</a><br><a href="https://www.instagram.com/firstchoicetreeknoxville/" target="_blank" rel="noopener">Instagram</a></p>
@@ -591,18 +613,17 @@ p,li,dd,small{text-wrap:pretty}
 <nav aria-label="Follow us"><p class="nfx-h">Follow us</p><a href="https://www.facebook.com/firstchoicelawntree" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/firstchoicetreeknoxville/" target="_blank" rel="noopener">Instagram</a><a href="https://g.page/r/CRZcewbjK2QvEAg/review" target="_blank" rel="noopener">Leave a Google review</a></nav>
 </div><div class="nfx-w nfx-fb"><p>Serving Knoxville, Anderson County, Blount County, Lenoir City and Sevierville.</p><p>Preview of a proposed new website. Forms on this preview don’t send anything.</p></div></footer>
 <div class="bar"><a class="bc" href="tel:+18659347766"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call (865) 934-7766</a><a class="bp" href="../quote/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg><span>Photo quote</span></a></div>
+<script>(function(){function m(){document.querySelectorAll('.f-cty').forEach(function(u){var p=null;[].forEach.call(u.children,function(li){li.classList.remove('ls')});[].forEach.call(u.children,function(li){if(p&&li.offsetTop>p.offsetTop+4)li.classList.add('ls');p=li})})}m();addEventListener('resize',m);document.fonts&&document.fonts.ready.then(m)})();</script>
 <script>
 (function(){
 var views=[].slice.call(document.querySelectorAll('.view')),titles={"": "Tree Removal & Tree Service in Knoxville, TN | First Choice Lawn & Tree Service", "tree-removal": "Tree Removal in Knoxville, TN | First Choice Lawn & Tree Service", "stump-grinding": "Stump Grinding in Knoxville, TN | First Choice Lawn & Tree Service", "trimming": "Tree Trimming in Knoxville, TN | First Choice Lawn & Tree Service", "storm": "24/7 Storm Damage Tree Service, Knoxville | First Choice Lawn & Tree Service", "land-clearing": "Bush Hogging & Land Clearing, Knoxville | First Choice Lawn & Tree Service", "quote": "Free Tree Service Quote | First Choice Lawn & Tree Service", "about": "About Us | First Choice Lawn & Tree Service, Knoxville", "work": "Our Work Gallery | First Choice Lawn & Tree Service", "financing": "Tree Service Financing | First Choice Lawn & Tree Service", "areas": "Service Areas: Knoxville, Anderson & Blount County, Lenoir City, Sevierville | First Choice", "careers": "Careers: Tree Climber, Ground Crew & CDL Jobs | First Choice Lawn & Tree Service", "contact": "Contact | First Choice Lawn & Tree Service, Knoxville", "reviews": "Reviews | First Choice Lawn & Tree Service, Knoxville"},mt=document.querySelector('.mt'),menu=document.getElementById('menu');
 function go(){var p=(window.__R!=null?window.__R+location.search:location.hash.replace(/^#\/?/,'')),hit=false,qj='',qi=p.indexOf('?');if(qi>-1){qj=decodeURIComponent((/job=([^&]*)/.exec(p.slice(qi))||['',''])[1]);p=p.slice(0,qi);}
  views.forEach(function(v){var on=v.getAttribute('data-page')===p;v.hidden=!on;if(on)hit=true});
- if(!hit){views[0].hidden=false;p=''}document.body.setAttribute('data-at',p);document.title=titles[p]||titles[''];
+ if(!hit){views[0].hidden=false;p=''}document.body.setAttribute('data-at',p);document.title=titles[p]||(p==='__404'?document.title:titles['']);
  menu.hidden=true;mt.setAttribute('aria-expanded','false');window.scrollTo(0,0);
  document.querySelectorAll('.dd[open]').forEach(function(d){d.open=false});
  if(qj){var qf=document.getElementById('qf-page'),r=qf&&qf.querySelector('[name=job][value="'+qj+'"]');if(r){r.checked=true;}}}
-var bw=null;function watchBar(){if(bw){bw.disconnect();bw=null}var v=document.querySelector('.view:not([hidden])'),big=v&&v.querySelector('.big');
- if(!big||!window.IntersectionObserver){document.body.classList.add('barup');return}document.body.classList.remove('barup');
- bw=new IntersectionObserver(function(e){var x=e[e.length-1];document.body.classList.toggle('barup',!x.isIntersecting)});bw.observe(big)}
+function watchBar(){document.body.classList.add('barup')}
 window.addEventListener('hashchange',function(){go();watchBar()});go();watchBar();
 [].forEach.call(document.querySelectorAll('.rtog'),function(t){t.addEventListener('click',function(){var card=t.parentNode,isOpen=card.classList.toggle('open');t.setAttribute('aria-expanded',isOpen?'true':'false');t.textContent=isOpen?'Show less':'Read the full review'})});
 // open status, Knoxville time
@@ -697,7 +718,6 @@ if('IntersectionObserver' in window){var on=new Set();var io=new IntersectionObs
 })();</script>
 <script>(function(){var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var w=[].slice.call(document.querySelectorAll('[data-wipe]'));
-(function(){var L=[].slice.call(w),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H*0.94){(function(e){var i=e.matches('li')?[].indexOf.call(e.parentNode.children,e):0;if(e.getBoundingClientRect().bottom<0)e.classList.add('in');else setTimeout(function(){e.classList.add('in')},Math.min(i,5)*70)})(e);return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
-var cs=[].slice.call(document.querySelectorAll('[data-count]'));if(!rm&&cs.length&&'IntersectionObserver' in window){var co=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;co.unobserve(x.target);var el=x.target,n=+el.getAttribute('data-count'),d=+(el.getAttribute('data-dec')||0),t0=null;requestAnimationFrame(function s(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/800);el.textContent=(n*(1-Math.pow(1-p,3))).toFixed(d);if(p<1)requestAnimationFrame(s)})})},{threshold:.5});cs.forEach(function(e){co.observe(e)})}
+(function(){var L=[].slice.call(w),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H){(function(e){var i=e.matches('li')?[].indexOf.call(e.parentNode.children,e):0;if(e.getBoundingClientRect().bottom<0)e.classList.add('in');else setTimeout(function(){e.classList.add('in')},Math.min(i,5)*70)})(e);return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
 })();</script>
 </body></html>
