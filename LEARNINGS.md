@@ -88,3 +88,11 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Share images (1200×630), favicons and touch icons are rendered from HTML in the brand's fonts with the business's own photos, then checked in a contact sheet.
 - Every site folder gets a LAUNCH.md: noindex off, robots, preview footer line, real form endpoint with tel/mailto fallback, owner sign-off.
 - Tap-target checks must skip hidden menus and inline text links, and must measure the brief's own number (48px), not a generic 44px.
+
+## Round R2 (reveals, head tags, subpages)
+- Scroll reveals must never hide content. Check element positions at load and on scroll, resize and pageshow (a browser can restore a page already scrolled down), and add a time-out that reveals everything. Test by reloading already scrolled halfway down the page, not only by scrolling from the top.
+- Never animate a fact. A count-up can be caught mid-way ("477" when the real number is 479) in a screenshot or by a reader. Show the confirmed number as it is.
+- The build check must verify the head of every page: canonical, OG image and favicon. The homes went out without them because only the subpages were checked.
+- Subpages are built from the home's shell (header, footer, scripts) with one content file per route and one shared sub.css per site. Changes to the shell then reach every page, and each site keeps its own template: JTB editorial with a quiet consultation rail, Elite cards with a sticky Comfort Concierge, First Choice a job sheet with a sticky orange call block (which comes first on phones).
+- Reuse the business's own wording for subpage copy and check each claim against the source with grep before publishing.
+- A width cap added for content (`.w{max-width}`) also caps full-bleed bands that share the class. Look at every band edge-to-edge on a wide screen after a layout change.

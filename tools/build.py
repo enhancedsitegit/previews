@@ -169,13 +169,31 @@ def build_site(site, cfg):
         desc = describe(seg) if name else re.search(r'<meta name="description" content="([^"]*)"', src).group(1)
         doc = set_head(doc, site, name, title, html.unescape(desc), prefix)
         doc = doc.replace('</head>', '<script>window.__R=%s</script>\n</head>' % json.dumps(name), 1)
+        pagef = os.path.join(ROOT, 'src', site, 'pages', name + '.html') if name else ''
+        if name and os.path.exists(pagef):
+            # new design: the site's home shell with this page's content
+            body = open(pagef).read()
+            desc = describe(body) or desc
+            shell = open(os.path.join(ROOT, 'src', site, 'home.html')).read()
+            i, j = shell.index('<!--@main-->'), shell.index('<!--@/main-->')
+            doc = shell[:i] + body + shell[j + len('<!--@/main-->'):]
+            subcss = os.path.join(ROOT, 'src', site, 'sub.css')
+            if os.path.exists(subcss):
+                doc = doc.replace('</head>', '<style>' + open(subcss).read() + '</style>\n</head>', 1)
+            doc = expand(doc, src)
+            doc = set_head(doc, site, name, title, html.unescape(desc), prefix)
+            doc = doc.replace('</head>', '<script>window.__R=%s</script>\n</head>' % json.dumps(name), 1)
         if name:
             label = re.sub(r'\s*\|.*$', '', title)
             doc = doc.replace('</head>', crumbs(site, name, cfg['name'], label) + '\n</head>', 1)
         else:
             home = os.path.join(ROOT, 'src', site, 'home.html')
             if os.path.exists(home):
-                doc = expand(open(home).read(), src)
+                doc = expand(open(home).read(), src).replace('<!--@main-->', '').replace('<!--@/main-->', '')
+                hm = re.search(r'<meta name="description" content="([^"]*)"', doc)
+                ht = re.search(r'<title>(.*?)</title>', doc, re.S)
+                doc = set_head(doc, site, '', html.unescape(ht.group(1)) if ht else title, html.unescape(hm.group(1) if hm else desc), prefix)
+                doc = doc.replace('</head>', '<script>window.__R=""</script>\n</head>', 1)
             doc = doc.replace('</head>', redirect + '\n</head>', 1)
         doc = rewrite_links(doc, prefix)
         doc = rewrite_assets(doc, prefix)
@@ -187,10 +205,21 @@ def build_site(site, cfg):
     nf = src[:first] + ('<%s class="nf"><section style="max-width:760px;margin:0 auto;padding:96px 20px">'
                          '<h1>We couldn’t find that page.</h1><p>The link may be old. Everything is one tap away from the home page.</p>'
                          '<p><a href="/previews/%s/">Go to the home page</a></p></section></%s>' % (tag, site, tag)) + src[last:]
+    nfp = os.path.join(ROOT, 'src', site, 'pages', '404.html')
+    if os.path.exists(nfp):
+        shell = open(os.path.join(ROOT, 'src', site, 'home.html')).read()
+        i, j = shell.index('<!--@main-->'), shell.index('<!--@/main-->')
+        nf = shell[:i] + open(nfp).read() + shell[j + len('<!--@/main-->'):]
+        subcss = os.path.join(ROOT, 'src', site, 'sub.css')
+        if os.path.exists(subcss):
+            nf = nf.replace('</head>', '<style>' + open(subcss).read() + '</style>\n</head>', 1)
+        nf = expand(nf, src)
     nf = set_head(nf, site, '', 'Page not found | ' + cfg['name'], 'Page not found.', '/previews/%s/' % site)
+    nf = nf.replace('<meta name="robots"', '<meta name="robots"', 1)
     nf = nf.replace('</head>', '<script>window.__R="__404"</script>\n</head>', 1)
     nf = rewrite_links(nf, '/previews/%s/' % site)
     nf = re.sub(r'((?:src|href)=")(img/)', r'\1/previews/%s/\2' % site, nf)
+    nf = re.sub(r"url\((['\"]?)img/", r"url(\1/previews/%s/img/" % site, nf)
     open(os.path.join(out_dir, '404.html'), 'w').write(nf)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for r in written:
