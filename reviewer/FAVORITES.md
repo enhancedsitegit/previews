@@ -12,3 +12,14 @@ Things that are genuinely good enough to keep and reuse. Being added here doesn'
 
 3. **Elite: phone menu sheet** (`favorites/03-elite-phone-menu.png`)
    Grouped (Services / Save), quiet chevrons, the main actions pinned at the bottom, and nothing cut off. The best of the three phone menus. JTB and FC should match its finish.
+
+## Round R2 (commit 1b43ede, the rebuilt homepages)
+
+4. **J.T. Burke: estimate band with the consultation card** (`favorites/04-jtb-estimate-band.png`)
+   A slate field, a large serif invitation with three hairline-numbered steps on the left, and a white card on the right asking one question at a time in serif chevron rows. No radio circles and no Next button. It feels like a private consultation, not a form. Reusable rule: *premium forms ask one thing at a time, in the display face, on a calm field.*
+
+5. **J.T. Burke: the written warranty as a typeset document** (`favorites/05-jtb-warranty-document.png`)
+   Roman-numeral clauses in the serif between hairlines, and two ruled "signature" lines captioned with facts (no fake signature). It replaced a boxed certificate. Reusable rule: *present promises as documents, not badges.*
+
+6. **First Choice: job tickets built only from review text** (`favorites/06-fc-job-tickets.png`)
+   Work-order cards with a perforated top edge, "From a Google review · date", the job title, "What the crew did" and the customer's line. Proof without photos, and without inventing anything. Reusable rule: *with no photos, turn reviews into case records, and never add a field the review doesn't contain.*
