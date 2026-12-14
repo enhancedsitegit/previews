@@ -297,6 +297,20 @@ p,li,dd,small{text-wrap:pretty}
 
 .mfoot::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:36px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}
 .menu nav{padding-bottom:8px}
+/* icon tiles instead of radio circles */
+.rad input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.rad label{position:relative;justify-content:center;text-align:center;transition:background-color .14s,border-color .14s}
+.rad label:hover{border-color:var(--f)}
+.rad label:has(input:focus-visible){outline:3px solid var(--o);outline-offset:2px}
+.rad label:has(input:checked){background:var(--f)!important;border-color:var(--f)!important;color:#fff}
+.rad.jt{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.rad.jt label{flex-direction:column;gap:6px;min-height:96px;padding:12px 8px;font-weight:600}
+.rad.jt svg{width:36px;height:36px;color:var(--f)}
+.rad.jt label:has(input:checked) svg{color:#fff}
+@media (max-width:600px){.rad.jt{grid-template-columns:1fr 1fr!important}.rad.jt label{min-height:84px}.rad.r3{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+.tkts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important}
+@media (max-width:1023px){.tkts{grid-template-columns:1fr!important}}
+.tkt blockquote{font-size:20px!important;line-height:1.45!important;flex:none!important}.tkt .tkb{margin-top:auto}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "First Choice Lawn & Tree Service", "telephone": "+1-865-934-7766", "address": {"@type": "PostalAddress", "streetAddress": "5607 Washington Pike", "addressLocality": "Knoxville", "addressRegion": "TN", "postalCode": "37918", "addressCountry": "US"}, "openingHours": "Mo-Su 08:00-22:00", "areaServed": ["Knoxville", "Anderson County", "Blount County", "Lenoir City", "Sevierville"], "sameAs": ["https://www.facebook.com/firstchoicelawntree", "https://www.instagram.com/firstchoicetreeknoxville/"]}</script>
 <link rel="canonical" href="https://enhancedsitegit.github.io/previews/fcts/quote/">
@@ -322,7 +336,7 @@ p,li,dd,small{text-wrap:pretty}
 <div class="qbar" aria-hidden="true"><i></i><i></i><i></i></div>
 <fieldset class="qs" data-s="1"><legend tabindex="-1"><span class="qn1">Step 1 of 3</span>What do you need? Add a photo</legend>
 <label class="drop"><input type="file" name="photo" accept="image/*" capture="environment"><img class="prev" alt="" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.6"/></svg><b class="dt">Take or choose a photo</b><span class="fn">Stand back so the whole tree fits. No photo handy? Skip it and we price it by phone.</span></label>
-<div class="rad"><label><input type="radio" name="job" value="Tree removal"><span>Tree removal</span></label><label><input type="radio" name="job" value="Stump grinding"><span>Stump grinding</span></label><label><input type="radio" name="job" value="Trimming"><span>Trimming</span></label><label><input type="radio" name="job" value="Storm damage"><span>Storm damage</span></label><label><input type="radio" name="job" value="Bush hogging"><span>Bush hogging</span></label><label><input type="radio" name="job" value="Not sure"><span>Not sure</span></label></div></fieldset>
+<div class="rad jt"><label><input type="radio" name="job" value="Tree removal"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 42h40"/><path d="M24 42V8"/><path d="M24 18l-10-8M24 24l10-8"/><path d="M12 30h8"/></svg><span>Tree removal</span></label><label><input type="radio" name="job" value="Stump grinding"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 40h40"/><path d="M14 40V26h20v14"/><ellipse cx="24" cy="26" rx="10" ry="3"/><path d="M10 40l4-4M38 40l-4-4"/></svg><span>Stump grinding</span></label><label><input type="radio" name="job" value="Trimming"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 42h40"/><path d="M8 42V26l10-8 10 8v16"/><path d="M28 14l16-4"/><path d="M30 20l14-2"/></svg><span>Trimming</span></label><label><input type="radio" name="job" value="Storm damage"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 40h40"/><path d="M8 36l26-14"/><path d="M30 24l6-8M24 27l2-8"/><path d="M36 10l-4 6h6l-4 6"/></svg><span>Storm damage</span></label><label><input type="radio" name="job" value="Bush hogging"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M4 40h40"/><path d="M6 34h22l4-8h8v14"/><circle cx="12" cy="40" r="4"/><circle cx="34" cy="40" r="4"/></svg><span>Bush hogging</span></label><label><input type="radio" name="job" value="Not sure"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M17 17a7 7 0 1 1 10 6c-2 1-3 2-3 5v2"/><path d="M24 36v4"/></svg><span>Not sure</span></label></div></fieldset>
 <fieldset class="qs" data-s="2" hidden><legend tabindex="-1"><span class="qn1">Step 2 of 3</span>Where is the job?</legend><p class="qp"></p>
 <div class="fl"><label for="qf-page-addr">Address of the job</label><span class="why" id="qf-page-addr-h">Street and town. If you don’t know it, the town is enough.</span><input id="qf-page-addr" name="addr" autocomplete="street-address" aria-describedby="qf-page-addr-h"></div>
 <p class="skip">We work in Knoxville, Anderson County, Blount County, Lenoir City and Sevierville.</p></fieldset>
