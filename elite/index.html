@@ -326,6 +326,9 @@ p,li,dd,small{text-wrap:pretty}
 form.tap .sfoot{border-top:0;padding:0;margin-top:0;position:static}form.tap .sfoot .rc{margin:12px 0 0}.sh-in:has(form.tap){padding-bottom:12px}form.tap .opts.rows{gap:6px}
 form.tap .sfoot .err{display:none}
 .rows .opt{min-height:64px}
+/* round R1 fixes */
+.ft li a{text-decoration:none}.ft li a:hover,.ft li a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.ft a{text-decoration:none}.ft a:hover,.ft a:focus-visible{text-decoration:underline;text-underline-offset:4px}.ft p a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.45)}.ft p a:hover{text-decoration-color:currentColor}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HVACBusiness", "name": "Elite Heating & Air Conditioning", "telephone": "+1-916-647-4869", "address": {"@type": "PostalAddress", "streetAddress": "9864 Dino Dr Suite 11", "addressLocality": "Elk Grove", "addressRegion": "CA", "postalCode": "95624", "addressCountry": "US"}, "openingHours": ["Mo-Sa 00:00-23:59", "Su 09:00-17:00"], "areaServed": ["Elk Grove", "Sacramento", "Land Park", "Pocket-Greenhaven", "Rancho Cordova", "Folsom", "El Dorado Hills", "Cameron Park", "Citrus Heights", "Fair Oaks", "Roseville", "Lincoln", "Auburn", "Davis"]}</script>
 </head><body><a class="skip" href="#main">Skip to content</a>
@@ -362,7 +365,7 @@ form.tap .sfoot .err{display:none}
 </article><article data-page="cooling" class="pg" hidden>
 <section class="w shead">
 <a class="back" href="#/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
-<p class="status"><span class="dot"></span><span class="st">We answer 24 hours Monday to Saturday, Sunday 9 to 5</span></p>
+
 <h1>Air conditioning repair and replacement</h1>
 <p class="sub">AC not keeping up? Book a technician, see the price before any work, and get a 1-year guarantee on the repair.</p>
 <div class="acts"><button type="button" class="pill" data-open="book">Book a visit</button><a class="pill ghost" href="tel:+19166474869"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="nw">(916) 647-4869</span></a></div>
@@ -377,7 +380,7 @@ form.tap .sfoot .err{display:none}
 </article><article data-page="heating" class="pg" hidden>
 <section class="w shead">
 <a class="back" href="#/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
-<p class="status"><span class="dot"></span><span class="st">We answer 24 hours Monday to Saturday, Sunday 9 to 5</span></p>
+
 <h1>Furnace and heating repair</h1>
 <p class="sub">No heat on a cold night? Call us, any hour Monday to Saturday. You see the price before we start.</p>
 <div class="acts"><button type="button" class="pill" data-open="book">Book a visit</button><a class="pill ghost" href="tel:+19166474869"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="nw">(916) 647-4869</span></a></div>
@@ -392,7 +395,7 @@ form.tap .sfoot .err{display:none}
 </article><article data-page="heat-pumps" class="pg" hidden>
 <section class="w shead">
 <a class="back" href="#/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Home</a>
-<p class="status"><span class="dot"></span><span class="st">We answer 24 hours Monday to Saturday, Sunday 9 to 5</span></p>
+
 <h1>Heat pumps and going electric</h1>
 <p class="sub">Thinking about a heat pump or moving off gas? We plan it with you and help with electrification rebates.</p>
 <div class="acts"><button type="button" class="pill" data-open="book">Book a visit</button><a class="pill ghost" href="tel:+19166474869"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><span class="nw">(916) 647-4869</span></a></div>
@@ -515,11 +518,11 @@ document.querySelectorAll('.filt').forEach(function(g){var pg=g.closest('[data-p
 try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',hour12:false}).formatToParts(new Date());
  var d=f.find(function(x){return x.type==='weekday'}).value,hr=+f.find(function(x){return x.type==='hour'}).value%24;
  var isOpen=d!=='Sun'||(hr>=9&&hr<17);document.body.classList.toggle('open-now',isOpen);
- var txt=d!=='Sun'?'Open 24 hours today':(isOpen?'Open today until 5 PM':(hr<9?'Opens today at 9 AM. Book now, we call back':'Opens at midnight. Book now, we call back'));
+ var txt=d!=='Sun'?'Open 24 hours today':(isOpen?'Open today until 5 PM':(hr<9?'Opens today at 9 AM. Book now, we call back':'Opens 12 AM Monday. Book now, we call back'));
  [].forEach.call(document.querySelectorAll('.st'),function(n){n.textContent=txt;});
- var soon=d!=='Sun'?'We answer 24 hours today.':(isOpen?'We are open until 5 PM today.':(hr<9?'We open at 9 AM today.':'We open again at midnight.'));
+ var soon=d!=='Sun'?'We answer 24 hours today.':(isOpen?'We are open until 5 PM today.':(hr<9?'We open at 9 AM today.':'Phone lines open again at 12 AM Monday.'));
  [].forEach.call(document.querySelectorAll('.soonh'),function(n){n.textContent=soon;});
- if(!isOpen){document.querySelectorAll('.status').forEach(function(n){n.classList.add('off')});var when=hr<9?'9 AM':'midnight';[].forEach.call(document.querySelectorAll('.orcall'),function(n){var a=n.querySelector('a');n.textContent='Closed right now. Book above and we call you back after '+when+', or call ';a.textContent='(916) 647-4869';n.appendChild(a);n.appendChild(document.createTextNode(' then.'))});[].forEach.call(document.querySelectorAll('.rc'),function(n){n.appendChild(document.createTextNode(' We open at '+when+'.'))});}}catch(x){}
+ if(!isOpen){document.querySelectorAll('.status').forEach(function(n){n.classList.add('off')});var when=hr<9?'9 AM today':'12 AM Monday';[].forEach.call(document.querySelectorAll('.orcall'),function(n){var a=n.querySelector('a');n.textContent='Closed right now. Book above and we call you back after '+when+', or call ';a.textContent='(916) 647-4869';n.appendChild(a);n.appendChild(document.createTextNode(' then.'))});[].forEach.call(document.querySelectorAll('.rc'),function(n){n.appendChild(document.createTextNode('. Phone lines open at '+when+'.'))});}}catch(x){}
 // tabs
 document.querySelectorAll('[role=tablist]').forEach(function(tl){var ts=[].slice.call(tl.querySelectorAll('[role=tab]'));
  function sel(t){ts.forEach(function(o){var on=o===t;o.setAttribute('aria-selected',on);o.tabIndex=on?0:-1;document.getElementById(o.getAttribute('aria-controls')).hidden=!on;});}

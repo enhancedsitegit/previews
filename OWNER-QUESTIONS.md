@@ -13,7 +13,7 @@ Nothing below goes on a site as fact until the owner confirms it. Until then the
 2. Are you open every day 6:30 AM-10 PM, as Google shows?
 3. How long is your warranty, and what does it cover?
 4. Can you send the original, full-size photos of the blue-siding before/after job? The copies on your site are 876 px wide and look soft on large screens.
-5. Who is in the family photo outside the finished home? We'd like to name them, for example "John T. Burke Sr., founder".
+5. What does each family member do (John Burke Sr., John Burke Jr., Shawn Burke, Patrick Burke)? The About page shows only names until we know their roles. Who is in the family photo outside the finished home? We'd like to name them, for example "John T. Burke Sr., founder".
 6. About 6 finished-job photos, each with its town and job type (for example "Avon, roof replacement"), for an "Our work" grid on the homepage. Also a photo of a Burke doing an in-home estimate, if you have one.
 7. A sharper copy of the logo emblem (vector or at least 200 px). The site copy is 66 px.
 
