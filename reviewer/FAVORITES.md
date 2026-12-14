@@ -42,3 +42,8 @@ Things that are genuinely good enough to keep and reuse. Being added here doesn'
 
 11. **Elite: financing header with the example as the object** (`favorites/11-elite-financing-header.png`)
    The blue band carries a white figure card: "EXAMPLE $151.68/month", with the terms underneath and a link to the 3 plans. The number saoud liked is now the first thing on the page. Reusable rule: *a money page leads with one honest worked example, not a list of plans.*
+
+## Round R5 (commit ce0f22d)
+
+12. **Elite: reviews header that names the people** (`favorites/12-elite-reviews-header.png`)
+   "Customers name Alex, Kevin and Brian again and again." It replaced a header that repeated the rating three times. The numbers (4.9 from 470 Google reviews, 4.9 on Angi) move to a quiet stats column, and the lede says exactly what the page holds and when the ratings were read. A local service business is bought on who comes to the door, and this says it in the H1. Reusable rule: *on a reviews page, lead with what customers keep saying, not the star count. The stars are the evidence, not the headline.*
