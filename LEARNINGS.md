@@ -72,3 +72,8 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 ## Round 14
 - Don't mix interaction models in one flow. If rows advance on tap, the step has no Continue button and no "pick one" error. Size the sheet so every option shows without scrolling on a 664px-tall visible phone screen.
 - A pressed state has to differ from hover: move it 1px, darken it further and add an inset shadow.
+
+## Project context (from saoud, 2026-12-14)
+- These are partner makeovers at Enhanced Site's Standard tier. They're shown on enhancedsite.com as real work and handed to the owners to launch, so they must be portfolio-quality and launch-ready. They are not cold pitches.
+- Target look by tier: J.T. Burke premium; Elite mid-market leaning premium; First Choice mid-market.
+- Lesson for the skill: ask for the business model and the price tier before designing, because they set how polished and restrained the page should look.
