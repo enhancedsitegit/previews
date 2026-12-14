@@ -34,3 +34,11 @@ Things that are genuinely good enough to keep and reuse. Being added here doesn'
 
 9. **J.T. Burke: reviews page that says where every review comes from** (`favorites/09-jtb-reviews-sourcing.png`)
    "Full reviews, word for word. Three are recent Google reviews. Eight are testimonials J.T. Burke & Sons publishes on its own site. Rating as of December 2026." Then filters by job type and editorial two-column quotes, each labelled with its source. Being this honest is a premium move. Reusable rule: *say where each review came from and when the rating was read.*
+
+## Round R4 (commit 3340480)
+
+10. **First Choice: service poster header with a pinned review** (`favorites/10-fc-service-poster-header.png`)
+   "STUMP GONE. NO BIG HOLE." in condensed caps on forest, with the page's own Google review as a work ticket turned about −1° and pinned over the tree rings. It turns an empty half into proof, uses no photo and invents nothing. Reusable rule: *when a header has an empty half, fill it with the page's best piece of proof, not decoration.*
+
+11. **Elite: financing header with the example as the object** (`favorites/11-elite-financing-header.png`)
+   The blue band carries a white figure card: "EXAMPLE $151.68/month", with the terms underneath and a link to the 3 plans. The number saoud liked is now the first thing on the page. Reusable rule: *a money page leads with one honest worked example, not a list of plans.*
