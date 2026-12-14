@@ -157,9 +157,9 @@ body:has(#menu:not([hidden])) .bar,body:has(dialog[open]) .bar{display:none!impo
 /* R3: links inside sentences get a 48px tap area without moving the text */
 :where(p,dd,figcaption,cite,blockquote)>a:not([class]),:where(p,dd,figcaption,cite,blockquote)>a.nw{padding-top:14px;padding-bottom:14px}
 /* R5: storm banner is one line on phones and links to /storm/; hidden on /storm/ itself on phones */
-.storm .sgo{color:#fff;text-decoration:none;display:inline-block}.storm .sgo:hover .sfull,.storm .sgo:hover b{text-decoration:underline}.storm .sar{display:none}
-@media (max-width:640px){.storm{padding:0 16px}.storm .sgo{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;width:100%}.storm .sfull{display:none}.storm .sar{display:inline}
-body:has([data-page="storm"]:not([hidden])) .storm{display:none}}
+.storm .sgo{color:#fff;text-decoration:none;display:inline-block;padding:9px 0;margin:-9px 0}.storm .sgo:hover{text-decoration:underline;text-underline-offset:3px}.storm .sgo:focus-visible{outline:2px solid #fff;outline-offset:2px}
+body:has([data-page="storm"]:not([hidden])) .storm{display:none}
+@media (max-width:640px){.storm{padding:0 16px}.storm .sgo{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;width:100%;padding:0;margin:0}.storm .sfull{display:none}}
 :where(p,li,blockquote,figcaption,dd){text-wrap:pretty}
 </style></head><body>
 <a class="f-skip" href="#main">Skip to content</a>

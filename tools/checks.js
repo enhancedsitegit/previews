@@ -131,7 +131,19 @@ const PHONE_SCAN = () => {
     if (!n.parentElement.offsetParent || n.parentElement.closest('script,style,[hidden]')) continue;
     for (const m of n.textContent.matchAll(re)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const tops = new Set([...r.getClientRects()].filter(q => q.width).map(q => Math.round(q.top))); if (tops.size > 1) out.push(`"${m[0]}" breaks across lines`); }
   }
-  document.querySelectorAll('.pn').forEach(e => { if (e.offsetParent && /[A-Za-z]\(\d{3}\)/.test(e.parentElement.innerText)) out.push(`"${e.parentElement.innerText.trim().slice(0, 30)}" has no space before the number`); });
+  document.querySelectorAll('.pn').forEach(e => {
+    if (!e.getClientRects().length || e.closest('[hidden]')) return; // fixed bars have no offsetParent
+    if (/[A-Za-z]\(\d{3}\)/.test(e.parentElement.innerText)) out.push(`"${e.parentElement.innerText.trim().slice(0, 30)}" has no space before the number`);
+    // the gap from the last glyph before the number to "(" is one word space (under 0.45em), not a flex gap
+    let box = e.parentElement; while (box.parentElement && getComputedStyle(box).display.startsWith("inline")) box = box.parentElement; // a flex item is blockified, so start at the parent
+    const tw = document.createTreeWalker(box, NodeFilter.SHOW_TEXT); let n, prev = null;
+    while ((n = tw.nextNode())) { if (e.contains(n)) break; if (n.textContent.trim()) prev = n; }
+    if (!prev) return;
+    const s = prev.textContent.replace(/\s+$/, ''); const r1 = document.createRange(); r1.setStart(prev, s.length - 1); r1.setEnd(prev, s.length);
+    const r2 = document.createRange(); r2.setStart(e.firstChild, 0); r2.setEnd(e.firstChild, 1);
+    const a = r1.getBoundingClientRect(), b = r2.getBoundingClientRect(), fs = parseFloat(getComputedStyle(e).fontSize);
+    if (Math.abs(a.top - b.top) < b.height / 2 && b.left - a.right > 0.45 * fs) out.push(`"${s.slice(-12)} ${e.textContent}" gap ${Math.round(b.left - a.right)}px at ${fs}px type`);
+  });
   return out;
 };
 

@@ -104,3 +104,19 @@
 .fmain .arealist+.sacts{margin-top:32px}
 @media (min-width:700px){.fmain .arealist li:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:1000px){body:has([data-page="areas"]) .frail{order:0}}
+/* R6: filter chips never leave an orphan: up to four sit in one row of equal columns on phones */
+@media (max-width:640px){.filt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.filt button{padding:0 4px;font-size:18px}}
+/* R6: /work/ job log. Numbered rows on 3px forest rules; meta, the customer's words, who said it */
+.jlog-s .filt{margin-bottom:28px}
+.jlog,.rvl.jlog{display:block;list-style:none;margin:0;padding:0;border-top:3px solid var(--f)}
+.jl{display:grid;grid-template-columns:150px minmax(0,1fr) 250px;gap:32px;padding:30px 0;border-bottom:3px solid var(--f)}
+.jl-m{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.jl-no{font:800 30px/1 var(--c);color:var(--f);letter-spacing:.01em}
+.jl-t{display:inline-block;padding:4px 10px;background:var(--f);color:#fff;font:700 15px var(--c);text-transform:uppercase;letter-spacing:.06em}
+.jl-b h3{margin:0 0 10px;font:800 28px/1.1 var(--c);text-transform:uppercase;color:var(--f)}
+.jl-b blockquote{margin:0;padding-left:18px;border-left:3px solid var(--o);font-size:19px;line-height:1.6;color:var(--k);max-width:62ch}
+.jl-w{display:flex;flex-direction:column;gap:4px;font-size:16px;color:var(--m)}
+.jl-w b{font:700 20px var(--c);color:var(--f);text-transform:uppercase;letter-spacing:.02em}
+.jl-w a{display:inline-flex;align-items:center;min-height:48px;color:var(--f);font-weight:700;text-underline-offset:4px;text-decoration-color:var(--o);text-decoration-thickness:2px}
+.jl[hidden]{display:none}
+@media (max-width:1000px){.jl{grid-template-columns:1fr;gap:14px;padding:26px 0}.jl-m{flex-direction:row;align-items:center;gap:14px}.jl-no{font-size:24px}.jl-b h3{font-size:26px}.jl-b blockquote{font-size:18px}.jl-w{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px}}

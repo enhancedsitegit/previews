@@ -132,3 +132,14 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - When a page's purpose is a list (service areas), the list comes first on phones, even if other pages lead with the conversion card.
 - Count your own scratch files before `git add -A`. Screenshots written to the repo root were committed once.
 - Give the owners a photo list: every slot, what it should show, its shape, the smallest source width (2× the display width) and which current photos are upscaled.
+
+## Round R6 (keep-together without side effects, pages that replace empty photo slots)
+- A span added at build time inherits every `.x span` rule on the page. A `.bn` span for business names picked up First Choice's big-number style. Keep words together with `&nbsp;` when that's enough. When a span is needed (phone numbers), give it `style="all:unset;white-space:nowrap"` so no page rule can restyle it.
+- A flex button treats each text node and span as its own item. "Call" + space + a number span becomes two items with gap *plus* a space, so the gap looks doubled. Wrap the whole label in one `all:unset` span so the button sees one item.
+- A check for gluing phone numbers must climb past inline parents and measure the real gap from the last glyph to "(". Fixed bars have no `offsetParent`, so test visibility with `getClientRects()`.
+- Relative dates ("3 months ago") and business names wrap badly. Join them with no-break spaces at build time.
+- Reusing a class for its script hook (`.rvl` for the filter) also brings in its layout. Override the layout on the new component, or give the script its own hook.
+- When the owner hasn't supplied photos, don't publish empty frames. Build the page from what is confirmed: verbatim review excerpts with ellipses marking cuts, the job type, first name and initial, the relative date and a link to the full review. Keep the photo slots in PHOTO-LIST.md.
+- A guarantee reads as real when it's set as a document: the clauses word for word, numbered, the licence number at the foot. Don't add a signature or other details the owner hasn't given.
+- An inline text link can reach a 44px hit area with vertical padding and an equal negative margin. The text doesn't move.
+- Run screenshot scripts from the scratchpad. `.gitignore` now drops root-level PNG and JPG files as a backstop.

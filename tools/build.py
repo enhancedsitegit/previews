@@ -74,18 +74,34 @@ def rewrite_assets(s, prefix):
 
 
 PHONE_RE = re.compile(r'(\(\d{3}\)[ \u00a0]\d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b)')
+NAME_RE = re.compile(r'(J\.T\. Burke (?:&amp;|&) Sons|Elite Heating (?:&amp;|&) Air(?: Conditioning)?|First Choice(?: Lawn (?:&amp;|&) Tree Service| Tree Service)?)')
+DATE_RE = re.compile(r'\b(a|an|\d+) (second|minute|hour|day|week|month|year)(s?) ago\b')
+PN = '<span class="pn" style="all:unset;white-space:nowrap">%s</span>'
 
 
-def nowrap_phones(doc):
-    # keep every phone number in body text on one line; skip head, scripts, styles and attributes
+def keep_together(doc):
+    """Body text only (no head, scripts, styles, attributes, options): phone numbers, business names and
+    relative dates never break. Names and dates get no-break spaces (no markup, so no CSS can catch them).
+    A phone number gets a span; its whole text node is wrapped in one span so a flex button still sees a
+    single label item (no flex gap between "Call" and the number). Both spans are all:unset inline, so
+    descendant rules like `.x span{display:block}` can't restyle them."""
     i = doc.find('<body')
     if i < 0:
         return doc
     head, body = doc[:i], doc[i:]
-    parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<[^>]+>)', body, flags=re.S)
+    parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<option\b.*?</option>|<title\b.*?</title>|<[^>]+>)', body, flags=re.S)
     for k in range(0, len(parts), 2):
-        # a space right before the number becomes a no-break space: a flex button drops plain trailing spaces
-        parts[k] = PHONE_RE.sub(r'<span class="pn" style="white-space:nowrap">\1</span>', re.sub(r' (?=' + PHONE_RE.pattern + ')', '&nbsp;', parts[k]))
+        t = parts[k]
+        if not t.strip():
+            continue
+        u = NAME_RE.sub(lambda m: m.group(1).replace(' ', '&nbsp;'), t)
+        u = DATE_RE.sub(lambda m: m.group(1) + '&nbsp;' + m.group(2) + m.group(3) + '&nbsp;ago', u)
+        v = PHONE_RE.sub(lambda m: PN % m.group(1), u)
+        if v != u:
+            lead = v[:len(v) - len(v.lstrip())]
+            trail = v[len(v.rstrip()):]
+            v = lead + '<span class="kt" style="all:unset">' + v.strip() + '</span>' + trail
+        parts[k] = v
     return head + ''.join(parts)
 
 
@@ -215,7 +231,7 @@ def build_site(site, cfg):
         doc = rewrite_assets(doc, prefix)
         path = os.path.join(out_dir, name, 'index.html') if name else os.path.join(out_dir, 'index.html')
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, 'w').write(nowrap_phones(doc))
+        open(path, 'w').write(keep_together(doc))
         written.append(name)
     # 404
     nf = src[:first] + ('<%s class="nf"><section style="max-width:760px;margin:0 auto;padding:96px 20px">'
@@ -236,7 +252,7 @@ def build_site(site, cfg):
     nf = rewrite_links(nf, '/previews/%s/' % site)
     nf = re.sub(r'((?:src|href)=")(img/)', r'\1/previews/%s/\2' % site, nf)
     nf = re.sub(r"url\((['\"]?)img/", r"url(\1/previews/%s/img/" % site, nf)
-    open(os.path.join(out_dir, '404.html'), 'w').write(nowrap_phones(nf))
+    open(os.path.join(out_dir, '404.html'), 'w').write(keep_together(nf))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for r in written:
         sm.append('  <url><loc>%s/%s/%s</loc></url>' % (BASE, site, r + '/' if r else ''))

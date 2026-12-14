@@ -185,3 +185,25 @@
 @media (min-width:1100px){.wslider .ba{display:grid;grid-template-columns:minmax(0,880px) 1fr;gap:40px;align-items:start}
 .wslider .ba figcaption.wcap{padding:4px 0 0;border-top:2px solid var(--ink);padding-top:18px}
 .wslider .wcap .wl{font-size:24px}}
+/* R6: /guarantee/ as one typeset sheet on slate. Paper tone, hairline frame, numbered clauses; the licence number is the only official mark (no signature, seal or stamp) */
+.gband{background:var(--slate);padding:88px 0 104px}
+.gsheet{max-width:760px;margin:0 auto;background:#f8f6f1;color:var(--ink);padding:72px 80px 56px;border:1px solid #d8d2c4;box-shadow:inset 0 0 0 12px #f8f6f1,inset 0 0 0 13px #cfc8b8,0 24px 60px rgba(0,0,0,.28)}
+.gs-top{text-align:center;padding-bottom:28px;border-bottom:1px solid #cfc8b8}
+.gs-org{margin:0;font:600 13px var(--ss);letter-spacing:.16em;text-transform:uppercase;color:#4a4f56}
+.gs-top h2{font:400 40px/1.15 var(--sf);margin:14px 0 0;letter-spacing:-.01em}
+.gs-cl{list-style:none;margin:0;padding:0}
+.gs-cl li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:26px 0;border-bottom:1px solid #e2dccf}
+.gs-n{font:400 22px/1.3 var(--sf);color:#5b6068}
+.gs-cl h3{font:600 13px var(--ss);letter-spacing:.14em;text-transform:uppercase;margin:4px 0 8px;color:var(--ink)}
+.gs-cl p{margin:0;font:400 19px/1.6 var(--sf)}
+.gs-len{margin:26px 0 0;font:italic 400 18px/1.6 var(--sf);color:#3d434a;text-align:center;max-width:52ch;margin-inline:auto}
+.gs-claim{margin-top:40px;padding-top:30px;border-top:1px solid #cfc8b8}
+.gs-claim h3{font:400 26px/1.2 var(--sf);margin:0 0 6px;text-align:center}
+.gs-claim ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:gc}
+.gs-claim li{counter-increment:gc;position:relative;padding:14px 0 14px 56px;font-size:17px;line-height:1.6;color:#2f353c}
+.gs-claim li::before{content:counter(gc);position:absolute;left:12px;top:12px;width:28px;height:28px;border:1px solid #9a9384;border-radius:50%;font:400 15px/26px var(--sf);text-align:center;color:var(--ink)}
+.gs-claim b{color:var(--ink);font-weight:600}
+.gs-claim a,.gs-foot a{color:var(--ink);text-underline-offset:3px;padding:14px 0;margin:-14px 0}
+.gs-lic{margin-top:40px;padding-top:20px;border-top:1px solid #cfc8b8;text-align:center;font:600 13px var(--ss);letter-spacing:.12em;text-transform:uppercase;color:#4a4f56}
+@media (max-width:700px){.gband{padding:40px 0 56px}.gsheet{padding:44px 24px 36px;box-shadow:inset 0 0 0 8px #f8f6f1,inset 0 0 0 9px #cfc8b8,0 16px 40px rgba(0,0,0,.28)}.gs-top h2{font-size:30px}.gs-cl li{grid-template-columns:40px minmax(0,1fr)}.gs-cl p{font-size:18px}.gs-claim li{padding-left:48px}.gs-claim li::before{left:4px}}
+@media (max-width:700px){.gband .w{padding-left:12px;padding-right:12px}.gsheet{padding:40px 20px 32px}.gs-cl li{grid-template-columns:1fr;gap:0}.gs-n{font-size:18px}.gs-claim li{padding-left:44px}}

@@ -165,3 +165,18 @@ body{background:var(--pg)}
 .hobj .ticket::before,.hobj .ticket::after{display:none}
 .fine,.fine2,.disc2 p{max-width:50ch}.disc2 p{font-size:14px}
 .conc .cl{display:block;font:600 14px var(--tx);color:var(--b);margin:14px 0 10px}
+/* R6: careers. Roles and facts on the left, a short form with visible labels on the right; the real van photo in the header */
+.crgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.crl{display:grid;gap:24px}
+.crgrid .card{margin:0}
+.crform .e-lead{margin:0 0 20px}
+.crform .fld{margin-bottom:18px}
+.crform .why{margin:0 0 6px;font-size:15px;color:var(--m)}
+.crform .fe{margin:6px 0 0;color:#b42318;font-weight:500;font-size:15px}
+.crform textarea{width:100%;min-height:120px;border:1px solid #8a9bb0;border-radius:14px;padding:12px 14px;font:400 17px/1.5 var(--tx);color:var(--n);background:#fff;resize:vertical}
+.crform select{appearance:auto}
+.crform .crsend{width:100%;min-height:54px;margin-top:6px;background:var(--b);color:#fff;border:0;font:600 17px var(--tx);cursor:pointer}
+.crform .crsend:hover{filter:brightness(1.08)}
+.crform .fine2{margin-top:16px}
+.crdone{padding:8px 0}.crdone h3{font:800 22px/1.25 var(--hd);color:var(--n);margin:0 0 8px}.crdone p{margin:0;color:var(--m)}
+@media (max-width:900px){.crgrid{grid-template-columns:1fr}}
