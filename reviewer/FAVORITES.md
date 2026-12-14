@@ -23,3 +23,14 @@ Things that are genuinely good enough to keep and reuse. Being added here doesn'
 
 6. **First Choice: job tickets built only from review text** (`favorites/06-fc-job-tickets.png`)
    Work-order cards with a perforated top edge, "From a Google review · date", the job title, "What the crew did" and the customer's line. Proof without photos, and without inventing anything. Reusable rule: *with no photos, turn reviews into case records, and never add a field the review doesn't contain.*
+
+## Round R3 (commit 9f7d9dc, all subpages rebuilt)
+
+7. **J.T. Burke: full-screen phone menu** (`favorites/07-jtb-phone-menu.png`)
+   A slate sheet covering the whole screen, the services as large serif links between hairlines, a small "The family" group, then the gold estimate button and an outlined call button pinned at the bottom. It feels like the contents page of a brochure, not a dropdown. Reusable rule: *on a premium site the phone menu is a page of its own, set in the display face.*
+
+8. **First Choice: storm guide** (`favorites/08-fc-storm-guide.png`)
+   "A tree came down. Here's what to do." Three heavy-ruled boxes: stay away from lines, take photos for the insurer, call us any hour, and only the last box carries the number. It helps people before it sells to them, which is why the sale works. Reusable rule: *for an emergency trade, give the safety steps first and put the phone number at the end.* (Fix needed: the "Take photos" icon is a calendar, not a camera.)
+
+9. **J.T. Burke: reviews page that says where every review comes from** (`favorites/09-jtb-reviews-sourcing.png`)
+   "Full reviews, word for word. Three are recent Google reviews. Eight are testimonials J.T. Burke & Sons publishes on its own site. Rating as of December 2026." Then filters by job type and editorial two-column quotes, each labelled with its source. Being this honest is a premium move. Reusable rule: *say where each review came from and when the rating was read.*
