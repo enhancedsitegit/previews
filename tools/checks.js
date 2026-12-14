@@ -14,6 +14,7 @@
 //   border   no visible text touches its own box's border (gap under 4px)
 //   phonewrap every phone number in visible text sits on one line
 //   widow    no block of 6+ words ends on a line under 90px (a last line that is one whole link is allowed)
+//   anchors  clicking each visible in-page #link puts its target between the sticky header and 40px below it (1440, 390)
 const {chromium, devices} = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -217,6 +218,36 @@ const PHONE_SCAN = () => {
           return out;
         });
         edge.forEach(m => fail('edge', u, m));
+      }
+    }
+    await p.close();
+  }
+
+  // anchors: every visible in-page link lands its target just under the sticky header
+  for (const vp of [{w: 1440, h: 900}, {w: 390, h: 844}]) {
+    const p = await b.newPage({viewport: {width: vp.w, height: vp.h}});
+    for (const u of urls) {
+      await p.goto(BASE + u, {waitUntil: 'networkidle'});
+      const hs = await p.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="#"]')].filter(a => a.getClientRects().length && !a.closest('[hidden]') && getComputedStyle(a).visibility != 'hidden').map(a => a.getAttribute('href')).filter(h => h.length > 1 && !/^#\//.test(h)))]);
+      for (const h of hs) {
+        await p.goto(BASE + u, {waitUntil: 'networkidle'});
+        const loc = p.locator(`a[href="${h}"]:visible`).first();
+        if (!(await loc.count())) continue;
+        await loc.click({timeout: 3000}).catch(() => {});
+        await p.waitForTimeout(900);
+        const r = await p.evaluate(h => {
+          const t = document.getElementById(decodeURIComponent(h.slice(1)));
+          if (!t) return `no target ${h}`;
+          let hdr = 0;
+          for (const e of document.querySelectorAll('body *')) {
+            const cs = getComputedStyle(e);
+            if ((cs.position == 'sticky' || cs.position == 'fixed') && cs.display != 'none') { const q = e.getBoundingClientRect(); if (q.top <= 1 && q.height && q.height < 200 && q.width > innerWidth / 2) hdr = Math.max(hdr, q.bottom); }
+          }
+          const top = t.getBoundingClientRect().top;
+          const maxY = document.documentElement.scrollHeight - innerHeight, atEnd = scrollY < 1 || scrollY >= maxY - 1;
+          return (top >= hdr - 2 && top <= hdr + 40) || (atEnd && top >= hdr - 2 && top < innerHeight) ? null : `${h} target top ${Math.round(top)} (header ${Math.round(hdr)}, scrollY ${Math.round(scrollY)})`;
+        }, h);
+        if (r) fail('anchors', `${u} @${vp.w}`, r);
       }
     }
     await p.close();

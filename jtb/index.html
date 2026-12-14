@@ -387,7 +387,7 @@ var pages=document.querySelectorAll('[data-page]'),titles={"": "Roofing, Siding 
 function show(){var h=(window.__R!=null?window.__R+location.search:location.hash.replace(/^#\/?/,'')),q='',i=h.indexOf('?');if(i>-1){q=h.slice(i+1);h=h.slice(0,i)}
  var hit=false;pages.forEach(function(p){var on=p.getAttribute('data-page')===h;p.hidden=!on;if(on)hit=true});
  if(!hit){pages.forEach(function(p){p.hidden=p.getAttribute('data-page')!==''})}
- document.title=titles[h]||(h==='__404'?document.title:titles['']);document.body.setAttribute('data-at',hit?h:'');window.scrollTo(0,0);
+ document.title=titles[h]||(h==='__404'?document.title:titles['']);document.body.setAttribute('data-at',hit?h:'');if(window.__R==null||!/^#[^\/]/.test(location.hash))window.scrollTo(0,0);
  var m=/p=(\w+)/.exec(q);if(m){var f=document.querySelector('[data-page="'+h+'"] [data-est]');if(f){var r=f.querySelector('input[value="'+m[1]+'"]');if(r){r.checked=true;if(f.goStep)f.goStep(2,false)}}}
  var mn=document.getElementById('menu');if(mn)mn.hidden=true}
 var dw=null;function dockWatch(){if(!dw){dw=function(){var pg=document.querySelector('[data-page]:not([hidden])')||document,h=pg.querySelector('.hacts,.sph .acts,.sph .b,.top .acts'),on=!h||h.getBoundingClientRect().bottom<8;if(on){var cs=document.querySelectorAll('.estb,.cta2,.foot,.rcard,#estimate');for(var i=0;i<cs.length;i++){var r=cs[i].getBoundingClientRect();if(r.height&&r.top<innerHeight-60&&r.bottom>0){on=false;break}}}document.body.classList.toggle('dock-on',on)};addEventListener('scroll',dw,{passive:true});addEventListener('resize',dw)}dw()}
@@ -476,7 +476,7 @@ if(ba&&!rm&&'IntersectionObserver' in window){var r=ba.querySelector('input'),do
 // the estimate link scrolls to the form on this page
 document.querySelectorAll('a[href$="estimate/"]').forEach(function(a){if(a.closest('.menu')||a.closest('.dnav'))return;a.addEventListener('click',function(e){var f=document.getElementById('estimate');if(!f)return;e.preventDefault();var m=document.getElementById('menu');if(m)m.hidden=true;f.scrollIntoView({behavior:rm?'auto':'smooth'});setTimeout(function(){var l=f.querySelector('legend');l&&l.focus({preventScroll:true})},rm?0:500)})});
 })();</script>
-<script>/* R5: no short last lines. Try balance; if that can't fix it, join the last words with no-break spaces. A last line that is one whole link (a call to action) is left alone. */
+<script>/* R5/R7: no short last lines. Blocks of up to 3 lines try balance; longer blocks, and any balance that misses, join the last words with no-break spaces. A last line that is one whole link (a call to action) is left alone. */
 (function(){var SEL='p,li,blockquote,figcaption,dd',MIN=90;
 function texts(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,o=[];while(n=w.nextNode())o.push(n);return o}
 function lines(e){var L=[];texts(e).forEach(function(n){if(!n.textContent.trim())return;var r=document.createRange();r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(!q.width)return;var l=null;for(var j=0;j<L.length;j++)if(Math.abs(q.top+q.height/2-L[j].m)<q.height/2){l=L[j];break}if(l){l.a=Math.min(l.a,q.left);l.b=Math.max(l.b,q.right)}else L.push({m:q.top+q.height/2,a:q.left,b:q.right,n:n})})});L.sort(function(x,y){return x.m-y.m});return L}
@@ -484,7 +484,7 @@ function short(e){var L=lines(e);if(L.length<2)return false;var l=L[L.length-1];
 function join(e){var ts=texts(e);for(var k=ts.length-1;k>=0;k--){var s=ts[k].textContent,end=k===ts.length-1?s.replace(/\s+$/,'').length:s.length,i=s.lastIndexOf(' ',end-1);if(k===ts.length-1&&i===end-1)i=s.lastIndexOf(' ',end-2);if(i>=0&&(k<ts.length-1||i>0)){ts[k].textContent=s.slice(0,i)+' '+s.slice(i+1);return true}}return false}
 function fix(e){if(!e.offsetParent)return;var cs=getComputedStyle(e);if(/flex|grid/.test(cs.display))return;if(e.textContent.trim().split(/\s+/).length<6)return;
 if(e.dataset.dw==='b'){e.style.textWrap='';delete e.dataset.dw}
-if(!short(e))return;e.style.textWrap='balance';e.dataset.dw='b';if(!short(e))return;e.style.textWrap='';delete e.dataset.dw;
+if(!short(e))return;if(lines(e).length<=3){e.style.textWrap='balance';e.dataset.dw='b';if(!short(e))return;e.style.textWrap='';delete e.dataset.dw}
 for(var k=0;k<3&&short(e);k++)if(!join(e))return}
 function run(){document.querySelectorAll(SEL).forEach(fix)}
 var tm;function later(){clearTimeout(tm);tm=setTimeout(run,150)}

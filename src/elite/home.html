@@ -310,7 +310,7 @@ body:has(.sheet:not([hidden])) .dock,body:has(dialog[open]) .dock{display:none!i
 var rv=[].slice.call(document.querySelectorAll('[data-rv]'));
 (function(){var L=[].slice.call(rv),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H){e.classList.add('in');return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
 })();</script>
-<script>/* R5: no short last lines. Try balance; if that can't fix it, join the last words with no-break spaces. A last line that is one whole link (a call to action) is left alone. */
+<script>/* R5/R7: no short last lines. Blocks of up to 3 lines try balance; longer blocks, and any balance that misses, join the last words with no-break spaces. A last line that is one whole link (a call to action) is left alone. */
 (function(){var SEL='p,li,blockquote,figcaption,dd',MIN=90;
 function texts(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,o=[];while(n=w.nextNode())o.push(n);return o}
 function lines(e){var L=[];texts(e).forEach(function(n){if(!n.textContent.trim())return;var r=document.createRange();r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(!q.width)return;var l=null;for(var j=0;j<L.length;j++)if(Math.abs(q.top+q.height/2-L[j].m)<q.height/2){l=L[j];break}if(l){l.a=Math.min(l.a,q.left);l.b=Math.max(l.b,q.right)}else L.push({m:q.top+q.height/2,a:q.left,b:q.right,n:n})})});L.sort(function(x,y){return x.m-y.m});return L}
@@ -318,7 +318,7 @@ function short(e){var L=lines(e);if(L.length<2)return false;var l=L[L.length-1];
 function join(e){var ts=texts(e);for(var k=ts.length-1;k>=0;k--){var s=ts[k].textContent,end=k===ts.length-1?s.replace(/\s+$/,'').length:s.length,i=s.lastIndexOf(' ',end-1);if(k===ts.length-1&&i===end-1)i=s.lastIndexOf(' ',end-2);if(i>=0&&(k<ts.length-1||i>0)){ts[k].textContent=s.slice(0,i)+' '+s.slice(i+1);return true}}return false}
 function fix(e){if(!e.offsetParent)return;var cs=getComputedStyle(e);if(/flex|grid/.test(cs.display))return;if(e.textContent.trim().split(/\s+/).length<6)return;
 if(e.dataset.dw==='b'){e.style.textWrap='';delete e.dataset.dw}
-if(!short(e))return;e.style.textWrap='balance';e.dataset.dw='b';if(!short(e))return;e.style.textWrap='';delete e.dataset.dw;
+if(!short(e))return;if(lines(e).length<=3){e.style.textWrap='balance';e.dataset.dw='b';if(!short(e))return;e.style.textWrap='';delete e.dataset.dw}
 for(var k=0;k<3&&short(e);k++)if(!join(e))return}
 function run(){document.querySelectorAll(SEL).forEach(fix)}
 var tm;function later(){clearTimeout(tm);tm=setTimeout(run,150)}

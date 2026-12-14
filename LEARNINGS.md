@@ -143,3 +143,13 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - A guarantee reads as real when it's set as a document: the clauses word for word, numbered, the licence number at the foot. Don't add a signature or other details the owner hasn't given.
 - An inline text link can reach a 44px hit area with vertical padding and an equal negative margin. The text doesn't move.
 - Run screenshot scripts from the scratchpad. `.gitignore` now drops root-level PNG and JPG files as a backstop.
+
+## Round R7 (in-page anchors, one primary action, one typographic voice)
+- A hash router that calls `scrollTo(0,0)` on every `hashchange` breaks every plain `#id` link. The browser scrolls to the anchor, then the handler yanks the page back to the top. On static pages, only scroll to the top when the visible page changes, and let `#id` hashes use native scrolling. Click-test every in-page link at desktop and phone sizes (the `anchors` check). Nobody notices this from screenshots.
+- `scroll-padding-top` must match the header that's actually sticky. A leftover 80px from an old sticky header lands anchors 80px low once the header scrolls away.
+- A shared phone rule that promotes Call to the filled first button is right on service pages and wrong on a page whose job is something else (careers: Apply). Give that page its own class, and keep the primary action the same at every width.
+- A select whose first option is a long real value looks broken when it's truncated. Start with a "Choose a …" placeholder, mark it required and give it an error message like the other fields.
+- Ticks mean "included". Don't use them to list roles or places. Use plain hairline rows, and a definition list for facts (label, then value), without body text that repeats the label.
+- Balance short blocks only (≤3 lines). On a long paragraph it narrows every line, and the block stops matching its neighbours.
+- One document, one voice: if the clauses are serif, the steps under them are serif too.
+- A centred eyebrow with a place name should break between the parts (business on one line, place on the next), never inside the place.

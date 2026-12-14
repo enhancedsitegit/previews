@@ -180,3 +180,11 @@ body{background:var(--pg)}
 .crform .fine2{margin-top:16px}
 .crdone{padding:8px 0}.crdone h3{font:800 22px/1.25 var(--hd);color:var(--n);margin:0 0 8px}.crdone p{margin:0;color:var(--m)}
 @media (max-width:900px){.crgrid{grid-template-columns:1fr}}
+.crroles{list-style:none;margin:18px 0 0;padding:0;border-top:1px solid #d5dee9}
+.crroles li{padding:14px 0;border-bottom:1px solid #d5dee9;font:500 18px/1.4 var(--tx);color:var(--n)}
+.crdl{margin:18px 0 0;border-top:1px solid #d5dee9}
+.crdl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid #d5dee9}
+.crdl dt{font:600 15px/1.5 var(--tx);color:var(--m);letter-spacing:.01em}
+.crdl dd{margin:0;font-size:18px;line-height:1.5;color:var(--n)}
+@media (max-width:900px){.sh .acts.keep .pill.wh{order:0;background:#fff;color:var(--n);box-shadow:none}.sh .acts.keep .pill.ol{order:0;background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}}
+@media (max-width:420px){.crdl div{grid-template-columns:1fr;gap:2px}}

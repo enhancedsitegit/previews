@@ -188,6 +188,9 @@ def build_site(site, cfg):
     # router reads window.__R first, so real URLs work without a hash
     src = src.replace("location.hash.replace(/^#\\/?/,'')", "(window.__R!=null?window.__R+location.search:location.hash.replace(/^#\\/?/,''))")
     assert '__R' in src, site + ': router patch failed'
+    # static build: a plain #id is an in-page anchor; let the browser scroll to it
+    src = src.replace("window.scrollTo(0,0)", "if(window.__R==null||!/^#[^\\/]/.test(location.hash))window.scrollTo(0,0)")
+    assert '/^#[^' in src, site + ': anchor patch failed'
     out_dir = os.path.join(ROOT, site)
     redirect = ('<script>(function(){var h=location.hash;if(/^#\\/./.test(h)){var r=h.slice(2),q="",i=r.indexOf("?");'
                 'if(i>-1){q=r.slice(i);r=r.slice(0,i)}if(%s.indexOf(r)>-1)location.replace(r+"/"+q)}})()</script>' % json.dumps(routes))
