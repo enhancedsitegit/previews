@@ -96,3 +96,11 @@
 @media (max-width:1000px){.fh.hs .f-w{grid-template-columns:1fr}.fstub{display:none}.fb.full .fmain .tkts{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.fb.full .fmain .tkts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.fstub{transform:none}}
+/* R5: rating link + more reviews, no separator glyph; stacked on phones */
+.fmain .rtl{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px}
+.fmain .rtm{display:inline-flex;align-items:center;min-height:48px}
+@media (max-width:640px){.fmain .rtl{flex-direction:column;align-items:flex-start}}
+/* R5: /areas/ — the list is the content: buttons get their own row, an odd last area spans the row, and on phones the list comes before the photo card */
+.fmain .arealist+.sacts{margin-top:32px}
+@media (min-width:700px){.fmain .arealist li:last-child:nth-child(odd){grid-column:1/-1}}
+@media (max-width:1000px){body:has([data-page="areas"]) .frail{order:0}}

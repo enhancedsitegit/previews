@@ -12,6 +12,8 @@
 //   srcset   every src and srcset candidate on every page returns 200; no visible <img> is broken at 1x, 2x or 3x
 //   tapcon   after each scripted tap, the revealed text has contrast 4.5:1 (3:1 for large text)
 //   border   no visible text touches its own box's border (gap under 4px)
+//   phonewrap every phone number in visible text sits on one line
+//   widow    no block of 6+ words ends on a line under 90px (a last line that is one whole link is allowed)
 const {chromium, devices} = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
@@ -56,6 +58,10 @@ const SEP_SCAN = () => {
       let k = i - 1; while (k >= 0 && /\s/.test(t[k])) k--;
       let pq = null;
       if (k >= 0) { const r3 = document.createRange(); r3.setStart(n, k); r3.setEnd(n, k + 1); pq = r3.getBoundingClientRect(); }
+      // separator alone in its text node: compare with the neighbouring element's first/last line box
+      const near = (node, last) => { if (!node) return null; const r = document.createRange(); r.selectNodeContents(node); const rs = [...r.getClientRects()].filter(x => x.width); return rs.length ? rs[last ? rs.length - 1 : 0] : null; };
+      if (!nq) nq = near(n.nextSibling, false);
+      if (!pq) pq = near(n.previousSibling, true);
       if ((nq && nq.top > q.bottom - 2) || (pq && pq.bottom < q.top + 2))
         bad.push(`"${t.slice(Math.max(0, i - 18), i + 18).replace(/\s+/g, ' ').trim()}"`);
     }
@@ -105,6 +111,30 @@ const BORDER_SCAN = () => {
   return out;
 };
 
+const WIDOW_SCAN = () => {
+  const texts = e => { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT), o = []; let n; while ((n = w.nextNode())) o.push(n); return o; };
+  const lines = e => { const L = []; texts(e).forEach(n => { if (!n.textContent.trim()) return; const r = document.createRange(); r.selectNodeContents(n); for (const q of r.getClientRects()) { if (!q.width) continue; const m = q.top + q.height / 2; const l = L.find(x => Math.abs(m - x.m) < q.height / 2); if (l) { l.a = Math.min(l.a, q.left); l.b = Math.max(l.b, q.right); } else L.push({m, a: q.left, b: q.right, n}); } }); return L.sort((x, y) => x.m - y.m); };
+  const out = [];
+  for (const e of document.querySelectorAll('p,li,blockquote,figcaption,dd')) {
+    if (!e.offsetParent || e.closest('[hidden],[aria-hidden=true]')) continue;
+    if (/flex|grid/.test(getComputedStyle(e).display)) continue;
+    const t = e.textContent.trim(); if (t.split(/\s+/).length < 6) continue;
+    const L = lines(e); if (L.length < 2) continue; const l = L[L.length - 1]; if (l.b - l.a >= 90) continue;
+    const a = l.n.parentElement.closest('a,button'); if (a && e.contains(a)) { const q = a.getClientRects()[0]; if (q && Math.abs(q.top + q.height / 2 - l.m) < q.height) continue; }
+    out.push(`"…${t.slice(-36).replace(/\s+/g, ' ')}" last line ${Math.round(l.b - l.a)}px`);
+  }
+  return out;
+};
+const PHONE_SCAN = () => {
+  const out = [], re = /\(\d{3}\)[ \u00a0]\d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b/g, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
+  while ((n = w.nextNode())) {
+    if (!n.parentElement.offsetParent || n.parentElement.closest('script,style,[hidden]')) continue;
+    for (const m of n.textContent.matchAll(re)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); const tops = new Set([...r.getClientRects()].filter(q => q.width).map(q => Math.round(q.top))); if (tops.size > 1) out.push(`"${m[0]}" breaks across lines`); }
+  }
+  document.querySelectorAll('.pn').forEach(e => { if (e.offsetParent && /[A-Za-z]\(\d{3}\)/.test(e.parentElement.innerText)) out.push(`"${e.parentElement.innerText.trim().slice(0, 30)}" has no space before the number`); });
+  return out;
+};
+
 (async () => {
   // 1. count-ups
   for (const f of walk(ROOT).filter(f => !f.includes('node_modules') && !f.includes(`${path.sep}src${path.sep}`)))
@@ -147,6 +177,9 @@ const BORDER_SCAN = () => {
       (await p.evaluate(() => [...document.images].filter(i => i.offsetParent && !i.closest('[hidden]') && i.complete && !i.naturalWidth).map(i => i.currentSrc || i.src))).forEach(m => fail('srcset', `${u} @${vp.w}x${vp.d}`, `broken image ${m}`));
       if (vp.lite) continue;
       (await p.evaluate(BORDER_SCAN)).forEach(m => fail('border', `${u} @${vp.w}`, m));
+      await p.waitForTimeout(300);
+      (await p.evaluate(WIDOW_SCAN)).forEach(m => fail('widow', `${u} @${vp.w}`, m));
+      (await p.evaluate(PHONE_SCAN)).forEach(m => fail('phonewrap', `${u} @${vp.w}`, m));
       const imgs = await p.evaluate(async () => {
         const out = [];
         for (const i of document.images) {

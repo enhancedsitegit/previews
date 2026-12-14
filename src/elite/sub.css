@@ -59,7 +59,7 @@ body{background:var(--pg)}
 .pill.ol3:hover{background:#eef4fb}
 .conc ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--ln);font-size:15px;color:var(--n)}
 .conc ul li{display:flex;gap:10px;padding:4px 0}
-.conc ul li::before{content:"✓";color:var(--g);font-weight:700}
+.conc ul li::before{content:"✓";color:var(--b);font-weight:700}
 .minioff{display:block;text-decoration:none;background:var(--n);color:#fff;border-radius:var(--r);padding:22px 24px;transition:transform .22s var(--spring)}
 .minioff:hover{transform:translateY(-2px)}
 .minioff small{display:block;font:600 13px var(--tx);color:#8fc0f5;margin-bottom:6px}
@@ -164,4 +164,4 @@ body{background:var(--pg)}
 .hobj .tk-amt{white-space:nowrap}
 .hobj .ticket::before,.hobj .ticket::after{display:none}
 .fine,.fine2,.disc2 p{max-width:50ch}.disc2 p{font-size:14px}
-.conc .cl{display:block;font:600 14px var(--tx);color:var(--m);margin:14px 0 -4px}
+.conc .cl{display:block;font:600 14px var(--tx);color:var(--b);margin:14px 0 10px}

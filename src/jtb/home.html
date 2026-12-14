@@ -279,6 +279,7 @@ img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!im
 
 /* R3: links inside sentences get a 48px tap area without moving the text */
 :where(p,dd,figcaption,cite,blockquote)>a:not([class]),:where(p,dd,figcaption,cite,blockquote)>a.nw{padding-top:14px;padding-bottom:14px}
+:where(p,li,blockquote,figcaption,dd){text-wrap:pretty}
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="w"><a class="brand" href="#/"><img src="img/emblem-t.png" alt="" width="40" height="42"><span><b>J.T. Burke &amp; Sons</b><small>Family-run since 1985</small></span></a>
@@ -375,4 +376,17 @@ if(ba&&!rm&&'IntersectionObserver' in window){var r=ba.querySelector('input'),do
 // the estimate link scrolls to the form on this page
 document.querySelectorAll('a[href$="estimate/"]').forEach(function(a){if(a.closest('.menu')||a.closest('.dnav'))return;a.addEventListener('click',function(e){var f=document.getElementById('estimate');if(!f)return;e.preventDefault();var m=document.getElementById('menu');if(m)m.hidden=true;f.scrollIntoView({behavior:rm?'auto':'smooth'});setTimeout(function(){var l=f.querySelector('legend');l&&l.focus({preventScroll:true})},rm?0:500)})});
 })();</script>
+<script>/* R5: no short last lines. Try balance; if that can't fix it, join the last words with no-break spaces. A last line that is one whole link (a call to action) is left alone. */
+(function(){var SEL='p,li,blockquote,figcaption,dd',MIN=90;
+function texts(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,o=[];while(n=w.nextNode())o.push(n);return o}
+function lines(e){var L=[];texts(e).forEach(function(n){if(!n.textContent.trim())return;var r=document.createRange();r.selectNodeContents(n);[].forEach.call(r.getClientRects(),function(q){if(!q.width)return;var l=null;for(var j=0;j<L.length;j++)if(Math.abs(q.top+q.height/2-L[j].m)<q.height/2){l=L[j];break}if(l){l.a=Math.min(l.a,q.left);l.b=Math.max(l.b,q.right)}else L.push({m:q.top+q.height/2,a:q.left,b:q.right,n:n})})});L.sort(function(x,y){return x.m-y.m});return L}
+function short(e){var L=lines(e);if(L.length<2)return false;var l=L[L.length-1];if(l.b-l.a>=MIN)return false;var a=l.n.parentElement.closest('a,button');if(a&&e.contains(a)){var q=a.getClientRects()[0];if(q&&Math.abs(q.top+q.height/2-l.m)<q.height)return false}return true}
+function join(e){var ts=texts(e);for(var k=ts.length-1;k>=0;k--){var s=ts[k].textContent,end=k===ts.length-1?s.replace(/\s+$/,'').length:s.length,i=s.lastIndexOf(' ',end-1);if(k===ts.length-1&&i===end-1)i=s.lastIndexOf(' ',end-2);if(i>=0&&(k<ts.length-1||i>0)){ts[k].textContent=s.slice(0,i)+' '+s.slice(i+1);return true}}return false}
+function fix(e){if(!e.offsetParent)return;var cs=getComputedStyle(e);if(/flex|grid/.test(cs.display))return;if(e.textContent.trim().split(/\s+/).length<6)return;
+if(e.dataset.dw==='b'){e.style.textWrap='';delete e.dataset.dw}
+if(!short(e))return;e.style.textWrap='balance';e.dataset.dw='b';if(!short(e))return;e.style.textWrap='';delete e.dataset.dw;
+for(var k=0;k<3&&short(e);k++)if(!join(e))return}
+function run(){document.querySelectorAll(SEL).forEach(fix)}
+var tm;function later(){clearTimeout(tm);tm=setTimeout(run,150)}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);addEventListener('load',run);addEventListener('resize',later);document.addEventListener('click',function(){setTimeout(run,60)});window.__dewidow=run})();</script>
 </body></html>

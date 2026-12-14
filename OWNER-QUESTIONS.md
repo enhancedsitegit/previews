@@ -1,5 +1,7 @@
 # Owner questions (launch blockers)
 
+Every photo slot, with its shape and the smallest file size that looks sharp, is listed in PHOTO-LIST.md. Send that list with these questions.
+
 ## The three gaps only the owners can close (ask these first)
 1. **First Choice: real photos** of the crew, the bucket truck, a big removal, and a stump before and after. *Why:* it's the biggest visual gap across all three sites. Tree-service customers want to see the crew and equipment before they let anyone near a tree by the house.
 2. **Elite: a technician or team photo** to replace the parked van. *Why:* customers ask for Alex, Kevin and Brian by name, and faces turn those reviews into trust in the person who will be in their home.

@@ -73,6 +73,22 @@ def rewrite_assets(s, prefix):
     return s
 
 
+PHONE_RE = re.compile(r'(\(\d{3}\)[ \u00a0]\d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b)')
+
+
+def nowrap_phones(doc):
+    # keep every phone number in body text on one line; skip head, scripts, styles and attributes
+    i = doc.find('<body')
+    if i < 0:
+        return doc
+    head, body = doc[:i], doc[i:]
+    parts = re.split(r'(<script\b.*?</script>|<style\b.*?</style>|<textarea\b.*?</textarea>|<[^>]+>)', body, flags=re.S)
+    for k in range(0, len(parts), 2):
+        # a space right before the number becomes a no-break space: a flex button drops plain trailing spaces
+        parts[k] = PHONE_RE.sub(r'<span class="pn" style="white-space:nowrap">\1</span>', re.sub(r' (?=' + PHONE_RE.pattern + ')', '&nbsp;', parts[k]))
+    return head + ''.join(parts)
+
+
 def text_of(frag):
     t = re.sub(r'<[^>]+>', ' ', frag)
     return re.sub(r'\s+', ' ', html.unescape(t)).strip()
@@ -199,7 +215,7 @@ def build_site(site, cfg):
         doc = rewrite_assets(doc, prefix)
         path = os.path.join(out_dir, name, 'index.html') if name else os.path.join(out_dir, 'index.html')
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, 'w').write(doc)
+        open(path, 'w').write(nowrap_phones(doc))
         written.append(name)
     # 404
     nf = src[:first] + ('<%s class="nf"><section style="max-width:760px;margin:0 auto;padding:96px 20px">'
@@ -220,7 +236,7 @@ def build_site(site, cfg):
     nf = rewrite_links(nf, '/previews/%s/' % site)
     nf = re.sub(r'((?:src|href)=")(img/)', r'\1/previews/%s/\2' % site, nf)
     nf = re.sub(r"url\((['\"]?)img/", r"url(\1/previews/%s/img/" % site, nf)
-    open(os.path.join(out_dir, '404.html'), 'w').write(nf)
+    open(os.path.join(out_dir, '404.html'), 'w').write(nowrap_phones(nf))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for r in written:
         sm.append('  <url><loc>%s/%s/%s</loc></url>' % (BASE, site, r + '/' if r else ''))

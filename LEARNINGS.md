@@ -121,3 +121,14 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Don't repeat one number in the H1, the lede and a stat block. Let the H1 make a claim in words and the stat block carry the numbers.
 - Information that sits in a rail on desktop (hours) disappears or floats loose when the rail collapses on phones. Move it into the header as a meta line instead.
 - `text-wrap: balance` must go on the base rule. Putting it only inside a media query does nothing at other widths.
+
+## Round R5 (typesetting rules as code, photo handoff)
+- Phone numbers must never break. Wrap every number in body text in a no-wrap span at build time (skip the head, scripts, styles and attributes), and check with a Range over each number that it has one line box.
+- `text-wrap: pretty` alone barely helps: 53 short last lines became 51. A small script fixes the rest. For each block of 6+ words whose last line is under 90px it tries `balance`, and if that isn't enough it joins the last words with no-break spaces. It reruns on resize, after fonts load and after taps. A last line that is one whole link (a call to action) is fine.
+- Measure line boxes from text nodes only. A padded inline link adds an element rect that looks like an extra line.
+- A separator glyph alone in a text node between two links is invisible to a check that looks only inside that text node. Compare it with the neighbouring elements' line boxes. Better still, don't use a glyph between links that can wrap: use a gap, and stack them on phones.
+- Join optional parts in data ("Google review · Tree removal") so a separator only appears between two parts that exist.
+- A site-wide banner must earn its height on phones: one line that links to the page with the details. Hide it on the page it links to.
+- When a page's purpose is a list (service areas), the list comes first on phones, even if other pages lead with the conversion card.
+- Count your own scratch files before `git add -A`. Screenshots written to the repo root were committed once.
+- Give the owners a photo list: every slot, what it should show, its shape, the smallest source width (2× the display width) and which current photos are upscaled.
