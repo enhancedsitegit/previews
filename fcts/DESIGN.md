@@ -19,8 +19,8 @@ Poster 120/64 Condensed 800 uppercase, tracking −1% · Display 76/46 Condensed
 
 ## Architecture (different from JTB and Elite)
 1. **Emergency hero** (owner favourite) on forest, with a **tree-ring pattern** (concentric SVG rings in sage at 12% opacity) growing behind the phone block.
-2. **Problem posters:** a 3×2 grid of square poster tiles, each with a custom icon drawn in the logo's stroke style, a condensed uppercase title ("IT FELL DOWN"), one line, and an orange arrow. The "What is your tree doing?" rows become these.
-3. **By the numbers:** oversized numerals for confirmed facts only (rating, review count, counties served, "8 AM–10 PM, every day").
+2. **Problem posters:** a 3×2 grid (2 columns of compact tiles on phones: icon and title only) of square poster tiles, each with a custom icon drawn in the logo's stroke style, a condensed uppercase title ("IT FELL DOWN"), one line, and an orange arrow. The "What is your tree doing?" rows become these.
+3. **By the numbers:** oversized numerals for confirmed facts only: 4.8 rating, 476 Google reviews, 20+ years (the owner's own site) and 5 areas served. Hours and licensing stay out of the giant numerals until the owner confirms them (owner questions 1 and 3).
 4. **Job tickets** (the signature, below) built from real Google reviews.
 5. Crew rules: a numbered list of three promises (free quotes, clean-up, homes, farms and towns) with big numerals. It replaces the tiny-icon trust row.
 6. **Photo quote** (owner favourite): a large dashed drop zone, then the job as 2×3 icon tiles that advance on tap.
@@ -29,7 +29,7 @@ Poster 120/64 Condensed 800 uppercase, tracking −1% · Display 76/46 Condensed
 **Service pages:** a poster header (problem title, tree-ring pattern), then two columns: content on the left and a **sticky orange call block** with a photo-quote link on the right. **Work page** becomes "Jobs from our reviews": job tickets, until the owner sends photos.
 
 ## Signature component: Job ticket
-A sage card styled as a work order: a stamped job number line, Town, Job, "What the crew did", the customer's quote, and "Google review" with stars. A perforated top edge and a 3px forest frame. Facts come only from the review text.
+A sage card styled as a work order. No invented job numbers: the top line names the source and date ("From a Google review · 3 weeks ago"), then the job, "What the crew did", the customer's quote, and "Google review" with stars. A perforated top edge and a 3px forest frame. Facts come only from the review text.
 
 ## Motion: snappy and hard-edged
-140ms with `cubic-bezier(.3,0,.2,1)`. Reveals are clip-path wipes from the left, never soft fades. Posters shift 4px on hover with an orange underline. The tree rings draw outward once on load (stroke-dashoffset, 700ms). The menu drops down from the header in 180ms. Numerals count up once. Route crossfade is 120ms. Everything is turned off under reduced motion.
+140ms with `cubic-bezier(.3,0,.2,1)` for UI states. Clip-path wipes (450ms, from the left) are used only on section headings, posters and job tickets; everything else appears without a wipe. On hover, poster arrows shift 4px and titles get an orange underline. The tree rings draw outward once on load (stroke-dashoffset, 700ms). The menu drops down from the header in 180ms. Numerals count up once. Route crossfade is 120ms. Everything is turned off under reduced motion.

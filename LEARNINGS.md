@@ -77,3 +77,14 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - These are partner makeovers at Enhanced Site's Standard tier. They're shown on enhancedsite.com as real work and handed to the owners to launch, so they must be portfolio-quality and launch-ready. They are not cold pitches.
 - Target look by tier: J.T. Burke premium; Elite mid-market leaning premium; First Choice mid-market.
 - Lesson for the skill: ask for the business model and the price tier before designing, because they set how polished and restrained the page should look.
+
+## Round R1 rebuild (real URLs and new homepages)
+- Write a DESIGN.md per site before rebuilding, and give each site a different architecture, signature component and motion personality. Get the reviewer to approve them first; it caught problems (overlapping H1s, fake signatures, invented job numbers) before any code existed.
+- Hash-routed one-file sites should become one real URL per page: a small build step that splits the pages, writes titles, descriptions, canonicals, OG tags, BreadcrumbList, a sitemap and a 404, and redirects old `#/` links. Keep the original file as the source so nothing is lost.
+- Never show a photo above its native width. Cap the container at the file's pixel width.
+- "By the numbers" bands only take confirmed facts. Anything waiting on the owner stays in normal text, never in giant numerals.
+- Seasonal content: one date function in the business's own time zone, setting a single attribute on `<html>` before first paint. Test each season by faking the clock.
+- Overshoot (springy) easing only on small objects. Large blocks and text move with a plain ease.
+- Share images (1200×630), favicons and touch icons are rendered from HTML in the brand's fonts with the business's own photos, then checked in a contact sheet.
+- Every site folder gets a LAUNCH.md: noindex off, robots, preview footer line, real form endpoint with tel/mailto fallback, owner sign-off.
+- Tap-target checks must skip hidden menus and inline text links, and must measure the brief's own number (48px), not a generic 44px.

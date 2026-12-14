@@ -18,13 +18,13 @@ Display 92/48 Serif 400, tracking −1% · H2 56/34 Serif 400 · H3 30/24 Serif 
 8px base. Sections 144px desktop, 88px phone. Container 1240px, with a 12-column grid. Text never spans more than 7 columns.
 
 ## Architecture (different from Elite and FC)
-1. **Reveal hero:** slate field with the before/after slider at the full container width (16:9), the H1 overlapping its lower left on a slate plate, and the gold "Book a free estimate" button. On phones the slider comes first (owner favourite), then the H1.
+1. **Reveal hero:** slate field. The H1, lead and gold "Book a free estimate" button sit in a column beside the before/after slider and never overlap it. The slider is capped at its sharp size (876px wide, the photo's native width). On phones the slider comes first at 16:9 (owner favourite), then the H1.
 2. A ledger strip: *Since 1985 · Family-run · CT HIC #516729 · Owens Corning Preferred*, set in small caps between hairlines.
 3. **Project spreads** (the signature, below): roofing, siding, windows and porch.
-4. One large pull quote on stone, with an arrow to the next quote.
+4. One large pull quote on stone. It shows "1 of N" and the source (name, job, town), with labelled Previous and Next buttons. It never autoplays.
 5. The family: the team photo large, with names and roles as an editorial caption list (no checkmarks).
-6. The written warranty as a typeset document excerpt (serif, numbered clauses, signature line). It replaces the boxed certificate.
-7. An estimate invitation on slate. The **consultation card** asks one question at a time with large serif answers that advance on tap. No radio circles.
+6. The written warranty as a typeset document excerpt (serif, numbered clauses). No fake signature: a ruled line captioned "Signed by J.T. Burke & Sons on your project certificate". It replaces the boxed certificate.
+7. An estimate invitation on slate. The **consultation card** asks one question at a time with large serif answers that advance on tap. No radio circles. All contact fields sit together on one final screen.
 8. Footer: small caps, hairlines and quiet links (underline on hover only).
 
 **Service pages:** a photo header at the full container width (roofline intact, never a panoramic strip), then two columns: 7 columns of editorial body and a 4-column **sticky consultation card** (gold button, phone, next free estimate step).
@@ -37,3 +37,9 @@ One large photo across 8 columns, with a 4-column caption column (label, serif t
 
 ## Credentials
 Owens Corning, AtlasPRO, EPA Lead-Safe and BBB are set as **typographic marks** (small caps, hairline dividers) until the owner sends the logo files. We don't copy third-party logos from the web.
+
+## Image treatment
+- Fixed aspect ratios only: 16:9 for the hero slider, 4:3 (or 4:5 / 3:2) for project spreads. Never a panoramic strip.
+- No filters, duotones or overlays on job photos. Hover zoom is at most 1.03.
+- Never display a photo larger than its native resolution (set max-width to the file's pixel width).
+- Real job photos only. No stock.
