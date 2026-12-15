@@ -1,0 +1,378 @@
+# Behaviour patterns
+
+This is tested, accessible behaviour code for the parts of an Essential page that have to *work*. It doesn't set the look.
+
+- Copy what you need.
+- Rename the classes to fit your markup.
+- Restyle everything.
+
+The CSS here is only the structure the behaviour depends on: positioning, hiding and transitions. Colours, radii, shadows and type are yours to choose from this business.
+
+Use only what the page needs. Many Essential pages need just the header, the sticky bar and one simple form, and no filters or step forms. Adding a component because it's here is the template trap.
+
+The code is plain ES5-style JS, so there's no build step, and it all runs inside one IIFE at the end of `<body>`.
+
+## Contents
+1. Base: tokens, focus, reduced motion
+2. Header edge on scroll
+3. Slide-over panel (menu, booking, quote)
+4. Phone action bar
+5. Filter chips (reviews, gallery, services)
+6. Forms: blur validation, step forms, prefill and success
+7. Small helpers: phone format, open-now from real hours
+
+---
+
+## 1. Base
+
+```css
+:root{
+  --out:cubic-bezier(.16,1,.3,1);   /* enter */
+  --in:cubic-bezier(.7,0,.84,0);    /* exit */
+  /* durations: 100 / 150 / 200 / 300ms only */
+}
+html{scroll-padding-top:88px}       /* = sticky header height + a little, so anchors don't hide under it */
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+/* on dark bands, switch --focus to a light colour so the ring stays visible */
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:0s!important;scroll-behavior:auto!important}
+}
+```
+
+```js
+(function(){
+  var d=document, root=d.documentElement; root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  /* …components below… */
+})();
+```
+
+Any entrance animation should only hide its content under `.js`, so the page still reads if the script fails.
+
+---
+
+## 2. Header edge on scroll
+
+The header shows an edge (a border or shadow) only once the page has scrolled. At the top it sits flat on the hero.
+
+```js
+var hdr=d.querySelector('.hdr');
+var onScroll=function(){hdr.classList.toggle('is-stuck',scrollY>8)};
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+```
+```css
+.hdr{position:sticky;top:0;z-index:40;border-bottom:1px solid transparent;transition:border-color .2s var(--out),box-shadow .2s var(--out)}
+.hdr.is-stuck{border-bottom-color:var(--line)}
+```
+
+---
+
+## 3. Slide-over panel
+
+The panel is built on native `<dialog>`, which gives focus containment and Esc for free. It slides in on enter (300ms, ease-out) and slides out on exit (150ms, ease-in). Esc works at any time.
+
+Focus goes to the panel's heading when it opens and back to the opener when it closes. Links inside that point at an in-page `#id` close the panel first, then scroll.
+
+```html
+<button type="button" data-open="menu" aria-haspopup="dialog">Menu</button>
+
+<dialog class="sheet" id="menu" aria-labelledby="menu-h">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="p-head">
+      <h2 id="menu-h" tabindex="-1">Menu</h2>
+      <button type="button" aria-label="Close" data-close><!-- svg x --></button>
+    </div>
+    <nav class="p-body">
+      <a href="#work" data-close>Our work</a>
+      …
+    </nav>
+  </div>
+</dialog>
+```
+```css
+dialog.sheet{padding:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;overflow:clip}
+dialog.sheet::backdrop{background:transparent}
+.scrim{position:absolute;inset:0;background:rgb(0 0 0/.45);opacity:0;transition:opacity .2s var(--out)}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(460px,100%);display:flex;flex-direction:column;overflow:clip;
+       transform:translateX(100%);transition:transform .3s var(--out)}
+.p-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.sheet.is-in .scrim{opacity:1}
+.sheet.is-in .panel{transform:none}
+.sheet.is-out .scrim{opacity:0;transition:opacity .15s var(--in)}
+.sheet.is-out .panel{transform:translateX(100%);transition:transform .15s var(--in)}
+```
+```js
+var opener=null;
+function openSheet(dlg,from){
+  opener=from||d.activeElement; dlg.classList.remove('is-out');
+  dlg.showModal(); root.style.overflow='hidden';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){dlg.classList.add('is-in')})});
+  var h=dlg.querySelector('.p-head h2'); h&&h.focus({preventScroll:true});
+  if(window.bar) bar.sync();
+}
+function closeSheet(dlg,thenFn){
+  if(!dlg.open) return;
+  dlg.classList.remove('is-in'); dlg.classList.add('is-out');
+  setTimeout(function(){
+    dlg.close(); dlg.classList.remove('is-out'); root.style.overflow='';
+    if(window.bar) bar.sync();
+    if(thenFn) thenFn(); else if(opener&&opener.focus) opener.focus({preventScroll:true});
+  }, reduce.matches?0:150);
+}
+d.querySelectorAll('dialog.sheet').forEach(function(dlg){
+  dlg.addEventListener('cancel',function(e){e.preventDefault(); closeSheet(dlg)});   // Esc → animated close
+  dlg.addEventListener('click',function(e){
+    var c=e.target.closest('[data-close]'); if(!c) return;
+    var href=c.getAttribute('href');
+    if(href&&href.charAt(0)==='#'){
+      e.preventDefault();
+      closeSheet(dlg,function(){var t=d.querySelector(href); if(!t) return;
+        t.scrollIntoView({behavior:reduce.matches?'auto':'smooth'});
+        t.setAttribute('tabindex','-1'); t.focus({preventScroll:true});});
+    } else closeSheet(dlg);
+  });
+});
+d.querySelectorAll('[data-open]').forEach(function(b){
+  b.addEventListener('click',function(){openSheet(d.getElementById(b.dataset.open),b)});
+});
+```
+
+If one panel opens another (for example a menu item that opens the booking panel), close the first and open the second in `thenFn`. That way two dialogs are never stacked.
+
+---
+
+## 4. Phone action bar
+
+On phones only, a bar fixed to the bottom shows the one or two main actions. It appears **only after the hero's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise. It hides:
+
+- over the closing call-to-action band, which already shows the same actions;
+- over the footer;
+- while any panel is open.
+
+```html
+<div class="bar" id="bar" inert>
+  <a class="btn primary" href="tel:+15550100199">Call (555) 010-0199</a>
+  <button class="btn" type="button" data-open="book">Book</button>
+</div>
+```
+```css
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1.4fr 1fr;gap:8px;
+     padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+     transform:translateY(110%);visibility:hidden;transition:transform .2s var(--in),visibility 0s linear .2s}
+.bar.on{transform:none;visibility:visible;transition:transform .3s var(--out),visibility 0s}
+.bar .btn{min-height:50px}
+@media (min-width:760px){.bar{display:none}}
+/* make sure the last content isn't hidden behind it on phones */
+@media (max-width:759px){body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}}
+```
+```js
+var bar=window.bar={el:d.getElementById('bar'),hero:true,close:false,foot:false,sync:function(){
+  var open=!!d.querySelector('dialog[open]');
+  var on=!this.hero&&!this.close&&!this.foot&&!open;
+  this.el.classList.toggle('on',on); this.el.inert=!on;
+}};
+if('IntersectionObserver' in window){
+  // hero: "still visible or not yet reached" both count as showing the hero buttons
+  new IntersectionObserver(function(es){es.forEach(function(e){bar.hero=e.isIntersecting||e.boundingClientRect.top>0}); bar.sync()})
+    .observe(d.getElementById('hero-cta'));
+  new IntersectionObserver(function(es){es.forEach(function(e){bar.close=e.isIntersecting}); bar.sync()})
+    .observe(d.getElementById('closing'));
+  new IntersectionObserver(function(es){es.forEach(function(e){bar.foot=e.isIntersecting}); bar.sync()})
+    .observe(d.querySelector('footer'));
+}
+bar.sync();
+```
+
+What the bar contains comes from the ranked contact paths, not from this example. A walk-in shop might show "Directions" and "Call". A clinic might show "Book" and "Call".
+
+---
+
+## 5. Filter chips
+
+Use these only when there are enough items for filtering to help, roughly eight or more, and the categories come from the content: the review themes you counted, or the kinds of work in the photos.
+
+- Chips are toggle buttons with `aria-pressed`.
+- The result count is announced through a live region.
+- Re-entry uses a short stagger of 30ms per item and stays under about 200ms in total.
+
+```html
+<div class="chips" role="group" aria-label="Show reviews about">
+  <button type="button" class="chip" data-f="all" aria-pressed="true">All</button>
+  <button type="button" class="chip" data-f="gentle" aria-pressed="false">Gentle care</button>
+</div>
+<p class="sr-only" id="f-status" aria-live="polite"></p>
+<div id="f-grid">
+  <article class="item" data-t="all gentle">…</article>
+</div>
+```
+```css
+.item.in{animation:item .2s var(--out) both;animation-delay:calc(min(var(--i,0),6)*30ms)}
+@keyframes item{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+```
+```js
+var grid=d.getElementById('f-grid'), items=[].slice.call(grid.querySelectorAll('.item')), status=d.getElementById('f-status');
+d.querySelectorAll('.chip').forEach(function(c){
+  c.addEventListener('click',function(){
+    if(c.getAttribute('aria-pressed')==='true') return;
+    d.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c?'true':'false')});
+    var f=c.dataset.f, i=0;
+    items.forEach(function(it){
+      var on=it.dataset.t.split(' ').indexOf(f)>-1;
+      it.hidden=!on; it.classList.remove('in');
+      if(on){it.style.setProperty('--i',i++); void it.offsetWidth; it.classList.add('in');}
+    });
+    status.textContent='Showing '+i+': '+c.textContent+'.';
+  });
+});
+```
+
+The pressed chip needs a clear selected state that doesn't rely on colour alone: a fill change and a weight change, or a check mark.
+
+---
+
+## 6. Forms
+
+The rules, whatever the form:
+
+- Every field has a visible `<label>`. A placeholder is only a format hint.
+- Ask only what the business needs to reply.
+- Use the right `type`, `inputmode` and `autocomplete` on every field: `tel`, `email`, `name` and `street-address`.
+- **Validate on blur, and clear the error as soon as it's fixed.** Never validate while someone is still typing their first attempt.
+- On submit, show every error and focus the first one.
+- Error text says what to do ("Enter a 10-digit phone number"). It never blames ("Invalid input").
+- The submit button says what happens ("Send my request", "Ask for a quote").
+- **Preview:** on success, say plainly that nothing was sent.
+
+### Field validation
+
+```html
+<div class="field">
+  <label for="f-phone">Phone</label>
+  <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone">
+  <p class="err" id="e-phone" hidden>Enter a 10-digit phone number so we can call you back.</p>
+</div>
+```
+```css
+.field input[aria-invalid="true"]{border-color:var(--error)}
+.err[hidden]{display:none}
+```
+```js
+var checks={
+  'f-name': function(v){return v.trim().length>1},
+  'f-phone':function(v){var n=v.replace(/\D/g,''); if(n.length===11&&n[0]==='1') n=n.slice(1); return n.length===10},
+  'f-email':function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())}
+};
+function check(id,report){
+  var el=d.getElementById(id), ok=checks[id](el.value), err=d.getElementById(el.getAttribute('aria-describedby'));
+  if(report||el.getAttribute('aria-invalid')==='true'){el.setAttribute('aria-invalid',ok?'false':'true'); err.hidden=ok;}
+  return ok;
+}
+Object.keys(checks).forEach(function(id){
+  var el=d.getElementById(id); if(!el) return;
+  el.addEventListener('blur',function(){if(el.value) check(id,true)});
+  el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true') check(id,false)});
+});
+```
+
+### Step form (only when the business needs several answers)
+
+Use steps when the reply depends on more than contact details, for example "what's wrong → when → where".
+
+- Each step has a heading that receives focus.
+- A visible "Step 2 of 3" label.
+- A Back button.
+- An **urgency callout** that appears on the answers where a phone call would be faster.
+
+```js
+var form=d.getElementById('req-form'), steps=form.querySelectorAll('.step'), stepN=d.getElementById('step-n'),
+    next=d.getElementById('next'), back=d.getElementById('back'), step=1, last=steps.length;
+function val(n){var c=form.querySelector('input[name="'+n+'"]:checked'); return c?c.value:''}
+function show(n,focus){
+  step=n;
+  steps.forEach(function(s){s.hidden=+s.dataset.step!==n});
+  stepN.textContent='Step '+n+' of '+last;
+  back.hidden=n===1; next.textContent=n===last?'Send my request':'Continue';
+  if(focus){var h=form.querySelector('.step[data-step="'+n+'"] h3'); h&&h.focus({preventScroll:true});}
+}
+back.addEventListener('click',function(){show(step-1,true)});
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var cur=form.querySelector('.step[data-step="'+step+'"]'), req=cur.dataset.require;  // e.g. data-require="need"
+  if(req&&!val(req)){d.getElementById(req+'-err').hidden=false; cur.querySelector('input').focus(); return;}
+  if(step<last){show(step+1,true); return;}
+  var bad=null; Object.keys(checks).forEach(function(id){ if(d.getElementById(id)&&!check(id,true)&&!bad) bad=d.getElementById(id); });
+  if(bad){bad.focus(); return;}
+  success();
+});
+```
+
+### Prefill from a service row
+
+Every service, offer or price row can open the form with that choice already made. The person then starts at the next step and sees a removable "For: …" chip.
+
+```html
+<button type="button" data-request="reupholster" data-label="Reupholstering a chair">Ask about this</button>
+```
+```js
+d.querySelectorAll('[data-request]').forEach(function(b){
+  b.addEventListener('click',function(){
+    form.reset();
+    var r=form.querySelector('input[name="need"][value="'+b.dataset.request+'"]'); if(r) r.checked=true;
+    d.getElementById('for-label').textContent='For: '+b.dataset.label; d.getElementById('for-chip').hidden=false;
+    show(r?2:1,false); openSheet(d.getElementById('request'),b);
+  });
+});
+```
+
+### Success (preview-honest)
+
+```js
+function success(){
+  var name=d.getElementById('f-name').value.trim().split(/\s+/)[0];
+  var ph=fmtPhone(d.getElementById('f-phone').value);
+  var p=d.getElementById('done-p'), nb=d.createElement('span'); nb.style.whiteSpace='nowrap'; nb.textContent=ph;
+  p.textContent=''; p.append('Thanks, '+name+'. We’ll call you at ',nb,'.');   // the reply promise must match what the business really does
+  // optional: a <dl> summary of their answers, built with textContent (never innerHTML with user input)
+  d.getElementById('form-steps').hidden=true; d.getElementById('done').hidden=false;
+  d.getElementById('done-h').focus({preventScroll:true});
+}
+```
+```html
+<div id="done" hidden>
+  <h3 id="done-h" tabindex="-1">Request ready</h3>
+  <p id="done-p"></p>
+  <p class="pv">This is a preview of the new site, so nothing was sent. On the live site this goes straight to the owner.</p>
+</div>
+```
+
+---
+
+## 7. Small helpers
+
+```js
+function fmtPhone(v){
+  var dg=v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+  return dg.length===10?'('+dg.slice(0,3)+') '+dg.slice(3,6)+'-'+dg.slice(6):v.trim();
+}
+```
+
+**Open now, computed from the real hours in the business's time zone.** Use this only if the hours are confirmed facts. If they are in Facts to confirm, show the hours as plain text, or leave them out.
+
+```js
+var HOURS={1:[9,17],2:[9,17],3:[9,17],4:[9,17],5:[9,17],6:[10,14]};   // 0=Sun … from the facts, never guessed
+function openState(tz){
+  var p=new Intl.DateTimeFormat('en-US',{timeZone:tz,weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date());
+  var g=function(t){return (p.find(function(x){return x.type===t})||{}).value};
+  var day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), h=+g('hour')+(+g('minute'))/60, span=HOURS[day];
+  return span&&h>=span[0]&&h<span[1]?{open:true,until:span[1]}:{open:false};
+}
+// var s=openState('America/New_York'); el.textContent = s.open ? 'Open until '+fmtHour(s.until) : 'Closed now';
+```
+
+- Render the result into an element that is still useful without JS, for example the plain hours.
+- Never write "Open 24/7" or "Same-day" unless the facts say so.
+
+**Phone numbers never break across lines.** Wrap every visible number in `white-space:nowrap`, or put it inside a button that doesn't wrap.
