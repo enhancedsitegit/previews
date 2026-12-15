@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website redesign for Tony Marzano Plumbing &amp; Heating: what changed and why</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@font-face{font-family:"Besley";src:url(assets/fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url(assets/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--green:#0C3B38;--green-7:#0F5A52;--red:#8B1E2E;--mist:#EDF2F0;--line:#D4DEDB;--ink:#16211F;--muted:#4A5856;--serif:"Besley",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font:400 18px/1.6 var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);color:var(--green);margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:var(--green-7);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--green-7);outline-offset:3px;border-radius:4px}
+img{display:block;max-width:100%;height:auto}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+.top{padding:56px 0 40px}
+.for{font-size:15px;color:var(--muted);font-weight:600}
+h1{font-weight:800;font-size:clamp(36px,4.6vw,58px);line-height:1.05;letter-spacing:-.022em;margin-top:18px;max-width:17ch}
+.lede{margin-top:22px;font-size:clamp(18px,1.6vw,21px);color:#33413F;max-width:40em}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:10px;background:var(--red);color:#fff;font-weight:650;text-decoration:none;margin-top:28px}
+.btn:hover{background:#731725;color:#fff}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:48px;max-width:860px}
+.cmp figure{margin:0}
+.cmp img{border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 50px -28px rgb(12 59 56/.45)}
+.cmp figcaption{margin-top:14px;font-size:15.5px;color:var(--muted)}
+.cmp figcaption b{display:block;font-size:17px;color:var(--ink)}
+.note{font-size:14.5px;color:var(--muted);margin-top:18px}
+section{padding:clamp(56px,7vw,88px) 0;border-top:1px solid var(--line)}
+section.tint{background:var(--mist);border-top:0}
+h2{font-weight:750;font-size:clamp(30px,3.2vw,40px);line-height:1.1;letter-spacing:-.015em;max-width:22ch}
+.sub{margin-top:12px;color:var(--muted);max-width:40em}
+.change{display:grid;gap:18px 48px;padding:34px 0;border-bottom:1px solid var(--line)}
+.change:last-child{border-bottom:0}
+@media (min-width:900px){.change{grid-template-columns:5fr 6fr}}
+.change h3{font-size:clamp(22px,2vw,26px);line-height:1.2;letter-spacing:-.01em}
+.change .why{margin-top:10px;color:#33413F}
+.change .src{margin-top:10px;font-size:14px;color:var(--muted)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-self:start}
+.ba div{border-radius:12px;padding:16px 18px;font-size:16px;line-height:1.5}
+.ba .was{background:#F6F2F2;color:#4A2A2F}
+.ba .now{background:var(--mist);color:#1E3A36}
+.ba b{display:block;font-size:13.5px;font-weight:700;margin-bottom:4px;color:var(--muted)}
+.ba .now b{color:var(--green-7)}
+.ba strong{font-weight:700}
+.duo{display:grid;gap:28px;margin-top:40px}
+@media (min-width:900px){.duo{grid-template-columns:1fr 1fr}}
+.duo figure{margin:0}
+.duo img{border-radius:14px;border:1px solid var(--line)}
+.duo figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
+.feature{display:grid;gap:32px;align-items:center;margin-top:36px}
+@media (min-width:900px){.feature{grid-template-columns:320px 1fr;gap:56px}}
+.feature img{border-radius:24px;border:1px solid var(--line);max-width:320px}
+.feature p+p{margin-top:14px}
+ul.asks{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:44em}
+ul.asks li{padding-left:28px;position:relative}
+ul.asks li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50%;border:2px solid var(--green-7)}
+.end{padding:64px 0 80px;background:var(--green);color:#D8E5E1}
+.end h2{color:#fff}
+.end p{margin-top:12px;max-width:40em}
+.end .btn{background:#fff;color:var(--green)}
+.end .btn:hover{background:var(--mist);color:var(--green)}
+.end small{display:block;margin-top:28px;font-size:14px;color:#9FB6B0}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="for">Prepared for Tony Marzano Plumbing &amp; Heating by Enhanced Site, December 2026</p>
+    <h1>Customers already trust you. Now your website shows it on the first screen.</h1>
+    <p class="lede">You have 4.9 stars from 795 Google reviews, 48 years as a family business and a phone that’s answered around the clock. Those are the reasons people pick you. Today, on a phone, your rating is more than three screens down and “24/7” is near the very bottom. We rebuilt your home page around the two questions every caller is asking: <strong>can I trust them</strong>, and <strong>how fast can I reach them</strong>?</p>
+    <a class="btn" href="index.html">Open the preview</a>
+    <div class="cmp">
+      <figure><img src="pitch/before-phone.webp" width="780" height="1328" alt="The current home page on a phone: a red-tinted faucet photo, an all-caps headline and Get a quote and phone buttons. No rating is visible."><figcaption><b>Today</b>No rating, no 24/7, no people on the first screen.</figcaption></figure>
+      <figure><img src="pitch/after-phone.webp" width="780" height="1328" alt="The redesigned home page on a phone: a $25 off strip, the rating 4.9 from 795 Google reviews, the headline Hartford’s family plumber since 1978, a 24/7 line and large Call and Book a visit buttons."><figcaption><b>Redesign</b>Rating, 24/7 with a real person, an offer, and Call and Book, all before any scrolling.</figcaption></figure>
+    </div>
+    <p class="note">Both screenshots were taken on an iPhone 13 screen size on 15 December 2026.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What changed, and why it brings in more calls</h2>
+    <p class="sub">Every change answers something a homeowner is weighing before they pick up the phone. The numbers come from measuring both pages on the same phone screen.</p>
+
+    <div class="change">
+      <div><h3>Your rating is the first thing people see</h3><p class="why">Most people check the stars before anything else, so your 4.9 from 795 reviews now sits right above the headline.</p><p class="src">BrightLocal Local Consumer Review Survey 2026: 92% of consumers care about star ratings and 68% only use businesses rated 4 stars or higher. After reading good reviews, 54% go on to the business’s website to check.</p></div>
+      <div class="ba"><div class="was"><b>Today</b>First appears inside a paragraph, <strong>3.4 phone screens down</strong>. The site gives three different counts: 709, 720+ and 700+.</div><div class="now"><b>Redesign</b><strong>On the first screen.</strong> “4.9 from 795 Google reviews”, the same number everywhere.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>A call button that’s always one tap away</h3><p class="why">Someone with water on the floor won’t scroll back to the top to find your number. Every extra scroll is a chance to go back to Google and call someone else.</p></div>
+      <div class="ba"><div class="was"><b>Today</b>On a phone, once you scroll past the top, <strong>there’s no call button on screen</strong> until you scroll back up.</div><div class="now"><b>Redesign</b>A <strong>Call, Book, Text</strong> bar follows the visitor down the page. It steps aside over forms and the final call section.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>“24/7, and a real person answers” moved to the top</h3><p class="why">Your customers bring this up on their own: “I called, they answered the phone, which shouldn’t be amazing but it is.” (Linda V., Google). It is the most useful thing to tell someone with no heat at 10pm.</p></div>
+      <div class="ba"><div class="was"><b>Today</b>“24/7” first appears near the bottom of the page, <strong>about 18 phone screens down</strong>.</div><div class="now"><b>Redesign</b>In the first paragraph, in the header and in the closing call section.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>Booking in three taps instead of a six-field form</h3><p class="why">People planning a water heater swap at 11pm can book without calling. If someone picks “No heat” or “Leak”, the form tells them calling is fastest and shows your number, so emergencies reach you sooner instead of waiting in an inbox.</p></div>
+      <div class="ba"><div class="was"><b>Today</b>A <strong>six-field quote form</strong> right under the top, with no idea when you’ll hear back.</div><div class="now"><b>Redesign</b>What’s going on, then when, then where. Each service on the page opens the form with that service already chosen.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>Your crew, by name</h3><p class="why">When you’re letting a stranger into your home, you want to know who’s coming. Your customers already know: they name Ray in 19 of your last 100 Google reviews, Ed in 9 and Jeff in 8. The new page introduces Tony and the crew in your customers’ own words.</p><p class="src">Nielsen Norman Group, “Trustworthy Design”: for services that come into the home, people want to see who will do the work.</p></div>
+      <div class="ba"><div class="was"><b>Today</b><strong>No people anywhere</strong> on the site.</div><div class="now"><b>Redesign</b>Tony, five crew members and the office, each with a line from a real review. Send us a photo of each and they’ll replace the initials.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>What happens when you call, spelled out</h3><p class="why">A real person answers. You get scheduled quickly. You get a text when the plumber is on the way. You hear the options. We clean up. Each step is backed by a sentence from one of your reviews.</p><p class="src">Nielsen Norman Group found people quickly rule out service companies that aren’t up-front about what to expect.</p></div>
+      <div class="ba"><div class="was"><b>Today</b>Not explained.</div><div class="now"><b>Redesign</b>Five clear steps, right after the reviews.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>Coupons up front, and only one set</h3><p class="why">A visible offer gives people a reason to call now. Two different sets of numbers make people doubt everything else on the page.</p></div>
+      <div class="ba"><div class="was"><b>Today</b><strong>12.6 phone screens down</strong>, and in two versions: $25/$50/$100 on the coupons, $30/$50/$250 in the text.</div><div class="now"><b>Redesign</b>“$25 off any service call” on the first screen, then one clear set of coupons and financing.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>Your real work instead of a stock photo</h3><p class="why">Your copper boiler work is better than any stock photo. The new hero is one of your own installs, and six captioned jobs show the range: boilers, tankless heaters, showers.</p><p class="src">Nielsen Norman Group eye-tracking: people study photos of real work and real people and skip decorative stock images.</p></div>
+      <div class="ba"><div class="was"><b>Today</b>A stock-style faucet behind a red pattern. Job photos are only on the gallery page, with no captions.</div><div class="now"><b>Redesign</b>Your boiler install in the hero, with a real customer review on top of it.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>Licenses people can check</h3><p class="why">Licensed, insured, PHCC member, BBB A+: it all sits in one row right under the top, with a link to Connecticut’s own license lookup.</p></div>
+      <div class="ba"><div class="was"><b>Today</b>License numbers appear only in the footer.</div><div class="now"><b>Redesign</b>Under the hero, plus a license card with a link to look them up.</div></div>
+    </div>
+
+    <div class="change">
+      <div><h3>About 9 times lighter</h3><p class="why">A lighter page shows up faster on a weak phone signal, like in a basement with a leak.</p></div>
+      <div class="ba"><div class="was"><b>Today</b>About <strong>3.5 MB</strong> in 70 requests, even with tracking scripts left out.</div><div class="now"><b>Redesign</b>About <strong>390 KB</strong> in 5 requests on first load.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2>See it on a desktop</h2>
+    <div class="duo">
+      <figure><img src="pitch/before-desktop.webp" width="1600" height="1000" alt="The current home page on a desktop" loading="lazy"><figcaption>Today</figcaption></figure>
+      <figure><img src="pitch/after-desktop.webp" width="1600" height="1000" alt="The redesigned home page on a desktop" loading="lazy"><figcaption>Redesign</figcaption></figure>
+    </div>
+    <div class="feature">
+      <img src="pitch/booking.webp" width="780" height="1328" alt="The booking panel on a phone, with Leak or burst pipe selected and a box saying calling is fastest, with a Call button" loading="lazy">
+      <div>
+        <h2>Emergencies get steered to the phone</h2>
+        <p class="sub">Pick “Leak or burst pipe” in the booking form and it tells you straight away that calling is fastest, and gives you the button. Planned work goes through the form; urgent work goes to you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>One thing outside the website</h2>
+    <p class="sub">You’ve replied to 13 of your last 100 Google reviews. BrightLocal’s 2026 survey found 89% of people expect a business to respond to reviews, and 42% say they’re unlikely to use one that never does. A two-line thank-you on each new review is free, and we can help set up a routine.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What we need from you</h2>
+    <ul class="asks">
+      <li>Which coupons are current, and any terms.</li>
+      <li>OK to show Ray, Ed, Jeff, Nick and Taurean by first name, and a phone photo of each, plus one of Tony.</li>
+      <li>Whether you offer a workmanship guarantee. If you do, it goes right under the call button.</li>
+      <li>Whether your main number can receive texts.</li>
+      <li>Where booking requests should go: email, text or your scheduling software.</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="end">
+  <div class="wrap">
+    <h2>Have a look on your phone</h2>
+    <p>The preview works: tap through the booking form, filter the reviews and try the call bar. Nothing goes live until you say so.</p>
+    <a class="btn" href="index.html">Open the preview</a>
+    <small>Every review on the preview is quoted word for word from your Google listing. Ratings and counts as of 15 December 2026.</small>
+  </div>
+</footer>
+</body>
+</html>

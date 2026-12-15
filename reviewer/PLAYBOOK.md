@@ -5,14 +5,48 @@ vectorlab-ux-skills (motion, transitions, reduced-motion, anti-slop, typography,
 keyboard, forms, verbs), design (design-critique, accessibility-review, ux-copy), and the
 artifacts design guide. Where two skills disagree, the resolution is written down below.
 
+## 0. Direction (Dec 2026, after the Bellwick demo was rejected): trust first, then the call
+
+Small local businesses sell trust. A visitor arrives asking two things: **"Can I trust these
+people?"** and then **"How do I reach them right now?"** Every makeover is built and
+pitched on those two questions. Creativity is welcome only where it serves them. The craft
+goes into the fundamentals: type, photos, components and states. It does not go into a
+showpiece.
+
+1. **Always a real business, always before and after.** Measure the current site on a
+   phone. Find the y position of the rating, "24/7", licenses, coupons and the first call
+   button. Check whether a call button stays visible while scrolling. Measure page weight.
+   These numbers are the pitch.
+2. **First phone screen:**
+   - the real rating and review count;
+   - who they are and since when;
+   - the strongest true promise (for example "a real person answers 24/7");
+   - Call, plus one second action (Book or Text);
+   - the offer, if there is one.
+3. **Their customers' words do the selling.** Pull the latest 100 reviews. Count the
+   themes and the staff names. Quote reviews word for word, with name, job, date and a
+   link to the original.
+4. **People.** Show the crew by name, with a review line each. Ask for photos; until they
+   arrive, use finished monogram seals, never placeholders.
+5. **Say what happens after they call**, step by step, each step backed by a review.
+6. **One tap to act everywhere.** A sticky phone bar, booking that steers emergencies to
+   the phone, and every service row opening booking already filled in.
+7. **Make credentials checkable**: licenses near the top, with a link to the state lookup.
+8. **One version of every fact.** Contradictions (review counts, coupon values) are
+   findings in the audit. Unconfirmed facts go to OWNER-QUESTIONS.md, not onto the page.
+9. **Deliverables:** DESIGN.md, AUDIT.md (sourced), OWNER-QUESTIONS.md, LAUNCH.md, the
+   page, and a pitch page showing before and after, the measured change and the reason
+   for each change. Reference: `tony-marzano/`.
+
 ## 1. The bar for a makeover
 
 Our clients' sites are already clean. Clean is the floor, not the product. A makeover has
 to change what a visitor does, so it adds three things a clean template does not have:
 
-1. **One picture from the trade that sells the service.** Best is a working thing: a
-   demo, a configurator, a before/after the visitor drives. It fills 35 to 55% of the first
-   screen and is drawn from the trade's own world (its materials, its light, its tools).
+1. **One picture from the trade that sells the service.** For most local services this
+   is real photos of their own work and people, not an illustration. A working demo or
+   configurator only where it helps someone decide. It is drawn from the trade's own
+   world (its materials, its light, its tools).
 2. **An offer a visitor can take in under 30 seconds**, on the page, with no dead ends:
    a specific low-risk first step (free night demo, same-day diagnosis, fixed-price
    quote), a phone number that is always visible, and a short form with real states.
