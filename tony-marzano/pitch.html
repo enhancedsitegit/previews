@@ -8,7 +8,7 @@
 <style>
 @font-face{font-family:"Besley";src:url(assets/fonts/besley.woff2) format("woff2");font-weight:400 900;font-display:swap}
 @font-face{font-family:"Hanken Grotesk";src:url(assets/fonts/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--green:#0C3B38;--green-7:#0F5A52;--red:#8B1E2E;--mist:#EDF2F0;--line:#D4DEDB;--ink:#16211F;--muted:#4A5856;--serif:"Besley",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--green:#0C3B38;--green-7:#0F5A52;--red:#8B1E2E;--mist:#EDF2F0;--line:#D4DEDB;--ink:#16211F;--muted:#4A5856;--serif:"Besley",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;font:400 18px/1.6 var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--serif);color:var(--green);margin:0;text-wrap:balance}
@@ -23,11 +23,36 @@ h1{font-weight:800;font-size:clamp(36px,4.6vw,58px);line-height:1.05;letter-spac
 .lede{margin-top:22px;font-size:clamp(18px,1.6vw,21px);color:#33413F;max-width:40em}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 22px;border-radius:10px;background:var(--red);color:#fff;font-weight:650;text-decoration:none;margin-top:28px}
 .btn:hover{background:#731725;color:#fff}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,40px);margin-top:48px;max-width:860px}
-.cmp figure{margin:0}
-.cmp img{border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 50px -28px rgb(12 59 56/.45)}
-.cmp figcaption{margin-top:14px;font-size:15.5px;color:var(--muted)}
-.cmp figcaption b{display:block;font-size:17px;color:var(--ink)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{display:grid;gap:44px;align-items:start}
+@media (min-width:900px){.hero{grid-template-columns:minmax(0,1fr) 380px;gap:clamp(48px,6vw,88px)}}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
+.cmpx{--p:50%;margin:0;max-width:400px}
+.cmpx.wide{max-width:none;margin-top:40px}
+.cmpx.anim{transition:--p 300ms var(--ease-out)}
+.cmpx-legend{display:flex;justify-content:space-between;margin:0 -8px 8px}
+.cmpx-legend button{appearance:none;border:0;background:none;font:650 15px/1 var(--sans);color:var(--muted);min-height:44px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:background-color 150ms var(--ease-out),color 150ms var(--ease-out)}
+.cmpx-legend button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
+.cmpx-legend [data-show=after]::before{background:var(--green-7)}
+.cmpx-legend button:hover,.cmpx-legend button[aria-pressed=true]{background:var(--mist);color:var(--ink)}
+.cmpx-frame{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:var(--mist);box-shadow:0 24px 50px -28px rgb(12 59 56/.45);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.wide .cmpx-frame{border-radius:14px}
+.cmpx-frame img{width:100%;pointer-events:none;-webkit-user-drag:none}
+.cmpx-after{position:absolute;inset:0;overflow:hidden;transform:translateX(var(--p))}
+.cmpx-after img{position:absolute;inset:0;height:100%;transform:translateX(calc(var(--p) * -1))}
+.cmpx-rule{position:absolute;inset:0;transform:translateX(var(--p));pointer-events:none}
+.cmpx-rule::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgb(12 59 56/.2)}
+.cmpx-knob{position:absolute;top:50%;left:clamp(calc(26px - var(--p)),0px,calc(100% - 26px - var(--p)));width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgb(12 59 56/.55),0 0 0 1px rgb(12 59 56/.14);pointer-events:auto;touch-action:none;cursor:ew-resize}
+.cmpx-knob:focus-visible{outline:3px solid var(--green-7);outline-offset:3px;border-radius:50%}
+.cmpx figcaption{margin-top:16px}
+.cmpx-hint{font-size:15px;color:var(--muted)}
+.cmpx-key{margin:14px 0 0;display:grid;gap:12px}
+.wide .cmpx-key{gap:12px 40px}
+@media (min-width:760px){.wide .cmpx-key{grid-template-columns:1fr 1fr}}
+.cmpx-key div{font-size:15.5px;line-height:1.5;color:var(--muted)}
+.cmpx-key dt{display:inline;font-weight:700;color:var(--ink)}
+.cmpx-key dt::after{content:": "}
+.cmpx-key dd{display:inline;margin:0}
 .note{font-size:14.5px;color:var(--muted);margin-top:18px}
 section{padding:clamp(56px,7vw,88px) 0;border-top:1px solid var(--line)}
 section.tint{background:var(--mist);border-top:0}
@@ -46,11 +71,6 @@ h2{font-weight:750;font-size:clamp(30px,3.2vw,40px);line-height:1.1;letter-spaci
 .ba b{display:block;font-size:13.5px;font-weight:700;margin-bottom:4px;color:var(--muted)}
 .ba .now b{color:var(--green-7)}
 .ba strong{font-weight:700}
-.duo{display:grid;gap:28px;margin-top:40px}
-@media (min-width:900px){.duo{grid-template-columns:1fr 1fr}}
-.duo figure{margin:0}
-.duo img{border-radius:14px;border:1px solid var(--line)}
-.duo figcaption{margin-top:10px;font-size:15px;color:var(--muted)}
 .feature{display:grid;gap:32px;align-items:center;margin-top:36px}
 @media (min-width:900px){.feature{grid-template-columns:320px 1fr;gap:56px}}
 .feature img{border-radius:24px;border:1px solid var(--line);max-width:320px}
@@ -68,16 +88,26 @@ ul.asks li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;he
 </head>
 <body>
 <header class="top">
-  <div class="wrap">
+  <div class="wrap hero">
+    <div>
     <p class="for">Prepared for Tony Marzano Plumbing &amp; Heating by Enhanced Site, December 2026</p>
     <h1>Customers already trust you. Now your website shows it on the first screen.</h1>
     <p class="lede">You have 4.9 stars from 795 Google reviews, 48 years as a family business and a phone that’s answered around the clock. Those are the reasons people pick you. Today, on a phone, your rating is more than three screens down and “24/7” is near the very bottom. We rebuilt your home page around the two questions every caller is asking: <strong>can I trust them</strong>, and <strong>how fast can I reach them</strong>?</p>
     <a class="btn" href="index.html">Open the preview</a>
-    <div class="cmp">
-      <figure><img src="pitch/before-phone.webp" width="780" height="1328" alt="The current home page on a phone: a red-tinted faucet photo, an all-caps headline and Get a quote and phone buttons. No rating is visible."><figcaption><b>Today</b>No rating, no 24/7, no people on the first screen.</figcaption></figure>
-      <figure><img src="pitch/after-phone.webp" width="780" height="1328" alt="The redesigned home page on a phone: a $25 off strip, the rating 4.9 from 795 Google reviews, the headline Hartford’s family plumber since 1978, a 24/7 line and large Call and Book a visit buttons."><figcaption><b>Redesign</b>Rating, 24/7 with a real person, an offer, and Call and Book, all before any scrolling.</figcaption></figure>
     </div>
-    <p class="note">Both screenshots were taken on an iPhone 13 screen size on 15 December 2026.</p>
+    <figure class="cmpx" aria-label="Your home page on a phone, today and redesigned">
+      <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>Redesign</button></div>
+      <div class="cmpx-frame">
+        <img src="pitch/before-phone.webp" width="780" height="1328" alt="Today, on a phone: a red-tinted faucet photo, an all-caps headline and Get a quote and phone buttons. No rating is visible." draggable="false">
+        <div class="cmpx-after"><img src="pitch/after-phone.webp" width="780" height="1328" alt="Redesigned, on a phone: a $25 off strip, the rating 4.9 from 795 Google reviews, the headline Hartford’s family plumber since 1978, a 24/7 line and large Call and Book a visit buttons." draggable="false"></div>
+        <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the redesign" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+      <figcaption>
+        <p class="cmpx-hint">Drag the line to compare, or tap Today or Redesign.</p>
+        <dl class="cmpx-key"><div><dt>Today</dt><dd>no rating, no 24/7, no people on the first screen.</dd></div><div><dt>Redesign</dt><dd>rating, 24/7 with a real person, an offer, and Call and Book, all before any scrolling.</dd></div></dl>
+        <p class="note">Both taken at an iPhone 13 screen size on 15 December 2026.</p>
+      </figcaption>
+    </figure>
   </div>
 </header>
 
@@ -141,10 +171,18 @@ ul.asks li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;he
 <section class="tint">
   <div class="wrap">
     <h2>See it on a desktop</h2>
-    <div class="duo">
-      <figure><img src="pitch/before-desktop.webp" width="1600" height="1000" alt="The current home page on a desktop" loading="lazy"><figcaption>Today</figcaption></figure>
-      <figure><img src="pitch/after-desktop.webp" width="1600" height="1000" alt="The redesigned home page on a desktop" loading="lazy"><figcaption>Redesign</figcaption></figure>
-    </div>
+    <figure class="cmpx wide" aria-label="Your home page on a desktop, today and redesigned">
+      <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>Redesign</button></div>
+      <div class="cmpx-frame">
+        <img src="pitch/before-desktop.webp" width="1600" height="1000" alt="Today, on a desktop: a faucet photo under a red overlay, an all-caps headline, and Get a quote and phone buttons. No rating is visible." loading="lazy" draggable="false">
+        <div class="cmpx-after"><img src="pitch/after-desktop.webp" width="1600" height="1000" alt="Redesigned, on a desktop: the 4.9 Google rating, the headline Hartford’s family plumber since 1978, Call and Book a visit buttons, a photo of a boiler installed by the crew and a customer’s review." loading="lazy" draggable="false"></div>
+        <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the redesign" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+      <figcaption>
+        <p class="cmpx-hint">Drag the line to compare, or click Today or Redesign.</p>
+        <dl class="cmpx-key"><div><dt>Today</dt><dd>a faucet photo and an all-caps headline. The rating, the reviews and “24/7” come much further down.</dd></div><div><dt>Redesign</dt><dd>the rating, 24/7, a boiler your crew installed, a customer’s own words, and Call and Book side by side.</dd></div></dl>
+      </figcaption>
+    </figure>
     <div class="feature">
       <img src="pitch/booking.webp" width="780" height="1328" alt="The booking panel on a phone, with Leak or burst pipe selected and a box saying calling is fastest, with a Call button" loading="lazy">
       <div>
@@ -183,5 +221,67 @@ ul.asks li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;he
     <small>Every review on the preview is quoted word for word from your Google listing. Ratings and counts as of 15 December 2026.</small>
   </div>
 </footer>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cmpx').forEach(function(c){
+    var f=c.querySelector('.cmpx-frame'), k=c.querySelector('.cmpx-knob'),
+        bB=c.querySelector('[data-show=before]'), bA=c.querySelector('[data-show=after]'),
+        p=50, touched=false, drag=null;
+    function set(v,anim){
+      p=Math.max(0,Math.min(100,v));
+      c.classList.toggle('anim',!!anim);
+      c.style.setProperty('--p',p+'%');
+      var r=Math.round(p);
+      k.setAttribute('aria-valuenow',r);
+      k.setAttribute('aria-valuetext',r===100?'Today’s site only':r===0?'Redesign only':r+'% today, '+(100-r)+'% redesign');
+      bB.setAttribute('aria-pressed',String(r===100));
+      bA.setAttribute('aria-pressed',String(r===0));
+    }
+    function fromX(x,anim){var b=f.getBoundingClientRect(); set((x-b.left)/b.width*100,anim)}
+    f.addEventListener('pointerdown',function(e){
+      if(e.button>0) return; touched=true;
+      drag={id:e.pointerId,x:e.clientX,moved:false,mouse:e.pointerType==='mouse'};
+      if(drag.mouse){f.setPointerCapture(e.pointerId); fromX(e.clientX,false); e.preventDefault()}
+    });
+    f.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id) return;
+      if(!drag.mouse&&!drag.moved){ if(Math.abs(e.clientX-drag.x)<6) return; f.setPointerCapture(e.pointerId) }
+      drag.moved=true; fromX(e.clientX,false);
+    });
+    f.addEventListener('pointerup',function(e){
+      if(drag&&!drag.mouse&&!drag.moved) fromX(e.clientX,!reduce);
+      drag=null;
+    });
+    f.addEventListener('pointercancel',function(){drag=null});
+    k.addEventListener('keydown',function(e){
+      var step={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-20,PageUp:20}[e.key];
+      touched=true;
+      if(e.key==='Home') set(0,!reduce);
+      else if(e.key==='End') set(100,!reduce);
+      else if(step) set(p+step,false);
+      else return;
+      e.preventDefault();
+    });
+    bB.addEventListener('click',function(){touched=true; set(p===100?50:100,!reduce)});
+    bA.addEventListener('click',function(){touched=true; set(p===0?50:0,!reduce)});
+    if(reduce||!('IntersectionObserver' in window)){ set(50,false); return }
+    set(100,false);
+    var io=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      io.disconnect();
+      var imgs=[].slice.call(c.querySelectorAll('img'));
+      Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){
+        setTimeout(function(){
+          if(touched) return;
+          set(0,true);
+          setTimeout(function(){ if(!touched) set(50,true) },1400);
+        },350);
+      });
+    },{threshold:.55});
+    io.observe(f);
+  });
+})();
+</script>
 </body>
 </html>
