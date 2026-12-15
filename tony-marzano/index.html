@@ -444,6 +444,36 @@ legend{padding:0;font-weight:700;font-size:16px;margin-bottom:10px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:0s!important;scroll-behavior:auto!important}
 }
+
+/* ===== Preview tool, not part of the redesign: compare with the current site ===== */
+@property --pv{syntax:"<percentage>";inherits:true;initial-value:0%}
+html{--pv:0%}
+html.pv-anim{transition:--pv .3s var(--out)}
+html.pv-anim-out{transition:--pv .15s var(--in)}
+.pv-old{position:absolute;top:0;left:0;width:100%;z-index:60;overflow:hidden;overflow:clip;background:#fff;transform:translateX(calc(var(--pv) - 100%))}
+.pv-old-in{transform:translateX(calc(100% - var(--pv)))}
+.pv-old img{display:block;width:100%;height:auto;background:#EEF1F0}
+.pv-cap{display:flex;justify-content:center;align-items:flex-start;padding:48px 20px 0;background:var(--mist);border-top:1px solid var(--line);font:600 15px/1.4 var(--sans);color:var(--muted);text-align:center}
+.pv-end-new{position:absolute;left:0;width:100%;z-index:59}
+.pv-old .pv-cap{justify-content:flex-start}
+.pv-end-new{justify-content:flex-end}
+.pv-cap span{position:sticky;top:112px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.pv-rule{position:fixed;inset:0;z-index:65;pointer-events:none;transform:translateX(var(--pv))}
+.pv-rule::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgb(12 59 56/.25),0 0 22px rgb(8 25 24/.3)}
+@media (pointer:fine){.pv-rule::after{content:"";position:absolute;top:0;bottom:0;left:-9px;width:18px;pointer-events:auto;cursor:ew-resize}}
+.pv-knob{position:absolute;top:50%;left:clamp(calc(28px - var(--pv)),0px,calc(100% - 28px - var(--pv)));width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgb(8 25 24/.55),0 0 0 1px rgb(12 59 56/.14);pointer-events:auto;touch-action:none;cursor:ew-resize}
+.pv-knob svg.i{width:24px;height:24px;stroke-width:2}
+.pv-knob:focus-visible{outline:3px solid var(--green-7);outline-offset:3px;border-radius:50%}
+.pv-lab{position:absolute;top:50%;transform:translateY(-50%);white-space:nowrap;padding:7px 11px;border-radius:999px;background:rgb(22 33 31/.88);color:#fff;font:650 13px/1 var(--sans);pointer-events:none;transition:opacity .15s var(--out)}
+.pv-lab.l{right:calc(100% + 10px)}
+.pv-lab.r{left:calc(100% + 10px)}
+.pv-rule.no-l .pv-lab.l,.pv-rule.no-r .pv-lab.r{opacity:0}
+.pv-pill{--lift:0px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:650 15px/1 var(--sans);box-shadow:0 12px 30px -10px rgb(8 25 24/.6);transform:translateY(var(--lift));transition:transform .2s var(--out),opacity .2s var(--out),background-color .15s var(--out),visibility 0s}
+.pv-pill:hover{background:var(--green)}
+.pv-pill:focus-visible{outline:3px solid var(--green-7);outline-offset:3px;border-radius:999px}
+.pv-pill.is-off{opacity:0;visibility:hidden;transform:translateY(calc(var(--lift) + 12px));transition:transform .15s var(--in),opacity .15s var(--in),visibility 0s linear .15s}
+@media (max-width:759px){.bar.on~.pv-pill{--lift:-69px}}
+@media (prefers-reduced-motion:reduce){.pv-pill,.pv-lab{transition:none}}
 </style>
 </head>
 <body>
@@ -851,11 +881,20 @@ legend{padding:0;font-weight:700;font-size:16px;margin-bottom:10px}
   </div>
 </footer>
 
+<!-- Preview tool, not part of the redesign -->
+<div class="pv-old" id="pv-old" aria-hidden="true" hidden><div class="pv-old-in" id="pv-old-in"></div></div>
+<div class="pv-cap pv-end-new" id="pv-end-new" aria-hidden="true" hidden><span>End of the redesign</span></div>
+<div class="pv-rule" id="pv-rule" hidden>
+  <div class="pv-knob" id="pv-knob" role="slider" tabindex="0" aria-label="Divider: your current site on the left, the redesign on the right" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="pv-lab l" aria-hidden="true">Current site</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><span class="pv-lab r" aria-hidden="true">Redesign</span></div>
+</div>
+
 <div class="bar" id="bar" aria-label="Quick contact">
   <a class="btn btn-call" href="tel:+18604671891"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call now</a>
   <button class="btn btn-line" type="button" data-book><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Book</button>
   <a class="btn btn-line" href="sms:+18604671891"><svg class="i" aria-hidden="true"><use href="#i-msg"/></svg>Text</a>
 </div>
+
+<button class="pv-pill is-off" id="pv-pill" type="button" aria-controls="pv-rule" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M12 4.5v15"/></svg><span>Compare with your current site</span></button>
 
 <dialog class="sheet menu" id="menu" aria-label="Menu">
   <div class="scrim" data-close></div>
@@ -1104,6 +1143,95 @@ legend{padding:0;font-weight:700;font-size:16px;margin-bottom:10px}
     new IntersectionObserver(function(es){es.forEach(function(e){bar.foot=e.isIntersecting}); bar.sync();}).observe(d.querySelector('.foot'));
   }
   bar.sync();
+})();
+</script>
+<script>
+/* Preview tool, not part of the redesign: slide between the current site and the redesign. */
+(function(){
+  var d=document, root=d.documentElement;
+  var SETS={p:[[780,4000],[780,4000],[780,4000],[780,4000],[780,4000],[780,4000],[780,3050]],
+            t:[[1152,3000],[1152,3000],[1152,3000],[1152,3000],[1152,3000],[1152,566]],
+            d:[[1800,2500],[1800,2500],[1800,2500],[1800,2500],[1800,111]]};
+  var old=d.getElementById('pv-old'), inner=d.getElementById('pv-old-in'), endNew=d.getElementById('pv-end-new'),
+      rule=d.getElementById('pv-rule'), knob=d.getElementById('pv-knob'), pill=d.getElementById('pv-pill'), lab=pill.querySelector('span'),
+      reduce=matchMedia('(prefers-reduced-motion: reduce)'), roomy=matchMedia('(min-width:1100px) and (min-height:700px)');
+  var open=false, p=0, key=null, imgs=[], cap=null, heroOn=true, t1=0, drag=null;
+
+  function set(v,mode){
+    p=Math.max(0,Math.min(100,v));
+    root.classList.toggle('pv-anim',mode==='in'&&!reduce.matches);
+    root.classList.toggle('pv-anim-out',mode==='out'&&!reduce.matches);
+    root.style.setProperty('--pv',p+'%');
+    var r=Math.round(p), W=root.clientWidth, x=W*p/100;
+    knob.setAttribute('aria-valuenow',r);
+    knob.setAttribute('aria-valuetext',r>=100?'Current site only':r<=0?'Redesign only':r+'% current site, '+(100-r)+'% redesign');
+    rule.classList.toggle('no-l',x<150); rule.classList.toggle('no-r',W-x<130);
+  }
+  function build(){
+    var W=root.clientWidth, k=W<600?'p':W<1100?'t':'d';
+    if(k!==key){
+      key=k; inner.textContent='';
+      imgs=SETS[k].map(function(s,i){var im=new Image(); im.alt=''; im.decoding='async'; im.width=s[0]; im.height=s[1]; im.setAttribute('data-src','assets/old/'+k+'-'+i+'.webp'); inner.appendChild(im); return im});
+      cap=d.createElement('div'); cap.className='pv-cap'; cap.innerHTML='<span>End of your current home page</span>'; inner.appendChild(cap);
+    }
+    var oldH=SETS[k].reduce(function(a,s){return a+W*s[1]/s[0]},0),
+        newH=d.querySelector('.foot').getBoundingClientRect().bottom+scrollY;
+    cap.hidden=newH-oldH<2; cap.style.height=Math.max(0,newH-oldH)+'px';
+    endNew.hidden=oldH-newH<2; endNew.style.top=newH+'px'; endNew.style.height=Math.max(0,oldH-newH)+'px';
+    lazy();
+  }
+  function lazy(){
+    if(!open) return;
+    var top=scrollY-innerHeight, bot=scrollY+innerHeight*2.5;
+    imgs.forEach(function(im){ if(!im.getAttribute('src')&&im.offsetTop<bot&&im.offsetTop+im.offsetHeight>top) im.src=im.getAttribute('data-src') });
+  }
+  function syncPill(){ pill.classList.toggle('is-off',!open&&!roomy.matches&&heroOn) }
+  function openCmp(delay,focusKnob){
+    if(open) return; open=true; clearTimeout(t1);
+    old.hidden=false; rule.hidden=false; set(0,false); build();
+    pill.setAttribute('aria-expanded','true'); lab.textContent='Close comparison'; syncPill();
+    if(focusKnob) knob.focus({preventScroll:true});
+    var shown=imgs.filter(function(im){return im.getAttribute('src')}).map(function(im){return im.decode?im.decode().catch(function(){}):0});
+    Promise.race([Promise.all(shown),new Promise(function(r){setTimeout(r,1500)})]).then(function(){
+      t1=setTimeout(function(){ requestAnimationFrame(function(){ if(open) set(50,'in') }) },delay||0);
+    });
+  }
+  function closeCmp(){
+    if(!open) return; open=false; clearTimeout(t1); drag=null;
+    pill.setAttribute('aria-expanded','false'); lab.textContent='Compare with your current site';
+    set(0,'out'); syncPill();
+    t1=setTimeout(function(){ if(!open){ old.hidden=true; rule.hidden=true; endNew.hidden=true; root.classList.remove('pv-anim-out') } },reduce.matches?0:170);
+  }
+  pill.addEventListener('click',function(e){ open?closeCmp():openCmp(0,e.detail===0) });
+
+  rule.addEventListener('pointerdown',function(e){
+    if(e.button>0) return; drag=e.pointerId;
+    (knob.contains(e.target)?knob:rule).setPointerCapture(e.pointerId);
+    set(e.clientX/root.clientWidth*100,false); e.preventDefault();
+  });
+  rule.addEventListener('pointermove',function(e){ if(drag===e.pointerId) set(e.clientX/root.clientWidth*100,false) });
+  rule.addEventListener('pointerup',function(){drag=null});
+  rule.addEventListener('pointercancel',function(){drag=null});
+  knob.addEventListener('keydown',function(e){
+    var step={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-20,PageUp:20}[e.key];
+    if(e.key==='Home') set(0,'in'); else if(e.key==='End') set(100,'in');
+    else if(e.key==='Escape'){ closeCmp(); pill.focus(); }
+    else if(step) set(p+(e.shiftKey?step*2:step),false);
+    else return;
+    e.preventDefault();
+  });
+  d.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open&&!d.querySelector('dialog[open]')&&e.target!==knob) closeCmp() });
+
+  var raf=0; addEventListener('scroll',function(){ if(open&&!raf) raf=requestAnimationFrame(function(){raf=0; lazy()}) },{passive:true});
+  var rt=0; addEventListener('resize',function(){ clearTimeout(rt); rt=setTimeout(function(){ if(open){ build(); set(p,false) } },150) });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ es.forEach(function(e){ heroOn=e.isIntersecting||e.boundingClientRect.top>0 }); syncPill() }).observe(d.getElementById('hero-cta'));
+  } else heroOn=false;
+  roomy.addEventListener&&roomy.addEventListener('change',syncPill);
+  syncPill();
+  if(/[?&]compare\b/.test(location.search)||location.hash==='#compare'){
+    if(d.readyState==='complete') openCmp(700); else addEventListener('load',function(){ openCmp(700) });
+  }
 })();
 </script>
 </body>
