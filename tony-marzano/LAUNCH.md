@@ -11,7 +11,8 @@ The preview is a single static page at `tony-marzano/index.html`. It has no buil
   - Keep the success text honest: "We'll call you at … to confirm a time."
 - [ ] Confirm (860) 467-1891 accepts SMS, or point the Text buttons at a text-enabled number.
 - [ ] **Reviews:** decide how to keep them fresh. Either re-pull monthly (we have the feed format), or keep a small widget but only below the fold. The rating and count in the hero and the reviews band must come from the same source.
-- [ ] Remove `<meta name="robots" content="noindex, nofollow">` and the "Redesign preview" line in the footer.
+- [ ] Remove `<meta name="robots" content="noindex, nofollow">`, the preview line in the footer and the preview note on the booking success screen.
+- [ ] Remove the compare tool: the CSS block headed "Preview tool", the `pv-` markup after the footer, the "Compare with your current site" button, the second `<script>`, and `assets/old/`.
 - [ ] **Add the subpages** (one per service, plus Financing, Careers and Contact). Use the same header, footer and booking panel, and 301-redirect the old WordPress URLs to them.
 - [ ] Add call tracking if they use it. The current site loads `cdn.calltrk.com`, so they have a tracking number setup. Swap numbers in the HTML, not with a script that changes the number after the page loads.
 - [ ] Analytics: track clicks on tel links, sms links, "Book a visit" opens and booking sends as events.
