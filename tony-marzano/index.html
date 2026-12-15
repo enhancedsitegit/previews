@@ -427,6 +427,7 @@ legend{padding:0;font-weight:700;font-size:16px;margin-bottom:10px}
 .done .ok svg{width:28px;height:28px;stroke-width:2.25}
 .done p{margin-top:10px;color:#33413F}
 .done .btn{margin-top:20px}
+.done .pv{margin-top:18px;padding:10px 14px;background:var(--mist);border-left:2px solid var(--line);border-radius:0 6px 6px 0;font-size:14px;color:var(--muted)}
 .summary{margin-top:18px;border:1px solid var(--line);border-radius:var(--r-s);padding:4px 16px}
 .summary div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .summary div:last-child{border-bottom:0}
@@ -845,7 +846,7 @@ legend{padding:0;font-weight:700;font-size:16px;margin-bottom:10px}
     </div>
     <div class="foot-base">
       <p>© 2026 Tony Marzano Plumbing &amp; Heating LLC</p>
-      <p>Redesign preview by Enhanced Site. Not the live website.</p>
+      <p>Preview of a proposed new website by Enhanced Site. Forms on this preview don’t send anything.</p>
     </div>
   </div>
 </footer>
@@ -939,6 +940,7 @@ legend{padding:0;font-weight:700;font-size:16px;margin-bottom:10px}
           <p id="done-p"></p>
           <dl class="summary" id="summary"></dl>
           <p>Need us sooner? Call <a href="tel:+18604671891">(860) 467-1891</a>. We’re open 24/7.</p>
+          <p class="pv">This is a preview of the new site, so nothing was sent. On the live site your request goes straight to Tony Marzano’s office.</p>
           <button class="btn btn-line" type="button" data-close>Close</button>
         </div>
       </div>
@@ -1062,7 +1064,8 @@ legend{padding:0;font-weight:700;font-size:16px;margin-bottom:10px}
     if(step===2){ if(!val('when')){d.getElementById('when-err').hidden=false; form.querySelector('input[name="when"]').focus(); return;} show(3,true); return; }
     var bad=null; Object.keys(checks).forEach(function(id){ if(!check(id,true)&&!bad) bad=d.getElementById(id); });
     if(bad){bad.focus(); return;}
-    var name=d.getElementById('f-name').value.trim().split(/\s+/)[0], ph=d.getElementById('f-phone').value.trim();
+    var name=d.getElementById('f-name').value.trim().split(/\s+/)[0], ph=d.getElementById('f-phone').value.trim(), dg=ph.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+    if(dg.length===10) ph='('+dg.slice(0,3)+') '+dg.slice(3,6)+'-'+dg.slice(6);
     var dp=d.getElementById('done-p'), nb=d.createElement('span'); nb.style.whiteSpace='nowrap'; nb.textContent=ph; dp.textContent=''; dp.append('Thanks, '+name+'. We’ll call you at ',nb,' to confirm a time.');
     var rows=[['For',svcName||labels[val('need')]],['When',val('when')+(val('tod')?', '+val('tod').toLowerCase():'')],['Where',d.getElementById('f-addr').value.trim()]];
     var sum=d.getElementById('summary'); sum.innerHTML='';
