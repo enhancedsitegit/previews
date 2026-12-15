@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bellwick Landscape Lighting</title>
+<meta name="claude:search" content="A website for a fictional landscape lighting company. It opens on an illustrated house at blue hour whose path, garden, tree and facade lights switch on in sequence and can be toggled. Visitors book a free evening demo by picking an evening with its sunset time, then read about lighting techniques, the install process, brass fixtures and common questions. Deep twilight blue with warm lamplight and brass, like a premium local contractor's homepage.">
+<meta name="description" content="Landscape lighting for homes in Harlow County. Book a free night demo: we light your own house at sunset before you decide anything.">
+<meta property="og:title" content="Bellwick Landscape Lighting">
+<meta property="og:description" content="See your home lit before you spend a dollar. Free night demos at sunset.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f203a'/%3E%3Cpath d='M11 13h10l5 12H6z' fill='%23ffd596' opacity='.45'/%3E%3Crect x='15' y='12' width='2' height='13' fill='%23c8995a'/%3E%3Cpath d='M8.5 13.5Q16 4 23.5 13.5z' fill='%23c8995a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#0f203a;--dusk:#182f50;--ground:#0c1719;--lamp:#ffd596;--lamp-hi:#ffe6bf;--brass:#946629;--paper:#fff;--ink:#15202f;--mute:#566173;--rule:#e3e6ec;--on:#eef2f8;--on2:#b9c6d9;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--out:cubic-bezier(.16,1,.3,1);--in:cubic-bezier(.7,0,.84,0);--g:max(5vw,16px)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h1,h2{font-family:var(--serif);font-optical-sizing:auto;letter-spacing:-.012em;line-height:1.06}
+h1{font-size:clamp(38px,2.9vw + 12px,54px);color:#f4f6fb}
+h2{font-size:clamp(32px,2.2vw + 14px,48px)}
+h3{font:600 19px/1.3 var(--sans)}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+svg{max-width:100%}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.top :focus-visible,.hero :focus-visible,.dark :focus-visible,.book :focus-visible,.menu :focus-visible,.mbar :focus-visible,.foot :focus-visible{outline-color:var(--lamp)}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(64px,8vw,120px) var(--g)}
+.dark{background:var(--sky);color:var(--on)}
+.skip{position:absolute;left:16px;top:12px;z-index:60;background:var(--lamp);color:#1a1408;padding:12px 16px;border-radius:8px;font-weight:600;transform:translateY(-200%);transition:transform 150ms var(--in)}
+.skip:focus{transform:none;transition:transform 200ms var(--out)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;font:600 16px/1.1 var(--sans);text-decoration:none;text-align:center;cursor:pointer;transition:transform 100ms var(--out),background-color 150ms var(--out),border-color 150ms var(--out),color 150ms var(--out)}
+.btn:active{transform:scale(.98)}
+.lamp{background:var(--lamp);color:#1d1609}
+.lamp:hover{background:var(--lamp-hi)}
+.ghost{background:transparent;color:var(--on);border-color:rgba(238,242,248,.4)}
+.ghost:hover{border-color:var(--on)}
+.sm{min-height:44px;padding:0 20px;font-size:15px}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--sky);color:var(--on)}
+.bar{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);max-width:1440px;margin:auto;min-height:68px;padding:10px var(--g)}
+.brand{display:inline-flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;font:500 26px/1 var(--serif);letter-spacing:-.01em;color:var(--on)}
+.brand svg{width:28px;height:28px;flex:none}
+.nav{display:flex;gap:clamp(18px,2vw,32px)}
+.nav a{position:relative;padding:12px 0;font-size:15px;text-decoration:none;color:var(--on2);transition:color 150ms var(--out)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1.5px;background:var(--lamp);transform:scaleX(0);transform-origin:left;transition:transform 150ms var(--in)}
+.nav a:hover{color:var(--on)}
+.nav a:hover::after{transform:none;transition:transform 200ms var(--out)}
+.tel{font-size:15px;font-weight:500;text-decoration:none;color:var(--on);white-space:nowrap;font-variant-numeric:tabular-nums}
+.menu-btn{display:none;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(238,242,248,.3);background:none;color:var(--on);font:500 15px/1 var(--sans);cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+@media(max-width:1023px){.nav,.top .tel,.top .btn{display:none}.menu-btn{display:inline-flex}}
+@media(min-width:1024px) and (max-width:1199px){.top .tel{display:none}}
+
+/* slide-over menu */
+.menu{position:fixed;inset:0;z-index:50}
+.menu[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(4,10,20,.62);opacity:0;transition:opacity 150ms var(--in)}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,88vw);display:flex;flex-direction:column;gap:24px;padding:14px 24px 32px;overflow-y:auto;background:var(--sky);color:var(--on);transform:translateX(100%);transition:transform 200ms var(--in)}
+.menu.open .scrim{opacity:1;transition:opacity 200ms var(--out)}
+.menu.open .panel{transform:none;transition:transform 300ms var(--out)}
+.panel .x{align-self:flex-end;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(238,242,248,.3);background:none;color:var(--on);cursor:pointer}
+.panel nav{display:grid}
+.panel nav a{padding:14px 0;border-bottom:1px solid rgba(238,242,248,.12);font:400 30px/1.15 var(--serif);text-decoration:none}
+.panel .tel{font-size:17px}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr);background:var(--sky);color:var(--on);overflow:hidden}
+.scene{display:block;width:100%}
+.copy,.try{position:relative;z-index:1;padding-inline:var(--g)}
+.lede{margin-top:20px;max-width:31rem;font-size:18px;color:var(--on2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.try-l{margin-bottom:12px;font-size:15px;font-weight:500;color:var(--on2)}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.zone{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 13px;border-radius:999px;border:1.5px solid rgba(238,242,248,.26);background:rgba(9,19,36,.6);color:var(--on);font:500 15px/1 var(--sans);cursor:pointer;transition:border-color 150ms var(--out),background-color 150ms var(--out),transform 100ms var(--out)}
+.zone:hover{border-color:rgba(238,242,248,.5)}
+.zone:active{transform:scale(.97)}
+.zone i{position:relative;width:10px;height:10px;border-radius:50%;background:#3c4c66}
+.zone i::after{content:"";position:absolute;inset:-6px;border-radius:50%;background:radial-gradient(circle,#fff4dc 0 26%,rgba(255,213,150,.6) 40%,rgba(255,213,150,0) 70%);opacity:0;transform:scale(.5);transition:opacity 150ms var(--in),transform 150ms var(--in)}
+.zone[aria-pressed=true]{border-color:rgba(255,213,150,.75);background:rgba(40,36,30,.6)}
+.zone[aria-pressed=true] i::after{opacity:1;transform:none;transition:opacity 300ms var(--out),transform 300ms var(--out)}
+.all{min-height:44px;padding:0 10px;border:0;background:none;color:var(--on2);font:500 15px/1 var(--sans);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.all:hover{color:var(--on)}
+@media(min-width:1024px){
+  .hero{grid-template-rows:auto auto minmax(0,1fr);height:clamp(680px,62vw,900px)}
+  .scene{grid-area:1/1/4/2;height:100%}
+  .copy{grid-row:1;grid-column:1;padding-top:clamp(56px,6vw,104px);padding-right:0;max-width:calc(var(--g) + min(34rem,44vw))}
+  .try{grid-row:2;grid-column:1;padding-top:40px;padding-right:0;max-width:calc(var(--g) + min(36rem,42vw))}
+}
+@media(max-width:1023px){
+  .try{order:1;padding-top:16px}
+  .copy{order:2;padding-top:36px;padding-bottom:48px;max-width:44rem}
+  .scene{aspect-ratio:1040/770;height:auto}
+  .try-l{margin-bottom:8px;font-size:14px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * var(--g));padding:2px var(--g) 6px}
+  .chips::-webkit-scrollbar{display:none}
+  .zone,.all{flex:none}
+  .hero .ghost{display:none}
+}
+
+/* scene lights */
+.lt{opacity:0;transition:opacity 200ms var(--in)}
+.z-path .lt.path,.z-garden .lt.garden,.z-trees .lt.trees,.z-facade .lt.facade{opacity:1;transition:opacity 300ms var(--out) var(--d,0ms)}
+
+/* demo + booking */
+.demo{display:grid;grid-template-columns:minmax(0,1fr)}
+.demo-copy{padding:clamp(56px,7vw,112px) var(--g)}
+.demo-copy .big{margin-top:20px;max-width:34rem;font-size:19px}
+.eve{list-style:none;margin:40px 0 0;padding:0;max-width:36rem}
+.eve li{display:grid;grid-template-columns:10rem minmax(0,1fr);gap:20px;padding:20px 0;border-top:1px solid var(--rule)}
+.eve .when{padding-top:1px;font-size:15px;font-weight:500;color:var(--brass)}
+.eve p{margin-top:4px;font-size:16px;color:var(--mute)}
+.book{background:var(--dusk);color:var(--on);padding:clamp(48px,6vw,96px) var(--g)}
+@media(min-width:1024px){
+  .demo{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)}
+  .demo-copy{padding-left:max(var(--g),calc((100vw - 1240px)/2));padding-right:clamp(32px,4vw,72px)}
+  .book{padding-left:clamp(32px,4vw,72px);padding-right:max(var(--g),calc((100vw - 1240px)/2))}
+}
+@media(max-width:600px){.eve li{grid-template-columns:1fr;gap:4px}}
+.book form,.done{max-width:36rem;transition:opacity 200ms var(--out),transform 200ms var(--out)}
+.book .out{opacity:0;transform:translateY(-4px);transition:opacity 150ms var(--in),transform 150ms var(--in)}
+.book .in{opacity:0;transform:translateY(8px);transition:none}
+.fh{font:400 clamp(28px,1.6vw + 14px,38px)/1.1 var(--serif);letter-spacing:-.01em}
+.book fieldset{margin:28px 0 0;padding:0;border:0}
+.book legend{margin-bottom:12px;padding:0;font-size:16px;font-weight:600}
+.book legend span{font-weight:400;color:var(--on2)}
+.eves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ev,.pick{position:relative;cursor:pointer;border:1.5px solid rgba(238,242,248,.22);transition:border-color 150ms var(--out),background-color 150ms var(--out)}
+.ev{display:grid;gap:2px;padding:12px 26px 12px 14px;border-radius:12px}
+.ev b{font-size:15px;font-weight:600}
+.ev span{font-size:14px;color:var(--on2)}
+.ev input,.pick input{position:absolute;width:1px;height:1px;opacity:0;margin:0}
+.ev:hover,.pick:hover{border-color:rgba(238,242,248,.5)}
+.ev:has(input:checked),.pick:has(input:checked){border-color:var(--lamp);background:rgba(255,213,150,.08)}
+.ev:has(input:focus-visible),.pick:has(input:focus-visible){outline:2px solid var(--lamp);outline-offset:3px}
+.ev::after{content:"";position:absolute;top:14px;right:12px;width:8px;height:8px;border-radius:50%;background:var(--lamp);box-shadow:0 0 10px 2px rgba(255,213,150,.55);opacity:0;transform:scale(.4);transition:opacity 150ms var(--in),transform 150ms var(--in)}
+.ev:has(input:checked)::after{opacity:1;transform:none;transition:opacity 200ms var(--out),transform 200ms var(--out)}
+.hint{margin-top:10px;font-size:14px;color:var(--on2)}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.pick{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-size:15px}
+.pick svg{width:14px;height:14px;opacity:.35;transition:opacity 150ms var(--out)}
+.pick:has(input:checked) svg{opacity:1;color:var(--lamp)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.fields .wide{grid-column:1/-1}
+.f label{display:block;margin-bottom:6px;font-size:15px;font-weight:600}
+.f input{width:100%;height:52px;padding:0 14px;border-radius:10px;border:1.5px solid rgba(238,242,248,.26);background:rgba(255,255,255,.05);color:var(--on);font:16px var(--sans);transition:border-color 150ms var(--out)}
+.f input:hover{border-color:rgba(238,242,248,.5)}
+.f input:focus{outline:none;border-color:var(--lamp)}
+.f input:focus-visible{outline:2px solid var(--lamp);outline-offset:2px}
+.f input[aria-invalid=true]{border-color:#ff9f8f}
+.err{margin-top:6px;font-size:14px;color:#ffb8ab}
+.err:empty{display:none}
+.go{width:100%;margin-top:28px}
+.go[disabled]{cursor:progress;opacity:.85}
+.fine{margin-top:14px;font-size:14px;color:var(--on2)}
+.done:focus{outline:none}
+.done svg{width:56px;height:56px;margin-bottom:20px}
+.done p{margin-top:14px;max-width:32rem}
+.done .btn{margin-top:28px}
+@media(max-width:520px){.eves{grid-template-columns:repeat(2,minmax(0,1fr))}.fields{grid-template-columns:1fr}}
+
+/* techniques */
+.head{display:grid;align-content:start;gap:16px;max-width:42rem}
+.head p{font-size:18px}
+.ways .head p{color:var(--on2)}
+.tech{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px;margin:56px 0 0;padding:0}
+.tech svg{display:block;width:100%;height:auto;margin-bottom:18px}
+.tech p{margin-top:6px;font-size:16px;color:var(--on2)}
+.ln{fill:none;stroke:#94a7c5;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.gd{fill:#15294a}
+.fx{fill:#c8995a}
+@media(max-width:1023px){.tech{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tech{grid-template-columns:1fr;gap:28px}.tech li{display:grid;grid-template-columns:120px minmax(0,1fr);column-gap:16px;align-content:start}.tech svg{grid-row:1/span 2;margin:2px 0 0}.tech h3,.tech p{grid-column:2}}
+
+/* after the demo */
+.head .sub{color:var(--mute)}
+.steps{position:relative;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px;margin:56px 0 0;padding:0}
+.steps::before{content:"";position:absolute;top:22px;left:22px;right:22px;height:1px;background:var(--rule)}
+.steps .n{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--brass);background:var(--paper);font:500 21px/1 var(--serif);color:var(--brass)}
+.steps .t{margin-top:20px;font-size:15px;font-weight:500;color:var(--brass)}
+.steps h3{margin-top:2px}
+.steps p{margin-top:8px;font-size:16px;color:var(--mute)}
+@media(max-width:900px){
+  .steps{grid-template-columns:1fr;gap:32px}
+  .steps::before{top:22px;bottom:22px;right:auto;width:1px;height:auto}
+  .steps li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:20px}
+  .steps li>*{grid-column:2}
+  .steps .n{grid-column:1;grid-row:1/span 3}
+  .steps .t{margin-top:0}
+}
+
+/* fixtures */
+.kit{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:clamp(56px,6vw,96px);border-top:1px solid var(--rule)}
+.kit .art{display:block;width:100%;max-width:440px;height:auto;margin-inline:auto}
+.kit text{font:500 17px var(--sans);fill:var(--ink)}
+.spec{display:grid;margin:32px 0 0}
+.spec div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--rule)}
+.spec dt{font-weight:600}
+.spec dd{margin:0;color:var(--mute)}
+@media(max-width:900px){.kit{grid-template-columns:1fr}}
+@media(max-width:480px){.spec div{grid-template-columns:1fr;gap:2px}}
+
+/* faq */
+.faqg{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
+.faqg .head p{color:var(--mute)}
+.faqg .head a{color:var(--brass);font-weight:600;text-underline-offset:3px}
+.faq details{border-top:1px solid var(--rule)}
+.faq details:last-child{border-bottom:1px solid var(--rule)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;list-style:none;cursor:pointer;font:500 19px/1.35 var(--sans)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--brass)}
+.pm{position:relative;flex:none;width:28px;height:28px}
+.pm::before,.pm::after{content:"";position:absolute;left:7px;top:13px;width:14px;height:1.5px;background:var(--brass);transition:transform 200ms var(--out)}
+.pm::after{transform:rotate(90deg)}
+details[open] .pm::after{transform:rotate(0deg)}
+.faq .a{max-width:40rem;padding:0 0 24px;color:var(--mute);opacity:0;transition:opacity 150ms var(--in)}
+.faq details[open] .a{opacity:1;transition:opacity 300ms var(--out)}
+@starting-style{.faq details[open] .a{opacity:0}}
+@supports (interpolate-size:allow-keywords){
+  .faq{interpolate-size:allow-keywords}
+  .faq details::details-content{block-size:0;overflow:clip;transition:block-size 200ms var(--in),content-visibility 200ms allow-discrete}
+  .faq details[open]::details-content{block-size:auto;transition:block-size 300ms var(--out),content-visibility 300ms allow-discrete}
+}
+@media(max-width:900px){.faqg{grid-template-columns:1fr}}
+
+/* closing + footer */
+.close{padding-bottom:0;overflow:hidden}
+.closer{display:grid;justify-items:start;gap:20px}
+.close h2{max-width:20ch;font-size:clamp(34px,3vw + 12px,58px)}
+.close p{max-width:34rem;font-size:18px;color:var(--on2)}
+.close .ctas{margin-top:12px}
+.strip{display:block;width:100%;height:clamp(90px,11vw,170px);margin-top:clamp(48px,6vw,88px)}
+.foot{padding:48px var(--g) 40px;background:var(--ground);color:var(--on2);font-size:15px}
+.fgrid{display:grid;grid-template-columns:2fr 1.3fr 1.6fr 1.6fr;gap:32px}
+.foot .brand{margin-bottom:12px}
+.foot h3{margin-bottom:8px;font:600 15px/1.4 var(--sans);color:var(--on)}
+.foot a{color:var(--on);text-decoration:none}
+.foot a:hover{text-decoration:underline;text-underline-offset:3px}
+.note{margin-top:48px;padding-top:24px;border-top:1px solid rgba(238,242,248,.1);font-size:14px}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+
+/* phone action bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:25;display:none;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;padding:10px var(--g) calc(10px + env(safe-area-inset-bottom,0px));background:var(--sky);border-top:1px solid rgba(238,242,248,.12);transform:translateY(110%);transition:transform 200ms var(--in)}
+.mbar.show{transform:none;transition:transform 300ms var(--out)}
+.mbar .btn{min-height:48px;padding:0 14px}
+@media(max-width:1023px){.mbar{display:grid}.foot{padding-bottom:110px}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:1ms!important;transition-delay:0ms!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="bU" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffd596" stop-opacity=".75"/><stop offset=".55" stop-color="#ffd596" stop-opacity=".2"/><stop offset="1" stop-color="#ffd596" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd596" stop-opacity=".7"/><stop offset=".7" stop-color="#ffd596" stop-opacity=".16"/><stop offset="1" stop-color="#ffd596" stop-opacity=".05"/></linearGradient>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#main" aria-label="Bellwick Landscape Lighting, back to top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 12.5h10l5 12.5H6z" fill="#ffd596" opacity=".3"/><rect x="15.1" y="11" width="1.8" height="14" fill="#c8995a"/><path d="M8.5 12.6Q16 3 23.5 12.6z" fill="#c8995a"/><ellipse cx="16" cy="12.7" rx="6" ry="1.1" fill="#fff1d6"/><path d="M8 25.5h16" stroke="#eef2f8" stroke-opacity=".35" stroke-width="1.4"/></svg>
+      <span>Bellwick</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#demo">Night demo</a>
+      <a href="#ways">Techniques</a>
+      <a href="#after">After the demo</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="tel" href="tel:+15550142290">(555) 014-2290</a>
+    <a class="btn lamp sm" href="#book">Book a night demo</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Menu</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <div class="scrim" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <button class="x" type="button" data-close aria-label="Close menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <nav aria-label="Menu links">
+      <a href="#demo">Night demo</a>
+      <a href="#ways">Techniques</a>
+      <a href="#after">After the demo</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn lamp" href="#book">Book a free night demo</a>
+    <a class="tel" href="tel:+15550142290">Call (555) 014-2290</a>
+  </div>
+</div>
+
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <svg class="scene" id="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" role="img" aria-labelledby="scene-t">
+    <title id="scene-t">Illustration of a two-storey house at dusk, with lights along the front path, in the garden beds, on the trees and across the front of the house</title>
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a31"/><stop offset=".36" stop-color="#18325a"/><stop offset=".58" stop-color="#33527c"/><stop offset=".7" stop-color="#6580a6"/><stop offset=".76" stop-color="#8d9db8"/></linearGradient>
+      <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23393b"/><stop offset="1" stop-color="#0c1719"/></linearGradient>
+      <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6474"/><stop offset="1" stop-color="#363b47"/></linearGradient>
+      <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5075"/><stop offset="1" stop-color="#161e2e"/></linearGradient>
+      <linearGradient id="win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdba6"/><stop offset="1" stop-color="#e49a55"/></linearGradient>
+      <radialGradient id="pool"><stop offset="0" stop-color="#ffe6bb" stop-opacity=".85"/><stop offset=".35" stop-color="#ffd496" stop-opacity=".4"/><stop offset="1" stop-color="#ffc77a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#fff6e4"/><stop offset=".18" stop-color="#ffe2ad" stop-opacity=".8"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+      <linearGradient id="up" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffdca6" stop-opacity=".78"/><stop offset=".5" stop-color="#ffcb88" stop-opacity=".26"/><stop offset="1" stop-color="#ffc070" stop-opacity="0"/></linearGradient>
+      <linearGradient id="upT" gradientUnits="userSpaceOnUse" x1="0" y1="650" x2="0" y2="250"><stop offset="0" stop-color="#ffd08c" stop-opacity=".8"/><stop offset=".5" stop-color="#ffc47e" stop-opacity=".3"/><stop offset="1" stop-color="#ffc070" stop-opacity="0"/></linearGradient>
+      <linearGradient id="upTr" gradientUnits="userSpaceOnUse" x1="0" y1="830" x2="0" y2="600"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffd9a0" stop-opacity=".05"/></linearGradient>
+      <linearGradient id="upM" gradientUnits="userSpaceOnUse" x1="0" y1="710" x2="0" y2="610"><stop offset="0" stop-color="#ffb37a" stop-opacity=".9"/><stop offset="1" stop-color="#ff9e6a" stop-opacity=".1"/></linearGradient>
+      <mask id="moonM"><circle cx="1215" cy="150" r="21" fill="#fff"/><circle cx="1227" cy="142" r="19" fill="#000"/></mask>
+      <clipPath id="cFacade"><rect x="840" y="486" width="540" height="304"/><path d="M1012 790V478L1110 404L1208 478V790Z"/><path d="M1380 486L1446 500V780L1380 790Z"/></clipPath>
+      <clipPath id="cRoof"><path d="M902 372H1318L1402 490H818Z"/></clipPath>
+      <clipPath id="c-big"></clipPath>
+      <clipPath id="c-maple"></clipPath>
+      <clipPath id="c-shrub"></clipPath>
+    </defs>
+
+    <rect width="1600" height="1000" fill="url(#sky)"/>
+    <g id="stars" fill="#e3e9f4"></g>
+    <circle cx="1215" cy="150" r="21" fill="#f2eee3" mask="url(#moonM)"/>
+    <path id="tl1" fill="#2a4365"/>
+    <path id="tl2" fill="#1c3150"/>
+    <path d="M0 740C300 732 620 744 840 750L1600 744V1000H0Z" fill="url(#lawn)"/>
+
+    <!-- house -->
+    <rect x="1232" y="318" width="46" height="120" fill="#283043"/>
+    <rect x="1226" y="311" width="58" height="10" fill="#1b2130"/>
+    <rect x="840" y="486" width="540" height="304" fill="#3b4660"/>
+    <path d="M1380 486L1446 500V780L1380 790Z" fill="#262f44"/>
+    <g id="siding" stroke="#fff" stroke-opacity=".04" stroke-width="1.2"></g>
+    <path d="M902 372H1318L1402 490H818Z" fill="#1d2536"/>
+    <g id="roofl" clip-path="url(#cRoof)" stroke="#fff" stroke-opacity=".045" stroke-width="1.4"></g>
+    <path d="M1318 372L1402 490L1462 504L1386 384Z" fill="#141a27"/>
+    <path d="M818 490L902 372" stroke="#7d8aa8" stroke-opacity=".5" stroke-width="2"/>
+    <rect x="816" y="488" width="588" height="9" fill="#2b3347"/>
+    <path d="M1012 790V478L1110 404L1208 478V790Z" fill="#435070"/>
+    <rect x="840" y="776" width="540" height="14" fill="#2b3040"/>
+    <g id="wins"></g>
+    <path d="M1076 790V702A34 34 0 0 1 1144 702V790Z" fill="#7b869d"/>
+    <path d="M1082 790V702A28 28 0 0 1 1138 702V790Z" fill="#1a2438"/>
+    <path d="M1085 701A25 25 0 0 1 1135 701Z" fill="url(#win)"/>
+    <rect x="1086" y="706" width="48" height="84" fill="#203050"/>
+    <path d="M1094 716h13v28h-13zM1113 716h13v28h-13zM1094 752h13v30h-13zM1113 752h13v30h-13z" fill="none" stroke="#31466c" stroke-width="2"/>
+    <circle cx="1128" cy="750" r="2.4" fill="#c8995a"/>
+    <path d="M1053 694h10v20h-10zM1157 694h10v20h-10z" fill="#1a1712"/>
+    <path d="M1051 692h14l-2-5h-10zM1155 692h14l-2-5h-10z" fill="#2a241a"/>
+    <path d="M1060 790h100v9h-100z" fill="#4c5260"/>
+    <path d="M1050 799h120v8h-120z" fill="#42474f"/>
+    <path d="M1040 807h140v8h-140z" fill="#383d48"/>
+
+    <g class="lt facade" clip-path="url(#cFacade)" id="wash"></g>
+    <g class="lt facade" style="--d:120ms">
+      <rect x="1055" y="696" width="6" height="16" fill="#ffe7b8"/><rect x="1159" y="696" width="6" height="16" fill="#ffe7b8"/>
+      <circle cx="1058" cy="704" r="44" fill="url(#halo)" opacity=".5"/><circle cx="1162" cy="704" r="44" fill="url(#halo)" opacity=".5"/>
+      <path d="M818 497H1402" stroke="#ffd9a0" stroke-opacity=".35" stroke-width="2"/>
+      <ellipse cx="1110" cy="800" rx="430" ry="110" fill="url(#pool)" opacity=".22"/>
+    </g>
+    <path d="M994 484L1110 390L1226 484L1214 492L1110 408L1006 492Z" fill="#1a2131"/>
+    <path d="M994 484L1110 390" stroke="#8494b4" stroke-opacity=".55" stroke-width="2"/>
+
+    <!-- garden beds -->
+    <g id="shrubs"></g>
+    <g class="lt garden" clip-path="url(#c-shrub)" id="shrubLit"></g>
+    <path d="M800 808C798 772 802 744 792 714M796 744C782 728 766 720 752 708M798 732C814 716 830 710 842 702" fill="none" stroke="#211a20" stroke-width="7" stroke-linecap="round"/>
+    <g id="maple"></g>
+    <g class="lt garden" style="--d:60ms">
+      <g clip-path="url(#c-maple)"><rect x="680" y="600" width="250" height="130" fill="url(#upM)"/></g>
+      <ellipse cx="788" cy="812" rx="40" ry="10" fill="url(#pool)"/>
+    </g>
+
+    <!-- path -->
+    <path d="M640 1000C700 920 1010 870 1050 815H1170C1150 880 960 930 920 1000Z" fill="url(#stone)"/>
+    <path id="joints" fill="none" stroke="#2b303a" stroke-opacity=".7" stroke-width="2"/>
+    <g id="pathLit"></g>
+    <g id="pathFx"></g>
+    <g id="pathCap"></g>
+
+    <!-- big tree -->
+    <g class="lt trees" style="--d:90ms">
+      <ellipse cx="1430" cy="905" rx="170" ry="32" fill="url(#pool)" opacity=".5"/>
+    </g>
+    <path d="M1496 828C1506 760 1508 690 1500 606L1532 598C1536 690 1540 760 1562 828Z" fill="#192124"/>
+    <path d="M1512 640C1490 600 1462 566 1430 540M1524 630C1548 590 1574 560 1606 540M1516 620C1512 580 1506 540 1500 500" fill="none" stroke="#192124" stroke-width="12" stroke-linecap="round"/>
+    <g id="big"></g>
+    <g class="lt trees" id="bigLit">
+      <g clip-path="url(#c-big)"><rect x="1300" y="230" width="340" height="430" fill="url(#upT)"/><ellipse cx="1510" cy="610" rx="150" ry="70" fill="url(#pool)" opacity=".7"/></g>
+      <path d="M1496 828C1506 760 1508 690 1500 606L1532 598C1536 690 1540 760 1562 828Z" fill="url(#upTr)" opacity=".7"/>
+      <ellipse cx="1472" cy="836" rx="44" ry="10" fill="url(#pool)"/><ellipse cx="1590" cy="840" rx="44" ry="10" fill="url(#pool)"/>
+    </g>
+    <g id="bigShade"></g>
+    <path d="M1532 598C1536 690 1540 760 1562 828H1544C1528 760 1524 690 1520 602Z" fill="#0f1517" opacity=".55"/>
+    <path d="M1464 838l5-11h8l5 11zM1582 842l5-11h8l5 11z" fill="#2c2418"/>
+
+    <!-- foreground -->
+    <g class="lt garden" style="--d:120ms"><ellipse cx="1290" cy="985" rx="80" ry="62" fill="url(#halo)" opacity=".42"/><ellipse cx="1500" cy="990" rx="80" ry="62" fill="url(#halo)" opacity=".42"/></g>
+    <path d="M0 936C70 912 180 916 260 928C360 904 470 918 590 944L612 1000H0Z" fill="#132527"/>
+    <path d="M0 942C70 920 180 922 260 934C360 912 470 926 590 950L612 1000H0Z" fill="#0a1416"/>
+    <g id="grass" fill="none" stroke="#0a1416" stroke-width="4" stroke-linecap="round"></g>
+  </svg>
+
+  <div class="copy">
+    <h1 id="h1">See your home lit before you spend a dollar.</h1>
+    <p class="lede">Bellwick designs and installs landscape lighting in Harlow County. Book a free night demo: we arrive at sunset, light your own house with portable fixtures and walk the yard with you.</p>
+    <div class="ctas" id="heroCtas">
+      <a class="btn lamp" href="#book">Book a free night demo</a>
+      <a class="btn ghost" href="tel:+15550142290">Call (555) 014-2290</a>
+    </div>
+  </div>
+  <div class="try" role="group" aria-labelledby="try-l">
+    <p class="try-l" id="try-l">Light this house</p>
+    <div class="chips">
+      <button class="zone" type="button" data-z="path" aria-pressed="false"><i></i>Path</button>
+      <button class="zone" type="button" data-z="garden" aria-pressed="false"><i></i>Garden beds</button>
+      <button class="zone" type="button" data-z="trees" aria-pressed="false"><i></i>Trees</button>
+      <button class="zone" type="button" data-z="facade" aria-pressed="false"><i></i>Front of the house</button>
+      <button class="all" type="button" id="all">Turn all off</button>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo" aria-labelledby="demo-h">
+  <div class="demo-copy">
+    <h2 id="demo-h">A free night demo, on your own lawn</h2>
+    <p class="big">Photos of someone else's house don't tell you much. So we light yours, for real, before you decide anything. It's free, and you don't need a plan in mind.</p>
+    <ol class="eve">
+      <li><span class="when">15 minutes before sunset</span><div><h3>We set out the lights</h3><p>A designer brings 20 to 30 portable fixtures and places them along the path, in the beds, on the trees and across the front of the house.</p></div></li>
+      <li><span class="when">Sunset</span><div><h3>Walk the yard together</h3><p>As it gets dark, look from the street and from inside. Ask to move, add or take away anything.</p></div></li>
+      <li><span class="when">About an hour in</span><div><h3>Keep the sketch</h3><p>You keep a sketch of the layout you liked. There's nothing to sign that night.</p></div></li>
+    </ol>
+  </div>
+
+  <div class="book" id="book">
+    <form id="bf" novalidate>
+      <h3 class="fh">Book a night demo</h3>
+      <fieldset>
+        <legend>Pick an evening</legend>
+        <div class="eves" id="eves"></div>
+        <p class="hint">Sunset times for Harlow County. Demos run Monday to Saturday.</p>
+      </fieldset>
+      <fieldset>
+        <legend>What would you like lit? <span>Pick any</span></legend>
+        <div class="picks" id="picks"></div>
+      </fieldset>
+      <div class="fields">
+        <div class="f"><label for="nm">Your name</label><input id="nm" name="name" autocomplete="name" aria-describedby="nm-e"><p class="err" id="nm-e"></p></div>
+        <div class="f"><label for="ph">Mobile number</label><input id="ph" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="ph-e"><p class="err" id="ph-e"></p></div>
+        <div class="f wide"><label for="ad">Street address</label><input id="ad" name="address" autocomplete="street-address" aria-describedby="ad-e"><p class="err" id="ad-e"></p></div>
+      </div>
+      <button class="btn lamp go" type="submit" id="go">Book my night demo</button>
+      <p class="fine">Sample booking form on a concept site: nothing is sent.</p>
+    </form>
+    <div class="done" id="done" hidden tabindex="-1" aria-live="polite">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 12.5h10l5 12.5H6z" fill="#ffd596" opacity=".45"/><rect x="15.1" y="11" width="1.8" height="14" fill="#c8995a"/><path d="M8.5 12.6Q16 3 23.5 12.6z" fill="#c8995a"/><ellipse cx="16" cy="12.7" rx="6" ry="1.1" fill="#fff1d6"/></svg>
+      <h3 class="fh" id="done-h">You're booked</h3>
+      <p id="done-p"></p>
+      <p id="done-q"></p>
+      <p class="fine">This is a concept site, so nothing was sent and no one will call.</p>
+      <button class="btn ghost" type="button" id="again">Change the evening</button>
+    </div>
+  </div>
+</section>
+
+<section class="band dark ways" id="ways" aria-labelledby="ways-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ways-h">Six ways we light a property</h2>
+      <p>Most homes use three or four of them. The demo is where you find out which.</p>
+    </div>
+    <ul class="tech">
+      <li>
+        <svg viewBox="0 0 240 150" aria-hidden="true"><rect y="132" width="240" height="18" class="gd"/><path d="M110 125H118L190 12H40Z" fill="url(#bU)"/><path class="ln" d="M120 132V88M120 106L102 92M120 98L137 86"/><path class="ln" d="M120 88C86 92 66 76 70 56C72 34 96 20 120 20C146 20 170 34 170 56C172 76 152 92 120 88Z"/><path class="fx" d="M106 132L110 124H118L122 132Z"/></svg>
+        <h3>Uplighting</h3>
+        <p>A fixture at the base, aimed up into the canopy. Best for trees with an open shape, and for columns.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 240 150" aria-hidden="true"><rect y="132" width="240" height="18" class="gd"/><path d="M146 52H154L214 131H88Z" fill="url(#bD)"/><ellipse cx="150" cy="133" rx="66" ry="5" fill="#ffd596" opacity=".5"/><path d="M108 133h12M134 133h8M166 133h14M192 133h6" stroke="#0f203a" stroke-width="3" stroke-linecap="round"/><path class="ln" d="M62 132V64M62 84L150 50M62 74L36 58"/><path class="ln" d="M24 58C16 36 40 16 70 18C96 4 150 8 176 22C204 26 214 48 196 58C176 66 150 60 128 62C100 70 44 74 24 58Z"/><path class="fx" d="M146 48h8v6h-8z"/></svg>
+        <h3>Moonlighting</h3>
+        <p>Fixtures high in a tree, aimed down. Branches throw soft shadows on the lawn, the way moonlight does.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 240 150" aria-hidden="true"><rect y="122" width="240" height="28" class="gd"/><path d="M42 91h12l30 30H12zM114 91h12l30 30H84zM186 91h12l30 30h-72z" fill="url(#bD)"/><path d="M14 122h52M86 122h52M158 122h52" stroke="#ffd596" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/><path class="ln" d="M48 122V90M120 122V90M192 122V90"/><path class="fx" d="M36 91Q48 78 60 91ZM108 91Q120 78 132 91ZM180 91Q192 78 204 91Z"/></svg>
+        <h3>Path lights</h3>
+        <p>Low fixtures that light the ground, not your eyes, spaced so each pool of light just touches the next.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 240 150" aria-hidden="true"><rect y="132" width="240" height="18" class="gd"/><path d="M116 130H124L170 18H70Z" fill="url(#bU)"/><path class="ln" d="M40 132V18H200V132M40 46H200M40 74H200M40 102H200M90 18V46M150 18V46M66 46V74M120 46V74M176 46V74M90 74V102M150 74V102M66 102V132M176 102V132"/><path class="fx" d="M112 132L114 126H126L128 132Z"/></svg>
+        <h3>Wall grazing</h3>
+        <p>A fixture close to stone or brick, aimed straight up, so every course and joint shows its texture.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 240 150" aria-hidden="true"><path d="M0 132H80V106H130V80H180V54H240V150H0Z" class="gd"/><path d="M79 112V118L44 131H79ZM129 86V92L96 105H129ZM179 60V66L146 79H179Z" fill="url(#bD)"/><path class="ln" d="M0 132H80V106H130V80H180V54H240"/><path d="M76 112h3v6h-3zM126 86h3v6h-3zM176 60h3v6h-3z" fill="#fff1d6"/></svg>
+        <h3>Step lights</h3>
+        <p>Small lights set into the risers. They make steps safe at night without lighting up the whole yard.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 240 150" aria-hidden="true"><rect y="132" width="240" height="18" class="gd"/><path d="M86 44H94L128 131H52ZM146 44H154L188 131H112Z" fill="url(#bD)"/><path d="M58 132h66M118 132h66" stroke="#ffd596" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><path class="ln" d="M40 132V38M200 132V38M26 38H214M36 30V38M66 30V38M96 30V38M126 30V38M156 30V38M186 30V38M96 104H144M104 104V132M136 104V132"/><path class="fx" d="M85 38h10v6H85zM145 38h10v6h-10z"/></svg>
+        <h3>Patio downlights</h3>
+        <p>Mounted on a pergola or under the eaves, aimed down onto a table. Enough light for dinner outside.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="after" aria-labelledby="after-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="after-h">After the demo</h2>
+      <p class="sub">You've seen it lit. From there it's four steps, and the price is fixed at the first.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n">1</span><p class="t">Within 3 days</p><h3>A drawn plan and one price</h3><p>Every fixture marked on a plan of your property, with a fixed price that doesn't change on install day.</p></li>
+      <li><span class="n">2</span><p class="t">Usually one day</p><h3>Install</h3><p>Fixtures go in and the cable is buried with a narrow slicer. The line in the lawn closes up in a couple of weeks.</p></li>
+      <li><span class="n">3</span><p class="t">That evening</p><h3>Aim at dark</h3><p>We come back after sunset and aim each light while you watch from the street.</p></li>
+      <li><span class="n">4</span><p class="t">Each spring, for two years</p><h3>Re-aim and clean</h3><p>Plants grow and beds change. We adjust every fixture so the house still looks the way it did on the first night.</p></li>
+    </ol>
+
+    <div class="kit" style="margin-top:clamp(64px,8vw,120px)">
+      <svg class="art" viewBox="0 0 440 470" role="img" aria-labelledby="kit-t">
+        <title id="kit-t">Diagram of a brass path light: hood, LED, stem, ground stake and buried cable</title>
+        <defs>
+          <linearGradient id="brH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a4618"/><stop offset=".32" stop-color="#b8894a"/><stop offset=".48" stop-color="#e4c08a"/><stop offset=".7" stop-color="#a47538"/><stop offset="1" stop-color="#5f3f14"/></linearGradient>
+          <linearGradient id="brV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4719"/><stop offset=".45" stop-color="#d0a265"/><stop offset="1" stop-color="#704b1c"/></linearGradient>
+          <linearGradient id="kb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf80" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf80" stop-opacity="0"/></linearGradient>
+          <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e3d9"/><stop offset="1" stop-color="#f7f4ef"/></linearGradient><linearGradient id="fx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".12" stop-color="#fff"/><stop offset=".88" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="sfade"><rect width="440" height="470" fill="url(#fx)"/></mask>
+        </defs>
+        <g mask="url(#sfade)"><rect y="300" width="440" height="170" fill="url(#soil)"/><path d="M0 300H440" stroke="#5f7f4f" stroke-width="3"/></g>
+        <path d="M100 146H200L270 300H30Z" fill="url(#kb)"/>
+        <ellipse cx="150" cy="300" rx="120" ry="8" fill="#ffd596" opacity=".7"/>
+        <path d="M150 326C200 334 250 342 440 342" fill="none" stroke="#23282f" stroke-width="6" stroke-linecap="round"/>
+        <path d="M141 300H159L155 402L150 432L145 402Z" fill="#70757d"/>
+        <path d="M150 304V420" stroke="#9aa0a8" stroke-width="2"/>
+        <rect x="143" y="146" width="14" height="154" fill="url(#brV)"/>
+        <path d="M84 138C92 96 120 80 150 80C180 80 208 96 216 138Z" fill="url(#brH)"/>
+        <path d="M80 136H220L213 146H87Z" fill="#5e3f16"/>
+        <circle cx="150" cy="77" r="5" fill="#8a6430"/>
+        <ellipse cx="150" cy="146.5" rx="46" ry="3.5" fill="#fff3d8"/>
+        <g fill="none" stroke="#946629" stroke-width="1.5"><path d="M200 104L258 94"/><path d="M190 149L258 160"/><path d="M158 225L258 225"/><path d="M300 342V360"/><path d="M156 410L258 420"/></g>
+        <g fill="#946629"><circle cx="200" cy="104" r="3.5"/><circle cx="190" cy="149" r="3.5"/><circle cx="158" cy="225" r="3.5"/><circle cx="300" cy="342" r="3.5"/><circle cx="156" cy="410" r="3.5"/></g>
+        <text x="264" y="99">Cast brass hood</text>
+        <text x="264" y="165">2700K LED, 3 watts</text>
+        <text x="264" y="230">Brass stem</text>
+        <text x="264" y="382">Cable, 6 in. down</text>
+        <text x="264" y="426">Steel stake</text>
+      </svg>
+      <div>
+        <h2>Brass, warm light, and a timer that follows the sun</h2>
+        <dl class="spec">
+          <div><dt>Fixtures</dt><dd>Solid cast brass. Nothing to rust or chip; it weathers to a soft brown in the first year.</dd></div>
+          <div><dt>Light</dt><dd>2700K LEDs, the colour of a lamp indoors. Cooler light makes a house look like a car park.</dd></div>
+          <div><dt>Timer</dt><dd>Turns the system on at sunset every day of the year and off when you choose. Nothing to reset when the clocks change.</dd></div>
+          <div><dt>Warranty</dt><dd>15 years on fixtures and 2 years on our work.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+  <div class="wrap faqg">
+    <div class="head">
+      <h2 id="faq-h">Questions people ask at the demo</h2>
+      <p>Something else? Call <a href="tel:+15550142290">(555) 014-2290</a> and you'll talk to a designer.</p>
+    </div>
+    <div class="faq">
+      <details><summary>How much does it cost?<span class="pm" aria-hidden="true"></span></summary><p class="a">It depends on how many fixtures your home needs, which is why we price after the demo rather than before. You get one fixed price for the plan you saw lit, and it doesn't change on install day.</p></details>
+      <details><summary>Do I need to be home for the demo?<span class="pm" aria-hidden="true"></span></summary><p class="a">Yes, for about an hour from sunset. Most people walk the yard with the designer, then look from the street and from inside the house.</p></details>
+      <details><summary>What happens to my lawn?<span class="pm" aria-hidden="true"></span></summary><p class="a">Cable goes about six inches down with a narrow slicer, not a trench. The line closes up within a couple of weeks.</p></details>
+      <details><summary>Can I control the lights from my phone?<span class="pm" aria-hidden="true"></span></summary><p class="a">Yes, if you'd like to. The timer handles the daily schedule; the app is for the evening you want the patio lit late.</p></details>
+      <details><summary>Is it bright enough for security?<span class="pm" aria-hidden="true"></span></summary><p class="a">Lit paths, doors and corners make a house harder to approach unseen, without the glare of a floodlight. We can add brighter fixtures at side doors and the garage.</p></details>
+      <details><summary>What about snow and freezing winters?<span class="pm" aria-hidden="true"></span></summary><p class="a">The system runs at low voltage and the fixtures stand on stakes, so snow and frost don't harm them. Path lights are tall enough to clear a normal snowfall.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark close" aria-labelledby="close-h">
+  <div class="wrap closer">
+    <h2 id="close-h"><span id="ss-l">Tonight's sunset is at</span> <span id="ss">dusk</span>.</h2>
+    <p>That's when your demo would start. Pick an evening and we'll bring the lights.</p>
+    <div class="ctas">
+      <a class="btn lamp" href="#book">Book a free night demo</a>
+      <a class="btn ghost" href="tel:+15550142290">Call (555) 014-2290</a>
+    </div>
+  </div>
+  <svg class="strip" id="strip" viewBox="0 0 1600 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="stL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3133"/><stop offset="1" stop-color="#0c1719"/></linearGradient></defs>
+    <path d="M0 118C400 110 1200 112 1600 118V170H0Z" fill="url(#stL)"/>
+    <g id="stripL"></g>
+  </svg>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div>
+      <a class="brand" href="#main"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 12.5h10l5 12.5H6z" fill="#ffd596" opacity=".3"/><rect x="15.1" y="11" width="1.8" height="14" fill="#c8995a"/><path d="M8.5 12.6Q16 3 23.5 12.6z" fill="#c8995a"/><ellipse cx="16" cy="12.7" rx="6" ry="1.1" fill="#fff1d6"/></svg><span>Bellwick</span></a>
+      <p>Landscape and architectural lighting for homes in Harlow County.</p>
+    </div>
+    <div><h3>Talk to us</h3><p><a href="tel:+15550142290">(555) 014-2290</a><br><a href="mailto:hello@bellwick.example">hello@bellwick.example</a></p></div>
+    <div><h3>Hours</h3><p>Office: Monday to Friday, 8 am to 5 pm<br>Night demos: Monday to Saturday, at sunset</p></div>
+    <div><h3>Where we work</h3><p>Ashford, Brierley, Coldwater, Dunmore, Elm Ridge and Fairhaven</p></div>
+  </div>
+  <p class="wrap note">Concept site for a fictional company, made to show a design approach. Every name, number, price and detail on it is a sample.</p>
+</footer>
+
+<div class="mbar" id="mbar">
+  <a class="btn ghost" href="tel:+15550142290">Call</a>
+  <a class="btn lamp" href="#book">Book a night demo</a>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sd=11;
+const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const f=n=>Math.round(n*10)/10;
+
+/* ---------- scene drawing ---------- */
+const scene=$('#scene');
+$('#stars').innerHTML=Array.from({length:44},()=>`<circle cx="${f(rnd()*1600)}" cy="${f(12+rnd()*430)}" r="${f(.7+rnd()*1.1)}" opacity="${f(.2+rnd()*.5)}"/>`).join('');
+const ridge=(base,amp,step)=>{let x=-20,d=`M-20 ${base}`;while(x<1620){const w=step*(.6+rnd()*.8),h=amp*(.35+rnd()*.65);d+=` Q${f(x+w/2)} ${f(base-h*2)} ${f(x+w)} ${f(base-rnd()*amp*.25)}`;x+=w}return d+' V800 H-20Z'};
+$('#tl1').setAttribute('d',ridge(712,34,70));
+$('#tl2').setAttribute('d',ridge(742,22,52));
+
+let sid='';for(let y=500;y<776;y+=13)sid+=`<path d="M840 ${y}H1380"/>`;
+for(let y=486;y<776;y+=13)sid+=`<path d="M1012 ${y}H1208"/>`;
+$('#siding').innerHTML=sid;
+let rl='';for(let y=384;y<490;y+=11)rl+=`<path d="M800 ${y}H1420"/>`;
+$('#roofl').innerHTML=rl;
+
+const W=[[862,642,52,92,1],[938,642,52,92,1],[1230,642,52,92,0],[1306,642,52,92,0],[862,528,52,80,0],[938,528,52,80,0],[1086,526,48,80,0],[1230,528,52,80,0],[1306,528,52,80,1]];
+$('#wins').innerHTML=W.map(([x,y,w,h,l])=>`<rect x="${x-5}" y="${y-5}" width="${w+10}" height="${h+10}" fill="#77829a"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${l?'win':'glass'})"/>`+(l?`<rect x="${x}" y="${y}" width="${w*.2}" height="${h}" fill="#b86f36" opacity=".55"/><rect x="${x+w*.8}" y="${y}" width="${w*.2}" height="${h}" fill="#b86f36" opacity=".55"/>`:'')+`<path d="M${x+w/2} ${y}V${y+h}M${x} ${y+h/2}H${x+w}" stroke="#77829a" stroke-width="3"/><rect x="${x-9}" y="${y+h+5}" width="${w+18}" height="5" fill="#8993a9"/>`).join('')+
+`<circle cx="1110" cy="450" r="19" fill="#77829a"/><circle cx="1110" cy="450" r="14" fill="url(#win)"/><path d="M1110 436V464M1096 450H1124" stroke="#77829a" stroke-width="2.5"/>`;
+
+const cones=[851,926,1001,1040,1176,1219,1294,1369].sort((a,b)=>Math.abs(a-1110)-Math.abs(b-1110));
+$('#wash').innerHTML=cones.map((x,i)=>`<g style="--d:${i*30}ms" class="lt facade"><path d="M${x-8} 792H${x+8}L${x+44} 420H${x-44}Z" fill="url(#up)" opacity=".5"/><path d="M${x-5} 792H${x+5}L${x+20} 440H${x-20}Z" fill="url(#up)" opacity=".8"/><ellipse cx="${x}" cy="780" rx="20" ry="14" fill="url(#halo)" opacity=".5"/></g>`).join('');
+
+const blob=(cx,cy,rx,ry,n,r0,r1)=>Array.from({length:n},()=>{const a=rnd()*Math.PI*2,d=Math.sqrt(rnd());return[cx+Math.cos(a)*rx*d,cy+Math.sin(a)*ry*d,r0+rnd()*(r1-r0)]});
+const circ=(p,dx=0,dy=0,k=1)=>p.map(([x,y,r])=>`<circle cx="${f(x+dx*r/40)}" cy="${f(y+dy*r/40)}" r="${f(r*k)}"/>`).join('');
+const canopy=(id,p,rim,base,shade,sid)=>{const sh=`<g fill="${shade}" opacity=".5">${circ(p.filter((c,i)=>i%2),9,11,.66)}</g>`;$('#'+id).innerHTML=`<g fill="${rim}">${circ(p,-5,-6)}</g><g fill="${base}">${circ(p)}</g>`+(sid?'':sh);if(sid)$('#'+sid).innerHTML=sh;$('#c-'+id).innerHTML=circ(p)};
+canopy('big',blob(1515,425,152,168,72,22,48),'#2a4a43','#182c30','#0e1e22','bigShade');
+canopy('maple',blob(800,664,76,32,24,13,24),'#553345','#3a2433','#2a1a26');
+const sh=[...blob(922,776,74,14,14,15,25),...blob(1298,776,74,14,14,15,25),[1030,792,22],[1190,792,22]];
+$('#shrubs').innerHTML=`<g fill="#29483f">${circ(sh,-4,-5)}</g><g fill="#183130">${circ(sh)}</g><g fill="#10252a">${circ(sh,10,12,.55)}</g>`;
+$('#c-shrub').innerHTML=circ(sh);
+$('#shrubLit').innerHTML=[[872,806],[968,806],[1030,812],[1190,812],[1250,806],[1346,806]].map(([x,y],i)=>`<ellipse class="lt garden" style="--d:${i*30}ms" cx="${x}" cy="${y}" rx="58" ry="46" fill="url(#pool)"/>`).join('');
+
+const bz=(a,b,c,d,t)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d};
+const EL=[[640,1000],[700,920],[1010,870],[1050,815]],ER=[[920,1000],[960,930],[1150,880],[1170,815]];
+const pt=(E,t)=>[bz(E[0][0],E[1][0],E[2][0],E[3][0],t),bz(E[0][1],E[1][1],E[2][1],E[3][1],t)];
+let jd='';for(let i=1;i<15;i++){const a=pt(EL,i/15),b=pt(ER,i/15);jd+=`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`}
+$('#joints').setAttribute('d',jd);
+
+const fixture=(x,y,s,d,cls)=>({
+  lit:`<g class="lt ${cls}" style="--d:${d}ms"><ellipse cx="${f(x)}" cy="${f(y+2*s)}" rx="${f(82*s)}" ry="${f(22*s)}" fill="url(#pool)"/><circle cx="${f(x)}" cy="${f(y-31*s)}" r="${f(28*s)}" fill="url(#halo)" opacity=".55"/></g>`,
+  fx:`<path d="M${f(x-1.7*s)} ${f(y)}V${f(y-34*s)}H${f(x+1.7*s)}V${f(y)}Z" fill="#2c2418"/><path d="M${f(x-13*s)} ${f(y-33*s)}Q${f(x)} ${f(y-51*s)} ${f(x+13*s)} ${f(y-33*s)}Z" fill="#9a7442"/><path d="M${f(x-10*s)} ${f(y-36*s)}Q${f(x-4*s)} ${f(y-44*s)} ${f(x+2*s)} ${f(y-45*s)}" fill="none" stroke="#d8b37a" stroke-opacity=".6" stroke-width="${f(1.4*s)}"/>`,
+  cap:`<ellipse class="lt ${cls}" style="--d:${d}ms" cx="${f(x)}" cy="${f(y-33*s)}" rx="${f(11*s)}" ry="${f(2.4*s)}" fill="#fff3da"/>`
+});
+const PL=[[EL,.08,-1],[ER,.22,1],[EL,.38,-1],[ER,.54,1],[EL,.68,-1],[ER,.82,1]].map(([E,t,side],i)=>{const[x,y]=pt(E,t),s=.48+.52*(y-815)/185;return fixture(x+side*28*s,y,s,i*30,'path')});
+$('#pathLit').innerHTML=PL.map(p=>p.lit).join('')+[[1066,803],[1154,803],[1056,811],[1164,811]].map(([x,y],i)=>`<g class="lt path" style="--d:${180+i*30}ms"><rect x="${x-5}" y="${y-1.5}" width="10" height="3" fill="#fff0d0"/><ellipse cx="${x}" cy="${y+6}" rx="22" ry="6" fill="url(#pool)"/></g>`).join('');
+$('#pathFx').innerHTML=PL.map(p=>p.fx).join('');
+$('#pathCap').innerHTML=PL.map(p=>p.cap).join('');
+
+let gr='';[[1190,1004,70],[1290,1006,100],[1410,1004,80],[1505,1008,110],[1585,1004,76]].forEach(([x,y,h])=>{for(let k=-4;k<=4;k++){const tx=x+k*h*.16+(rnd()-.5)*10,ty=y-h*(1-Math.abs(k)*.1)*(0.75+rnd()*.3);gr+=`<path d="M${f(x+k*2)} ${y}Q${f(x+k*h*.05)} ${f(y-h*.5)} ${f(tx)} ${f(ty)}"/>`}});
+$('#grass').innerHTML=gr;
+
+const st=[];for(let i=0;i<9;i++)st.push(fixture(90+i*180,118,1.05,0,'on'));
+$('#stripL').innerHTML=st.map(p=>p.lit.replace('class="lt on" ','')+p.fx+p.cap.replace('class="lt on" ','')).join('');
+
+/* phone crop */
+const crop=matchMedia('(max-width: 1023px)');
+const setCrop=()=>scene.setAttribute('viewBox',crop.matches?'560 230 1040 770':'0 0 1600 1000');
+setCrop();crop.addEventListener('change',setCrop);
+
+/* ---------- light zones ---------- */
+const Z=['path','garden','trees','facade'],on={},allBtn=$('#all');
+let timers=[];
+const setZ=(z,v)=>{on[z]=v;scene.classList.toggle('z-'+z,v);$(`.zone[data-z="${z}"]`).setAttribute('aria-pressed',String(v));allBtn.textContent=Z.some(k=>on[k])?'Turn all off':'Turn all on'};
+const stopIntro=()=>{timers.forEach(clearTimeout);timers=[]};
+$$('.zone').forEach(b=>b.addEventListener('click',()=>{stopIntro();setZ(b.dataset.z,!on[b.dataset.z])}));
+allBtn.addEventListener('click',()=>{stopIntro();const v=!Z.some(k=>on[k]);Z.forEach(z=>setZ(z,v))});
+Z.forEach(z=>setZ(z,false));
+if(reduce)Z.forEach(z=>setZ(z,true));
+else[600,1150,1550,1950].forEach((t,i)=>timers.push(setTimeout(()=>setZ(Z[i],true),t)));
+
+/* ---------- sunset times ---------- */
+const TZ='America/New_York',LAT=40.66,LON=-74.35,rad=Math.PI/180;
+const sunset=(y,m,d)=>{const J=Date.UTC(y,m-1,d,12)/864e5+2440587.5,n=Math.round(J-2451545+.0008),Js=n-LON/360,M=(357.5291+.98560028*Js)%360,C=1.9148*Math.sin(M*rad)+.02*Math.sin(2*M*rad)+.0003*Math.sin(3*M*rad),L=(M+C+282.9372)%360,Jt=2451545+Js+.0053*Math.sin(M*rad)-.0069*Math.sin(2*L*rad),sdl=Math.sin(L*rad)*Math.sin(23.4397*rad),cdl=Math.cos(Math.asin(sdl)),w=Math.acos((Math.sin(-.833*rad)-Math.sin(LAT*rad)*sdl)/(Math.cos(LAT*rad)*cdl))/rad;return new Date((Jt+w/360-2440587.5)*864e5)};
+const tf=new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'});
+const tstr=d=>tf.format(d).replace(/\s?AM/,' am').replace(/\s?PM/,' pm');
+const parts=new Intl.DateTimeFormat('en-US',{timeZone:TZ,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date());
+const P=t=>+parts.find(p=>p.type===t).value;
+const Y=P('year'),Mo=P('month'),D=P('day');
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const now=Date.now(),evs=[];
+for(let i=0;evs.length<6&&i<14;i++){const u=new Date(Date.UTC(Y,Mo-1,D+i,12)),ss=sunset(u.getUTCFullYear(),u.getUTCMonth()+1,u.getUTCDate());if(u.getUTCDay()===0)continue;if(i===0&&now>ss-36e5)continue;evs.push({i,wd:u.getUTCDay(),m:u.getUTCMonth(),d:u.getUTCDate(),ss})}
+const dayName=e=>e.i===0?'Tonight':e.i===1?'Tomorrow':WD[e.wd].slice(0,3)+', '+MN[e.m].slice(0,3)+' '+e.d;
+$('#eves').innerHTML=evs.map((e,k)=>`<label class="ev"><input type="radio" name="eve" value="${k}"${k?'':' checked'}><b>${dayName(e)}</b><span>Sunset ${tstr(e.ss)}</span></label>`).join('');
+const t0=sunset(Y,Mo,D);
+if(now<t0){$('#ss').textContent=tstr(t0)}else{const u=new Date(Date.UTC(Y,Mo-1,D+1,12));$('#ss-l').textContent="Tomorrow's sunset is at";$('#ss').textContent=tstr(sunset(u.getUTCFullYear(),u.getUTCMonth()+1,u.getUTCDate()))}
+
+/* ---------- booking form ---------- */
+const WANT=['The path and driveway','Trees','Front of the house','Patio and backyard','Steps','Not sure yet'];
+$('#picks').innerHTML=WANT.map((w,k)=>`<label class="pick"><input type="checkbox" name="want" value="${k}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${w}</label>`).join('');
+const form=$('#bf'),done=$('#done'),book=$('#book'),go=$('#go');
+const rules={
+  nm:v=>v.trim().length>1?'':'Enter your name so the designer knows who to ask for.',
+  ph:v=>v.replace(/\D/g,'').length>=10?'':'Enter a mobile number with area code, like (555) 014-2290.',
+  ad:v=>v.trim().length>4?'':'Enter the street address where the demo will be.'
+};
+const check=id=>{const el=$('#'+id),msg=rules[id](el.value);$('#'+id+'-e').textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false');return !msg};
+Object.keys(rules).forEach(id=>{const el=$('#'+id);el.addEventListener('blur',()=>{if(el.value)check(id)});el.addEventListener('input',()=>{if(el.getAttribute('aria-invalid')==='true')check(id)})});
+const swap=(a,b,after)=>{book.style.minHeight=book.offsetHeight+'px';a.classList.add('out');setTimeout(()=>{a.hidden=true;a.classList.remove('out');b.classList.add('in');b.hidden=false;book.style.minHeight='';void b.offsetWidth;b.classList.remove('in');if(book.getBoundingClientRect().top<0)book.scrollIntoView({block:'start'});after&&after()},reduce?0:150)};
+form.addEventListener('submit',e=>{
+  e.preventDefault();
+  const bad=Object.keys(rules).filter(id=>!check(id));
+  if(bad.length){$('#'+bad[0]).focus();return}
+  const ev=evs[+(form.querySelector('input[name=eve]:checked')||{value:0}).value];
+  const picks=$$('input[name=want]:checked',form).map(c=>WANT[+c.value].toLowerCase()).filter(w=>w!=='not sure yet');
+  go.disabled=true;go.textContent='Booking…';
+  setTimeout(()=>{
+    const when=ev.i===0?`tonight, ${MN[ev.m]} ${ev.d}`:`${WD[ev.wd]}, ${MN[ev.m]} ${ev.d}`;
+    $('#done-h').textContent=`You're booked for ${when}`;
+    $('#done-p').textContent=`We'll arrive at ${tstr(new Date(ev.ss-9e5))}, 15 minutes before sunset, and text ${$('#ph').value.trim()} when we're on the way.`;
+    $('#done-q').textContent=picks.length?`The designer will bring fixtures for: ${picks.join(', ')}.`:`The designer will bring a mix of fixtures so you can see every option.`;
+    swap(form,done,()=>done.focus({preventScroll:true}));
+    go.disabled=false;go.textContent='Book my night demo';
+  },reduce?0:600);
+});
+$('#again').addEventListener('click',()=>swap(done,form,()=>form.querySelector('input[name=eve]:checked')?.focus({preventScroll:true})));
+
+/* ---------- menu ---------- */
+const menu=$('#menu'),mbtn=$('.menu-btn'),panel=$('.panel',menu);
+let closeT;
+const onKey=e=>{if(e.key==='Escape'){closeMenu();return}if(e.key==='Tab'){const fs=$$('a,button',panel),a=fs[0],z=fs[fs.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}};
+const openMenu=()=>{clearTimeout(closeT);menu.hidden=false;void menu.offsetWidth;menu.classList.add('open');mbtn.setAttribute('aria-expanded','true');document.addEventListener('keydown',onKey);$('nav a',panel).focus()};
+const closeMenu=(keep)=>{if(menu.hidden)return;menu.classList.remove('open');mbtn.setAttribute('aria-expanded','false');document.removeEventListener('keydown',onKey);closeT=setTimeout(()=>{menu.hidden=true},reduce?0:200);if(!keep)mbtn.focus()};
+mbtn.addEventListener('click',openMenu);
+$$('[data-close]',menu).forEach(el=>el.addEventListener('click',()=>closeMenu()));
+$$('a',panel).forEach(a=>a.addEventListener('click',()=>closeMenu(true)));
+
+/* ---------- phone action bar ---------- */
+const bar=$('#mbar'),seen=new Map();
+const barObs=new IntersectionObserver(es=>{es.forEach(e=>seen.set(e.target,e.isIntersecting));const heroVis=seen.get($('#heroCtas')),bookVis=seen.get(book);bar.classList.toggle('show',heroVis===false&&!bookVis)},{threshold:0});
+barObs.observe($('#heroCtas'));barObs.observe(book);
+}
+</script>
+</body>
+</html>
