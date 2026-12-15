@@ -73,6 +73,35 @@ def rewrite_assets(s, prefix):
     return s
 
 
+def optimize_images(doc, site):
+    """R9 speed: no upscaled -hd candidates (phones picked them at 3x the bytes for no real detail);
+    photos and the FC logo served as WebP where a .webp sits next to the original (OG images stay JPEG,
+    they're only in content= attributes); the first photo in <main> gets fetchpriority=high; a hero
+    preload points at the same file its <img> uses, so nothing downloads twice."""
+    imgdir = os.path.join(ROOT, site, 'img')
+    def drop_hd(m):
+        c = [x.strip() for x in m.group(2).split(',') if x.strip() and '-hd.' not in x]
+        if len(c) == 1:
+            return ''  # one candidate: src says it all
+        return m.group(1) + ', '.join(c) + '"'
+    doc = re.sub(r'( srcset=")([^"]*)"', drop_hd, doc)
+    doc = re.sub(r'(<img\b[^>]*?) sizes="[^"]*"(?![^>]*srcset)', r'\1', doc)
+    def to_webp(m):
+        name = m.group(2)
+        if name.startswith('og') or not os.path.exists(os.path.join(imgdir, name + '.webp')):
+            return m.group(0)
+        return m.group(1) + name + '.webp'
+    doc = re.sub(r'((?:src|srcset|href)="[^"]*?img/)([\w-]+)\.(?:jpg|png)', to_webp, doc)
+    doc = re.sub(r"(url\(['\"]?[^)'\"]*?img/)([\w-]+)\.(?:jpg|png)", to_webp, doc)
+    i = doc.find('<main')
+    if i > -1:
+        m = re.compile(r'<img\b(?![^>]*loading="lazy")(?![^>]*fetchpriority)([^>]*?\.webp"[^>]*)>').search(doc, i)
+        if m:
+            doc = doc[:m.start()] + '<img fetchpriority="high"' + m.group(1) + '>' + doc[m.end():]
+    doc = re.sub(r'<link rel="preload" as="image" href="([^"]+)">', r'<link rel="preload" as="image" href="\1" fetchpriority="high">', doc)
+    return doc
+
+
 PHONE_RE = re.compile(r'(\(\d{3}\)[ \u00a0]\d{3}-\d{4}|\b\d{3}-\d{3}-\d{4}\b)')
 NAME_RE = re.compile(r'(J\.T\. Burke (?:&amp;|&) Sons|Elite Heating (?:&amp;|&) Air(?: Conditioning)?|First Choice(?: Lawn (?:&amp;|&) Tree Service| Tree Service)?)')
 DATE_RE = re.compile(r'\b(a|an|\d+) (second|minute|hour|day|week|month|year)(s?) ago\b')
@@ -234,7 +263,7 @@ def build_site(site, cfg):
         doc = rewrite_assets(doc, prefix)
         path = os.path.join(out_dir, name, 'index.html') if name else os.path.join(out_dir, 'index.html')
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, 'w').write(keep_together(doc))
+        open(path, 'w').write(keep_together(optimize_images(doc, site)))
         written.append(name)
     # 404
     nf = src[:first] + ('<%s class="nf"><section style="max-width:760px;margin:0 auto;padding:96px 20px">'
@@ -255,7 +284,7 @@ def build_site(site, cfg):
     nf = rewrite_links(nf, '/previews/%s/' % site)
     nf = re.sub(r'((?:src|href)=")(img/)', r'\1/previews/%s/\2' % site, nf)
     nf = re.sub(r"url\((['\"]?)img/", r"url(\1/previews/%s/img/" % site, nf)
-    open(os.path.join(out_dir, '404.html'), 'w').write(keep_together(nf))
+    open(os.path.join(out_dir, '404.html'), 'w').write(keep_together(optimize_images(nf, site)))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for r in written:
         sm.append('  <url><loc>%s/%s/%s</loc></url>' % (BASE, site, r + '/' if r else ''))

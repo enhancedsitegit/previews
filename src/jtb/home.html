@@ -13,6 +13,7 @@
 body{margin:0;font:400 18px/1.6 var(--ss);color:var(--ink);background:#fff}
 img{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+b,strong{font-weight:600}
 h1,h2,h3{font-family:var(--sf);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 .w{max-width:1260px;margin:0 auto;padding:0 32px}
@@ -275,7 +276,7 @@ body:has(#menu:not([hidden])) .dock,body:has(.sheet:not([hidden])) .dock,body:ha
 @media (max-width:1279px){.foot{padding-bottom:96px}}
 
 /* R3: keep the only team photo sharp on 2x screens (1253px file) */
-img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!important;margin-right:auto!important}
+img[src*="img/team."]{max-width:835px!important;display:block;margin-left:auto!important;margin-right:auto!important}
 
 /* R3: links inside sentences get a 48px tap area without moving the text */
 :where(p,dd,figcaption,cite,blockquote)>a:not([class]),:where(p,dd,figcaption,cite,blockquote)>a.nw{padding-top:14px;padding-bottom:14px}

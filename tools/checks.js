@@ -14,12 +14,15 @@
 //   border   no visible text touches its own box's border (gap under 4px)
 //   phonewrap every phone number in visible text sits on one line
 //   widow    no block of 6+ words ends on a line under 90px (a last line that is one whole link is allowed)
+//   perf     iPhone 13 @3x: no image fetched twice in two sizes, above-the-fold images <= 250K, none over 200K, LCP is text or <img fetchpriority=high>
 //   anchors  clicking each visible in-page #link puts its target between the sticky header and 40px below it (1440, 390)
 const {chromium, devices} = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const BASE = process.env.BASE || 'http://localhost:8124/previews/';
 const SITES = ['jtb', 'elite', 'fcts'];
+// Photos that exist only at their original small size: shown no wider than 1x until the owner sends originals (PHOTO-LIST.md). Upscales don't count as detail.
+const LOWRES = ['after.webp', 'before-m.webp'];
 const fails = [];
 const fail = (k, u, m) => { fails.push(`${k} ${u} ${m}`); console.log('FAIL', k, u, m); };
 
@@ -193,16 +196,17 @@ const PHONE_SCAN = () => {
       await p.waitForTimeout(300);
       (await p.evaluate(WIDOW_SCAN)).forEach(m => fail('widow', `${u} @${vp.w}`, m));
       (await p.evaluate(PHONE_SCAN)).forEach(m => fail('phonewrap', `${u} @${vp.w}`, m));
-      const imgs = await p.evaluate(async () => {
+      const imgs = await p.evaluate(async (LOWRES) => {
         const out = [];
         for (const i of document.images) {
           const q = i.getBoundingClientRect();
           if (!(q.width > 0 && i.offsetParent && !i.closest('[hidden]') && i.naturalWidth) || /\.svg/.test(i.currentSrc)) continue;
           const im = new Image(); im.src = i.currentSrc; await im.decode().catch(() => {});
-          if (im.naturalWidth < 1.5 * q.width) out.push(`${i.currentSrc.split('/').pop()} ${im.naturalWidth}px at ${Math.round(q.width)} CSS px`);
+          const need = LOWRES.includes(i.currentSrc.split('/').pop()) ? 0.99 : 1.5;
+          if (im.naturalWidth < need * q.width) out.push(`${i.currentSrc.split('/').pop()} ${im.naturalWidth}px at ${Math.round(q.width)} CSS px`);
         }
         return out;
-      });
+      }, LOWRES);
       imgs.forEach(m => fail('img', `${u} @${vp.w}`, m));
       (await p.evaluate(SEP_SCAN)).forEach(m => fail('sep', `${u} @${vp.w}`, m));
       if (vp.w === 1440) {
@@ -251,6 +255,34 @@ const PHONE_SCAN = () => {
       }
     }
     await p.close();
+  }
+
+  // perf: iPhone 13 at DPR 3, no throttle. No image fetched twice in two sizes; above-the-fold images <= 250K;
+  // no image over 200K; the LCP element is text or an <img fetchpriority=high>
+  {
+    const ctx = await b.newContext({...devices['iPhone 13']});
+    for (const u of [...urls, ...SITES.map(s => s + '/404.html')]) {
+      const p = await ctx.newPage();
+      await p.addInitScript(() => { window.__lcp = null; new PerformanceObserver(l => { const e = l.getEntries(); if (e.length) window.__lcp = e[e.length - 1].element; }).observe({type: 'largest-contentful-paint', buffered: true}); });
+      await p.goto(BASE + u, {waitUntil: 'networkidle'});
+      await p.waitForTimeout(300);
+      const r = await p.evaluate(() => {
+        const out = [], imgs = performance.getEntriesByType('resource').filter(x => /\.(jpe?g|png|webp|avif|gif)(\?|$)/.test(x.name));
+        const by = {};
+        for (const x of imgs) { const k = x.name.split('/').pop().replace(/\.\w+$/, '').replace(/-(hd|\d+w?)$/, ''); (by[k] = by[k] || new Set()).add(x.name.split('/').pop()); }
+        for (const k in by) if (by[k].size > 1) out.push(`${[...by[k]].join(' + ')} both downloaded`);
+        for (const x of imgs) if (x.encodedBodySize > 200 * 1024) out.push(`${x.name.split('/').pop()} ${Math.round(x.encodedBodySize / 1024)}K > 200K`);
+        let fold = 0;
+        for (const i of document.images) { const q = i.getBoundingClientRect(); if (!q.width || q.top >= innerHeight || q.bottom <= 0) continue; const e = imgs.find(x => x.name === i.currentSrc); if (e) fold += e.encodedBodySize; }
+        if (fold > 250 * 1024) out.push(`above-the-fold images ${Math.round(fold / 1024)}K > 250K`);
+        const l = window.__lcp;
+        if (l && l.tagName === 'IMG' && l.getAttribute('fetchpriority') !== 'high') out.push(`LCP is ${l.currentSrc.split('/').pop()} without fetchpriority=high`);
+        return out;
+      });
+      r.forEach(m => fail('perf', u, m));
+      await p.close();
+    }
+    await ctx.close();
   }
 
   // 5. phone bar after interactions

@@ -728,6 +728,20 @@ body{background:var(--pg)}
 .crdl dd{margin:0;font-size:18px;line-height:1.5;color:var(--n)}
 @media (max-width:900px){.sh .acts.keep .pill.wh{order:0;background:#fff;color:var(--n);box-shadow:none}.sh .acts.keep .pill.ol{order:0;background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}}
 @media (max-width:420px){.crdl div{grid-template-columns:1fr;gap:2px}}
+/* R9: /areas/ as a distance board instead of an inexact dot map. Miles are straight-line from central Elk Grove, rounded, and say so. */
+.aboard h2{margin-bottom:18px}
+.arow{list-style:none;margin:0;padding:0;border-top:1px solid #d5dee9}
+.arow li{display:grid;grid-template-columns:minmax(0,1.3fr) 110px 110px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #d5dee9}
+.arow b{font:600 18px/1.3 var(--tx);color:var(--n)}
+.arow .dir{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--tx);color:var(--m)}
+.arow .dir svg{color:var(--b);flex:none}
+.arow .mi{font:500 16px var(--tx);color:var(--n);font-variant-numeric:tabular-nums;white-space:nowrap}
+.arow .bar{height:6px;border-radius:3px;background:#e6edf5;overflow:hidden}
+.arow .bar i{display:block;height:100%;border-radius:3px;background:var(--b)}
+.arow li.home b{color:var(--b)}
+.arow li.home .dir,.arow li.home .mi{color:var(--b);font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:700px){.arow li{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0}.arow .dir{grid-column:1;grid-row:2}.arow .mi{grid-column:2;grid-row:1}.arow .bar{grid-column:2;grid-row:2;width:96px;justify-self:end}}
 </style>
 <link rel="canonical" href="https://enhancedsitegit.github.io/previews/elite/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://enhancedsitegit.github.io/previews/elite/"><meta property="og:title" content="Page not found | Elite Heating &amp; Air Conditioning"><meta property="og:description" content="Page not found."><meta property="og:image" content="https://enhancedsitegit.github.io/previews/elite/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">

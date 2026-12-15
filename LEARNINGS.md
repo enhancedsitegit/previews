@@ -153,3 +153,15 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Balance short blocks only (≤3 lines). On a long paragraph it narrows every line, and the block stops matching its neighbours.
 - One document, one voice: if the clauses are serif, the steps under them are serif too.
 - A centred eyebrow with a place name should break between the parts (business on one line, place on the next), never inside the place.
+
+## Round R9 (speed, and pages that only state what's true)
+- Measure speed on a throttled phone (Slow 4G, 4× CPU, DPR 3) before calling a site premium. Screenshots don't show a 5-second hero.
+- A preload has to name the exact file the `<img>` will pick. Preloading the 1x file while srcset picks a 2x file at DPR 3 downloads both and starts the real hero late. Better still, give the hero one honest candidate and put `fetchpriority="high"` on it.
+- Upscaled "-hd" files cost three times the bytes and add no detail. Phones at DPR 3 always pick them. Show the real file at 1×, and let the image-size check allow those files by name until the originals arrive, with a note in PHOTO-LIST.md.
+- WebP at q78 halves the small photos and takes 25–35% off the big noisy ones, with no visible loss at 200%. Keep OG images as JPEG.
+- A logo shown at 180 CSS px doesn't need a 420 px PNG. A 360 px WebP is 16K instead of 75K.
+- Check a font change visually before taking the saving. Dropping Source Serif's optical-size axis saves 71K but makes the display headings heavier and wider, and adds a line to the hero H1. Keep the axis; `display=swap` keeps it out of the way of LCP.
+- A `perf` check catches regressions: no image fetched in two sizes, above-the-fold images ≤250K, no image over 200K, LCP is text or a fetchpriority=high image.
+- A map that has to say "not exact" is a weak idea. Replace it with numbers you can stand behind and label how you got them (straight-line miles from a named point, rounded), sorted nearest first.
+- Don't put a row of four names under a photo of four people unless you know who is who. It reads as a caption. Set the names as one line, and caption the photo without names.
+- An area link that opens a separate quote page has to carry the area in the URL (`?area=`), because a click handler on the old page can't fill a form on the new one.

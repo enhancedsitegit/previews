@@ -611,6 +611,28 @@ body:has([data-page="storm"]:not([hidden])) .storm{display:none}
 .jl-w a{display:inline-flex;align-items:center;min-height:48px;color:var(--f);font-weight:700;text-underline-offset:4px;text-decoration-color:var(--o);text-decoration-thickness:2px}
 .jl[hidden]{display:none}
 @media (max-width:1000px){.jl{grid-template-columns:1fr;gap:14px;padding:26px 0}.jl-m{flex-direction:row;align-items:center;gap:14px}.jl-no{font-size:24px}.jl-b h3{font-size:26px}.jl-b blockquote{font-size:18px}.jl-w{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:12px}}
+/* R9: /areas/ as five big area blocks, each a quote link with its distance and direction from the yard */
+.ar-k{margin:0 0 22px;font-size:19px;max-width:60ch}
+.ar-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.ar-g li{grid-column:span 2}
+.ar-g li:nth-child(-n+2){grid-column:span 3}
+.ar-t{display:flex;flex-direction:column;gap:14px;height:100%;min-height:200px;padding:26px 26px 22px;background:var(--f);color:#fff;text-decoration:none;border:3px solid var(--f);transition:background .15s}
+.ar-t:hover{background:#0f2b1d}
+.ar-t:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.ar-n{font:800 40px/1 var(--c);text-transform:uppercase;letter-spacing:.01em}
+.ar-g li:nth-child(-n+2) .ar-n{font-size:52px}
+.ar-d{display:flex;align-items:flex-start;gap:10px;font-size:17px;line-height:1.45;color:#dfe9e3}
+.ar-dir{width:20px;height:20px;flex:none;margin-top:2px;color:#f0a77f}
+.ar-go{margin-top:auto;font:700 19px var(--c);text-transform:uppercase;letter-spacing:.04em;color:#fff;border-top:2px solid rgba(255,255,255,.25);padding-top:14px}
+.ar-go i{font-style:normal;transition:transform .15s;display:inline-block}
+.ar-t:hover .ar-go i{transform:translateX(4px)}
+.ar-f{margin:18px 0 0;font-size:16px;color:var(--m);max-width:70ch}
+.ar-y{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:56px}
+.ar-y h2{margin:0 0 10px;font:800 24px/1.1 var(--c);text-transform:uppercase;color:var(--f)}
+.ar-y p{margin:0 0 10px;font-size:18px;line-height:1.55}
+.ar-dl{display:inline-flex;align-items:center;min-height:44px;color:var(--f);font-weight:700;text-underline-offset:4px;text-decoration-color:var(--o);text-decoration-thickness:2px}
+@media (max-width:900px){.ar-g{grid-template-columns:1fr 1fr}.ar-g li,.ar-g li:nth-child(-n+2){grid-column:span 1}.ar-g li:first-child{grid-column:1/-1}.ar-y{grid-template-columns:1fr;gap:24px}}
+@media (max-width:560px){.ar-g{grid-template-columns:1fr}.ar-t{min-height:0;padding:20px}.ar-n,.ar-g li:nth-child(-n+2) .ar-n{font-size:34px}}
 </style>
 <link rel="canonical" href="https://enhancedsitegit.github.io/previews/fcts/trimming/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://enhancedsitegit.github.io/previews/fcts/trimming/"><meta property="og:title" content="Tree Trimming in Knoxville, TN | First Choice Lawn &amp; Tree Service"><meta property="og:description" content="We remove dead, diseased, hazardous or overgrown limbs so your trees stay safe and look good."><meta property="og:image" content="https://enhancedsitegit.github.io/previews/fcts/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -622,7 +644,7 @@ body:has([data-page="storm"]:not([hidden])) .storm{display:none}
 <a class="f-skip" href="#main">Skip to content</a>
 <p class="storm w"><a class="sgo" href="../storm/"><b>Storm damage?</b> We come 24/7<span class="sfull">. Tree on a power line? Stay away and call the power company first.</span><span class="sar" aria-hidden="true"> →</span></a></p>
 <header class="tp"><div class="w">
-<a class="lg" href="../"><img src="../img/logo.png" alt="First Choice Tree Service, home" width="420" height="192"></a>
+<a class="lg" href="../"><img src="../img/logo.webp" alt="First Choice Tree Service, home" width="420" height="192"></a>
 <nav class="tnav" aria-label="Main"><details class="dd"><summary>Services</summary><div><a href="../tree-removal/">Tree removal</a><a href="../stump-grinding/">Stump grinding</a><a href="../trimming/">Trimming</a><a href="../storm/">Storm damage</a><a href="../land-clearing/">Bush hogging</a></div></details><a href="../quote/">Free quote</a><a href="../areas/">Service areas</a><a href="../reviews/">Reviews</a><details class="dd"><summary>Company</summary><div><a href="../about/">About us</a><a href="../work/">Our work</a><a href="../financing/">Financing</a><a href="../careers/">Careers</a><a href="../contact/">Contact</a></div></details><a class="call" href="tel:+18659347766"><span class="kt" style="all:unset"><span class="pn" style="all:unset;white-space:nowrap">(865) 934-7766</span></span></a></nav>
 <a class="tc" href="tel:+18659347766" aria-label="Call (865) 934-7766"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>Call</a>
 <button class="mt" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -639,7 +661,7 @@ body:has([data-page="storm"]:not([hidden])) .storm{display:none}
 </main>
 <footer class="ft nf2"><div class="nfx-band"><div class="nfx-w"><p><b>Tree down or in the way?</b> We answer every day, 8 AM to 10 PM. Storms 24/7.</p><a class="nfx-call" href="tel:+18659347766"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span class="kt" style="all:unset"><span class="pn" style="all:unset;white-space:nowrap">(865) 934-7766</span></span></a></div></div>
 <div class="nfx-w nfx-cols">
-<div class="nfx-co"><img src="../img/logo.png" alt="First Choice Lawn &amp; Tree Service" width="210" height="96" loading="lazy"><p>5607 Washington Pike<br>Knoxville, TN 37918</p><p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=5607%20Washington%20Pike%2C%20Knoxville%2C%20TN%2037918" target="_blank" rel="noopener">Get directions</a></p></div>
+<div class="nfx-co"><img src="../img/logo.webp" alt="First Choice Lawn &amp; Tree Service" width="210" height="96" loading="lazy"><p>5607 Washington Pike<br>Knoxville, TN 37918</p><p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=5607%20Washington%20Pike%2C%20Knoxville%2C%20TN%2037918" target="_blank" rel="noopener">Get directions</a></p></div>
 <nav aria-label="Services"><p class="nfx-h">Services</p><a href="../tree-removal/">Tree removal</a><a href="../stump-grinding/">Stump grinding</a><a href="../trimming/">Trimming</a><a href="../storm/">Storm damage</a><a href="../land-clearing/">Bush hogging</a></nav>
 <nav aria-label="Company"><p class="nfx-h">Company</p><a href="../quote/">Free quote</a><a href="../work/">Our work</a><a href="../reviews/">Reviews</a><a href="../areas/">Service areas</a><a href="../financing/">Financing</a><a href="../about/">About us</a><a href="../careers/">Careers</a><a href="../contact/">Contact</a></nav>
 <nav aria-label="Follow us"><p class="nfx-h">Follow us</p><a href="https://www.facebook.com/firstchoicelawntree" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/firstchoicetreeknoxville/" target="_blank" rel="noopener">Instagram</a><a href="https://g.page/r/CRZcewbjK2QvEAg/review" target="_blank" rel="noopener">Leave a Google review</a></nav>
@@ -752,6 +774,7 @@ if('IntersectionObserver' in window){var on=new Set();var io=new IntersectionObs
 var w=[].slice.call(document.querySelectorAll('[data-wipe]'));
 (function(){var L=[].slice.call(w),pend=L.slice();function chk(){var H=innerHeight;pend=pend.filter(function(e){var r=e.getBoundingClientRect();if(r.top<H){(function(e){var i=e.matches('li')?[].indexOf.call(e.parentNode.children,e):0;if(e.getBoundingClientRect().bottom<0)e.classList.add('in');else setTimeout(function(){e.classList.add('in')},Math.min(i,5)*70)})(e);return false}return true});if(!pend.length){removeEventListener('scroll',q);removeEventListener('resize',q)}}var t=0;function q(){if(!t){t=requestAnimationFrame(function(){t=0;chk()})}}if(rm){L.forEach(function(e){e.classList.add('in')});return}addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('pageshow',chk);chk();setTimeout(function(){L.forEach(function(e){if(e.getBoundingClientRect().bottom<innerHeight)e.classList.add('in')})},3000)})();
 })();</script>
+<script>/* R9: an area link carries ?area=; fill the quote address with it if the field is empty */(function(){var m=/[?&]area=([^&#]*)/.exec(location.search+"&"+location.hash);var f=document.getElementById("qf-page-addr");if(m&&f&&!f.value)f.value=decodeURIComponent(m[1].replace(/\+/g," "))+", TN"})();</script>
 <script>/* R5/R7: no short last lines. Blocks of up to 3 lines try balance; longer blocks, and any balance that misses, join the last words with no-break spaces. A last line that is one whole link (a call to action) is left alone. */
 (function(){var SEL='p,li,blockquote,figcaption,dd',MIN=90;
 function texts(e){var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,o=[];while(n=w.nextNode())o.push(n);return o}

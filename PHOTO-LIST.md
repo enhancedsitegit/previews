@@ -8,7 +8,7 @@ We never use stock photos. A slot with no real photo keeps its current drawing, 
 
 Status key:
 - **Real**: the business's own photo, sharp enough.
-- **Upscaled**: the business's own photo, enlarged 2× by us. It needs the original.
+- **Too small**: the business's own photo, but only at a small size. Until the original arrives it's shown no wider than its real width (1×), with no enlargement. It needs the original.
 - **Empty**: no photo yet. The slot shows a drawing, a map or a review card for now.
 
 ---
@@ -17,8 +17,8 @@ Status key:
 
 | Page and section | What the shot should show | Shape | Smallest source | Now |
 |---|---|---|---|---|
-| Home, top before/after slider | The blue-siding house: before and after taken from the same spot, same height and same angle | 16:9 | 1800 px wide | Upscaled. The sources are 876 px wide (the 1752 px files are our 2× enlargement). |
-| Our work (/work/), before/after slider | Same pair as above, or a second before/after job | 16:9 | 1800 px | Upscaled (same files) |
+| Home, top before/after slider | The blue-siding house: before and after taken from the same spot, same height and same angle | 16:9 | 1800 px wide | Too small. The sources are 876 px wide, shown at 1× (the 2× enlargements were removed in R9: they added bytes, not detail). |
+| Our work (/work/), before/after slider | Same pair as above, or a second before/after job | 16:9 | 1800 px | Too small (same files) |
 | Home "Our work" grid and /work/ tiles: roofing | A finished roof, whole roofline in frame | 4:3 | 1400 px | Real, 1156 px. Sharp now; a 1400+ original would give headroom. |
 | Home grid and /work/ tiles: vinyl siding | A finished siding job | 4:3 | 1400 px | Real, 1200 px |
 | Home grid and /work/ tiles: windows | New windows, outside view | 4:3 | 1400 px | Real, 1156 px |

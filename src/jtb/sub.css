@@ -209,3 +209,45 @@
 .gs-lic{margin-top:40px;padding-top:20px;border-top:1px solid #cfc8b8;text-align:center;font:600 13px var(--ss);letter-spacing:.12em;text-transform:uppercase;color:#4a4f56}
 @media (max-width:700px){.gband{padding:40px 0 56px}.gsheet{padding:44px 24px 36px;box-shadow:inset 0 0 0 8px #f8f6f1,inset 0 0 0 9px #cfc8b8,0 16px 40px rgba(0,0,0,.28)}.gs-top h2{font-size:30px}.gs-cl li{grid-template-columns:40px minmax(0,1fr)}.gs-cl p{font-size:18px}.gs-claim li{padding-left:48px}.gs-claim li::before{left:4px}}
 @media (max-width:700px){.gband .w{padding-left:12px;padding-right:12px}.gsheet{padding:40px 20px 32px}.gs-cl li{grid-template-columns:1fr;gap:0}.gs-n{font-size:18px}.gs-claim li{padding-left:44px}}
+/* R9: /about/ as meeting the family. Photo, then the names set like a letterhead; the founder's one fact; a dated record; a customer naming John. Roles only where confirmed (founder). */
+.abmast{background:var(--stone);padding:0 0 88px;margin-top:-24px}
+.abph{max-width:835px;margin-left:auto;margin-right:auto}
+.abph img{box-shadow:0 18px 40px rgba(29,33,37,.16)}
+.abnames{max-width:1000px;margin:56px auto 0;text-align:center}
+.abest{display:flex;align-items:center;gap:18px;margin:0 0 30px;font:600 13px/1.4 var(--ss);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.abest::before,.abest::after{content:"";flex:1;height:1px;background:var(--line)}
+.abest span{color:var(--ink)}
+.abfam{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 0}
+.abfam li{display:flex;align-items:baseline;gap:10px;padding:0 26px;border-left:1px solid var(--line)}
+.abfam li:first-child{border-left:0}
+.abph figcaption{margin-top:12px;font-size:15px;color:var(--mut)}
+.abfam b{font:400 28px/1.2 var(--sf);color:var(--ink)}
+.abfam span{font:600 12px/1.4 var(--ss);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.abgen{margin:36px 0 0;font:italic 400 21px/1.5 var(--sf);color:#3d434a}
+.abfound{background:var(--slate);color:#fff;padding:96px 0}
+.abfound .lab{color:#b8c3cf;border-top-color:rgba(255,255,255,.3);max-width:760px}
+.abf{max-width:900px}
+.abbig{margin:24px 0 0;font:400 42px/1.25 var(--sf);letter-spacing:-.01em;color:#fff;max-width:28ch;text-wrap:balance}
+.abfound .rate{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:16px;color:#d9e0e6;text-decoration:none;min-height:44px}
+.abfound .rate .st{color:var(--gold);letter-spacing:2px}
+.abfound .rate u{text-underline-offset:4px}
+.abfound .rate:hover u{color:#fff}
+.abled{padding:96px 0 40px}
+.abl{max-width:900px}
+.abl h2{font-size:44px;line-height:1.15;margin:0 0 36px}
+.abrec{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.abrec li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.abrec time{font:400 40px/1 var(--sf);color:var(--ink);font-variant-numeric:lining-nums}
+.abrec p{margin:0;font:400 20px/1.6 var(--sf);color:#2f353c;max-width:56ch}
+.abwords{padding:72px 0 96px}
+.abwords .sq{max-width:900px}
+.abwords .sq .lab{margin-bottom:24px}
+.abmore{margin:28px 0 0}
+.abhow{background:var(--stone);padding:96px 0}
+.abh{max-width:900px}
+.abh h2{font-size:44px;line-height:1.15;margin:0 0 28px}
+.abaddr{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px}
+.abaddr p{margin:0}
+.abaddr a{color:var(--ink);text-underline-offset:3px}
+@media (max-width:900px){.abfam{flex-direction:column;align-items:center;gap:12px}.abfam li{border-left:0;padding:0}.abbig{font-size:32px}.abrec li{grid-template-columns:110px minmax(0,1fr);gap:18px}.abrec time{font-size:30px}.abaddr{grid-template-columns:1fr;gap:12px}}
+@media (max-width:600px){.abmast{padding-bottom:64px}.abnames{margin-top:40px}.abfam b{font-size:22px}.abgen{font-size:19px}.abfound,.abled,.abhow{padding:64px 0}.abled{padding-bottom:24px}.abwords{padding:48px 0 64px}.abbig{font-size:28px}.abl h2,.abh h2{font-size:32px}.abrec li{grid-template-columns:1fr;gap:6px;padding:22px 0}.abrec time{font-size:26px}.abrec p{font-size:18px}}

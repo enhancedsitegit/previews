@@ -3,7 +3,7 @@
 <meta name="description" content="Roofing, vinyl siding, windows and porches for Connecticut homes from the Burke family since 1985. Free in-home estimates. Call (860) 289-9381.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="preload" as="image" href="img/after.jpg">
+<link rel="preload" as="image" href="img/after.webp" fetchpriority="high">
 <script>document.documentElement.className='js';(function(){var d=document.documentElement,g=function(){d.classList.add('go')};setTimeout(g,700);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(g)})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RoofingContractor","name":"J.T. Burke & Sons","telephone":"+1-860-289-9381","foundingDate":"1985","address":{"@type":"PostalAddress","streetAddress":"1041 New Britain Ave","addressLocality":"West Hartford","addressRegion":"CT","postalCode":"06110","addressCountry":"US"},"areaServed":["West Hartford","Berlin","Avon","Farmington","West Haven","Connecticut"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"479"}}</script>
 <style>
@@ -13,6 +13,7 @@
 body{margin:0;font:400 18px/1.6 var(--ss);color:var(--ink);background:#fff}
 img{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+b,strong{font-weight:600}
 h1,h2,h3{font-family:var(--sf);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 .w{max-width:1260px;margin:0 auto;padding:0 32px}
@@ -275,7 +276,7 @@ body:has(#menu:not([hidden])) .dock,body:has(.sheet:not([hidden])) .dock,body:ha
 @media (max-width:1279px){.foot{padding-bottom:96px}}
 
 /* R3: keep the only team photo sharp on 2x screens (1253px file) */
-img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!important;margin-right:auto!important}
+img[src*="img/team."]{max-width:835px!important;display:block;margin-left:auto!important;margin-right:auto!important}
 
 /* R3: links inside sentences get a 48px tap area without moving the text */
 :where(p,dd,figcaption,cite,blockquote)>a:not([class]),:where(p,dd,figcaption,cite,blockquote)>a.nw{padding-top:14px;padding-bottom:14px}
@@ -300,8 +301,8 @@ img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!im
 <h1 data-h style="--i:1">Roofs, siding and windows, done by the Burke family.</h1><div data-h style="--i:2"><p class="hlead">When you call, you reach the family. A Burke comes to your home for the estimate, and the price comes in writing.</p>
 <div class="hacts btns"><a class="b gold" href="estimate/">Book a free estimate</a><a class="hcall" href="tel:+18602899381"><span class="kt" style="all:unset">Or call <span class="pn" style="all:unset;white-space:nowrap">(860) 289-9381</span></span></a></div>
 <a class="rate" href="reviews/"><span class="st" aria-hidden="true">★★★★★</span><u>4.9 from 479 Google reviews</u></a></div></div>
-<section class="sl" data-h style="--i:3" aria-label="Before and after"><figure class="ba" data-ba><div class="ba-w"><img src="img/after.jpg" srcset="img/after.jpg 876w, img/after-hd.jpg 1752w" sizes="(min-width:1100px) 670px, 100vw" width="876" height="377" alt="House after: deep blue siding, black shutters and a stone base">
-<div class="ba-b"><img src="img/before-m.jpg" srcset="img/before-m.jpg 876w, img/before-m-hd.jpg 1752w" sizes="(min-width:1100px) 670px, 100vw" width="876" height="377" alt="The same house before: faded white siding and green shutters"></div><span class="ba-ln"><i class="ba-k" aria-hidden="true"></i></span><span class="ba-t ba-tb">Before</span><span class="ba-t ba-ta">After</span>
+<section class="sl" data-h style="--i:3" aria-label="Before and after"><figure class="ba" data-ba><div class="ba-w"><img fetchpriority="high" src="img/after.webp" width="876" height="377" alt="House after: deep blue siding, black shutters and a stone base">
+<div class="ba-b"><img src="img/before-m.webp" width="876" height="377" alt="The same house before: faded white siding and green shutters"></div><span class="ba-ln"><i class="ba-k" aria-hidden="true"></i></span><span class="ba-t ba-tb">Before</span><span class="ba-t ba-ta">After</span>
 <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
 <figcaption><span>New siding, shutters and a stone base, by J.T.&nbsp;Burke&nbsp;&amp;&nbsp;Sons.</span><b>Drag to compare</b></figcaption></figure></section>
 </div></div></section>
@@ -310,10 +311,10 @@ img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!im
 <section class="sec"><div class="w">
 <div class="shead" data-rv><span class="lab">What we do</span><h2>What are you planning for the house?</h2><p>Four kinds of work, each done by the same family crew and backed by a written warranty.</p></div>
 <div class="spreads">
-<a class="spread" href="roofing/" data-rv><div class="ph"><img src="img/roofing.jpg" width="1156" height="868" alt="A finished roof on a Connecticut home" loading="lazy"></div><div class="cap"><span class="num">01</span><span class="lab">Roofing</span><h3>A new roof, often in one day.</h3><p>Replacement and repair from a licensed, insured family crew. Owens Corning Preferred and AtlasPRO Platinum.</p><span class="alink">See roofing <i aria-hidden="true">→</i></span></div></a>
-<a class="spread" href="siding/" data-rv><div class="ph"><img src="img/siding.jpg" width="1200" height="900" alt="A house with new vinyl siding" loading="lazy"></div><div class="cap"><span class="num">02</span><span class="lab">Vinyl siding</span><h3>Siding that makes the whole house look new.</h3><p>Low-maintenance vinyl siding in many colors and styles, with shutters, trim and stone accents.</p><span class="alink">See vinyl siding <i aria-hidden="true">→</i></span></div></a>
-<a class="spread" href="windows/" data-rv><div class="ph"><img src="img/windows.jpg" width="1156" height="868" alt="New replacement windows on a home" loading="lazy"></div><div class="cap"><span class="num">03</span><span class="lab">Windows</span><h3>Warmer rooms. Fewer drafts.</h3><p>Energy-efficient replacement windows, installed and trimmed to match your home.</p><span class="alink">See windows <i aria-hidden="true">→</i></span></div></a>
-<a class="spread" href="porches/" data-rv><div class="ph"><img src="img/porch.jpg" width="1156" height="868" alt="A finished front porch" loading="lazy"></div><div class="cap"><span class="num">04</span><span class="lab">More services</span><h3>Porches, gutters and the rest of the house.</h3><p>Gutters, porches, decks, kitchens, bathrooms and basements.</p><span class="alink">See all services <i aria-hidden="true">→</i></span></div></a>
+<a class="spread" href="roofing/" data-rv><div class="ph"><img src="img/roofing.webp" width="1156" height="868" alt="A finished roof on a Connecticut home" loading="lazy"></div><div class="cap"><span class="num">01</span><span class="lab">Roofing</span><h3>A new roof, often in one day.</h3><p>Replacement and repair from a licensed, insured family crew. Owens Corning Preferred and AtlasPRO Platinum.</p><span class="alink">See roofing <i aria-hidden="true">→</i></span></div></a>
+<a class="spread" href="siding/" data-rv><div class="ph"><img src="img/siding.webp" width="1200" height="900" alt="A house with new vinyl siding" loading="lazy"></div><div class="cap"><span class="num">02</span><span class="lab">Vinyl siding</span><h3>Siding that makes the whole house look new.</h3><p>Low-maintenance vinyl siding in many colors and styles, with shutters, trim and stone accents.</p><span class="alink">See vinyl siding <i aria-hidden="true">→</i></span></div></a>
+<a class="spread" href="windows/" data-rv><div class="ph"><img src="img/windows.webp" width="1156" height="868" alt="New replacement windows on a home" loading="lazy"></div><div class="cap"><span class="num">03</span><span class="lab">Windows</span><h3>Warmer rooms. Fewer drafts.</h3><p>Energy-efficient replacement windows, installed and trimmed to match your home.</p><span class="alink">See windows <i aria-hidden="true">→</i></span></div></a>
+<a class="spread" href="porches/" data-rv><div class="ph"><img src="img/porch.webp" width="1156" height="868" alt="A finished front porch" loading="lazy"></div><div class="cap"><span class="num">04</span><span class="lab">More services</span><h3>Porches, gutters and the rest of the house.</h3><p>Gutters, porches, decks, kitchens, bathrooms and basements.</p><span class="alink">See all services <i aria-hidden="true">→</i></span></div></a>
 </div></div></section>
 
 <section class="sec pq" aria-label="Reviews"><div class="w"><div class="in">
@@ -329,7 +330,7 @@ img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!im
 </div></div></section>
 
 <section class="sec fam"><div class="w">
-<div class="ph" data-rv><img src="img/team.jpg" width="1253" height="578" alt="The Burke family outside a finished home" loading="lazy"></div>
+<div class="ph" data-rv><img src="img/team.webp" width="1253" height="578" alt="The Burke family outside a finished home" loading="lazy"></div>
 <div class="famc" data-rv><h2>Three generations. One phone number.</h2><div class="tx"><span class="lab">The family</span><ul class="names"><li>John Burke Sr.</li><li>John Burke Jr.</li><li>Shawn Burke</li><li>Patrick Burke</li></ul><p>Since 1985 the business has been owned and run by the Burke family. The founder, John T. Burke Sr., still answers Google reviews himself.</p><p style="margin-top:22px"><a class="alink" href="about/">Meet the family <i aria-hidden="true">→</i></a></p></div></div>
 </div></section>
 

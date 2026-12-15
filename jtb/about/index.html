@@ -1,9 +1,9 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><title>About the Burke Family | J.T. Burke &amp; Sons</title>
-<meta name="description" content="Three generations of the Burke family have run J.T. Burke &amp; Sons, and our founder still reads and answers your reviews.">
+<meta name="description" content="J.T. Burke &amp; Sons has been owned and run by the Burke family since 1985. When you call, you reach the family, and a Burke comes to your home for the estimate.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="preload" as="image" href="../img/after.jpg">
+<link rel="preload" as="image" href="../img/after.webp" fetchpriority="high">
 <script>document.documentElement.className='js';(function(){var d=document.documentElement,g=function(){d.classList.add('go')};setTimeout(g,700);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(g)})()</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"RoofingContractor","name":"J.T. Burke & Sons","telephone":"+1-860-289-9381","foundingDate":"1985","address":{"@type":"PostalAddress","streetAddress":"1041 New Britain Ave","addressLocality":"West Hartford","addressRegion":"CT","postalCode":"06110","addressCountry":"US"},"areaServed":["West Hartford","Berlin","Avon","Farmington","West Haven","Connecticut"],"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"479"}}</script>
 <style>
@@ -13,6 +13,7 @@
 body{margin:0;font:400 18px/1.6 var(--ss);color:var(--ink);background:#fff}
 img{max-width:100%;display:block}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+b,strong{font-weight:600}
 h1,h2,h3{font-family:var(--sf);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 .w{max-width:1260px;margin:0 auto;padding:0 32px}
@@ -275,7 +276,7 @@ body:has(#menu:not([hidden])) .dock,body:has(.sheet:not([hidden])) .dock,body:ha
 @media (max-width:1279px){.foot{padding-bottom:96px}}
 
 /* R3: keep the only team photo sharp on 2x screens (1253px file) */
-img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!important;margin-right:auto!important}
+img[src*="img/team."]{max-width:835px!important;display:block;margin-left:auto!important;margin-right:auto!important}
 
 /* R3: links inside sentences get a 48px tap area without moving the text */
 :where(p,dd,figcaption,cite,blockquote)>a:not([class]),:where(p,dd,figcaption,cite,blockquote)>a.nw{padding-top:14px;padding-bottom:14px}
@@ -491,9 +492,51 @@ img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!im
 .gs-lic{margin-top:40px;padding-top:20px;border-top:1px solid #cfc8b8;text-align:center;font:600 13px var(--ss);letter-spacing:.12em;text-transform:uppercase;color:#4a4f56}
 @media (max-width:700px){.gband{padding:40px 0 56px}.gsheet{padding:44px 24px 36px;box-shadow:inset 0 0 0 8px #f8f6f1,inset 0 0 0 9px #cfc8b8,0 16px 40px rgba(0,0,0,.28)}.gs-top h2{font-size:30px}.gs-cl li{grid-template-columns:40px minmax(0,1fr)}.gs-cl p{font-size:18px}.gs-claim li{padding-left:48px}.gs-claim li::before{left:4px}}
 @media (max-width:700px){.gband .w{padding-left:12px;padding-right:12px}.gsheet{padding:40px 20px 32px}.gs-cl li{grid-template-columns:1fr;gap:0}.gs-n{font-size:18px}.gs-claim li{padding-left:44px}}
+/* R9: /about/ as meeting the family. Photo, then the names set like a letterhead; the founder's one fact; a dated record; a customer naming John. Roles only where confirmed (founder). */
+.abmast{background:var(--stone);padding:0 0 88px;margin-top:-24px}
+.abph{max-width:835px;margin-left:auto;margin-right:auto}
+.abph img{box-shadow:0 18px 40px rgba(29,33,37,.16)}
+.abnames{max-width:1000px;margin:56px auto 0;text-align:center}
+.abest{display:flex;align-items:center;gap:18px;margin:0 0 30px;font:600 13px/1.4 var(--ss);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.abest::before,.abest::after{content:"";flex:1;height:1px;background:var(--line)}
+.abest span{color:var(--ink)}
+.abfam{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 0}
+.abfam li{display:flex;align-items:baseline;gap:10px;padding:0 26px;border-left:1px solid var(--line)}
+.abfam li:first-child{border-left:0}
+.abph figcaption{margin-top:12px;font-size:15px;color:var(--mut)}
+.abfam b{font:400 28px/1.2 var(--sf);color:var(--ink)}
+.abfam span{font:600 12px/1.4 var(--ss);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.abgen{margin:36px 0 0;font:italic 400 21px/1.5 var(--sf);color:#3d434a}
+.abfound{background:var(--slate);color:#fff;padding:96px 0}
+.abfound .lab{color:#b8c3cf;border-top-color:rgba(255,255,255,.3);max-width:760px}
+.abf{max-width:900px}
+.abbig{margin:24px 0 0;font:400 42px/1.25 var(--sf);letter-spacing:-.01em;color:#fff;max-width:28ch;text-wrap:balance}
+.abfound .rate{display:inline-flex;align-items:center;gap:10px;margin-top:32px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:16px;color:#d9e0e6;text-decoration:none;min-height:44px}
+.abfound .rate .st{color:var(--gold);letter-spacing:2px}
+.abfound .rate u{text-underline-offset:4px}
+.abfound .rate:hover u{color:#fff}
+.abled{padding:96px 0 40px}
+.abl{max-width:900px}
+.abl h2{font-size:44px;line-height:1.15;margin:0 0 36px}
+.abrec{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.abrec li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:32px;padding:28px 0;border-bottom:1px solid var(--hair);align-items:baseline}
+.abrec time{font:400 40px/1 var(--sf);color:var(--ink);font-variant-numeric:lining-nums}
+.abrec p{margin:0;font:400 20px/1.6 var(--sf);color:#2f353c;max-width:56ch}
+.abwords{padding:72px 0 96px}
+.abwords .sq{max-width:900px}
+.abwords .sq .lab{margin-bottom:24px}
+.abmore{margin:28px 0 0}
+.abhow{background:var(--stone);padding:96px 0}
+.abh{max-width:900px}
+.abh h2{font-size:44px;line-height:1.15;margin:0 0 28px}
+.abaddr{margin-top:48px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:260px minmax(0,1fr);gap:32px}
+.abaddr p{margin:0}
+.abaddr a{color:var(--ink);text-underline-offset:3px}
+@media (max-width:900px){.abfam{flex-direction:column;align-items:center;gap:12px}.abfam li{border-left:0;padding:0}.abbig{font-size:32px}.abrec li{grid-template-columns:110px minmax(0,1fr);gap:18px}.abrec time{font-size:30px}.abaddr{grid-template-columns:1fr;gap:12px}}
+@media (max-width:600px){.abmast{padding-bottom:64px}.abnames{margin-top:40px}.abfam b{font-size:22px}.abgen{font-size:19px}.abfound,.abled,.abhow{padding:64px 0}.abled{padding-bottom:24px}.abwords{padding:48px 0 64px}.abbig{font-size:28px}.abl h2,.abh h2{font-size:32px}.abrec li{grid-template-columns:1fr;gap:6px;padding:22px 0}.abrec time{font-size:26px}.abrec p{font-size:18px}}
 </style>
 <link rel="canonical" href="https://enhancedsitegit.github.io/previews/jtb/about/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://enhancedsitegit.github.io/previews/jtb/about/"><meta property="og:title" content="About the Burke Family | J.T. Burke &amp; Sons"><meta property="og:description" content="Three generations of the Burke family have run J.T. Burke &amp; Sons, and our founder still reads and answers your reviews."><meta property="og:image" content="https://enhancedsitegit.github.io/previews/jtb/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://enhancedsitegit.github.io/previews/jtb/about/"><meta property="og:title" content="About the Burke Family | J.T. Burke &amp; Sons"><meta property="og:description" content="J.T. Burke &amp; Sons has been owned and run by the Burke family since 1985. When you call, you reach the family, and a Burke comes to your home for the estimate."><meta property="og:image" content="https://enhancedsitegit.github.io/previews/jtb/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <meta name="view-transition" content="same-origin"><style>@view-transition{navigation:auto}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
 <script>window.__R="about"</script>
@@ -506,16 +549,54 @@ img[src$="team.jpg"]{max-width:835px!important;display:block;margin-left:auto!im
 <a class="mcall" href="tel:+18602899381" aria-label="Call (860) 289-9381"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a><button class="mbtn" type="button" data-open aria-controls="menu">Menu</button></div></header>
 <div class="menu" id="menu" hidden><button class="x" type="button" data-close>Close</button><nav aria-label="Menu"><p class="mlab">Our work</p><a href="../roofing/">Roofing</a><a href="../siding/">Vinyl siding</a><a href="../windows/">Windows</a><a href="../porches/">More services</a><a href="../work/">Before and after</a><p class="mlab">The family</p><a class="ms" href="../about/">About the family</a><a class="ms" href="../reviews/">Reviews</a><a class="ms" href="../guarantee/">Our guarantee</a></nav><div class="mfoot"><a class="b gold" href="../estimate/">Book a free estimate</a><a class="b line mline" href="tel:+18602899381"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><span class="kt" style="all:unset">Call <span class="pn" style="all:unset;white-space:nowrap">(860) 289-9381</span></span></span></a></div></div>
 <main data-page="about" id="main">
-<section class="sph np"><div class="w g"><div class="t" data-rv><a class="crumb" href="../">Home</a><span class="lab">The family</span><h1>A family business, since 1985.</h1><p class="lede">Three generations of the Burke family have run J.T.&nbsp;Burke&nbsp;&amp;&nbsp;Sons, and our founder still reads and answers your reviews.</p></div></div></section>
-<div class="w" style="margin-top:-24px"><figure class="teamph" data-rv><img src="../img/team.jpg" width="1253" height="578" alt="The Burke family team outside a finished home"></figure></div>
-<div class="sbody"><div class="w g"><div class="smain">
-<section data-rv><span class="lab">Three generations</span><h2>The family.</h2><ul class="fam2"><li>John Burke Sr.</li><li>John Burke Jr.</li><li>Shawn Burke</li><li>Patrick Burke</li></ul>
-<ul class="facts"><li><b>Chamber &amp; BBB since 1986</b><span>Members of the Chamber of Commerce and the Better Business Bureau.</span></li><li><b>Owens Corning</b><span>Preferred Provider.</span></li><li><b>Licensed</b><span>Fully licensed and insured, CT HIC Lic. #516729.</span></li></ul></section>
-<section data-rv><span class="lab">How we work</span><h2>From the first call to the walk-through.</h2><ol class="nsteps"><li><div><b>You call or book online</b><span>We set a visit at a time that suits you.</span></div></li><li><div><b>A Burke visits your home</b><span>We look at the house with you and talk through options.</span></div></li><li><div><b>You get a written price</b><span>Clear scope and price in writing, with no obligation.</span></div></li></ol><p class="stand">Crews clean up every day and walk through the finished job with you. We stand behind our workmanship with a written warranty. <a href="../guarantee/">Read our guarantee</a>.</p></section>
-<section data-rv><span class="lab">From customers</span><figure class="sq"><blockquote>“Our window replacement project was an outstanding experience from beginning to end. The team communicated well, worked around our schedule, and delivered exactly what we wanted. The craftsmanship was excellent, and our home looks beautiful. We couldn’t be happier with the final results.”</blockquote><figcaption><b>Paula B.</b>Farmington · Windows · testimonial on jtburkeandsons.com</figcaption></figure>
-<figure class="sq" style="margin-top:48px"><blockquote>“J.T.&nbsp;Burke&nbsp;&amp;&nbsp;Sons installed new siding, windows, gutters, and exterior trim on our home. The crew worked hard every day, stayed on schedule, and delivered exceptional results. We were impressed by their professionalism and are thrilled with the finished project.”</blockquote><figcaption><b>Elizabeth A.</b>West Hartford · Siding, windows and gutters · testimonial on jtburkeandsons.com</figcaption></figure></section>
-<section data-rv><span class="lab">Where we work</span><h2>The office, and the towns we serve.</h2><p class="addr2">1041 New Britain Ave<br>West Hartford, CT 06110</p><p>We work throughout Connecticut, including West Hartford, Berlin, Avon, Farmington and West Haven.</p><a class="alink" href="https://www.google.com/maps/dir/?api=1&amp;destination=1041%20New%20Britain%20Ave%2C%20West%20Hartford%2C%20CT%2006110" target="_blank" rel="noopener">Get directions <i aria-hidden="true">→</i></a></section>
-</div><aside class="rail" aria-label="Free estimate"><div class="rcard"><span class="lab">Free in-home estimate</span><p class="big">A Burke visits, looks at the house with you and gives you a written price.</p><a class="b gold" href="../estimate/">Book a free estimate</a><a class="rc" href="tel:+18602899381"><span class="kt" style="all:unset">Call <span class="pn" style="all:unset;white-space:nowrap">(860) 289-9381</span></span></a><p class="hrs">We answer every day, 6:30 AM to 10 PM.</p><ul><li>Family-run since 1985</li><li>Owens Corning Preferred Provider</li><li>CT HIC Lic. #516729</li></ul></div></aside></div></div>
+<section class="sph np"><div class="w g"><div class="t" data-rv><a class="crumb" href="../">Home</a><span class="lab">The family</span><h1>Meet the Burkes.</h1><p class="lede">J.T.&nbsp;Burke&nbsp;&amp;&nbsp;Sons has been owned and run by the Burke family since 1985. When you call, you reach the family, and a Burke comes to your home for the estimate.</p></div></div></section>
+<section class="abmast" aria-label="The Burke family">
+<div class="w">
+<figure class="teamph abph" data-rv><img fetchpriority="high" src="../img/team.webp" width="1253" height="578" alt="The Burke family outside a finished home"><figcaption>The Burke family outside a finished home.</figcaption></figure>
+<div class="abnames" data-rv>
+<p class="abest">J.T.&nbsp;Burke&nbsp;&amp;&nbsp;Sons <span>Est. 1985</span></p>
+<ul class="abfam">
+<li><b>John T. Burke Sr.</b><span>Founder</span></li>
+<li><b>John Burke Jr.</b></li>
+<li><b>Shawn Burke</b></li>
+<li><b>Patrick Burke</b></li>
+</ul>
+<p class="abgen">Three generations of one family, one phone number.</p>
+</div>
+</div>
+</section>
+<section class="abfound"><div class="w"><div class="abf" data-rv>
+<span class="lab">The founder</span>
+<p class="abbig">John T. Burke Sr. started the business in 1985, and he still reads and answers your Google reviews himself.</p>
+<a class="rate" href="https://www.google.com/search?q=J.T.+Burke+%26+Sons+West+Hartford#lrd=0x89e6541016bba927:0x16c226170d40b932,3" target="_blank" rel="noopener"><span class="st" aria-hidden="true">★★★★★</span> <u>4.9 from 479 Google reviews</u></a>
+</div></div></section>
+<section class="abled"><div class="w"><div class="abl" data-rv>
+<span class="lab">Since 1985</span>
+<h2>Over forty years, on the record.</h2>
+<ol class="abrec">
+<li><time>1985</time><p>John T. Burke Sr. starts J.T.&nbsp;Burke&nbsp;&amp;&nbsp;Sons. The family has owned and run it ever since.</p></li>
+<li><time>1986</time><p>Joins the Chamber of Commerce and the Better Business Bureau. Still a member of both.</p></li>
+<li><time>Today</time><p>Three generations of the family. An Owens Corning Preferred Provider and an AtlasPRO Platinum Select roofer. Connecticut Home Improvement Contractor Lic. #516729.</p></li>
+</ol>
+</div></div></section>
+<section class="abwords"><div class="w"><figure class="sq" data-rv>
+<span class="lab">In a customer’s words</span>
+<blockquote>“Special thanks to John and his crew for providing us with a wonderful experience getting our roof and gutters replaced. … J T Burke and Sons guaranteed that they would get it right and they did!”</blockquote>
+<figcaption><b>Mike F.</b>Roof and gutters · Google review, 3&nbsp;months&nbsp;ago</figcaption>
+</figure>
+<p class="abmore"><a class="alink" href="../reviews/">Read more reviews, by project <i aria-hidden="true">→</i></a></p>
+</div></section>
+<section class="abhow"><div class="w"><div class="abh" data-rv>
+<span class="lab">How we work</span>
+<h2>From the first call to the walk-through.</h2>
+<ol class="nsteps">
+<li><div><b>You call or book online</b><span>We set a visit at a time that suits you.</span></div></li>
+<li><div><b>A Burke visits your home</b><span>We look at the house with you and talk through options.</span></div></li>
+<li><div><b>You get a written price</b><span>Clear scope and price in writing, with no obligation.</span></div></li>
+</ol>
+<p class="stand">Crews clean up every day and walk through the finished job with you. We stand behind our workmanship with a written warranty. <a href="../guarantee/">Read our guarantee</a>.</p>
+<div class="abaddr"><p class="addr2">1041 New Britain Ave<br>West Hartford, CT 06110</p><p>We work throughout Connecticut, including West Hartford, Berlin, Avon, Farmington and West Haven. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=1041%20New%20Britain%20Ave%2C%20West%20Hartford%2C%20CT%2006110" target="_blank" rel="noopener">Get directions</a></p></div>
+</div></div></section>
 <section class="cta2"><div class="w g"><span class="lab">Free in-home estimate</span><h2>Let’s look at your home together.</h2><div class="r"><p>No obligation. A member of the Burke family calls you back to set a time.</p><a class="b gold" href="../estimate/">Book a free estimate</a><a class="rc2" href="tel:+18602899381"><span class="kt" style="all:unset">Call <span class="pn" style="all:unset;white-space:nowrap">(860) 289-9381</span></span></a></div></div></section>
 </main>
 
