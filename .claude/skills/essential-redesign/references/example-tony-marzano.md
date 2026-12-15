@@ -40,6 +40,22 @@ From the 100 most recent Google reviews, tallied by theme and by name:
 
 The top two rows went into the first phone screen. The rest set the order of the page.
 
+## What its first phone screen looked like
+
+Use this for the sameness test. It's described here so that you don't reproduce it.
+
+At 390×664, from top to bottom:
+
+1. A dark header holding the logo, a menu button and a call icon.
+2. A small rating pill above the headline: "★ 4.9 from 795 Google reviews".
+3. A slab-serif headline, "Hartford's family plumber, since 1978."
+4. A one-line subline about a real person answering 24/7.
+5. A full-width red "Call (860) 467-1891" button.
+6. Book and Text buttons side by side.
+7. The top of a boiler photo.
+
+The proof here was a number, the rating, so it went *above* the headline. A business whose proof is visual should show the work instead of copying the pill.
+
 ## 4. Contact decisions
 
 - **Urgent trade, so a call comes first:** a full-width Call button with the number written on it. Book and Text sit side by side underneath.
@@ -78,3 +94,5 @@ The top two rows went into the first phone screen. The rest set the order of the
 - **Coupons.** Only if they publish offers.
 - **The three-step booking panel.** A walk-in shop may need directions and hours instead. A studio may need an enquiry with a photo upload.
 - **The headline wording.** It said "Hartford's family plumber, since 1978". Don't write "<Town>'s family <trade>, since <year>" for someone else.
+- **The small line above the headline.** It held the rating because the rating was the top answer. Don't add a small proof line above your headline by default. Put your top answer where it reads best for your evidence: as a photo, inside the headline itself, or as a verifiable credential.
+- **"Call first, then a pair of secondary buttons, then a photo".** That order fit an emergency. A considered or visual purchase may want the work first.

@@ -135,7 +135,8 @@ d.querySelectorAll('dialog.sheet').forEach(function(dlg){
   });
 });
 d.querySelectorAll('[data-open]').forEach(function(b){
-  b.addEventListener('click',function(){openSheet(d.getElementById(b.dataset.open),b)});
+  // b may be an <a href="mailto:…"> fallback: cancel the link and open the panel instead
+  b.addEventListener('click',function(e){e.preventDefault(); openSheet(d.getElementById(b.dataset.open),b)});
 });
 ```
 
@@ -244,7 +245,10 @@ The rules, whatever the form:
 - On submit, show every error and focus the first one.
 - Error text says what to do ("Enter a 10-digit phone number"). It never blames ("Invalid input").
 - The submit button says what happens ("Send my request", "Ask for a quote").
+- Mark optional fields "(optional)" in the label. Validate them only when something has been typed.
 - **Preview:** on success, say plainly that nothing was sent.
+- **No-JS and launch fallback:** every button that opens a form is a real link underneath, for example `href="mailto:…?subject=Estimate"` or `tel:`, and the script takes it over. If the script fails, people can still get in touch.
+  - Wiring the form to deliver at launch isn't part of the Essential build. List it in Facts to confirm: "connect the form to a form-to-email service". If it takes photos, that service must accept file uploads.
 
 ### Field validation
 
@@ -260,10 +264,12 @@ The rules, whatever the form:
 .err[hidden]{display:none}
 ```
 ```js
+function isPhone(v){var n=v.replace(/\D/g,''); if(n.length===11&&n[0]==='1') n=n.slice(1); return n.length===10}
+function optional(fn){return function(v){return !v.trim()||fn(v)}}   // blank is fine; if typed, it must be valid
 var checks={
   'f-name': function(v){return v.trim().length>1},
-  'f-phone':function(v){var n=v.replace(/\D/g,''); if(n.length===11&&n[0]==='1') n=n.slice(1); return n.length===10},
-  'f-email':function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())}
+  'f-email':function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())},
+  'f-phone':optional(isPhone)       // use isPhone directly when the phone number is required
 };
 function check(id,report){
   var el=d.getElementById(id), ok=checks[id](el.value), err=d.getElementById(el.getAttribute('aria-describedby'));
@@ -282,7 +288,8 @@ Object.keys(checks).forEach(function(id){
 Use steps when the reply depends on more than contact details, for example "what's wrong → when → where".
 
 - Each step has a heading that receives focus.
-- A visible "Step 2 of 3" label.
+- A visible "Step 2 of 3" label. Each new step starts scrolled to the top of the panel.
+- For a choice step, put its error message **between the question and the options**, not after them. Otherwise, with many options, the error sits off-screen when it appears.
 - A Back button.
 - An **urgency callout** that appears on the answers where a phone call would be faster.
 
@@ -292,6 +299,7 @@ var form=d.getElementById('req-form'), steps=form.querySelectorAll('.step'), ste
 function val(n){var c=form.querySelector('input[name="'+n+'"]:checked'); return c?c.value:''}
 function show(n,focus){
   step=n;
+  var body=form.closest('.p-body')||form.closest('.panel'); if(body) body.scrollTop=0;   // new step starts at the top
   steps.forEach(function(s){s.hidden=+s.dataset.step!==n});
   stepN.textContent='Step '+n+' of '+last;
   back.hidden=n===1; next.textContent=n===last?'Send my request':'Continue';
@@ -301,7 +309,8 @@ back.addEventListener('click',function(){show(step-1,true)});
 form.addEventListener('submit',function(e){
   e.preventDefault();
   var cur=form.querySelector('.step[data-step="'+step+'"]'), req=cur.dataset.require;  // e.g. data-require="need"
-  if(req&&!val(req)){d.getElementById(req+'-err').hidden=false; cur.querySelector('input').focus(); return;}
+  if(req&&!val(req)){var er=d.getElementById(req+'-err'); er.hidden=false; cur.querySelector('input').focus({preventScroll:true});
+    er.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}); return;}
   if(step<last){show(step+1,true); return;}
   var bad=null; Object.keys(checks).forEach(function(id){ if(d.getElementById(id)&&!check(id,true)&&!bad) bad=d.getElementById(id); });
   if(bad){bad.focus(); return;}
@@ -314,11 +323,12 @@ form.addEventListener('submit',function(e){
 Every service, offer or price row can open the form with that choice already made. The person then starts at the next step and sees a removable "For: …" chip.
 
 ```html
-<button type="button" data-request="reupholster" data-label="Reupholstering a chair">Ask about this</button>
+<a href="mailto:owner@example.com?subject=Reupholstering%20a%20chair" data-request="reupholster" data-label="Reupholstering a chair">Ask about this</a>
 ```
 ```js
 d.querySelectorAll('[data-request]').forEach(function(b){
-  b.addEventListener('click',function(){
+  b.addEventListener('click',function(e){
+    e.preventDefault();
     form.reset();
     var r=form.querySelector('input[name="need"][value="'+b.dataset.request+'"]'); if(r) r.checked=true;
     d.getElementById('for-label').textContent='For: '+b.dataset.label; d.getElementById('for-chip').hidden=false;
@@ -359,7 +369,9 @@ function fmtPhone(v){
 }
 ```
 
-**Open now, computed from the real hours in the business's time zone.** Use this only if the hours are confirmed facts. If they are in Facts to confirm, show the hours as plain text, or leave them out.
+**Open now, computed from the real hours in the business's time zone.** Use this only if the hours are confirmed facts.
+- If the hours are in Facts to confirm, leave them off the page; stale hours send people to a locked door.
+- Say how to find out instead ("Call ahead for showroom hours"), and list them in Facts to confirm.
 
 ```js
 var HOURS={1:[9,17],2:[9,17],3:[9,17],4:[9,17],5:[9,17],6:[10,14]};   // 0=Sun … from the facts, never guessed

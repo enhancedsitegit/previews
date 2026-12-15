@@ -2,13 +2,14 @@
 """Contact sheet + inventory for a business's photos.
 
 Usage:
-  python3 photo_sheet.py <photo-dir> <out-dir> [--logo <logo-file>] [--per-sheet 20]
+  python3 photo_sheet.py <photo-dir> <out-dir> [--brand <logo, sign, ad or van photo>] [--per-sheet 20]
 
 Writes <out-dir>/photo-sheet-1.jpg (more pages if needed) with each photo numbered,
 and prints a table: number, file, pixel size, orientation, file size, and the largest
 CSS width it can be shown at and still look sharp on a 1.5x screen (width / 1.5).
-With --logo, also prints the logo's main colours (hex and share), ignoring
-near-white/near-transparent background pixels.
+With --brand (alias --logo), also prints that image's main colours (hex and share),
+ignoring near-white and transparent pixels. Pass whatever carries their brand: a logo,
+a sign, a print ad, a van. Name which one it was when you cite the colours.
 
 Look at the sheet yourself afterwards and write one line per usable photo describing
 only what is visible.
@@ -38,18 +39,36 @@ def human(n):
     return f"{n/1024:.0f} KB" if n < 1024 * 1024 else f"{n/1024/1024:.1f} MB"
 
 
+def vivid_colours(px, k=4):
+    """Saturated pixels only, so a small bright accent (a yellow wordmark) isn't averaged away."""
+    import colorsys
+    viv = [p for p in px if colorsys.rgb_to_hsv(*(c / 255 for c in p))[1] > 0.45 and max(p) > 60]
+    if len(viv) < 20:
+        return []
+    tmp = Image.new("RGB", (len(viv), 1))
+    tmp.putdata(viv)
+    q = tmp.quantize(colors=k, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()
+    counts = sorted(q.getcolors(), reverse=True)
+    out = []
+    for c, idx in counts:
+        r, g, b = pal[idx * 3: idx * 3 + 3]
+        out.append((f"#{r:02X}{g:02X}{b:02X}", c / len(px)))
+    return out
+
+
 def logo_colours(path, k=6):
     im = Image.open(path).convert("RGBA")
     im.thumbnail((300, 300))
     px = []
-    for r, g, b, a in im.getdata():
+    for r, g, b, a in (im.get_flattened_data() if hasattr(im, "get_flattened_data") else im.getdata()):
         if a < 128:
             continue
         if r > 242 and g > 242 and b > 242:  # white background
             continue
         px.append((r, g, b))
     if not px:
-        return []
+        return [], []
     tmp = Image.new("RGB", (len(px), 1))
     tmp.putdata(px)
     q = tmp.quantize(colors=k, method=Image.Quantize.MEDIANCUT)
@@ -60,14 +79,14 @@ def logo_colours(path, k=6):
     for c, idx in counts:
         r, g, b = pal[idx * 3: idx * 3 + 3]
         out.append((f"#{r:02X}{g:02X}{b:02X}", c / total))
-    return out
+    return out, vivid_colours(px)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("photo_dir")
     ap.add_argument("out_dir")
-    ap.add_argument("--logo")
+    ap.add_argument("--brand", "--logo", dest="brand")
     ap.add_argument("--per-sheet", type=int, default=20)
     a = ap.parse_args()
 
@@ -130,10 +149,16 @@ def main():
         sheet.save(out, quality=85)
         print(f"wrote {out}")
 
-    if a.logo:
-        print("\nLogo colours (share of non-background pixels):")
-        for hx, share in logo_colours(a.logo):
+    if a.brand:
+        print(f"\nBrand colours from {os.path.basename(a.brand)} (share of non-background pixels):")
+        main, vivid = logo_colours(a.brand) or ([], [])
+        for hx, share in main:
             print(f"  {hx}  {share:5.1%}")
+        if vivid:
+            print("Vivid accents (saturated pixels only; share of all non-background pixels):")
+            for hx, share in vivid:
+                print(f"  {hx}  {share:5.1%}")
+        print("These are measured from a small image; check them against the image by eye before using them as tokens.")
 
 
 if __name__ == "__main__":

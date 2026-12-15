@@ -38,18 +38,30 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
     page.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url().slice(0, 160)); });
 
     // first-load weight, measured once at 390
-    let bytes = 0, reqs = 0;
+    const net = new Map();   // requestId -> {url, type, bytes}
     if (w === 390) {
       const cdp = await ctx.newCDPSession(page);
       await cdp.send('Network.enable');
-      cdp.on('Network.loadingFinished', e => { bytes += e.encodedDataLength; reqs++; });
-      cdp.on('Network.loadingFailed', () => { reqs++; });
+      cdp.on('Network.requestWillBeSent', e => net.set(e.requestId, { url: e.request.url, type: e.type, bytes: 0 }));
+      cdp.on('Network.loadingFinished', e => { const r = net.get(e.requestId); if (r) r.bytes = e.encodedDataLength; });
     }
 
     await page.goto(url, { waitUntil: 'load', timeout: 60000 });
     await page.evaluate(() => document.fonts && document.fonts.ready);
     await page.waitForTimeout(700);
-    if (w === 390) R.load = { kb: Math.round(bytes / 1024), requests: reqs, note: 'before any scrolling (lazy images not included)' };
+    if (w === 390) {
+      // split: critical (HTML, CSS, JS, fonts, eager images) vs lazy images the browser fetched early
+      const lazy = new Set(await page.evaluate(() => [...document.images].filter(i => i.loading === 'lazy').flatMap(i => {
+        const u = [i.currentSrc, i.src]; (i.getAttribute('srcset') || '').split(',').forEach(c => { const x = c.trim().split(/\s+/)[0]; if (x) u.push(new URL(x, location.href).href); });
+        const pic = i.closest('picture'); if (pic) pic.querySelectorAll('source[srcset]').forEach(so => so.getAttribute('srcset').split(',').forEach(c => { const x = c.trim().split(/\s+/)[0]; if (x) u.push(new URL(x, location.href).href); }));
+        return u.filter(Boolean); })));
+      const all = [...net.values()].filter(r => !r.url.startsWith('data:'));
+      const early = all.filter(r => r.type === 'Image' && lazy.has(r.url)), crit = all.filter(r => !early.includes(r));
+      const kb = a => Math.round(a.reduce((t, r) => t + r.bytes, 0) / 1024);
+      R.load = { kb: kb(crit), requests: crit.length, lazyKb: kb(early), lazyRequests: early.length,
+        files: crit.map(r => `${r.type} ${r.url.split('/').pop().split('?')[0] || '/'} ${Math.round(r.bytes / 1024)} KB`),
+        note: 'measured from the server you used; a local python server does not compress, so HTML/CSS will be smaller on a real host' };
+    }
     await page.screenshot({ path: path.join(out, `${w}-first.png`) });
 
     // scroll through so lazy images load, then back to top
@@ -192,7 +204,7 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
   if (w390.jumps && w390.jumps.length) should.push(`Heading levels skip: ${w390.jumps.join(', ')}`);
   merged(should, 'Low-contrast text (approximate; check by eye)', v => v.lowC);
   if (w390.noWH && w390.noWH.length) should.push(`Images without width/height (layout shift): ${w390.noWH.join(', ')}`);
-  if (R.load && (R.load.kb > 500 || R.load.requests > 10)) should.push(`First load ${R.load.kb} KB in ${R.load.requests} requests (budget ~500 KB / 10)`);
+  if (R.load && (R.load.kb > 500 || R.load.requests > 10)) should.push(`Critical first load ${R.load.kb} KB in ${R.load.requests} requests (budget ~500 KB / 10): ${R.load.files.join(', ')}`);
   if (!w390.robots || !/noindex/.test(w390.robots)) should.push('No noindex robots meta (this is a preview)');
   if (!w390.desc) should.push('No meta description');
   if (!w390.favicon) should.push('No favicon');
@@ -203,7 +215,9 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
   L.push(`## Must fix (${must.length})`, ...(must.length ? must.map(x => '- ' + x) : ['- none']), ``);
   L.push(`## Should fix (${should.length})`, ...(should.length ? should.map(x => '- ' + x) : ['- none']), ``);
   L.push(`## Facts`);
-  if (R.load) L.push(`- First load at 390px: ${R.load.kb} KB in ${R.load.requests} requests (${R.load.note})`);
+  if (R.load) L.push(`- Critical first load at 390px: ${R.load.kb} KB in ${R.load.requests} requests (HTML, CSS, JS, fonts, eager images; ${R.load.note})`,
+    `- Plus lazy images the browser fetched early because they sit near the first screen: ${R.load.lazyKb} KB in ${R.load.lazyRequests} requests (not counted against the budget)`,
+    `- Critical files: ${R.load.files.join(', ')}`);
   L.push(`- Fonts loaded: ${(w390.fonts || []).join(', ') || 'none detected'}`);
   L.push(`- Title: ${w390.title || '(none)'}`, `- Description: ${w390.desc || '(none)'}`, `- Robots: ${w390.robots || '(none)'}`);
   L.push(`- Heading outline at 390px: ${w390.headings}`);

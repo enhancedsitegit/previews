@@ -234,15 +234,15 @@ Avoid these unless this business's own brand really is one of them:
 
 Look at the screenshots and answer each question honestly.
 
-1. **First phone screen.** Does it answer the top row of the decision table? Is the primary action visible without scrolling at 390×664?
+1. **First phone screen.** Does it answer the top row of the decision table? Is the primary action visible without scrolling at 390×664? Is there visible *proof* (a rating, real work clearly in view, a credential), not only claims?
 2. **Can a visitor act from anywhere?** Is a call or book link reachable at every scroll position on a phone?
-3. **The sameness test.** Would this page fit another trade with the names swapped? Does it look like a sibling of the last project?
+3. **The sameness test.** Would this page fit another trade with the names swapped? Compare your first phone screen with the description in `example-tony-marzano.md`. Is it the same composition with new words?
 4. **One dominant band and one signature,** with everything else quieter. Is any section the same weight as its neighbours, three times in a row?
 5. **Generic tells** (section 11): any left?
 6. **Photos:** sharp, real, captioned truthfully, cropped well, never above their usable width?
 7. **Type:** hero headline in 2–3 good lines, comfortable body line length, no orphaned single words in headings, phone numbers unbroken?
 8. **States:** every one designed and screenshotted?
 9. **Honesty:** every claim traceable to the inputs? Reviews verbatim? Unconfirmed facts off the page?
-10. **Checks:** does `check.js` report no errors, no sideways scroll, no small tap targets, contrast passing and the weight under budget?
+10. **Checks:** does `check.js` report no errors, no sideways scroll, no tap targets under 24px, contrast passing and the critical first load under budget?
 
 Fix what fails, re-run `check.js`, then stop.

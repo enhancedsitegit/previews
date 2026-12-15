@@ -39,7 +39,10 @@ So **the content and the order of the page come from research on this business's
   - Don't open that project's HTML or CSS for layout or styling.
 - **The sameness test.** Run it after the plan and again at the end:
   1. If you swapped the names, would this plan fit a business in a different trade? If yes, it isn't built on this business's evidence.
-  2. Put your first phone screen beside the example's. Does it look like a sibling (same blocks, same order, same kind of headline)? If yes, rework it from your decision table.
+  2. Compare your first phone screen with the example's, which is described in words in `references/example-tony-marzano.md`.
+     - Some shared function is expected: what they do, proof, and the main action, near the top.
+     - What must differ is how this business's proof is shown, the kind of headline, and the composition. For example, don't put a small line above a headline just because the example had one.
+     - If yours reads as the same page with new words, rework it from your decision table.
 
 ## Inputs
 
@@ -76,9 +79,9 @@ If something is missing, don't invent it.
 - **Read every fact.** Note contradictions, for example two different review counts or two coupon values.
   - Pick one source of truth for each.
   - List the other in Facts to confirm.
-- **Make a contact sheet of the photos:** `python3 scripts/photo_sheet.py <photo-dir> <out-dir> [--logo <logo-file>]`.
+- **Make a contact sheet of the photos:** `python3 scripts/photo_sheet.py <photo-dir> <out-dir> [--brand <logo-or-other-brand-image>]`.
   - It prints each file's pixel size and the largest width it can be shown at (file width ÷ 1.5).
-  - With `--logo`, it also prints the logo's main colours.
+  - With `--brand`, it also prints the main colours of the logo, sign, ad or van photo you pass.
   - Look at the sheet and write one line per usable photo, saying only what is visible.
   - Mark which photos are strong enough for the hero.
 
@@ -105,7 +108,9 @@ Read `references/research.md`; it has the method and sourced figures. In short:
   - customers come to them → directions and hours;
   - appointment-based → book.
 - **First screen:** the primary action plus at most one secondary.
-- **The header** keeps the primary action.
+- **The header** keeps the primary action. A compact header button doesn't count against the first screen's limit.
+- **The first phone screen must show proof, not only claims.** That means something a visitor can see or check: the rating, a real photo of the work clearly in view (not just its top edge), or a credential with its number.
+  - If this business's strongest proof is visual (before/after pairs, finished work), let some of it be visible on the phone before any scrolling.
 - **On phones, a sticky action bar:**
   - appears only after the hero's own buttons have scrolled away;
   - hides over forms, the closing call-to-action band, the footer and any open panel.
@@ -148,6 +153,8 @@ Keep it to one or two screens. It should cover:
 
 Build in the folder you were given: `index.html` plus `assets/` (`fonts/`, `img/`).
 
+Other projects' folders and notes in the same repository (other businesses, LEARNINGS files, owner-question lists) aren't inputs, so leave them alone. Everything this job needs is in the skill and the brief.
+
 - **Plain HTML, CSS and a little vanilla JS.**
   - No frameworks, CDNs, widgets, trackers or icon fonts.
   - Use inline SVG for icons.
@@ -156,8 +163,11 @@ Build in the folder you were given: `index.html` plus `assets/` (`fonts/`, `img/
   - WebP, sized to their slots, with `width` and `height` set.
   - Lazy-load everything below the fold; give the hero image `fetchpriority="high"`.
   - Large slots get two sizes via `srcset`.
-- **First load budget:** about 500 KB and 10 requests at most.
+- **First load budget:** about 500 KB and 10 requests at most for what the first screen needs: HTML, CSS, JS, fonts and eager images. `check.js` measures this and lists lazy images the browser fetched early separately.
 - **Head:** a title, a meta description, `noindex, nofollow` (it's a preview), a favicon (an SVG data URI is fine) and LocalBusiness JSON-LD with real facts only.
+- **Forms:** the preview has no backend.
+  - Every button that opens a form is a real `mailto:` or `tel:` link underneath, so it still works without JavaScript.
+  - Connecting the form for launch goes in Facts to confirm (see `references/patterns.md` §6).
 - **Components and states:** follow `references/craft.md`. Copy behaviour code from `references/patterns.md`, which covers the slide-over panel, the sticky bar, filters and step forms. Restyle it to fit this business.
 - **Copy:**
   - Use the business's own words first.
@@ -178,20 +188,16 @@ Build in the folder you were given: `index.html` plus `assets/` (`fonts/`, `img/
    - heading order;
    - missing alt text;
    - text contrast;
-   - first-load weight;
+   - critical first-load weight;
    - what is in the first phone screen;
    - whether a call link stays reachable while scrolling.
-3. Write a short Playwright script for this page's own states and screenshot each one on a phone:
+3. Copy `scripts/states_template.js`, fill in this page's selectors, and run it. It already handles the phone viewport, screenshots, Esc and focus return, the sticky bar, the keyboard focus ring and reduced motion. Add the steps that are specific to this page, and screenshot each state on a phone:
    - menu open;
    - each step of any form;
    - an empty submit, a fixed error and success;
    - a filter changed;
    - the sticky bar shown and hidden.
-4. Do a keyboard pass:
-   - a visible focus ring on every control;
-   - Esc closes overlays;
-   - focus returns to whatever opened them.
-5. Check with reduced motion turned on.
+4. Look at its screenshots, and tab through the page once yourself. The script checks for focus rings, Esc, focus return and reduced motion, but only your eyes can tell if a ring is easy to see.
 
 ### 8. One critique pass, then fix
 
@@ -226,9 +232,15 @@ These are not negotiable, because the owner will be judged by every word on the 
   - staff names;
   - "family-owned" or "locally owned";
   - "best in town", or any other claim the inputs don't support.
-- **Photo captions describe only what is visible.** Don't say "installed last week" unless you were told so.
+- **Photo captions describe only what is visible,** plus what the inputs state about that photo. A caption supplied with the photo counts as a fact from that source, so keep close to its wording. Don't add dates, places or stories nobody gave you.
+- **People whose current role is unconfirmed:**
+  - Quote them with the source and date ("Rob Gallinoto, in CT Old House, 2018").
+  - Don't present them as today's staff.
+  - List the question in Facts to confirm.
 - **Time-sensitive claims** like "open now" are computed from the real hours, or left out.
 - **Anything unconfirmed** goes in Facts to confirm, not on the page.
+  - That includes hours, prices, service areas and ratings.
+  - The one exception is a dated, attributed quote, which stays true as a quote.
 
 ## The craft bar, in brief
 
