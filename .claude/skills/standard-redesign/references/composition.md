@@ -104,7 +104,7 @@ Run `scripts/photo_set.py` as before for consistent crops and gentle exposure an
 
 ## 13. Inner pages
 
-Reuse the header, footer, closing band and components. A service page is: a smaller hero (pill, H1, lead, buttons, photo), the relevant before/after or gallery, a short "what's included" list, How it works, the FAQ items for that service, and the closing band.
+A Standard site is a page set, not one page. `references/pages.md` says which pages to build and lays out each kind: service, work, about, visit and estimate. Every inner page reuses the header, footer, closing band and components from the home page.
 
 ## 14. Standard critique list
 
@@ -113,7 +113,7 @@ Fix every "no" before the tier test:
 1. Is there exactly one type family, with no italic or serif display text?
 2. Does the hero H1 fit in four lines or fewer on desktop and does nothing in the header wrap?
 3. Is there a proof strip with real facts directly under the hero?
-4. Is every service a clickable card that starts an estimate?
+4. Is every service a clickable card that leads to its service page (or starts an estimate on a one-page build)?
 5. Does the signature section let the visitor do something (tabs, slider, filter)?
 6. Is the process explained in numbered steps?
 7. Does every quote have a name or source and a year, and is none repeated?

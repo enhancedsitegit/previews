@@ -1,6 +1,6 @@
 ---
 name: standard-redesign
-description: Design and build a Standard-plan website for a local service business, a clear visual step up from an Essential site. The result uses the structure and craft of the best-designed websites (one clean sans font, two-part headlines, a proof strip, services as linked cards, interactive before and after, numbered steps, FAQ, a dark closing band, finished hover and phone states), not a fancier or luxury look, while keeping every Essential honesty and quality rule. Use it whenever you are asked to design, redesign or build a home page, inner page or preview site for a local business at the Standard level, or to "make it look more professional than Essential". It covers the design only, not Standard's other features (local research copy, quote forms, page count). Do not use it for Essential or Premium work, outreach or audits.
+description: Design and build a Standard-plan website for a local service business, a clear visual step up from an Essential site. The result uses the structure and craft of the best-designed websites (one clean sans font, two-part headlines, a proof strip, services as linked cards, interactive before and after, numbered steps, FAQ, a dark closing band, finished hover and phone states), not a fancier or luxury look, while keeping every Essential honesty and quality rule. Use it whenever you are asked to design, redesign or build a Standard site, home page, inner page or preview site for a local business, or to "make it look more professional than Essential". It builds the full page set (up to ten pages: home, service pages, work, about, visit and a free estimate page with the quote form) with page titles and descriptions written for local search. Do not use it for Essential or Premium work, outreach or audits.
 ---
 
 # Standard redesign
@@ -11,8 +11,9 @@ This skill sits on top of `essential-redesign`. **Read `../essential-redesign/SK
 
 - `references/direction.md`: what the best sites do, design research, type, colour, shape, and writing the direction (steps A and B).
 - `references/composition.md`: the section order and each component, interaction, photos, inner pages and the critique list (steps C to G).
+- `references/pages.md`: the page set: which pages to build, the services menu, and the layout of service, work, about, visit and estimate pages (steps E and F).
 - `references/motion.md`: the motion and polish layer, with curves, timings, component recipes, reduced motion and a motion check (steps E and G).
-- `references/tier-test.md`: how to prove the page is visibly better than Essential (step H). Shared with `premium-redesign`.
+- `references/tier-test.md`: how to prove the design is visibly better than Essential, when the skill itself is being tested (step H). Shared with `premium-redesign`.
 - `scripts/photo_set.py`: crops, corrects and exports a photo set with one consistent treatment.
 
 ## What "Standard" means for the design
@@ -33,7 +34,7 @@ What Standard is not:
 
 ## The process
 
-Run Essential's steps 1 to 3 as written (inventory, research, contact paths). Then replace Essential's steps 4 and 5 with steps A to D below, build (E), check (F, G) and run the tier test (H).
+Run Essential's steps 1 to 3 as written (inventory, research, contact paths). Then replace Essential's steps 4 and 5 with steps A to D below, build (E), check (F, G) and hand off (I). Step H is only for testing the skill.
 
 ### A. Design research (about 20 minutes)
 
@@ -70,7 +71,7 @@ As Essential step 6, with these changes:
 - **Interaction and motion:** `references/composition.md` §11 and `references/motion.md`. Add motion last, once layout, copy and photos are right. Content is visible without JavaScript or motion, and a reload halfway down shows everything.
 - **Budget:** the same first-load budget as Essential (about 500 KB and 10 requests). One variable font file is the norm.
 
-Standard sites can run to ten pages. Inner pages reuse the components (`references/composition.md` §13).
+- **Pages:** build the full page set in `references/pages.md`: home, a page per main service, and the work, about, visit and estimate pages the business can fill, up to ten. Shared `assets/site.css` and `assets/site.js`, the same parts on every page, and a title and description per page written for local search. A client gets the whole site, never a single long page.
 
 ### F. Run the built-in checks
 
@@ -90,13 +91,13 @@ Standard gets three passes, not one:
 2. **The Standard list** in `references/composition.md` §14, fixed.
 3. **The motion check** in `references/motion.md` §8, on desktop and phone, and once with reduced motion turned on.
 
-### H. The tier test
+### H. The tier test (testing the skill only)
 
-Read `references/tier-test.md`. Put your screenshots beside an Essential build of the same business (build one with `essential-redesign` if none exists, and don't hold it back on purpose) and list the visible differences. If someone who knows nothing about the two would not say at a glance that yours looks more professional, it fails. Rework the weakest sections and look again. Sections 5 and 6 of `references/tier-test.md` list what the tier tests taught; build those in from the start.
+Skip this on a client build: the business gets its site, not a comparison. Run it only when the skill itself is being changed or tested. Read `references/tier-test.md`. Put your screenshots beside an Essential build of the same business (build one with `essential-redesign` if none exists, and don't hold it back on purpose) and list the visible differences. If someone who knows nothing about the two would not say at a glance that yours looks more professional, it fails. Rework the weakest sections and look again. Sections 5 and 6 of `references/tier-test.md` list what the tier tests taught; build those in from the start.
 
 ### I. Hand off
 
-The folder holds the pages, `assets/` and `DESIGN.md` with its Design direction and Facts to confirm. The summary adds one line on the direction and the tier-test result.
+The folder holds one folder per page, `assets/` and `DESIGN.md` with its Design direction, the page list with the search phrase each page is written for, and Facts to confirm. The summary adds one line on the direction and lists the pages.
 
 ## Honesty, restated
 
