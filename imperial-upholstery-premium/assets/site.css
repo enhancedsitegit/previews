@@ -208,9 +208,8 @@ p{margin:0;text-wrap:pretty}
   .entries button::after{top:-1px;bottom:auto}
   .entries .t{font-size:24px}
   .viewer{grid-column:1/13;margin-top:20px}
-  .entry .mount{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:48px;padding:28px}
-  .js .entry .cmp .pair{max-height:min(80svh,700px)}
-  .entry .cmp{max-width:none}
+  .entry .mount{grid-template-columns:auto minmax(0,1fr);column-gap:56px;padding:28px}
+  .entry .cmp{max-width:none;width:min(calc(min(78svh,680px) * .75),600px)}
   .entry .label-row h3{font-size:44px}
 }
 @media (max-width:899px){
