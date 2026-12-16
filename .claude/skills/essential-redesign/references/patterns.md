@@ -310,10 +310,16 @@ function show(n,focus){
   if(focus){var h=form.querySelector('.step[data-step="'+n+'"] h3'); h&&h.focus({preventScroll:true});}
 }
 back.addEventListener('click',function(){show(step-1,true)});
+form.addEventListener('change',function(e){   // a choice error clears as soon as one is picked
+  if(e.target.type==='radio'){var er=d.getElementById(e.target.name+'-err'); if(er) er.hidden=true;}
+});
 form.addEventListener('submit',function(e){
   e.preventDefault();
-  var cur=form.querySelector('.step[data-step="'+step+'"]'), req=cur.dataset.require;  // e.g. data-require="need"
-  if(req&&!val(req)){var er=d.getElementById(req+'-err'); er.hidden=false; cur.querySelector('input').focus({preventScroll:true});
+  var cur=form.querySelector('.step[data-step="'+step+'"]');
+  // data-require lists this step's required choice groups by name: data-require="need" or data-require="species seen"
+  var miss=(cur.dataset.require||'').split(/\s+/).filter(function(n){return n&&!val(n)});
+  miss.forEach(function(n){d.getElementById(n+'-err').hidden=false});
+  if(miss.length){var er=d.getElementById(miss[0]+'-err'); form.querySelector('input[name="'+miss[0]+'"]').focus({preventScroll:true});
     er.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}); return;}
   // check this step's own fields before moving on, on every step, not only the last
   var bad=null; cur.querySelectorAll('input,textarea,select').forEach(function(f){ if(checks[f.id]&&!check(f.id,true)&&!bad) bad=f; });
@@ -359,7 +365,7 @@ function success(){
 <div id="done" hidden>
   <h3 id="done-h" tabindex="-1">Request ready</h3>
   <p id="done-p"></p>
-  <p class="pv">This is a preview of the new site, so nothing was sent. On the live site this goes straight to the owner.</p>
+  <p class="preview-note">This is a preview of the new site, so nothing was sent. On the live site this goes straight to the owner.</p>
 </div>
 ```
 

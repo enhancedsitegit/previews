@@ -60,6 +60,16 @@ The business's own reviews are the best evidence you have. They are its real cus
 
 Record the counts with the date range, for example "Maria named in 14 of 100 reviews, Mar–Dec 2026". Counts shown on the page must be true and dated.
 
+**Check a count before you print it.** A theme word can carry another meaning: "understand" counts "they understand my dog" as well as "explained so I could understand". Run the tally with `--dump hits.txt`, which writes every matching review under each theme. Skim each theme you'll cite and drop the wrong meanings before using its number. The tally also prints each theme's first and last date. A theme that only appears in one stretch, such as curbside visits in 2020–21, belongs to that time, not to today.
+
+### If the reviews aren't Google reviews, or are all old
+
+Some businesses have their reviews somewhere else: post-visit surveys from their booking system, Yelp, Facebook, a trade directory.
+- **Name the source plainly** wherever reviews appear ("post-visit surveys", "on Yelp"), with the count and the date range. Link to the source page if there is one. Leave out "Read on Google" if the reviews aren't from Google.
+- **State a figure you can check from the data** ("903 of 959 gave five stars"), not a score the source computes in a way you can't see. Never turn it into a Google-style star average.
+- **If the newest review is years old,** show the dates anyway and never call the reviews recent. The proof line carries the date range ("2017–2021"). Put "collect current Google reviews" first in Facts to confirm.
+- Old reviews can name people who have since left. Before quoting one that names a person, check whether that person is on the business's own current pages (see the honesty rules in SKILL.md).
+
 ### If there are few reviews, or none
 
 Many Essential businesses have little online review history. They might be an older shop whose customers come by word of mouth, or a new business. **Never fill the gap with invented or "representative" testimonials, and never imply a rating you don't have.** Look for trust evidence the business *does* have, and let the research decide which of it leads:

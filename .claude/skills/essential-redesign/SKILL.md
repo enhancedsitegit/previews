@@ -107,6 +107,7 @@ Read `references/research.md`; it has the method and sourced figures. In short:
   - planned and considered → quote or book;
   - customers come to them → directions and hours;
   - appointment-based → book.
+- **If the business already books or quotes through a working online system** (a booking app, a scheduler, a quote tool), that is the request path. Link to it and say where it goes ("Book online, opens our booking page"). Build the preview form only when there's no such system, or its link can't be confirmed. Either way, list the choice in Facts to confirm.
 - **First screen:** the primary action plus at most one secondary.
 - **The header** keeps the primary action. A compact header button doesn't count against the first screen's limit.
 - **The first phone screen must show proof, not only claims.** That means something a visitor can see or check: the rating, a real photo of the work clearly in view (not just its top edge), or a credential with its number.
@@ -191,25 +192,29 @@ Other projects' folders and notes in the same repository (other businesses, LEAR
    - critical first-load weight;
    - what is in the first phone screen;
    - whether a call link stays reachable while scrolling.
-3. Copy `scripts/states_template.js`, fill in this page's selectors, and run it.
+3. Run `python3 scripts/verify_quotes.py <reviews file> <folder>/index.html [--also <facts or press files>]`.
+   - It checks every `<blockquote>`, `<q>` and `[data-quote]` against the reviews word for word, with "…" cuts in order. It also checks that the reviewer's name and year sit next to each quote, and prints each review's rating.
+   - It lists any other curly-quoted text it couldn't check, so put every quote in one of those elements, including a short one inside a bio or caption.
+   - Fix every FAIL. A FAIL means the words on the page aren't the customer's.
+4. Copy `scripts/states_template.js`, fill in this page's selectors, and run it.
    - It already checks:
      - Esc and focus return;
      - the sticky bar's timing and its button contrast while shown;
      - the focus ring at every tab stop, and its contrast;
      - reduced motion.
    - List every other way into a panel in `CONFIG.flows`, such as service rows or a menu link that opens the form.
-   - Add this page's own steps in `pageSpecific()`, and screenshot each state on a phone:
+   - Add this page's own form steps in `pageSpecific()`, and states outside the panels (filters, a header that changes on scroll, live regions) in `extra()`. Screenshot each state on a phone:
      - menu open;
      - each step of any form;
      - an empty submit, a fixed error and success;
      - a filter changed;
      - the sticky bar shown and hidden.
-4. Look at its screenshots, including the two focus shots it saves: one control focused on a light band and one on a dark band. The script measures the ring's contrast, but only your eyes can tell if it is easy to see on both.
+5. Look at its screenshots, including the two focus shots it saves: one control focused on a light band and one on a dark band. The script measures the ring's contrast, but only your eyes can tell if it is easy to see on both.
 
 ### 8. One critique pass, then fix
 
 - Look at the screenshots, not the code. Go through the critique list at the end of `references/craft.md`, the sameness test and the honesty rules below.
-- Write the findings as must-fix and should-fix, fix them, and run `check.js` once more.
+- Write the findings as must-fix and should-fix, fix them, and run `check.js` and `verify_quotes.py` once more.
 - Then stop. Essential is one careful pass, not endless polishing.
 
 ### 9. Hand off
@@ -231,7 +236,9 @@ These are not negotiable, because the owner will be judged by every word on the 
   - mark cuts with "…";
   - use the reviewer's name as given;
   - show the source and date;
-  - link to the original when you have the link.
+  - link to the original when you have the link;
+  - if the source system mangled characters, such as apostrophes dropped ("I m", "who s") or `&amp;` left in, restore only those characters. Never change a word, and say so in the note beside the reviews. Prefer quotes that need no repair.
+  - `scripts/verify_quotes.py` checks every quote on the page against the reviews (step 7).
 - **Never invent anything**, including:
   - testimonials, ratings or counts;
   - prices, guarantees or warranties;
@@ -241,16 +248,19 @@ These are not negotiable, because the owner will be judged by every word on the 
   - "best in town", or any other claim the inputs don't support.
 - **Photo captions describe only what is visible,** plus what the inputs state about that photo. A caption supplied with the photo counts as a fact from that source, so keep close to its wording. Don't add dates, places or stories nobody gave you.
   - Quote text inside a photo (a sign, a van, a label) only if you can read every word of it at full size. Otherwise describe it ("the old shop sign") without quoting it.
-- **Facts from older sources:**
-  - Lasting facts the business itself stated, and that nothing in the inputs contradicts, can go in the present tense. Examples are the founding year, the services and the techniques.
-  - Facts that drift go in the past tense with a date, or into Facts to confirm. Examples are who works there, hours, prices and how fast they reply.
-  - A fact the main action depends on, such as "estimates are free", can stay on the page if the business stated it and nothing contradicts it. List it in Facts to confirm as well.
-- **People whose current role is unconfirmed:**
+- **Facts from older sources.** The page is the business's own site on its launch day, and the owner approves it before then. So:
+  - **The business's own facts** (its services, its team as listed on its own pages, its policies, its founding year) go in the present tense, as the business last published them, as long as nothing in the inputs contradicts them. Each one that could have changed (who works there, prices, how fast they reply, offers) also goes in Facts to confirm.
+  - **Don't put "as of 2022" on the business's own facts** in headings, bios or photo captions. A new site that dates its own team reads as stale on its first day, which is the very problem it replaces. The Facts to confirm list is where that check belongs.
+  - **Dates belong on evidence from other people:** reviews, press, awards. There the date is part of what's claimed.
+  - **Leave off what is contradicted or clearly over.** Examples: two sources with different hours, a holiday notice, a pandemic-only measure. Say how to find out instead ("Call for current hours") and list it.
+  - **Durations:** a lower bound stays true while the thing continues, so "over 10 years with us" from an old bio can stay if the person is still listed. An exact count goes stale ("in business 25 years"), so turn it into a start year ("since 1998") or drop it.
+  - **Staff bios** keep to the role, how long they've been there, and what customers say about them. Leave out personal details from old bios, such as school or plans, especially for junior staff. They date fast, and the page doesn't need them.
+- **People only customers or the press name** (they're not on the business's own pages, or the inputs say they left):
   - Quote them with the source and date ("Dana Reyes, in the Valley News, 2019").
-  - Don't present them as today's staff. That includes a history or team section: date it ("as of 2018").
+  - Don't present them as today's staff.
   - List the question in Facts to confirm.
 - **Time-sensitive claims** like "open now" are computed from the real hours, or left out.
-- **Anything unconfirmed** goes in Facts to confirm, not on the page.
+- **Anything the inputs don't state, or state in ways that conflict,** goes in Facts to confirm, not on the page.
   - That includes hours, prices, service areas and ratings.
   - The one exception is a dated, attributed quote, which stays true as a quote.
 - **Press and owner quotes are not reviews.** On a page with few reviews or none, set them apart from anything that looks like a review: say who said it, where and when, and never add stars or put them under a heading like "What customers say". `references/research.md` has more.

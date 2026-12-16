@@ -115,7 +115,9 @@ def parse_block(lines):
 
 
 def sentences(t):
-    return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", t) if len(s.strip()) > 12]
+    # don't split after titles, so "Dr. Mags" stays in one sentence
+    return [s.strip() for s in re.split(r"(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bMrs\.)(?<!\bSt\.)(?<=[.!?])\s+|\n+", t)
+            if len(s.strip()) > 12]
 
 
 def main():
@@ -125,6 +127,7 @@ def main():
     ap.add_argument("--names", action="store_true")
     ap.add_argument("--phrases", action="store_true")
     ap.add_argument("--samples", type=int, default=2)
+    ap.add_argument("--dump", default="", help="write every matching review under each theme to this file, to spot-check counts")
     ap.add_argument("--exclude", default="", help="words to ignore as names, e.g. the business name")
     a = ap.parse_args()
 
@@ -148,7 +151,7 @@ def main():
         print("\nTHEMES (share of reviews mentioning it)")
         # "name:alt|alt;name:alt" — or a plain list ("price, cost, mags"), where each word is its own theme
         parts = a.themes.split(";") if (";" in a.themes or ":" in a.themes) else a.themes.split(",")
-        shown = 0
+        shown, dump = 0, []
         for part in [p for p in parts if p.strip()]:
             name, colon, alts = part.partition(":")
             alts = [x.strip() for x in (alts if colon else name).split("|") if x.strip()]
@@ -158,13 +161,27 @@ def main():
             rx = re.compile(r"\b(" + "|".join(re.escape(x) if not re.search(r"[\\\[\](){}.*+?^$]", x) else x
                                               for x in alts) + r")", re.I)
             hits = [r for r in revs if rx.search(r["text"])]
-            print(f"  {name.strip():<18} {len(hits):>4}  {len(hits)/n:6.1%}")
+            ds = sorted(r["date"] for r in hits if re.match(r"\d{4}-\d{2}", r["date"] or ""))
+            span = f"  {ds[0][:7]} to {ds[-1][:7]}" if ds else ""
+            print(f"  {name.strip():<18} {len(hits):>4}  {len(hits)/n:6.1%}{span}")
+            dump.append((name.strip(), rx, hits))
             for r in hits[:a.samples]:
                 s = next((s for s in sentences(r["text"]) if rx.search(s)), r["text"][:160])
                 who = f" ({r['name']}{', ' + r['date'] if r['date'] else ''})" if r["name"] else ""
                 print(f"      “{s[:220]}”{who}")
         if not shown:
             print('  (no themes understood: use --themes "name:word|word;name:word")')
+        elif a.dump:
+            with open(a.dump, "w", encoding="utf-8") as f:
+                for name, rx, hits in dump:
+                    f.write(f"\n===== {name} ({len(hits)})\n")
+                    for r in hits:
+                        t = rx.sub(lambda m: "[" + m.group(0) + "]", r["text"].replace("\n", " "))
+                        stars = "" if r["rating"] is None else f"{r['rating']:g}★ "
+                        f.write(f"- {r['date']} {stars}{r['name']}: {t}\n")
+            print(f"  every match, with the matched words in [brackets], is in {a.dump}: skim it before citing a count")
+        else:
+            print("  (a theme word can count the wrong meaning: run with --dump hits.txt and skim before citing a count)")
 
     if a.names:
         print("\nNAMES mentioned in 2+ reviews (check each one is staff, not the reviewer, a place or a brand)")
