@@ -216,7 +216,7 @@
   var tabs=[].slice.call(d.querySelectorAll('.entries [role=tab]'));
   function sel(t,focus){
     var go=function(){tabs.forEach(function(x){var on=x===t; x.setAttribute('aria-selected',on); x.tabIndex=on?0:-1; d.getElementById(x.getAttribute('aria-controls')).hidden=!on})};
-    if(d.startViewTransition&&!reduce.matches) d.startViewTransition(go); else go();
+    if(d.startViewTransition&&!reduce.matches){var root=d.documentElement; root.classList.add('vt-record'); var v=d.startViewTransition(go); v.finished.then(function(){root.classList.remove('vt-record')},function(){root.classList.remove('vt-record')})} else go();
     if(focus) t.focus();
   }
   tabs.forEach(function(t,i){

@@ -167,7 +167,9 @@ p{margin:0;text-wrap:pretty}
 .viewer{grid-column:6/13;margin-top:64px}
 .entry{display:grid;grid-template-columns:1fr;gap:0}
 .entry[hidden]{display:none}
-.mount{background:var(--vellum);padding:clamp(16px,2.4vw,30px);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgb(29 23 22/.55);view-transition-name:mount}
+.mount{background:var(--vellum);padding:clamp(16px,2.4vw,30px);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgb(29 23 22/.55)}
+.mount>img,.mount>.cmp img{display:block}.show-fig .mount img,.fam-photo .mount img,.visit .mount img{width:100%;height:auto}
+.vt-record .viewer .entry:not([hidden]) .mount{view-transition-name:mount}
 .label-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:22px}
 .label-row h3{font-size:36px;font-variation-settings:"opsz" 40}
 .label-row .sc{color:var(--muted)}
@@ -198,7 +200,7 @@ p{margin:0;text-wrap:pretty}
 @media (max-width:899px){
   .record .head,.record .head + p,.entries,.viewer{grid-column:1/13}
   .record .head + p{margin-top:12px}
-  .entries{display:flex;overflow-x:auto;gap:8px;border:0;margin:32px calc(-1 * var(--gut)) 0;padding:0 var(--gut) 6px;scrollbar-width:none}
+  .entries{position:static;display:flex;overflow-x:auto;gap:8px;border:0;margin:32px calc(-1 * var(--gut)) 0;padding:0 var(--gut) 6px;scrollbar-width:none}
   .entries li{flex:none}
   .entries button{display:flex;gap:8px;align-items:baseline;border:1px solid var(--line);border-radius:999px;padding:10px 16px;min-height:46px}
   .entries .s{display:none}
