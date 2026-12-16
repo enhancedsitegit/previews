@@ -1,111 +1,88 @@
-# Design research and direction
+# Design research and the design system
 
-An Essential page takes its look from the business's colours and a sensible type choice. A Standard page has a **direction**: one idea from the business's own world that every design choice serves. This file covers finding it and writing it down.
+Standard is not a fancier look. It is the **structure and craft that the best-designed websites share**, applied to a local business. The step up from Essential comes from clearer hierarchy, more useful sections, proof placed where people decide, and finished interaction, not from ornate fonts, italics or a "luxury" mood.
+
+The first Standard build for Imperial Upholstery used a high-contrast serif with italics, wine and brass colours and a "workroom tag" motif. The plan owner judged it as "going in the direction of a luxury feel", which was not the point. What they wanted was "actual things": the techniques the best sites use. This file is the result of that correction. Don't drift back.
 
 ## Contents
 
-1. Design research
-2. Finding the idea
+1. What the best sites do
+2. Design research for this business
 3. Type
-4. Colour
-5. The motif
+4. Colour and surfaces
+5. Shape, depth and spacing
 6. Writing it down
 
-## 1. Design research
+## 1. What the best sites do
 
-**Why:** you can't look better than the category until you've seen the category. And a reference from outside the trade shows what "expensive" looks like in this business's world.
+Studied: stripe.com, linear.app, and benchmademodern.com (a custom upholstery maker, so the closest in trade). The same techniques appear on all three, and on most sites that people call "well designed".
 
-**Competitors (three to five):**
+| Technique | What it looks like | Why it works |
+|---|---|---|
+| **One clean sans family** | One modern grotesque in 2 or 3 weights for everything. Headings at weight 600 to 700 with tight letter-spacing (about −0.02 to −0.035em). | Looks current and confident. Hierarchy comes from size and weight, not from a second "decorative" face. |
+| **Two-part headlines** | A dark statement, then a muted continuation ("Upholstery and antique restoration, *done in our own workroom.*" with the second part in grey). | Gives a heading a hook and an explanation at once, and adds hierarchy without another font. |
+| **Pill above the hero headline** | A small rounded tag with one fact ("Since 1932 · Family-run in West Hartford"). | Places the strongest fact before the headline. |
+| **Two calls to action** | One filled primary button and one outlined secondary (call, or learn more), same shape. | A clear first choice and a lower-commitment second one. |
+| **Reassurance row** | Three short facts with check icons under the buttons ("Free estimates from a photo"). | Answers the doubts that stop a click, right where the click happens. |
+| **Proof strip under the hero** | A band directly after the hero with a quote or logos and 3 or 4 large numbers, divided by hairlines. | Proof before the visitor has to scroll for it. Big numbers scan in a second. |
+| **Cards that are links** | Each service is a card with a photo, a title, one sentence and an arrow link ("Start an estimate →"). The whole card is clickable, lifts on hover, and the arrow moves. | Turns a list of services into a set of next steps. |
+| **Numbered "How it works"** | Three numbered steps, each with an icon, a short title and one sentence. | Removes the fear of the unknown. Most local sites never explain the process. |
+| **Interactive proof** | Segmented tabs to switch examples; a drag slider to compare before and after. | The visitor does something, which holds attention and shows the work better than two static photos. |
+| **Quotes as cards with attribution** | Each quote in a card with a quote mark, the words, and a footer with an initial avatar, the name and the role or source. | Reads as real testimony, not decoration. |
+| **FAQ accordion** | Questions that open in place, with a + that turns into ×. | Answers objections without a wall of text. |
+| **Dark closing band** | A rounded dark panel near the end with a two-part headline and two buttons. | A last strong ask, visually different from everything above it. |
+| **Multi-column footer** | Brand and one line about the business, then columns for visit, contact and page links, then a small legal line. | Signals a real, complete site. |
+| **Sticky header with an action** | A white, slightly translucent header that gains a hairline once you scroll, with the nav, the phone number and the primary button. The current section is highlighted. | The primary action never leaves the screen. |
+| **Restraint** | White space, one action colour, hairline borders, very soft shadows, no textures, no ornaments. | Lets the content and the photos carry the page. |
 
-- Search for the trade and the town, and the trade in the nearest city. Favour the businesses with the most and best reviews; they are what a customer compares against.
-- Screenshot each first phone screen and first desktop screen. Note in a line each: the colours, the type, the hero, the proof shown, and one thing done well.
-- Write two sentences on **what the category looks like.** For example "Every upholsterer leads with a stock photo of fabric swatches and a script logo; none shows a finished piece above the fold." That sentence tells you what to avoid and where the gap is.
+What they don't do: italic display serifs, ornamental rules, stamps or seals, distressed textures, script fonts, gold, drop caps, or a "story" told through decoration. Leave those out of Standard.
 
-**References outside the trade (two):** a business or institution in the same world that customers would see as the top of it. For a furniture restorer: a museum's conservation department, an auction house. For a vet: a specialist animal hospital, a respected pet food brand. For a roofer: an architect's portfolio. Note one thing from each that signals quality: the type scale, the white space, how photos are framed, how text and images overlap.
+## 2. Design research for this business
 
-**Rules:**
+About 20 minutes.
 
-- Look; don't copy. No layout, colour set, illustration or copy comes over from any site.
-- Never state on the page or in DESIGN.md that a competitor does something you didn't see.
-- If browsing isn't possible, say so and work from the business's own materials.
-
-## 2. Finding the idea
-
-Go through the inventory and the photo sheet and list the **concrete things** that belong to this business: objects in the photos (tags, tools, a sign, a van, a uniform, a material), the building, the town's character, phrases the owner or customers repeat, the period the business works in, a ritual (how a job is handed over, how a pet is greeted).
-
-Pick the one that:
-
-1. is visible or stated in the inputs;
-2. connects to the top of the decision table (it helps answer "should I trust them?");
-3. can be drawn simply (it can become the motif).
-
-Name it in a few words: "the workroom tag", "the exam-room chart", "the job ticket", "the tide table". That is the direction's idea. A mood ("warm, modern, trustworthy") is not an idea; every business wants that.
-
-**Test:** if you swap in a competitor's name, does the idea still fit? If yes, it isn't specific enough.
+- Look at **three to five competitors** in the same trade and area, favouring those with the best reviews. Note the sections they have and the ones they lack (most lack a process, a FAQ and proof near the top).
+- Look at **one or two of the best-designed sites in or near the trade**, nationally (for upholstery, a custom furniture maker; for a vet, a well-known clinic group). Note the §1 techniques they use and how they adapt them.
+- Write down, in DESIGN.md, which §1 techniques the page will use, which it leaves out, and why.
+- If you can't browse, say so and work from §1.
 
 ## 3. Type
 
-Essential allows a safe single family. Standard needs a **pairing**:
+- **One sans family**, variable if possible, so one font file covers every weight. Good choices are neutral grotesques with a little character: Hanken Grotesk, Inter, Manrope, Plus Jakarta Sans, DM Sans. Use one that is available and licensed for the web, and keep its licence file next to it.
+- **Weights:** 400 for body, 500 to 600 for labels and buttons, 650 to 750 for headings. No more than three.
+- **Scale (desktop):** hero H1 about 56 to 60px, line-height about 1.02, letter-spacing about −0.035em, in three or four lines at most. Section H2 about 40 to 48px. Card titles 19 to 22px. Body 17px, line-height 1.6. Lead paragraphs 19px in a slightly softer ink. On phones the H1 drops to about 38 to 44px.
+- **Muted continuation:** the second half of a two-part heading is the same weight and size in the muted colour. Use it on most section headings, not every one.
+- **Eyebrow labels:** a short label above each section heading, in the action colour, weight 600, about 14px, sentence case. No letter-spaced capitals.
+- **Never** italic display type, a serif display face, or decorative figures. Numbers in the proof strip are the same family at a large size.
 
-- **A display face with character** for headlines, chosen for this business's world, and **a text face** that reads well at 16–18px. One sentence each on why.
-- **A real scale.** At least a 1.33 ratio between steps. Desktop display 64–96px; phone 40–48px. Section headings 40–56px desktop. Body 17–19px.
-- **Use the family's range on purpose:**
-  - the display italic for quotes and pull lines;
-  - oldstyle or tabular figures where they suit (`font-variant-numeric`);
-  - tight tracking (−1% to −3%) at display sizes, normal for text.
-- **Headline length:** write headlines that fit the scale. A 90px headline of eight words is a design; a 90px headline of twenty words is a wall.
-- **Families to avoid as defaults:** Inter, Roboto, Open Sans, Montserrat, Poppins, Lato, Playfair Display and whatever you used last. You may choose one if the reason is about this business, not habit.
-- **Getting the files:** `npm pack @fontsource-variable/<family>`, then copy the Latin woff2 and the OFL licence into `assets/fonts/`. Preload the display face used in the hero.
+## 4. Colour and surfaces
 
-## 4. Colour
+Six to eight tokens:
 
-Start from the brand's colours as Essential does, then build them into a **system**:
+- `--bg` white, and `--bg-2` a barely tinted off-white for alternating sections (about #f6f5f2). Alternating section backgrounds is how the page shows its rhythm.
+- `--ink` near-black, `--ink-2` a softer dark for body, `--muted` a warm grey for supporting text and the muted half of headings.
+- `--line` a light hairline for borders and dividers.
+- **One action colour**, taken from the business (a sign, a truck, a uniform, the photos), deep enough for white text at 4.5:1. Used only for primary buttons, eyebrow labels, links and small icon tiles (on a very light tint of the same colour). For Imperial, a brick red.
+- `--dark` near-black for the closing band.
 
-| Token | What it does |
-|---|---|
-| `--paper` | Main light background. Usually a slightly warm or cool off-white that suits the direction; pure white only when the brand is clinical on purpose. |
-| `--paper-2` | A second light surface for alternate bands and cards. |
-| `--deep` | The brand's deep colour, for the dominant band, header and footer. |
-| `--deep-2` | A second deep or mid colour for one more band, so the page isn't only light/dark. Often taken from the work itself (a fabric, a stone, a uniform). |
-| `--action` | The primary action only. |
-| `--ink`, `--muted` | Text. Muted checked on every surface. |
-| `--line` | Hairlines and frames. |
+Check contrast for every pair in use.
 
-- Plan the **band sequence** before building: for example paper, deep, paper-2, paper, deep-2, deep. Never three of the same in a row.
-- Pale action colours follow Essential's rules (dark text, a dark edge on light bands).
-- The motif may use a tint of the deep colour, never the action colour.
+## 5. Shape, depth and spacing
 
-## 5. The motif
-
-One graphic device drawn from the idea, used in at least four places. Examples:
-
-- **A tag** (the upholsterer's paper tags): photo captions hang on tag shapes; section numbers sit in a tag; the estimate steps are tags.
-- **A stitch line** (a tailor, a saddler): a dashed rule that runs between sections and around the signature.
-- **A ticket** (a garage's job ticket): reviews and services set as tickets with a perforated edge.
-- **A chart grid** (a clinic): a fine grid behind the signature section and the hours.
-
-Rules:
-
-- **It is drawn in CSS or inline SVG,** small, and in one or two tokens.
-- **It never carries a fact or a claim** (no "certified", years or awards inside a seal unless the inputs say so).
-- **It never looks like their logo or an accreditation mark.**
-- **It is quiet.** If it's the first thing you notice, turn it down.
+- **Radius:** one family. Pill (999px) for buttons, pills and tabs; about 12px for cards; about 20px for large photos and panels.
+- **Depth:** a hairline border plus a very soft two-layer shadow on cards. Hover lifts a card by 2 to 3px and deepens the shadow. No heavy shadows.
+- **Spacing:** an 8px scale. About 112px between sections on desktop and 72px on phones; about 56px from a section heading to its content. Content width about 1200px with 20 to 40px gutters.
+- **Reset the browser defaults** for `figure`, `blockquote`, `dl` and `dd` (margin 0). The first build of this design had every photo and quote pushed 40px in by the default margin.
+- **Header:** 72px, translucent white with a backdrop blur, a hairline once scrolled. Nav links and buttons never wrap (`white-space: nowrap`); hide the nav behind the menu button below the width where it fits (about 1180px for six links, the phone number and a button).
 
 ## 6. Writing it down
 
-The **Design direction** section of DESIGN.md, before any build:
+Add a **Design direction** section to DESIGN.md before the build:
 
-```markdown
-## Design direction
-**Idea:** <a few words>. <One sentence on where it comes from in the inputs.>
-**Feels:** <3 words>. **Never:** <3 words>.
-**Research:** <2 sentences on the category>; best competitor did <x>; references outside the trade: <a>, <b>.
-**Motif:** <what it is>, used in <4+ places>.
-**Type:** <display> for <roles> because <reason>; <text> for <roles> because <reason>. Scale: <list>.
-**Colour:** <token table>. Band sequence: <list>.
-**Photos:** ratios <a> and <b>; correction <what>; frame <what>; captions <how>.
-**Compositions:** <section → composition, from composition.md §1>.
-**Signature:** <what, and the evidence behind it>.
-**Motion:** <load moment>; <reveals>.
-**Rejected:** <3+ directions or defaults, with why>.
-```
+1. **Sites studied** and the techniques taken from each.
+2. **Section plan:** the sections in order, each with its job (`composition.md` §1).
+3. **Type:** the family, the weights and the scale.
+4. **Colour:** the tokens with their values, and where the action colour comes from.
+5. **Shape and depth:** the radii and shadows.
+6. **Interaction:** what moves or responds, and why.
+7. **Left out:** §1 techniques this page doesn't use, and why.

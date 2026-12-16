@@ -2,17 +2,17 @@
 
 Built with the standard-redesign skill, from the same facts and photos as the Essential build in `../imperial-upholstery/` (made by a separate agent with essential-redesign v3). Nothing new was added to the facts; every claim traces to that build's brief.
 
-## Design direction: "the sample book"
+## Design direction (round 6): built like the best-designed sites
 
-The idea comes from the business's own showroom: walls of hanging fabric sample books, each with a punched hole and a label strip. That label card (a small punched hole, a square left edge, a rounded right edge) is the motif. It labels photos, holds the before/after pairs, marks the methods list, the closing steps and the visit address. It carries no claim; it only organises.
+Rounds 1 to 5 used a "sample book" direction with Cormorant Garamond italics and wine and brass colours. The plan owner judged it a luxury feel, which was not the goal, so round 6 rebuilt the page around the techniques that Stripe, Linear and Benchmade Modern (a custom upholstery maker) share. The old version is in git history.
 
-- **Type:** Cormorant Garamond (display, italic for quotes) with Hanken Grotesk (text). Display tops out near 92px on desktop; scale ratio about 1.4.
-- **Colour tokens:** paper #f6f1e9, paper-2 #ece4d7, card #fffdf9, umber #3b3130, umber-deep #2a2322, wine #6b2230 (from the red velvet in the work photos), action wine #6b2230 for buttons, light brass #d9b979 for accents on dark grounds (Imperial’s sign yellow was dropped after the first blind test called it cheap next to the umber), ink #231c1b, muted #5d5351, line #d8cdbd.
-- **Band sequence:** paper hero → umber signature → paper family spread → paper-2 services → wine showroom → paper visit → umber closing → umber-deep footer.
-- **Photos as one set:** all corrected together with `scripts/photo_set.py` (light levels and white balance only, no retouching), shown at true size in paper mats because the originals are small (max 864px wide). The old shop photo is set in warm mono.
-- **Compositions used:** overlap hero, tabbed signature card, editorial pull-quote spread with a ledger of four generations, index list with a gallery wall, offset photo pair on a colour band, label card for the address, numbered closing cards.
-- **Signature section:** "From the frame up": four restorations as tabs (arrow keys, Home/End) with a sample card that holds each before/after pair; the 2013 methods list below as label tags.
-- **Motion:** hero photos settle on load (0.7s), sections fade up once when they reach view (never hiding what is already on screen), nav underline follows the current section, all off with reduced motion.
+- **Sites studied:** stripe.com (two-tone headlines, two calls to action, proof strip, big stats, cards as links), linear.app (bold statement plus muted continuation, quote cards with name and role, closing band with two buttons, multi-column footer), benchmademodern.com (numbered "how it works", reassurance facts, reviews, hours and contact in the footer).
+- **Section plan:** sticky header → split hero (pill, two-part H1, lead, two buttons, three check items, caning photo with caption chip) → proof strip (2016 quote and four stats) → six service cards that start an estimate → before and after with tabs and a drag-to-compare slider → three numbered steps → family (old shop photo, Rob's quote, four generation cards) → three press quote cards → showroom visit card → FAQ accordion → dark closing band → four-column footer, with a phone action bar.
+- **Type:** Hanken Grotesk only (one variable file). H1 up to 60px at weight 650 and −0.035em; H2 up to 48px; body 17px.
+- **Colour tokens:** bg #ffffff, bg-2 #f6f5f2, ink #141210, ink-2 #3d3935, muted #6c665f, line #e6e2db, action brick #a1381f (tint #fbf1ee), dark #171513.
+- **Shape and depth:** pill buttons, tabs and pills; 12px cards; 20px photos and panels; hairline borders with a soft two-layer shadow.
+- **Interaction:** cards lift and their arrow moves on hover; tabs work with arrow keys; the compare slider is a range input over the photos (drag, click or arrow keys), side by side without JavaScript; FAQ uses details and summary; the header highlights the section in view; sections fade up once, never hiding what is already on screen; all motion off with reduced motion.
+- **Left out:** logo strips (Imperial has no client logos it can show), ratings (none in the inputs), video, and anything decorative.
 
 ## Facts to confirm with the owner
 

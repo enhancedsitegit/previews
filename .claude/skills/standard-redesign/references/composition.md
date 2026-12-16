@@ -1,111 +1,126 @@
-# Composition and finishing
+# Page structure and components
 
-These are the moves that make a Standard page look composed by a designer rather than assembled from components. Use the ones your direction calls for; build every one you use to this standard.
+A Standard page is built from the sections the best sites use, in an order that walks a visitor from "what is this" to "I'll ask for an estimate". Each section has one job, a clear heading, and its own call to action where one makes sense. The worked example is `imperial-upholstery-standard/` (round 6).
 
 ## Contents
 
-1. Section compositions
+1. The section order
 2. The hero
-3. Rhythm and white space
-4. Photos as one set
-5. The signature section
-6. Finishing details
-7. Inner pages
-8. Standard critique list
+3. The proof strip
+4. Services as linked cards
+5. Before and after: tabs and a compare slider
+6. How it works
+7. People and press
+8. Visit
+9. FAQ
+10. Closing band, footer and phone bar
+11. Interaction and motion
+12. Photos
+13. Inner pages
+14. Standard critique list
 
-## 1. Section compositions
+## 1. The section order
 
-An Essential page is mostly "heading, then a grid or a list". A Standard page gives each section a shape that suits its content. Pick from these (or invent one) and **never use the same one twice in a row**.
+| # | Section | Job | Background |
+|---|---|---|---|
+| 1 | Sticky header | Brand, section nav, phone, primary button | translucent white |
+| 2 | Hero (split) | Say what the business does, for whom and where; give the two actions | white |
+| 3 | Proof strip | The strongest quote and 3 or 4 big numbers | white with hairlines |
+| 4 | Services | Every service as a card that starts an estimate | white |
+| 5 | Signature proof | The work itself, interactive (before/after for a trade, a gallery or menu for others) | tinted |
+| 6 | How it works | Three numbered steps from first contact to the job | white |
+| 7 | People | Who does the work, with a real quote | tinted |
+| 8 | Press or reviews | Three quote cards with names and sources | white |
+| 9 | Visit | Photo, address, hours, phone, directions | tinted |
+| 10 | FAQ | Five or six real questions answered from facts | white |
+| 11 | Closing band | Dark panel with a two-part headline and two buttons | dark |
+| 12 | Footer | Brand, visit, contact, page links, legal line | white |
 
-| Name | What it is | Good for |
-|---|---|---|
-| **Split, offset** | Text in columns 1–5, photo in 6–12, with the photo dropping 80–160px below the text's top. | A section that explains with one photo. |
-| **Overlap** | A photo bleeds to one screen edge; a text panel in `--paper` overlaps its inner edge by 60–120px. | The hero, a story or history band. |
-| **Editorial spread** | A very large pull quote or headline across 8–10 columns, with small supporting text in a narrow column beside it. | A key quote, the owner's words. |
-| **Index list** | Full-width rows with a number or name on the left, a sentence in the middle, the action on the right, separated by hairlines; the row expands or highlights on hover. | Services, prices, FAQs. |
-| **Gallery wall** | Photos at their true sizes, arranged like framed pictures on a wall, with captions on tags or labels. | Many small photos. |
-| **Full-bleed band** | One deep colour edge to edge with one strong element: a quote, a figure, a single photo. | The dominant band. |
-| **Ledger / card stack** | Cards that share an edge or overlap slightly like papers on a desk. | Reviews, steps. |
-| **Map and facts** | A drawn or embedded map area beside a tight block of facts set like a label. | Visit, area served. |
-
-On phones every composition collapses to one column, but keep its character: an overlap still overlaps (by 32–48px), an editorial quote is still the largest text in the section, a gallery wall becomes a horizontal snap row of framed photos.
+Alternate white and tinted backgrounds so the rhythm is visible. Drop a section only when the business has nothing true to put in it (no quotes means no press section, never invented ones). Every section heading has an eyebrow label and, on most, a two-part headline.
 
 ## 2. The hero
 
-- **Art-direct it.** Choose one: a treated photo with the headline overlapping its edge; a photo arrangement (two or three framed photos at angles of 0 to 2 degrees) beside a large headline; or type-led with one framed photo when the photos are weak.
-- **Type:** the display face at full size, the headline in 2–3 lines, with one line of supporting text at most.
-- **Proof:** built into the composition, not stacked under the buttons. A rating sits on a tag or label on the photo; a quote sits in italic beside the headline with its source; a before/after pair is part of the arrangement.
-- **Actions:** the primary action at full size, the secondary as a quieter button or a text link with an icon.
-- **Phones:** Essential's rule holds: headline, proof and primary action all visible at 390×664. Design the phone hero separately, not as a squeezed desktop.
-- **No full-bleed photo** unless the file is at least 1.5× the viewport width it fills (about 2160px for 1440px). Small photos go in frames, not across the screen.
+- **Split layout** on desktop: text about 55%, photo about 45%, vertically centred. On phones the text comes first, then the photo.
+- **Text column:** the pill (one fact), the H1 (three or four lines at most, muted continuation), a lead paragraph of one or two sentences, the two buttons, then the reassurance row of three check items.
+- **Photo:** the best real photo of the work in progress, in a large rounded frame with a soft shadow, and a small white caption chip at the bottom saying what it shows and where. Don't overlap the photo with cards or stats; the proof strip below carries those.
+- **Phones:** H1, lead, primary button and the first reassurance item visible at 390×664. Buttons go full width and stack.
 
-## 3. Rhythm and white space
+## 3. The proof strip
 
-- **Section padding:** 120–160px top and bottom on desktop, 72–96px on phones. More space than Essential, on purpose.
-- **Vary density:** after a dense section (a list of eight services) comes an airy one (one quote, one photo).
-- **The zoomed-out test:** a full-page screenshot scaled to 20% should show a clear rhythm of light and dark bands, big and small type, photos left and right. If it looks like a stack of equal grey bars, change compositions.
-- **Section openings:** each section starts the same way across the page (for example a small number in the motif plus the heading, or the heading plus a one-line standfirst in the text face). This is the page's voice; keep it consistent.
+Directly under the hero, a full-width band between two hairlines: a quote with its source on the left, then 3 or 4 stat cells divided by hairlines. Each stat is a large number or short word (36px, weight 650) and a one-line label. Only confirmed facts: a founding year, generations, a count the business states. On narrow screens the quote spans the top and the stats form a 2×2 grid.
 
-## 4. Photos as one set
+## 4. Services as linked cards
 
-- **Two ratios** for the whole page (for example 4:5 for pieces and 3:2 for places). Crop every photo to one of them around its subject with `scripts/photo_set.py`.
-- **Correct, don't retouch.** Exposure and white balance only, the same for the whole set. Turn it off for any photo where it changes the colour of the work.
-- **A frame or mat that comes from the direction:** a 10–16px `--paper` mat with a hairline (framed prints), a tag hanging from the corner, a soft shadow as if pinned. Pick one and use it everywhere.
-- **Small photos:** never stretch them. Make small look intentional:
-  - a gallery wall of framed photos at their true sizes;
-  - a pair or trio arranged with slight overlaps;
-  - a photo inside a generous mat on a coloured band;
-  - a tall narrow crop beside text.
-- **Before/after pairs:** the same ratio and the same crop height, side by side, labelled consistently. (Compare sliders are Premium.)
-- **Captions:** in the text face at 14–15px, set the same way everywhere (on a tag, below the frame, or in the margin), saying only what is visible.
+- A 3-column grid on desktop, 2 on tablet, 1 on phone.
+- Each card: a photo (4:3, cropped to the piece), a title, one sentence, and an arrow link in the action colour. The whole card is the link and opens the estimate with that service chosen.
+- Hover: lift 3px, deeper shadow, the photo scales 1.03, the arrow moves 3px.
+- On phones the card turns into a row (120px photo on the left, text on the right) so six services fit in about two screens.
+- Under the grid, a tinted bar: "Not sure what it needs?" with a secondary button. It catches people who don't recognise their job in the list.
 
-## 5. The signature section
+## 5. Before and after: tabs and a compare slider
 
-The section a visitor remembers. It answers the top question of the decision table with the business's strongest evidence, and it gets more design time than any other section.
+The signature section for any trade that changes how something looks.
 
-**How to find it:** take the top one or two rows of the decision table and ask "what is the most convincing *thing* we have for this?" Then design that thing as an object.
+- **Segmented tabs** (a pill-shaped track with the selected tab filled dark) to choose the piece. Arrow keys move between tabs; the panel fades up when it changes.
+- **Compare slider:** the before and after photos stacked; the after is clipped with `clip-path: inset(0 0 0 var(--p))`; a full-height white line and a round handle with arrows mark the split. An invisible `input type=range` over the whole image drives `--p`, so dragging, clicking and arrow keys all work and it is accessible. Without JavaScript the two photos sit side by side with Before and After labels.
+- **Beside it,** a card with the piece's name, a "piece 1 of 4" label, two facts as a definition list (Work, Finished in), a one-line hint ("Drag the handle, or use the arrow keys"), and a primary button ("Estimate a similar piece").
+- Use only photos that show the same piece from the same angle. Facts come from the business or the source that published the photos.
 
-Examples (for reasoning, not to copy):
+For businesses without before/after photos, use the same structure with a different interactive core: a filterable gallery, a menu with tabs, or a price list with tabs.
 
-- An upholsterer whose proof is the work: "From the frame up", a set of before/after pairs presented as conservation records, each with a tag giving the piece and the work done, laid out like a museum case.
-- A plumber whose reviews name the crew: "The people who answer", a row of cards for the named staff, each with the customers' own sentences about them, counted.
-- A vet whose reviews praise how frightened pets are handled: "How we greet a nervous dog", the clinic's real steps beside customers' lines about them.
+## 6. How it works
 
-**Standard:** it is a composed section with the motif, the type at full range and the photo set at its best. It may have light interaction (tabs, a filter, an expanding row). Heavy interaction is Premium.
+Three cards in a row (stacked on phones), each with an icon tile in the action tint, a step number in the corner ("01"), a short title and one sentence. Centred heading above, one primary button below. Steps describe what the visitor does, from their side ("Photograph the piece", "Tell us what you'd like", "Send it, and we'll reply"). Don't promise a reply time the business hasn't stated.
 
-## 6. Finishing details
+## 7. People and press
 
-All of these, built to Essential's state rules:
+- **People:** a split with a real photo (an old shop photo works well in black and white) and the heading, a short paragraph and one quote with a coloured left rule and its source. Under it, a row of cards, one per person or generation, each with a small pill label, the name and one sentence.
+- **Press or reviews:** three cards with a quote mark in the action colour, the quote, and a footer with an initial avatar, the name and the role or source with year. Don't repeat the proof-strip quote here.
 
-- **Header:** transparent or paper over the hero, then solid with a hairline once scrolled; the current section marked in the nav as you scroll; a phone menu panel that is designed (type at full range, the actions large, the address and phone at the foot), not a plain list.
-- **Custom icons:** a set of 6–12 inline SVG icons drawn for this page in one stroke weight (1.5–2px at 24px) and one corner style, matching the display face. Use them where they help scanning (services, contact rows), not as decoration on every heading.
-- **The motif** in at least four places (direction.md §5).
-- **Buttons:** a primary with a designed hover (colour shift plus an icon or arrow that moves 2–4px), a pressed state, a focus ring in the brand's deep colour. A secondary style and a text-link style. Three styles at most.
-- **Links in text:** underlined with `text-underline-offset` and a thickness that suits the face.
-- **Quotes:** opening marks hung in the margin (`hanging-punctuation` or a negative indent), the display italic, the source on its own line in the text face.
-- **Numbers:** phone numbers no-break (Essential rule); oldstyle figures in body text if the face has them; tabular figures in tables and hours.
-- **Footer:** designed as a section: the business name set large in the display face, contact and visit details in columns, the motif once, and the preview line.
-- **Motion:** the load moment (for example the hero photos settling into their frames, 400–600ms, once), reveals as sections enter (opacity and 12–24px rise, 400ms, staggered within a section, never hiding content without JS), and state changes at 150–200ms.
+## 8. Visit
 
-## 7. Inner pages
+A large photo of the showroom or premises (rounded, filling its column) beside a card with a heading, one sentence, three rows with icon tiles (address, hours, phone and email) and two buttons (directions, call). Two smaller captioned photos underneath if available. If hours are unconfirmed, say "call ahead for hours", never invent them.
 
-When the brief asks for more pages:
+## 9. FAQ
 
-- Each inner page opens with a short hero in one of the page's compositions (never the home hero again), then reuses the home page's section compositions in a new order.
-- The header, footer, buttons, motif, photo frames and type scale are identical across pages.
-- Each page keeps the primary action reachable from every scroll position on phones.
-- Write the page set in DESIGN.md: page, its job, its compositions.
+Two columns on desktop: the heading, a sentence and the contact details on the left; the accordion on the right. Use `details` and `summary` so it works without JavaScript. The first item is open. A round + icon on the right rotates 45° to become × when open. Five or six questions, each answered only from the inputs.
 
-## 8. Standard critique list
+## 10. Closing band, footer and phone bar
 
-Look at the screenshots at 390 and 1440, and at the 20% full-page view.
+- **Closing band:** a dark rounded panel (radius about 24px) inside the content width, two-part headline with the muted half in translucent white, one sentence, and a stack of two buttons (white primary, outlined secondary) plus the email as a small link.
+- **Footer:** four columns (brand and one line, visit, contact, page links), then a hairline and the legal or preview line.
+- **Phone action bar:** a fixed bar with the primary button and a call button, shown once the hero buttons scroll away and hidden near the closing band and footer (Essential's script does this).
 
-1. **The direction.** Could you name the idea from the screenshots alone? Is the motif visible in four places without shouting?
-2. **Compositions.** Is any composition used twice in a row? Do at least four different compositions appear?
-3. **Type.** Is the display face at full confidence in the hero and at least two other places? Are italics and figures used on purpose?
-4. **Photos.** Do they read as one set (ratio, correction, frame)? Is any photo soft or stretched?
-5. **Signature.** Is one section clearly the richest, and does it answer the top of the decision table?
-6. **White space.** Do sections breathe? Does the 20% view show rhythm?
-7. **Details.** Icons drawn and consistent? Header, menu, buttons, footer all designed? Motion present, gentle and off with reduced motion?
-8. **The tier test** (tier-test.md): would a stranger say at a glance that this looks more professional than the Essential build?
-9. **Honesty** (Essential's list plus the three points in SKILL.md).
+## 11. Interaction and motion
+
+- Every card, button and link has a designed hover and focus state. Focus rings are visible.
+- The header highlights the section in view.
+- Sections fade up 16px as they enter (600ms, ease-out). Anything already in view on load is shown at once. A reload halfway down shows everything. `prefers-reduced-motion` turns all of it off.
+- Only transform and opacity animate. No parallax, no scroll-jacking, no page transitions (those are Premium).
+
+## 12. Photos
+
+Run `scripts/photo_set.py` as before for consistent crops and gentle exposure and white-balance correction. Small photos go in cards and frames at their true size, never stretched across the screen. Every photo gets alt text that says what it shows.
+
+## 13. Inner pages
+
+Reuse the header, footer, closing band and components. A service page is: a smaller hero (pill, H1, lead, buttons, photo), the relevant before/after or gallery, a short "what's included" list, How it works, the FAQ items for that service, and the closing band.
+
+## 14. Standard critique list
+
+Fix every "no" before the tier test:
+
+1. Is there exactly one type family, with no italic or serif display text?
+2. Does the hero H1 fit in four lines or fewer on desktop and does nothing in the header wrap?
+3. Is there a proof strip with real facts directly under the hero?
+4. Is every service a clickable card that starts an estimate?
+5. Does the signature section let the visitor do something (tabs, slider, filter)?
+6. Is the process explained in numbered steps?
+7. Does every quote have a name or source and a year, and is none repeated?
+8. Is there a FAQ, and is every answer from the inputs?
+9. Is there a dark closing band with two actions?
+10. Do white and tinted sections alternate?
+11. Are `figure` and `blockquote` margins reset, so nothing is indented by accident?
+12. Is there one action colour, used only for actions, labels and icon tiles?
+13. Does every interactive part work by keyboard and without JavaScript?
+14. Is the phone layout designed (rows for service cards, stacked buttons, the action bar), not just squeezed?

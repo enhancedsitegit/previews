@@ -58,3 +58,11 @@ Every round ranked the three builds in the right order. What moved the gaps from
 **Screenshots without a local browser**
 
 `tier-test/frames.html` takes `p` (page path), `n` (frames), `w` and `h` (frame size), `s` (scale), `a` (an element id to scroll to) and `dy` (extra pixels). The frame shows the page top first and scrolls to `a` only after a few seconds, sometimes 10 to 15. Wait, and take the screenshot again until it has scrolled.
+
+## 6. Round 6: the plan owner's correction
+
+After round 5 the plan owner looked at the Standard build and said it had "fancier fonts and stuff" and was "going in the direction of a luxury feel", which was not what they meant. They wanted "actual things": to study the best-designed, most premium websites and do what they do. The blind test had ranked Standard above Essential, but for the wrong reason: decoration, not structure.
+
+- Judge Standard by **structure and interaction**, not by how expensive the type looks. The tier test question is "does this look like a professional, well-designed site?", and the reference is Stripe, Linear and the best sites in the trade, not a luxury brand.
+- Round 6 rebuilt Imperial Standard with one sans family (Hanken Grotesk), a split hero with a pill, two actions and a reassurance row, a proof strip with four stats, six linked service cards, before and after with tabs and a drag-to-compare slider, three numbered steps, generation cards, press quote cards, a visit card, an accordion FAQ and a dark closing band. `direction.md` and `composition.md` were rewritten around these.
+- Build bugs from that round: browser default margins on `figure` and `blockquote` indented photos and quotes by 40px; nav links and the header button wrapped at 1440px; the H1 at 66px ran to five lines; the proof-strip quote was repeated in the press section; a `footer` element inside a quote broke Essential's script, which looks up the first `footer` on the page to hide the phone bar. Use `div class="by"` for quote attribution.
