@@ -141,7 +141,7 @@ p{margin:0;text-wrap:pretty}
 @media (min-width:900px){.ph-plate{display:none}}
 
 /* section openings */
-.sec{padding:clamp(88px,11vw,160px) 0}
+.sec{padding:clamp(80px,9vw,136px) 0}
 .kick{display:flex;align-items:center;gap:14px;color:var(--brass)}
 .on-dark .kick{color:var(--brass-l)}
 .kick::before{content:"";width:28px;height:1px;background:currentColor}
@@ -330,13 +330,14 @@ p{margin:0;text-wrap:pretty}
 .closing{background:var(--night);position:relative;overflow:clip}
 .closing .wrap{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
 .closing .arch-line{position:absolute;right:calc(-1 * var(--gut));top:-40px;width:520px;height:640px;border:1px solid rgb(215 182 123/.3);border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
-.closing h2{grid-column:1/9;font-size:clamp(46px,7vw,104px);line-height:.98;font-variation-settings:"opsz" 96}
+.closing .kick{grid-column:1/13}
+.closing h2{grid-column:1/10;font-size:clamp(46px,7vw,104px);line-height:.98;font-variation-settings:"opsz" 96}
 .closing h2 em{display:block;font-style:italic;color:var(--brass-l)}
 .closing .acts{grid-column:1/13;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:44px}
 .steps{grid-column:1/13;list-style:none;margin:72px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line-d)}
 .steps li{padding:30px 32px 0 0;margin-right:32px;border-right:1px solid var(--line-d);font-size:16px;color:rgb(242 236 226/.78)}
 .steps li:last-child{border:0;margin:0}
-.steps .ill{height:44px;color:var(--brass-l);margin-bottom:18px}
+.steps .ill{display:block;height:44px;color:var(--brass-l);margin-bottom:18px}
 .steps .ill svg{height:100%;width:auto}
 .steps b{display:block;font:400 25px/1.2 var(--serif);color:var(--linen);margin-bottom:6px}
 @media (max-width:899px){.closing h2{grid-column:1/13}.closing .acts .btn{width:100%}.steps{grid-template-columns:1fr;margin-top:48px}.steps li{border-right:0;margin:0;padding:24px 0;border-bottom:1px solid var(--line-d)}.closing .arch-line{width:300px;height:420px;right:-120px}}
