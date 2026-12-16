@@ -235,12 +235,15 @@
       anat.querySelectorAll('[data-part]').forEach(function(g){g.classList.toggle('on',g.dataset.part===p)});
       btns.forEach(function(x){var on=x===b; x.setAttribute('aria-expanded',on); x.parentNode.classList.toggle('on',on)});
     }
+    var pinned=null;
     btns.forEach(function(b){
       b.setAttribute('aria-expanded','false');
-      b.addEventListener('click',function(){pick(b.getAttribute('aria-expanded')==='true'?null:b)});
+      b.addEventListener('click',function(){pinned=b; pick(b)});
       b.addEventListener('mouseenter',function(){pick(b)});
-      b.addEventListener('focus',function(){pick(b)});
+      b.addEventListener('focus',function(){pinned=b; pick(b)});
     });
-    anat.querySelector('.parts').addEventListener('mouseleave',function(){var a=anat.querySelector('.parts [aria-expanded=true]'); if(a&&d.activeElement!==a) pick(null)});
+    anat.querySelector('.parts').addEventListener('mouseleave',function(){pick(pinned)});
+    /* open on the springs, so the drawing reads as explained before anyone touches it */
+    var start=anat.querySelector('.parts [data-for=springs]'); if(start){pinned=start; pick(start)}
   }
 })();
