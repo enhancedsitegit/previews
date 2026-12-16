@@ -34,7 +34,12 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
     const errors = [], failed = [], bad = [];
     page.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
     page.on('pageerror', e => errors.push('pageerror: ' + String(e.message).slice(0, 200)));
-    page.on('requestfailed', r => failed.push(r.url().slice(0, 160) + ' (' + (r.failure() || {}).errorText + ')'));
+    // A sliced full-page screenshot briefly resizes the page, so a <picture> may start fetching another
+    // source and cancel it. Cancelled requests during screenshots are the screenshot, not the page;
+    // every other failure (and every 4xx/5xx response) still counts.
+    let shooting = false;
+    page.on('requestfailed', r => { const e = (r.failure() || {}).errorText || '';
+      if (!(shooting && /ERR_ABORTED/.test(e))) failed.push(r.url().slice(0, 160) + ' (' + e + ')'); });
     page.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url().slice(0, 160)); });
 
     // first-load weight, measured once at 390
@@ -161,6 +166,7 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
         ld: [...document.querySelectorAll('script[type="application/ld+json"]')].length, favicon: !!document.querySelector('link[rel~=icon]'), lang: document.documentElement.lang };
     });
 
+    shooting = true;
     await page.screenshot({ path: path.join(out, `${w}-full.png`), fullPage: true });
     // a phone page can be 8,000px+ tall, too tall to read as one image: also save it in readable pieces
     if (w === 390 || w === 1440) {
