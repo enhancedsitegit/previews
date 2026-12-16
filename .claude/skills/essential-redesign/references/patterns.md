@@ -168,6 +168,8 @@ On phones only, a bar fixed to the bottom shows the one or two main actions. It 
 .bar .btn{min-height:50px}
 @media (min-width:760px){.bar{display:none}}
 ```
+If customers come to the business, one of the bar's buttons is Directions, linking to Google Maps (see craft.md, "Location and hours"). With three actions (Call, Book, Directions), make Directions a compact icon-and-word button so all three fit at 360px.
+
 Don't add bottom padding to `body` for the bar. The bar hides over the footer, so the end of the page is never covered. Padding on `body` would also show the body's colour as a strip under a dark footer.
 
 The bar's buttons sit on the bar's own background, not on the section behind it. Give the secondary button a style that reads on that background: an outline in the bar's own colour disappears. `scripts/states_template.js` checks their contrast while the bar is showing, because `check.js` sees the page at the top, where the bar is hidden.

@@ -149,7 +149,7 @@ Build only the components your decision table calls for. When you build one, bui
   - Names and roles only if confirmed. Use their own words or a customer's line about them.
   - With no photo, a finished monogram seal in the brand's display face, never a grey silhouette.
 - **Offers and prices:**
-  - exactly as published;
+  - exactly as published, and only if they say what you get and nothing suggests they ended (see "Offers and discounts" in the honesty rules);
   - terms shown;
   - visible early if customers in this trade expect prices.
 - **Process ("what happens when you get in touch"):**
@@ -158,7 +158,11 @@ Build only the components your decision table calls for. When you build one, bui
   - each step backed by a customer's sentence where possible.
 - **Credentials:** licences and memberships with numbers. Link to the official lookup if one exists.
 - **Location and hours:**
-  - The address links to directions.
+  - **Link to Google Maps with Google's Maps URLs.** They need no key and open the Maps app on phones. Put the business's name and full address after the `=`, URL-encoded:
+    - Directions: `https://www.google.com/maps/dir/?api=1&destination=`
+    - The place itself (for the address text): `https://www.google.com/maps/search/?api=1&query=`
+    - Include the name, so the link lands on their own listing and not on a list of nearby businesses. If the facts give their own Maps link, you can use that for the place.
+  - **No embedded map.** An embedded Google map is heavy, loads Google's tracking and is awkward to scroll past on a phone. The Directions link is what phone visitors tap.
   - Hours are written once from one source.
   - For businesses customers visit, mention parking, transit and accessibility if known.
 - **FAQ:** native `<details>`, with questions taken from the reviews and the facts, never invented.
@@ -264,7 +268,7 @@ Avoid these unless this business's own brand really is one of them:
 Look at the screenshots and answer each question honestly.
 
 1. **First phone screen.** Does it answer the top row of the decision table? Is the primary action visible without scrolling at 390×664, with the proof? At 360×640 (a small phone), is the primary action still visible? Is there visible *proof* (a rating, real work clearly in view, a credential), not only claims?
-2. **Can a visitor act from anywhere?** Is a call or book link reachable at every scroll position on a phone?
+2. **Can a visitor act from anywhere?** Is a call or book link reachable at every scroll position on a phone? If customers come to the business, can they open it in Google Maps in one tap from the first phone screen, and from the bar while scrolling?
 3. **The sameness test.** Would this page fit another trade with the names swapped? Compare your first phone screen with the description in `example-tony-marzano.md`. Is it the same composition with new words?
 4. **One dominant band and one signature,** with everything else quieter. Is any section the same weight as its neighbours, three times in a row?
 5. **Generic tells** (section 11): any left?

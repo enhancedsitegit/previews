@@ -23,6 +23,8 @@ if (!url) { console.error('Usage: node check.js <url> <out-dir>'); process.exit(
 fs.mkdirSync(out, { recursive: true });
 
 const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
+// links that open a map app: Google Maps URLs, short links, Apple Maps
+const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.app.goo.gl"],a[href*="goo.gl/maps"],a[href*="g.page/"],a[href*="maps.apple.com"]';
 
 (async () => {
   const browser = await chromium.launch();
@@ -180,7 +182,7 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
 
     // phone-only checks at 390
     if (w === 390) {
-      const first = await page.evaluate(() => {
+      const first = await page.evaluate(MAPS => {
         const vh = innerHeight, vis = el => { const s = getComputedStyle(el), r = el.getBoundingClientRect(); return s.display !== 'none' && s.visibility !== 'hidden' && +s.opacity > 0 && r.width > 0 && r.bottom > 0 && r.top < vh && !el.closest('[hidden],[inert],dialog:not([open])'); };
         const txt = el => (el.innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 70);
         return {
@@ -189,16 +191,19 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
             const home = /logo|brand|wordmark/i.test(el.className) || h === '#' || h === '#top' || h === './' || h === '/';   // the logo link isn't an action
             return r.height >= 36 && !home; }).map(el => (el.href && el.href.startsWith('tel:') ? '[tel] ' : '') + txt(el)),
           telVisible: [...document.querySelectorAll('a[href^="tel:"]')].some(vis),
+          mapsVisible: [...document.querySelectorAll(MAPS)].some(vis),
           text: document.body.innerText.slice(0, 0)
         };
-      });
-      const scrollTel = {};
+      }, MAPS);
+      const scrollTel = {}, scrollMaps = {};
       for (const y of [1500, 4000]) {
         await page.evaluate(yy => scrollTo(0, yy), y); await page.waitForTimeout(600);
-        scrollTel[y] = await page.evaluate(() => [...document.querySelectorAll('a[href^="tel:"]')].some(el => { const s = getComputedStyle(el), r = el.getBoundingClientRect();
-          return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && !el.closest('[hidden],[inert]'); }));
+        const onScreen = sel => page.evaluate(sel => [...document.querySelectorAll(sel)].some(el => { const s = getComputedStyle(el), r = el.getBoundingClientRect();
+          return s.display !== 'none' && s.visibility !== 'hidden' && r.width > 0 && r.top >= 0 && r.bottom <= innerHeight && !el.closest('[hidden],[inert]'); }), sel);
+        scrollTel[y] = await onScreen('a[href^="tel:"]');
+        scrollMaps[y] = await onScreen(MAPS);
       }
-      R.phone = { firstScreen: first, telAt: scrollTel };
+      R.phone = { firstScreen: first, telAt: scrollTel, mapsAt: scrollMaps };
     }
     await ctx.close();
   }
@@ -258,6 +263,8 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
     L.push(`- A tel: link visible: ${R.phone.firstScreen.telVisible ? 'yes' : 'no'}`);
     L.push(`- A tel: link on screen after scrolling to 1500px: ${R.phone.telAt[1500] ? 'yes' : 'no'}; to 4000px: ${R.phone.telAt[4000] ? 'yes' : 'no'}`,
       `  (expected "yes" only if phone calls are a ranked contact path; otherwise judge whether the main action is reachable)`);
+    L.push(`- A Google Maps / directions link visible: ${R.phone.firstScreen.mapsVisible ? 'yes' : 'no'}; on screen after scrolling to 1500px: ${R.phone.mapsAt[1500] ? 'yes' : 'no'}; to 4000px: ${R.phone.mapsAt[4000] ? 'yes' : 'no'}`,
+      `  (expected "yes" everywhere if customers come to the business; not needed if the business comes to them)`);
   }
   L.push(``, `Screenshots: ${WIDTHS.map(([w]) => w + '-first.png / ' + w + '-full.png').join(', ')}`);
   if (R.slices) L.push(`Full pages in readable pieces: ${Object.entries(R.slices).map(([w, n]) => `${w}-full-1.png … ${w}-full-${n}.png`).join(', ')}`);

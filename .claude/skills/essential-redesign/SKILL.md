@@ -107,6 +107,15 @@ Read `references/research.md`; it has the method and sourced figures. In short:
   - planned and considered → quote or book;
   - customers come to them → directions and hours;
   - appointment-based → book.
+- **Decide whether getting there is part of the action.** Go back to step 2's buying situation: where does the service happen?
+  - **Customers come to the business** (a clinic, a shop, a salon, a garage, a showroom). Picture a visitor who likes the page and the reviews and decides to go. They must be able to open the place in Google Maps in one tap, from anywhere on the page. If they have to search the name in Maps themselves, the results can put a competitor or a paid Maps ad in front of them. So:
+    - the first phone screen shows the street and town, with a "Directions" link that opens Google Maps;
+    - the phone action bar carries Directions next to the main action;
+    - the menu shows the address and Directions near the top;
+    - the location section has the address, Directions, and parking and the entrance if known, and it sits as high as its rank in the decision table.
+  - **The business comes to the customer** (a plumber, a cleaner, a mobile groomer). Show the area served instead. The address can live in the footer and the JSON-LD.
+  - **Both** (a shop that also does house calls): follow what the reviews and facts show most customers do.
+  - The link format is in `references/craft.md` under "Location and hours".
 - **If the business already books or quotes through a working online system** (a booking app, a scheduler, a quote tool), that is the request path. Link to it and say where it goes ("Book online, opens our booking page"). Build the preview form when there's no such system, or when the inputs don't give a stable link to it (one carrying a session code isn't stable). If your job doesn't let you open the link, go by what the inputs say about it. Either way, list the choice in Facts to confirm.
 - **First screen:** the primary action plus at most one secondary.
 - **The header** keeps the primary action. A compact header button doesn't count against the first screen's limit.
@@ -259,6 +268,9 @@ These are not negotiable, because the owner will be judged by every word on the 
   - Quote them with the source and date ("Dana Reyes, in the Valley News, 2019").
   - Don't present them as today's staff.
   - List the question in Facts to confirm.
+- **Offers and discounts.** An offer goes on the page only when the inputs say what the customer gets (an amount, a percentage, a free item, a named package with a price) and nothing suggests it has ended. Show it exactly as published, with its terms, next to the service it applies to, and list it in Facts to confirm.
+  - A vague or old one ("NEW reduced prices!" from years back, "ask about our specials", a coupon with a past expiry date) stays off the page: a visitor who calls for a deal that isn't there blames the business.
+  - Turn it into a line for the owner in Facts to confirm instead, as an opportunity: "Your old site announced reduced prices for annual visits. Tell us the current offer and we'll show it beside wellness exams."
 - **Time-sensitive claims** like "open now" are computed from the real hours, or left out.
 - **Anything the inputs don't state, or state in ways that conflict,** goes in Facts to confirm, not on the page.
   - That includes hours, prices, service areas and ratings.
