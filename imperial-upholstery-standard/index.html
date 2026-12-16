@@ -44,7 +44,7 @@ p{margin:0;text-wrap:pretty}
 .nb{white-space:nowrap}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-color .18s var(--out),border-color .18s var(--out),color .18s var(--out),transform .1s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:3px;font:600 16px/1.2 var(--sans);text-decoration:none;cursor:pointer;border:1.5px solid transparent;transition:background-color .18s var(--out),border-color .18s var(--out),color .18s var(--out),transform .1s}
 .btn svg{flex:none;transition:transform .2s var(--out)}
 .btn:hover svg.arr{transform:translateX(3px)}
 .btn:active{transform:translateY(1px)}
@@ -109,8 +109,9 @@ p{margin:0;text-wrap:pretty}
 .hero-art::before{content:"";position:absolute;top:56px;bottom:0;left:16%;right:0;background:var(--deep);border-radius:2px}
 .hero-main{position:absolute;top:0;left:0;width:min(392px,66%);z-index:2}
 .hero-main .tag{display:flex;margin-top:8px;border:0;box-shadow:none;padding:4px 2px 2px;background:transparent;color:var(--ink);font-size:13.5px}.hero-main .tag::before{display:none}
-.hero-note{position:absolute;right:28px;bottom:28px;width:clamp(120px,26%,168px);color:var(--paper);font-size:15px;line-height:1.5;z-index:1;padding-top:18px;border-top:1px solid rgb(246 241 233/.3)}
-.hero-note b{display:block;font:400 clamp(56px,5.4vw,76px)/.9 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--accent);margin-bottom:10px}
+.hero-note{position:absolute;top:92px;bottom:30px;right:26px;width:clamp(128px,26%,160px);display:flex;flex-direction:column;justify-content:space-between;color:var(--paper);font-size:14.5px;line-height:1.45;z-index:1}
+.hero-note p{padding-top:14px;border-top:1px solid rgb(246 241 233/.3)}
+.hero-note b{display:block;font:400 clamp(38px,3.5vw,50px)/.95 var(--serif);letter-spacing:-.015em;font-variant-numeric:lining-nums;color:var(--accent);margin-bottom:6px}
 .js .settle{opacity:0;transform:translateY(18px)}
 .js .ready .hero-main{animation:settleA .7s var(--out) .05s both}
 @keyframes settleA{from{opacity:0;transform:translateY(24px);rotate:0deg}to{opacity:1;transform:none}}
@@ -183,11 +184,11 @@ p{margin:0;text-wrap:pretty}
 .no-js-all .card[hidden]{display:block}
 @media (max-width:899px){
   .sig .open,.sig-stage{grid-column:1/13}
-  .sig-tabs{display:flex;gap:8px;overflow-x:auto;border:0;margin:28px calc(-1 * var(--gut)) 0;padding:0 var(--gut) 4px;scroll-snap-type:x mandatory;scrollbar-width:none}
-  .sig-tabs li{flex:none;scroll-snap-align:start}
-  .sig-tabs button{grid-template-columns:auto 1fr;gap:8px;border:1px solid var(--line-d);border-radius:999px;padding:10px 16px;min-height:48px}
+  .sig-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;margin:28px 0 0;padding:0}
+  .sig-tabs li{min-width:0}
+  .sig-tabs button{grid-template-columns:auto 1fr;gap:8px;border:1px solid var(--line-d);border-radius:3px;padding:10px 12px;min-height:56px;align-items:center}
   .sig-tabs .s,.sig-tabs svg{display:none}
-  .sig-tabs .n{font-size:20px}.sig-tabs .t{font-size:19px;white-space:nowrap}
+  .sig-tabs .n{font-size:18px}.sig-tabs .t{font-size:17px;line-height:1.15}
   .sig-tabs [aria-selected="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
   .sig-tabs [aria-selected="true"] .n{color:var(--wine)}
   .sig-stage{margin-top:8px}
@@ -212,7 +213,7 @@ p{margin:0;text-wrap:pretty}
 .gens li{padding:28px 28px 0 0;border-right:1px solid var(--line);margin-right:28px}
 .gens li:last-child{border-right:0;margin-right:0}
 .gens .rn{font:400 64px/1 var(--serif);font-variant-numeric:lining-nums;color:var(--wine);display:block}
-.gens h3{font-size:26px;margin:14px 0 4px}
+.gens h3{font-size:26px;margin:14px 0 4px;text-wrap:balance}
 .gens .role{font-size:14px;color:var(--muted);margin-bottom:12px}
 .gens p{font-size:16px}
 .src{grid-column:1/13;font-size:14px;color:var(--muted);margin-top:28px}
@@ -429,7 +430,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
         <img src="assets/img/caning.webp" width="516" height="645" alt="A craftsman in a polo shirt with the Imperial crest weaves cane strips across the seat of a blue porch rocker whose back is already woven. Shelves of thread spools fill the room behind him." fetchpriority="high">
         <figcaption class="tag">Caning a porch rocker in the workroom</figcaption>
       </figure>
-      <p class="hero-note"><b>1932</b>The year Joseph Gallinoto opened Imperial in West Hartford.</p>
+      <div class="hero-note"><p><b>1932</b>Joseph Gallinoto opens Imperial in West Hartford.</p><p><b>IV</b>Generations of the family in the business.</p><p><b>On site</b>Cane, rush and Danish cord seats, woven in the workroom.</p></div>
     </div>
   </div>
 </section>
