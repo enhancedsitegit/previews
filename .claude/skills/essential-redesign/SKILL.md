@@ -112,10 +112,10 @@ Read `references/research.md`; it has the method and sourced figures. In short:
     - the first phone screen shows the street and town, with a "Directions" link that opens Google Maps;
     - the phone action bar carries Directions next to the main action;
     - the menu shows the address and Directions near the top;
-    - the location section has the address, Directions, and parking and the entrance if known, and it sits as high as its rank in the decision table.
+    - the location section has the address, Directions, a map that loads only when scrolled near, and parking and the entrance if known, and it sits as high as its rank in the decision table.
   - **The business comes to the customer** (a plumber, a cleaner, a mobile groomer). Show the area served instead. The address can live in the footer and the JSON-LD.
   - **Both** (a shop that also does house calls): follow what the reviews and facts show most customers do.
-  - The link format is in `references/craft.md` under "Location and hours".
+  - The link format and the map embed are in `references/craft.md` under "Location and hours".
 - **If the business already books or quotes through a working online system** (a booking app, a scheduler, a quote tool), that is the request path. Link to it and say where it goes ("Book online, opens our booking page"). Build the preview form when there's no such system, or when the inputs don't give a stable link to it (one carrying a session code isn't stable). If your job doesn't let you open the link, go by what the inputs say about it. Either way, list the choice in Facts to confirm.
 - **First screen:** the primary action plus at most one secondary.
 - **The header** keeps the primary action. A compact header button doesn't count against the first screen's limit.

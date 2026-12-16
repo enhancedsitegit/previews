@@ -196,6 +196,8 @@ async function extra(page) {
     const noRing = [], faint = [], picks = {};
     for (let i = 0; i < 120; i++) {
       await p.keyboard.press('Tab');
+      // focus moving into an embedded frame (a map) settles a moment later, and the page may mark it by script
+      if (await p.evaluate(() => document.activeElement && document.activeElement.tagName === 'IFRAME')) await p.waitForTimeout(250);
       const r = await p.evaluate(i => { const el = document.activeElement; if (!el || el === document.body) return null;
         if (el.hasAttribute('data-st-i')) return { wrapped: true };   // back at a stop already seen
         el.setAttribute('data-st-i', i);

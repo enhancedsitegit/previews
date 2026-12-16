@@ -24,6 +24,7 @@ fs.mkdirSync(out, { recursive: true });
 
 const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
 // links that open a map app: Google Maps URLs, short links, Apple Maps
+const MAPFRAME = 'iframe[src*="google.com/maps"],iframe[src*="maps.google."],iframe[src*="openstreetmap.org"],iframe[src*="bing.com/maps"]';
 const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.app.goo.gl"],a[href*="goo.gl/maps"],a[href*="g.page/"],a[href*="maps.apple.com"]';
 
 (async () => {
@@ -33,16 +34,23 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
   for (const [w, h] of WIDTHS) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 800, isMobile: w < 800 });
     const page = await ctx.newPage();
-    const errors = [], failed = [], bad = [];
-    page.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)); });
+    const errors = [], failed = [], bad = [], embed = [];
+    // Problems inside embedded frames (a Google map, a video) are listed apart: they are the
+    // embed's own, or this machine's network blocking its host, not the page's code.
+    const origin = new URL(url).origin;
+    const inFrame = r => { try { return r.frame() !== page.mainFrame(); } catch (e) { return false; } };
+    page.on('console', m => { if (m.type() !== 'error') return; const u = (m.location() || {}).url || '';
+      if (u && !u.startsWith(origin) && !u.startsWith('data:')) embed.push('console: ' + m.text().slice(0, 120)); else errors.push(m.text().slice(0, 200)); });
     page.on('pageerror', e => errors.push('pageerror: ' + String(e.message).slice(0, 200)));
     // A sliced full-page screenshot briefly resizes the page, so a <picture> may start fetching another
     // source and cancel it. Cancelled requests during screenshots are the screenshot, not the page;
     // every other failure (and every 4xx/5xx response) still counts.
     let shooting = false;
     page.on('requestfailed', r => { const e = (r.failure() || {}).errorText || '';
+      if (inFrame(r)) { if (!/ERR_ABORTED/.test(e)) embed.push('failed: ' + r.url().slice(0, 100) + ' (' + e + ')'); return; }
       if (!(shooting && /ERR_ABORTED/.test(e))) failed.push(r.url().slice(0, 160) + ' (' + e + ')'); });
-    page.on('response', r => { if (r.status() >= 400) bad.push(r.status() + ' ' + r.url().slice(0, 160)); });
+    page.on('response', r => { if (r.status() < 400) return; const t = r.status() + ' ' + r.url().slice(0, 160);
+      if (inFrame(r.request())) embed.push(t); else bad.push(t); });
 
     // first-load weight, measured once at 390
     const net = new Map();   // requestId -> {url, type, bytes}
@@ -75,6 +83,29 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
     const H = await page.evaluate(() => document.documentElement.scrollHeight);
     for (let y = 0; y < H; y += Math.round(h * 0.8)) { await page.evaluate(yy => scrollTo(0, yy), y); await page.waitForTimeout(120); }
     await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400);
+
+    // an embedded map: measured at 390 from the top, then scrolled to so it loads
+    if (w === 390) {
+      const el = await page.$(MAPFRAME);
+      if (el) {
+        const info = await el.evaluate(f => { const r = f.getBoundingClientRect();
+          return { title: (f.getAttribute('title') || '').trim(), lazy: f.getAttribute('loading') === 'lazy', w: Math.round(r.width), h: Math.round(r.height),
+            top: Math.round(r.top + scrollY), pageH: document.documentElement.scrollHeight, inFirst: r.top < innerHeight && r.bottom > 0 }; });
+        let loaded = false, why = '';
+        try {
+          await el.scrollIntoViewIfNeeded(); await page.waitForTimeout(300);
+          const fr = await el.contentFrame();
+          if (!fr) why = 'no frame';
+          else {
+            await fr.waitForLoadState('load', { timeout: 15000 }).catch(() => {});
+            if (/^chrome-error:|^about:blank/.test(fr.url())) why = 'the frame shows a browser error page (blocked or unreachable)';
+            else { await page.waitForTimeout(1500); loaded = await fr.evaluate(() => document.querySelectorAll('canvas,img').length > 0 || document.body.innerText.trim().length > 0).catch(() => false); if (!loaded) why = 'the frame is empty'; }
+          }
+        } catch (e) { why = String(e.message).split('\n')[0].slice(0, 120); }
+        R.map = { ...info, loaded, why };
+        await page.evaluate(() => scrollTo(0, 0)); await page.waitForTimeout(400);
+      }
+    }
 
     const m = await page.evaluate(async () => {
       const vw = document.documentElement.clientWidth, dpr = 1.5;
@@ -178,7 +209,7 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
       }
       R.slices = R.slices || {}; R.slices[w] = n;
     }
-    R.widths[w] = { ...m, errors: [...new Set(errors)], failed, bad };
+    R.widths[w] = { ...m, errors: [...new Set(errors)], failed, bad, embed };
 
     // phone-only checks at 390
     if (w === 390) {
@@ -232,6 +263,12 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
       const o = soft.get(m[1]) || { file: +m[3], ws: [], max: 0 }; o.ws.push(w); o.max = Math.max(o.max, +m[2]); soft.set(m[1], o); }));
     if (soft.size) should.push('Photos shown wider than their best file supports, so blurry on 1.5x screens: ' +
       [...soft].map(([n, o]) => `${n} (file ${o.file}px; shown up to ${o.max}px, at ${o.ws.join('/')}px; keep it ≤ ${Math.floor(o.file / 1.5)}px wide)`).join('; ')); }
+  if (R.map) {
+    if (!R.map.title) must.push('The map iframe has no title, so screen readers announce an unnamed frame: add title="Map showing NAME at STREET, TOWN"');
+    if (!R.map.lazy) should.push('The map iframe loads with the page: add loading="lazy" so it waits until the visitor scrolls near it');
+    if (R.map.inFirst) should.push('The map is in the first phone screen: move it to the location section; up top, the Directions link does the job without the weight');
+    if (!R.map.loaded) should.push(`The embedded map did not load here (${R.map.why}). If this machine's network blocks the map's host, that is the network: check the live page on a phone. Otherwise check the embed address`);
+  }
   if (w390.tiny && w390.tiny.length) must.push(`Tap targets under 24px at 390px (fails WCAG 2.2 target size): ${w390.tiny.join('; ')}`);
   if (w390.smallCount) should.push(`${w390.smallCount} tap targets between 24 and 44px at 390px (aim for 44; text links inside paragraphs are already exempt): ${w390.small.join('; ')}`);
   if (w390.jumps && w390.jumps.length) should.push(`Heading levels skip: ${w390.jumps.join(', ')}`);
@@ -249,6 +286,10 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
   L.push(`## Must fix (${must.length})`, ...(must.length ? must.map(x => '- ' + x) : ['- none']), ``);
   L.push(`## Should fix (${should.length})`, ...(should.length ? should.map(x => '- ' + x) : ['- none']), ``);
   L.push(`## Facts`);
+  L.push(R.map ? `- Embedded map: yes, ${R.map.w}×${R.map.h}px at 390px, ${R.map.top}px down a ${R.map.pageH}px page; lazy: ${R.map.lazy ? 'yes' : 'no'}; title: "${R.map.title}"; loaded here: ${R.map.loaded ? 'yes' : 'no'}`
+      : '- Embedded map: none', '  (expected under the address in the location section if customers come to the business; none if the business comes to them)');
+  { const e = [...new Set(Object.values(R.widths).flatMap(v => v.embed || []))];
+    if (e.length) L.push(`- Inside embedded frames (maps, videos), not counted above: ${e.length} issue(s), e.g. ${e.slice(0, 4).join('; ')}`); }
   if (R.load) L.push(`- Critical first load at 390px: ${R.load.kb} KB in ${R.load.requests} requests (HTML, CSS, JS, fonts, eager images; ${R.load.note})`,
     `- Plus lazy images the browser fetched early because they sit near the first screen: ${R.load.lazyKb} KB in ${R.load.lazyRequests} requests (not counted against the budget)`,
     `- Critical files: ${R.load.files.join(', ')}`);
