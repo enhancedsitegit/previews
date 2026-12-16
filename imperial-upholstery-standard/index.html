@@ -7,7 +7,7 @@
 <meta name="description" content="Re-upholstery, antique restoration, chair caning, drapery and a fabric showroom at 41 Prescott Street, West Hartford, Connecticut. Four generations of one family since 1932. Send a photo for a free estimate.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#3b3130">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233b3130'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23e4dc3c'%3EI%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%233b3130'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23d9b979'%3EI%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/caning.webp" as="image" fetchpriority="high" media="(min-width:900px)">
@@ -21,7 +21,7 @@
 :root{
   --paper:#f6f1e9; --paper-2:#ece4d7; --card:#fffdf9;
   --deep:#3b3130; --deep-0:#2a2322; --wine:#6b2230; --wine-0:#561a26;
-  --action:#e4dc3c; --action-d:#d4cb27;
+  --action:#6b2230; --action-d:#561a26; --accent:#d9b979;
   --ink:#231c1b; --muted:#5d5351; --line:#d8cdbd; --line-d:rgb(246 241 233/.18);
   --focus:#3b3130;
   --out:cubic-bezier(.16,1,.3,1); --in:cubic-bezier(.7,0,.84,0);
@@ -48,9 +48,9 @@ p{margin:0;text-wrap:pretty}
 .btn svg{flex:none;transition:transform .2s var(--out)}
 .btn:hover svg.arr{transform:translateX(3px)}
 .btn:active{transform:translateY(1px)}
-.btn-go{background:var(--action);color:var(--ink);border-color:var(--deep)}
+.btn-go{background:var(--action);color:var(--paper);border-color:var(--action)}
 .btn-go:hover{background:var(--action-d)}
-.on-dark .btn-go{border-color:var(--action)}
+.on-dark .btn-go{background:var(--accent);color:var(--ink);border-color:var(--accent)}.on-dark .btn-go:hover{background:#e6cc97}
 .btn-line{background:transparent;color:inherit;border-color:currentColor}
 .btn-line:hover{background:rgb(59 49 48/.06)}
 .on-dark .btn-line:hover{background:rgb(246 241 233/.1)}
@@ -107,13 +107,13 @@ p{margin:0;text-wrap:pretty}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:36px}
 .hero-art{grid-column:7/13;position:relative;min-height:640px}
 .hero-art::before{content:"";position:absolute;top:40px;bottom:-40px;left:22%;right:calc(-1 * var(--gut) - 200px);background:var(--deep);border-radius:2px}
-.hero-main{position:absolute;top:0;left:14%;width:min(344px,62%);rotate:-.8deg}
-.hero-pair{position:absolute;bottom:0;left:-2%;width:min(300px,52%);rotate:1deg;z-index:2}
+.hero-main{position:absolute;top:0;left:14%;width:min(344px,62%)}
+.hero-pair{position:absolute;bottom:0;left:-2%;width:min(300px,52%);z-index:2}
 .hero-pair .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .hero-pair .tag{display:flex;margin-top:8px;border:0;box-shadow:none;padding:4px 2px 2px;background:transparent;color:var(--ink);font-size:13.5px}.hero-pair .tag::before{display:none}
-.hero-main .tag{position:absolute;top:-16px;right:-22px;rotate:2deg}
+.hero-main .tag{display:flex;margin-top:8px;border:0;box-shadow:none;padding:4px 2px 2px;background:transparent;color:var(--ink);font-size:13.5px}.hero-main .tag::before{display:none}
 .hero-note{position:absolute;right:2%;bottom:84px;max-width:236px;color:var(--paper);font-size:15px;line-height:1.5;z-index:1;padding-top:22px;border-top:1px solid rgb(246 241 233/.25)}
-.hero-note b{display:block;font:400 104px/.9 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--action);margin-bottom:6px}
+.hero-note b{display:block;font:400 104px/.9 var(--serif);letter-spacing:-.02em;font-variant-numeric:lining-nums;color:var(--accent);margin-bottom:6px}
 .js .settle{opacity:0;transform:translateY(18px)}
 .js .ready .hero-main{animation:settleA .7s var(--out) .05s both}
 .js .ready .hero-pair{animation:settleB .7s var(--out) .22s both}
@@ -160,7 +160,7 @@ p{margin:0;text-wrap:pretty}
 .sig-tabs .s{display:block;font:400 14.5px/1.4 var(--sans);margin-top:4px}
 .sig-tabs svg{opacity:0;transform:translateX(-6px);transition:opacity .2s var(--out),transform .2s var(--out)}
 .sig-tabs [aria-selected="true"]{color:var(--paper)}
-.sig-tabs [aria-selected="true"] .n{color:var(--action)}
+.sig-tabs [aria-selected="true"] .n{color:var(--accent)}
 .sig-tabs [aria-selected="true"] svg{opacity:1;transform:none}
 .sig-stage{grid-column:6/13;position:relative}
 .card{background:var(--paper);color:var(--ink);border-radius:4px 18px 18px 4px;padding:28px 28px 26px;box-shadow:0 30px 60px -30px rgb(0 0 0/.6);position:relative}
@@ -297,7 +297,7 @@ p{margin:0;text-wrap:pretty}
 .closing{background:var(--deep);text-align:left}
 .closing .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end}
 .closing h2{grid-column:1/8;font-size:clamp(44px,6vw,84px);line-height:1}
-.closing h2 span{display:block;font-style:italic;font-weight:400;color:var(--action)}
+.closing h2 span{display:block;font-style:italic;font-weight:400;color:var(--accent)}
 .closing .acts{grid-column:8/13;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .steps{grid-column:1/13;list-style:none;padding:0;margin:56px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
 .steps li{position:relative;background:rgb(246 241 233/.06);border:1px solid var(--line-d);border-radius:4px 16px 16px 4px;padding:24px 24px 24px 52px;font-size:16.5px;color:rgb(246 241 233/.88)}
@@ -308,7 +308,7 @@ p{margin:0;text-wrap:pretty}
 
 /* footer */
 .ftr{background:var(--deep-0);padding:96px 0 40px}
-.ftr .big{font:500 clamp(72px,14vw,200px)/1 var(--serif);letter-spacing:-.03em;color:var(--action);margin:0}
+.ftr .big{font:500 clamp(72px,14vw,200px)/1 var(--serif);letter-spacing:-.03em;color:var(--accent);margin:0}
 .ftr .sub{font:italic 400 24px/1.3 var(--serif);color:rgb(246 241 233/.8);margin-top:8px}
 .ftr .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:64px;padding-top:32px;border-top:1px solid var(--line-d)}
 .ftr h2{font:600 13.5px/1.3 var(--sans);letter-spacing:.02em;color:rgb(246 241 233/.65);margin-bottom:12px}
