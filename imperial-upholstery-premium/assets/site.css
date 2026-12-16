@@ -208,11 +208,16 @@ p{margin:0;text-wrap:pretty}
   .entries button::after{top:-1px;bottom:auto}
   .entries .t{font-size:24px}
   .viewer{grid-column:1/13;margin-top:20px}
-  .entry .mount{grid-template-columns:auto minmax(0,1fr);column-gap:56px;padding:28px}
-  .entry .cmp{max-width:none;width:min(calc(min(78svh,680px) * .75),600px)}
-  .entry .label-row h3{font-size:44px}
-  .entry .mount dl{align-self:end;font-size:17px;margin-bottom:34px}
-  .entry .mount{min-height:0}
+  /* the stage: a dark mount, the photo centred, title left, details right */
+  .entry .mount{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr;column-gap:44px;padding:44px 40px 32px;background:var(--night);border-color:var(--night);color:var(--linen)}
+  .entry .cmp{grid-column:2;grid-row:1;max-width:none;width:min(calc(min(76svh,660px) * .75),560px)}
+  .entry .label-row{grid-column:1;grid-row:1;align-self:end;margin:0 0 40px}
+  .entry .label-row h3{font-size:40px;line-height:1.05;color:var(--linen)}
+  .entry .label-row .sc{color:var(--brass-l)}
+  .entry .mount dl{grid-column:3;grid-row:1;align-self:end;margin:0 0 40px;border-top-color:rgb(246 239 228/.22);font-size:16px}
+  .entry .mount dt{color:var(--brass-l)}
+  .js .entry .cmp-hint{color:rgb(246 239 228/.7)}
+  .entry .mount{--focus:var(--brass-l)}
 }
 @media (max-width:899px){
   .record .head,.record .head + p,.entries,.viewer{grid-column:1/13}
