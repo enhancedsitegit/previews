@@ -93,10 +93,10 @@ Two columns on desktop: the heading, a sentence and the contact details on the l
 
 ## 11. Interaction and motion
 
-- Every card, button and link has a designed hover and focus state. Focus rings are visible.
-- The header highlights the section in view.
-- Sections fade up 16px as they enter (600ms, ease-out). Anything already in view on load is shown at once. A reload halfway down shows everything. `prefers-reduced-motion` turns all of it off.
-- Only transform and opacity animate. No parallax, no scroll-jacking, no page transitions (those are Premium).
+- Every card, button and link has a designed hover, press and focus state. Focus rings are visible.
+- The header shows the section in view with a pill that slides between links.
+- Motion follows `references/motion.md`: one set of curves and times, small distances, fades over movement, nothing looping or bouncing, and a full reduced-motion fallback.
+- Content is visible without JavaScript or motion. No parallax, no scroll-jacking, no page transitions.
 
 ## 12. Photos
 
@@ -124,3 +124,4 @@ Fix every "no" before the tier test:
 12. Is there one action colour, used only for actions, labels and icon tiles?
 13. Does every interactive part work by keyboard and without JavaScript?
 14. Is the phone layout designed (rows for service cards, stacked buttons, the action bar), not just squeezed?
+15. Does the page pass the motion check in `references/motion.md` §8?

@@ -66,3 +66,13 @@ After round 5 the plan owner looked at the Standard build and said it had "fanci
 - Judge Standard by **structure and interaction**, not by how expensive the type looks. The tier test question is "does this look like a professional, well-designed site?", and the reference is Stripe, Linear and the best sites in the trade, not a luxury brand.
 - Round 6 rebuilt Imperial Standard with one sans family (Hanken Grotesk), a split hero with a pill, two actions and a reassurance row, a proof strip with four stats, six linked service cards, before and after with tabs and a drag-to-compare slider, three numbered steps, generation cards, press quote cards, a visit card, an accordion FAQ and a dark closing band. `direction.md` and `composition.md` were rewritten around these.
 - Build bugs from that round: browser default margins on `figure` and `blockquote` indented photos and quotes by 40px; nav links and the header button wrapped at 1440px; the H1 at 66px ran to five lines; the proof-strip quote was repeated in the press section; a `footer` element inside a quote broke Essential's script, which looks up the first `footer` on the page to hide the phone bar. Use `div class="by"` for quote attribution.
+
+## 7. Round 7: smoothness
+
+The plan owner liked the round 6 direction and asked for smoother, Apple-like motion with attention to detail. What came out of it, now in `references/motion.md`:
+
+- Smoothness comes from consistency more than from effects: one small set of curves and times across every component.
+- Moving indicators (nav pill, tab thumb) read as more finished than backgrounds that snap between items. Place them once without a transition, or they slide in from the left on load.
+- Reveals must use `translate`, not `transform`, or they override card hover lifts.
+- A lazy-image fade inside a compare slider shows both photos at once; leave those images out.
+- Hover movement belongs behind `(hover: hover) and (pointer: fine)`.

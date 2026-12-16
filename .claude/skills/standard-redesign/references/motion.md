@@ -1,0 +1,117 @@
+# Motion and polish
+
+The plan owner's words for what this adds: "cleaner smoother animations, nothing crazy but attention to detail, think the smoothness of Apple designs." This file turns that into rules. It is the last layer on a Standard page, applied once the layout, copy and photos are right. Motion never makes up for a weak section.
+
+## Contents
+
+1. What the smooth sites actually do
+2. The motion tokens
+3. Where motion goes, and how much
+4. Component recipes
+5. Reduced motion
+6. Keeping it fast
+7. Polish details that aren't motion
+8. Motion check
+
+## 1. What the smooth sites actually do
+
+Studied in December 2026: Apple's Human Interface Guidelines on motion, the stylesheets of apple.com's global navigation and its iMac product page, and Emil Kowalski's animation standards (he designs motion for interfaces used by millions of people).
+
+| What they do | Why it feels smooth | Rule here |
+|---|---|---|
+| Apple's guidelines: "Add motion purposefully… don't add motion for the sake of adding motion." Feedback should be "brief and precise." | Nothing moves without a reason, so what does move reads as meaning something. | Every animation has a job: show that something arrived, moved, opened or was pressed. |
+| Apple's guidelines: "Let people cancel motion… don't make people wait for an animation to complete." | The page never makes you wait. | Use CSS transitions (they reverse mid-way) for anything a visitor triggers. Keyframes only for one-off entrances. Nothing blocks a click. |
+| Apple's nav uses one custom curve everywhere, `cubic-bezier(0.32, 0.08, 0.24, 1)`, at about 0.3 to 0.47s. | One curve and a narrow band of times makes everything feel related. | Five named curves and four times (§2). No `ease-in-out` defaults, no random values. |
+| Apple's nav staggers its menu items 30ms apart, opacity and movement on slightly different timings. | Items arrive as a group, not as one block. | Groups enter 60 to 80ms apart; menu links 30ms apart. Never more than about 0.3s total delay. |
+| Apple's product page fades images in over 0.5s as they load (`anim-lazy-image-fade-in`). Reveals move up a short distance and fade. | No pop-in of half-loaded images; content arrives softly. | Lazy images fade in over a tinted placeholder. Sections rise 24px and fade. |
+| Apple's nav bar is translucent with `saturate(180%) blur(20px)` over the page. | The bar feels like a sheet of glass, light and present. | Sticky header and phone bar use the same blur, with a solid fallback where blur isn't supported. |
+| Apple puts its richer motion under a class on the `html` element that its script adds. | The page is whole without the motion layer. | Motion lives under `.motion`, added in the head only when the visitor hasn't asked for reduced motion. |
+| Kowalski: press feedback `scale(0.97)` at 160ms; UI under 300ms; enter with ease-out; never `ease-in` on something the visitor is watching arrive. | Buttons feel physical, and nothing feels slow. | Every pressable thing scales 0.94 to 0.985 on press. Hover and colour 240ms. |
+| Kowalski: gate hover effects behind `(hover: hover) and (pointer: fine)`. | On a phone, a tap never leaves a card stuck in its hover state. | All hover movement sits in that media query. |
+| Kowalski: in reduced motion, keep opacity and colour changes, remove movement. | Reduced motion still feels finished, not broken. | §5. |
+
+**What they don't do, and Standard doesn't either:** no bouncing, no springy overshoot on page elements, no parallax, no scroll-jacking, no scroll-linked video, no counting-up numbers, no typewriter text, no animated gradients, no cursor followers, nothing that loops. Those read as effects, and the plan owner asked for "nothing crazy".
+
+## 2. The motion tokens
+
+Put these in `:root` and use nothing else:
+
+```css
+--ease-out:cubic-bezier(.23,1,.32,1);    /* things arriving or settling */
+--ease-move:cubic-bezier(.32,.08,.24,1); /* things moving on screen: tab thumbs, indicators, accordions */
+--ease-sheet:cubic-bezier(.32,.72,0,1);  /* panels and bars sliding in */
+--ease:cubic-bezier(.25,.1,.25,1);       /* colour, background and opacity on hover */
+--ease-in:cubic-bezier(.55,0,1,.45);     /* things leaving, always faster than they arrived */
+--t-press:.16s; --t-hover:.24s; --t-move:.42s; --t-enter:.9s;
+```
+
+- **Arriving is slower than leaving.** A panel slides in over 0.5s and out over 0.22s. A visitor watches things arrive and wants departures out of the way.
+- **Small distances.** Reveals move 24px, hero text 14px, panel steps 12px, a case swap 6px. Movement you notice as a distance is too much.
+- **Long tails, not long waits.** The ease-out curve does most of its movement in the first third, so a 0.9s entrance feels quick and then settles.
+
+## 3. Where motion goes, and how much
+
+Match motion to how often something happens:
+
+| How often | Examples | Motion |
+|---|---|---|
+| Once per visit | Hero entrance, slider hint | One gentle entrance, under 1s, never repeated. |
+| Once per section | Scroll reveals, image fade-ins | Fade and short rise, once. Never re-hide on scroll up. |
+| Occasionally | Panels, menu, accordion, tab change | Standard transitions (0.4 to 0.5s in, about 0.22s out). |
+| Often | Hover, press, focus | Colour and tiny movement only, 0.16 to 0.24s. |
+
+## 4. Component recipes
+
+These are the recipes used in the Imperial Upholstery build. Copy the approach, not the exact numbers, when a site needs something different.
+
+- **Header:** sticky, translucent with `backdrop-filter:saturate(1.8) blur(20px)`, a solid near-white fallback without blur support. A hairline fades in once the page scrolls (0.3s).
+- **Current-section indicator:** one pill behind the nav links that slides to the section in view (`--ease-move`, `--t-move`), rather than a background snapping from link to link. Position it with `transform` from the link's `offsetLeft` and width. Place it once without a transition, then turn the transition on, so it never slides in from the left edge on load. Recompute on resize and when fonts load.
+- **Hero entrance:** pill, H1, lead, buttons and check row rise 14px and fade, 60ms apart. The photo settles from `scale(1.06)` to 1 over 1.6s with no fade, so it still counts as the largest paint straight away. The caption chip rises at 0.45s.
+- **Scroll reveals:** use the `translate` property, not `transform`, so hover transforms on the same card still work. Grids reveal their children 70ms apart (set `--i` on each child from script). Anything already in view on load is shown with the same fade, not hidden. Each element reveals once. Cards list their hover transition next to the reveal, with no delay on the hover part, so hover is instant even straight after the reveal.
+- **Images:** lazy images get a class that sets `opacity:0`, then fade in over 0.6s on `load` (and on `error`, so a broken image never stays invisible). Images already loaded when the script runs show at once. Every image sits on a tinted placeholder background, has width and height set, and never shifts the layout. Leave out images that overlap another image, like the two halves of a compare slider: a fade there shows both photos at once for half a second.
+- **Buttons and cards:** colour, border and shadow change over 0.24s with `--ease`. Arrows nudge 3px on hover. Press scales to 0.97 (buttons), 0.985 (cards and options), 0.94 (icon buttons) over 0.16s. Cards lift 4px with a deeper shadow and their photo scales to 1.04 over 0.9s, all in the hover media query.
+- **Text links:** the underline fades in (`text-decoration-color` from transparent), it doesn't snap.
+- **Segmented tabs:** a thumb slides behind the selected tab (`--ease-move`, `--t-move`), sized and placed from the tab's box. The selected tab's text colour fades. The new panel fades in and rises 6px over 0.5s. Selecting the tab already selected does nothing.
+- **Compare slider:** the knob grows to 1.06 on hover and 1.12 with a deeper shadow while held. The range input has `touch-action:pan-y` so a phone visitor can still scroll past it. The first time the slider is half in view, and each time a new tab shows it, it nudges once (12% out and back, 1.4s, eased) to show it can be dragged. The nudge stops the moment the visitor touches it and never runs again after that.
+- **FAQ accordion:** where the browser supports `::details-content`, the answer opens by height (`interpolate-size:allow-keywords` on `html`, `block-size` 0 to auto with `--ease-move`) and fades in; the plus turns 45°. Elsewhere it opens instantly, which is fine.
+- **Slide-over panel:** slides in over 0.5s on `--ease-sheet`, the scrim fades over 0.4s; it leaves over 0.22s on `--ease-in`. The script's close delay matches the exit time. Menu links rise 30ms apart as the menu opens. Form steps slide in 12px as they change.
+- **Phone action bar:** same blur as the header; slides up over 0.5s on `--ease-sheet`, away over 0.24s.
+- **Smooth scrolling:** `scroll-behavior:smooth` on `html`, inside `prefers-reduced-motion:no-preference`, with `scroll-padding-top` matching the header.
+
+## 5. Reduced motion
+
+- Add `.motion` to `html` in a tiny script in the head, before the stylesheet, only if `prefers-reduced-motion: reduce` doesn't match. Every entrance, reveal, nudge and stagger is written under `.motion`, so without it the page simply shows everything.
+- Under `@media (prefers-reduced-motion:reduce)`, limit `transition-property` to opacity, colour, background, border, shadow and underline colour, shorten animations to nothing, turn off smooth scrolling and drop the press scales. Fades and colour changes stay, because they help without moving anything.
+- The script reads the same preference before any timed close or scroll.
+
+## 6. Keeping it fast
+
+- Animate only `opacity`, `transform`, `translate` and, for the accordion, `block-size` on the details content. Never animate `top`, `left`, `margin`, `padding` or `box-shadow` on large areas while scrolling.
+- No scroll listeners for reveals or indicators; use IntersectionObserver. The one scroll listener allowed (the header hairline) is passive and only toggles a class.
+- No animation library. The whole motion layer is CSS plus about 40 lines of script.
+- No `will-change` left on permanently.
+- The hero photo never starts invisible, so the largest paint isn't delayed. Hero text animations start at 0 to 0.24s.
+- Content is visible with JavaScript off, and a reload halfway down shows everything.
+
+## 7. Polish details that aren't motion
+
+- `-webkit-font-smoothing:antialiased`, `text-rendering:optimizeLegibility`, `text-wrap:balance` on headings, `text-wrap:pretty` on paragraphs.
+- A text selection colour from the palette (a light tint of the action colour).
+- `-webkit-tap-highlight-color:transparent` on links, buttons, summaries and labels, because every one of them has its own press state.
+- `user-select:none` on buttons, so a double-tap doesn't highlight the label.
+- Focus rings stay crisp and visible; they don't animate.
+
+## 8. Motion check
+
+Run after the critique list, on a desktop and a phone-sized window:
+
+1. Does every animation have a job, and is nothing looping, bouncing or counting?
+2. Are only the tokens in §2 used for curves and times?
+3. Does anything make the visitor wait before they can click or scroll?
+4. Do leaving animations run faster than arriving ones?
+5. On a phone, does a tap ever leave a card in its hover state?
+6. With reduced motion turned on, is everything visible, with no movement and the fades still there?
+7. Does a reload halfway down show everything, with nothing stuck invisible?
+8. Do the nav indicator and tab thumb start in place on load, without sliding in from the left?
+9. Does the hero photo appear at once (only its scale settles)?
+10. Can the visitor scroll the page on a phone while a finger is on the compare slider?

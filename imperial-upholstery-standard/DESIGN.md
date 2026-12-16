@@ -51,3 +51,18 @@ The test compared the Essential, Standard and Premium builds of Imperial Upholst
 
 - The stats panel looks a little misaligned behind the photo card.
 - The before/after photos are soft, because the source files are small.
+
+## Motion and polish (round 7)
+
+The plan owner asked for "cleaner smoother animations, nothing crazy but attention to detail, think the smoothness of Apple designs." The motion layer follows `.claude/skills/standard-redesign/references/motion.md`:
+
+- **Curves and times:** five named curves (arrive, move, sheet, colour, leave) and four times (press 0.16s, hover 0.24s, move 0.42s, enter 0.9s). Leaving is always faster than arriving.
+- **Hero:** text rises 14px in sequence, 60ms apart; the workroom photo settles from 1.06 scale over 1.6s and is never invisible.
+- **Header:** translucent with a 20px blur; a pill slides behind the nav link of the section in view.
+- **Reveals:** sections and card groups fade and rise 24px once, cards 70ms apart, using `translate` so hover still works.
+- **Images:** lazy photos fade in as they load, except inside the compare slider.
+- **Before and after:** a dark thumb slides between tabs; the new piece fades in; the slider nudges once to show it can be dragged and stops at the first touch.
+- **Press and hover:** buttons scale to 0.97 on press, cards lift 4px with a slow photo zoom on mouse hover only.
+- **FAQ:** answers open by height and fade where the browser supports it.
+- **Panels:** the menu and estimate panel glide in over 0.5s and leave in 0.22s; menu links arrive 30ms apart; form steps slide in 12px.
+- **Reduced motion:** everything is visible with no movement; fades and colour changes stay.

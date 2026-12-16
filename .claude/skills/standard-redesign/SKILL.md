@@ -11,6 +11,7 @@ This skill sits on top of `essential-redesign`. **Read `../essential-redesign/SK
 
 - `references/direction.md`: what the best sites do, design research, type, colour, shape, and writing the direction (steps A and B).
 - `references/composition.md`: the section order and each component, interaction, photos, inner pages and the critique list (steps C to G).
+- `references/motion.md`: the motion and polish layer, with curves, timings, component recipes, reduced motion and a motion check (steps E and G).
 - `references/tier-test.md`: how to prove the page is visibly better than Essential (step H). Shared with `premium-redesign`.
 - `scripts/photo_set.py`: crops, corrects and exports a photo set with one consistent treatment.
 
@@ -22,6 +23,7 @@ Standard is **what the best-designed websites do**, applied to a local business:
 - **Structured for a decision.** A split hero with a pill, two actions and a reassurance row; a proof strip under it; services as clickable cards; a numbered "How it works"; a FAQ; a dark closing band. Essential has a few of these; Standard has all that the business can fill truthfully.
 - **Interactive where it shows the work.** Segmented tabs and a drag-to-compare slider for before and after (or a filterable gallery or tabbed menu), an accordion FAQ, the current section highlighted in the header, cards that respond to hover.
 - **Finished.** Consistent radii, hairline borders, soft shadows, designed hover and focus states, a multi-column footer, a phone action bar.
+- **Smooth.** Quiet, consistent motion in the spirit of Apple's sites: one set of curves and timings, soft reveals, images that fade in as they load, a sliding section indicator and tab thumb, buttons that respond to a press, panels that glide in and leave quickly. Nothing bounces, loops or makes the visitor wait, and reduced motion is fully supported.
 - **Still honest and fast.** No invented facts, no stock or AI imagery, under the same first-load budget, keyboard-friendly and accessible.
 
 What Standard is not:
@@ -65,7 +67,7 @@ As Essential step 6, with these changes:
 - **Sections:** follow `references/composition.md` §1, in that order, dropping only what the business can't fill truthfully.
 - **Hero:** split layout as `references/composition.md` §2. Primary action and proof visible at 390×664.
 - **Icons:** a small inline SVG set in one stroke weight (about 1.8 on a 24 grid), rounded caps. No icon libraries.
-- **Interaction and motion:** `references/composition.md` §11. Content is visible without JavaScript, and a reload halfway down shows everything.
+- **Interaction and motion:** `references/composition.md` §11 and `references/motion.md`. Add motion last, once layout, copy and photos are right. Content is visible without JavaScript or motion, and a reload halfway down shows everything.
 - **Budget:** the same first-load budget as Essential (about 500 KB and 10 requests). One variable font file is the norm.
 
 Standard sites can run to ten pages. Inner pages reuse the components (`references/composition.md` §13).
@@ -80,12 +82,13 @@ node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/ <o
 
 and a copy of `../essential-redesign/scripts/states_template.js` filled in for this page. If you can't run a local browser, use the browser tools you have to take phone (390×844) and desktop (1440×900) screenshots of every section and every state, and say which checks you could not run.
 
-### G. Two critique passes
+### G. Critique passes
 
-Standard gets two passes, not one:
+Standard gets three passes, not one:
 
 1. **Essential's critique list** (`../essential-redesign/references/craft.md` §12), fixed.
 2. **The Standard list** in `references/composition.md` §14, fixed.
+3. **The motion check** in `references/motion.md` §8, on desktop and phone, and once with reduced motion turned on.
 
 ### H. The tier test
 
