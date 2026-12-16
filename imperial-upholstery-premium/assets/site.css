@@ -209,9 +209,9 @@ p{margin:0;text-wrap:pretty}
   .entries .t{font-size:24px}
   .viewer{grid-column:1/13;margin-top:20px}
   /* the stage: a dark mount, the photo centred, title left, details right */
-  .entry .mount{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr;column-gap:44px;padding:44px 40px 32px;background:var(--night);border-color:var(--night);color:var(--linen)}
-  .entry .cmp{grid-column:2;grid-row:1;max-width:none;width:min(calc(min(76svh,660px) * .75),560px)}
-  .entry .label-row{grid-column:1;grid-row:1;align-self:end;margin:0 0 40px}
+  .entry .mount{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:1fr;column-gap:44px;padding:40px 40px 28px;background:var(--night);border-color:var(--night);color:var(--linen)}
+  .entry .cmp{grid-column:2;grid-row:1;max-width:none;width:min(calc(min(72svh,620px) * .75),520px)}
+  .entry .label-row{grid-column:1;grid-row:1;align-self:start;margin:0}
   .entry .label-row h3{font-size:40px;line-height:1.05;color:var(--linen)}
   .entry .label-row .sc{color:var(--brass-l)}
   .entry .mount dl{grid-column:3;grid-row:1;align-self:end;margin:0 0 40px;border-top-color:rgb(246 239 228/.22);font-size:16px}
