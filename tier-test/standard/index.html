@@ -25,13 +25,14 @@
   --sh-2:0 1px 2px rgb(20 18 16/.05),0 12px 32px -12px rgb(20 18 16/.18);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
 h1,h2,h3,h4{font-weight:650;line-height:1.08;letter-spacing:-.025em;margin:0;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
 ul,ol{margin:0;padding:0;list-style:none}
+figure,blockquote,dl,dd{margin:0}
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:6px}
 .on-dark{--focus:#fff;color:#fff}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:12px 16px;border-radius:var(--r-s);--focus:#fff}
@@ -41,7 +42,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .nb{white-space:nowrap}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:600 16px/1.2 var(--sans);letter-spacing:-.005em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .18s var(--out),border-color .18s var(--out),color .18s var(--out),box-shadow .18s var(--out),transform .1s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font:600 16px/1.2 var(--sans);letter-spacing:-.005em;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background-color .18s var(--out),border-color .18s var(--out),color .18s var(--out),box-shadow .18s var(--out),transform .1s}
 .btn svg{flex:none;transition:transform .2s var(--out)}
 .btn:hover svg.arr{transform:translateX(3px)}
 .btn:active{transform:translateY(1px)}
@@ -62,17 +63,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 /* header */
 .hdr{position:sticky;top:0;z-index:40;background:rgb(255 255 255/.9);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s var(--out)}
 .hdr.is-stuck{border-bottom-color:var(--line)}
-.hdr .wrap{display:flex;align-items:center;gap:28px;min-height:72px}
+.hdr .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
 .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1;margin-right:auto}
 .brand .b1{font-weight:750;font-size:22px;letter-spacing:-.03em}
-.brand .b2{font-size:12.5px;color:var(--muted);margin-top:5px;letter-spacing:0}
+.brand .b2{font-size:12.5px;color:var(--muted);margin-top:5px;letter-spacing:0;white-space:nowrap}
 .nav{display:flex;gap:4px}
-.nav a{font-size:15px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:8px 12px;border-radius:999px;transition:background-color .15s,color .15s}
+.nav a{white-space:nowrap;font-size:15px;font-weight:500;color:var(--ink-2);text-decoration:none;padding:8px 12px;border-radius:999px;transition:background-color .15s,color .15s}
 .nav a:hover{background:var(--bg-2);color:var(--ink)}
 .nav a[aria-current]{color:var(--ink);background:var(--bg-2)}
 .hdr-tel{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}
 .menu-btn{display:none}
-@media (max-width:1060px){.nav{display:none}.menu-btn{display:inline-grid}}
+@media (max-width:1180px){.nav{display:none}.menu-btn{display:inline-grid}}
 @media (max-width:640px){.hdr-tel{display:none}.hdr .wrap{gap:8px;min-height:64px}.brand .b1{font-size:20px}.brand .b2{font-size:11.5px}}
 
 /* sections */
@@ -89,17 +90,17 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* hero */
 .hero{padding:56px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:center}
 .pill{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:550;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px;margin-bottom:28px}
 .pill b{background:var(--ink);color:#fff;font-weight:600;font-size:12.5px;border-radius:999px;padding:3px 9px}
-.hero h1{font-size:clamp(40px,5.4vw,66px);line-height:1.02;letter-spacing:-.035em}
+.hero h1{font-size:clamp(38px,4.3vw,60px);line-height:1.02;letter-spacing:-.035em}
 .hero h1 .mu{color:var(--muted)}
 .hero .lead{font-size:19.5px;margin-top:24px;max-width:540px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .checks{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:32px;font-size:15px;color:var(--ink-2)}
 .checks li{display:flex;align-items:center;gap:8px}
 .checks svg{color:var(--ok);flex:none}
-.hero-ph{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh-2);aspect-ratio:4/5;background:var(--bg-3)}
+.hero-ph{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sh-2);aspect-ratio:4/4.6;background:var(--bg-3)}
 .hero-ph img{width:100%;height:100%;object-fit:cover}
 .hero-ph figcaption{position:absolute;left:16px;bottom:16px;right:16px;display:flex;align-items:center;gap:10px;background:rgb(255 255 255/.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:var(--r);padding:12px 14px;font-size:14.5px;line-height:1.35;color:var(--ink-2);box-shadow:var(--sh-1)}
 .hero-ph figcaption b{display:block;color:var(--ink);font-weight:650}
@@ -534,7 +535,7 @@ textarea{resize:vertical;min-height:120px}
       <h2 id="press-h">What CT Old House has written <span class="mu">about Imperial.</span></h2>
     </div>
     <div class="quotes" data-reveal>
-      <blockquote class="qc"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7.5C6.8 8.3 5 10.6 5 14v3.5h5V13H7.6c.2-1.8 1.2-2.9 2.9-3.4zM19 7.5c-3.2.8-5 3.1-5 6.5v3.5h5V13h-2.4c.2-1.8 1.2-2.9 2.9-3.4z"/></svg><p>“…one of the top choices of museums and private collectors for restoring Colonial and Victorian furniture.”</p><div class="by"><span class="av" aria-hidden="true">CT</span><span><b>CT Old House</b>2016</span></div></blockquote>
+      <blockquote class="qc"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7.5C6.8 8.3 5 10.6 5 14v3.5h5V13H7.6c.2-1.8 1.2-2.9 2.9-3.4zM19 7.5c-3.2.8-5 3.1-5 6.5v3.5h5V13h-2.4c.2-1.8 1.2-2.9 2.9-3.4z"/></svg><p>“…the tremendous variety of colors and designs available in Imperial’s fabric showroom.”</p><div class="by"><span class="av" aria-hidden="true">CT</span><span><b>CT Old House</b>2014</span></div></blockquote>
       <blockquote class="qc"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7.5C6.8 8.3 5 10.6 5 14v3.5h5V13H7.6c.2-1.8 1.2-2.9 2.9-3.4zM19 7.5c-3.2.8-5 3.1-5 6.5v3.5h5V13h-2.4c.2-1.8 1.2-2.9 2.9-3.4z"/></svg><p>Clients “often watch the crew through the showroom performing the lost art of upholstering.”</p><div class="by"><span class="av" aria-hidden="true">CT</span><span><b>CT Old House</b>2018</span></div></blockquote>
       <blockquote class="qc"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 7.5C6.8 8.3 5 10.6 5 14v3.5h5V13H7.6c.2-1.8 1.2-2.9 2.9-3.4zM19 7.5c-3.2.8-5 3.1-5 6.5v3.5h5V13h-2.4c.2-1.8 1.2-2.9 2.9-3.4z"/></svg><p>“I listen to the client and make it a priority to stay within the scope of their taste, comfort, and budget.”</p><div class="by"><span class="av" aria-hidden="true">TM</span><span><b>Teresa Muenkel</b>Imperial’s designer, in CT Old House, 2018</span></div></blockquote>
     </div>
@@ -551,10 +552,10 @@ textarea{resize:vertical;min-height:120px}
       <figure class="v-photo"><img src="assets/img/showroom.webp" width="640" height="427" loading="lazy" alt="The showroom: racks and a pegboard wall hung with fabric sample books, and a meeting table with chairs."><figcaption>The showroom at 41 Prescott Street</figcaption></figure>
       <div class="v-card">
         <h3>Visit us in Elmwood</h3>
-        <p class="lead">Upholstery, drapery and slipcover fabric. In 2014, CT Old House noted “the tremendous variety of colors and designs available in Imperial’s fabric showroom.”</p>
+        <p class="lead">Upholstery, drapery and slipcover fabric, in the same building as our workroom.</p>
         <div class="v-rows">
           <div class="v-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>Address</b><address>41 Prescott Street, West Hartford, CT 06110</address></div></div>
-          <div class="v-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Hours</b><span>Please call ahead for showroom hours.</span></div></div>
+          <div class="v-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><div><b>Hours</b><span>Open to the public. Call ahead for hours.</span></div></div>
           <div class="v-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a12 12 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg></span><div><b>Phone and email</b><span><a href="tel:+18602322277">(860) 232-2277</a> · <a href="mailto:info@imperialdecorating.com">info@imperialdecorating.com</a></span></div></div>
         </div>
         <div class="acts">
@@ -581,7 +582,7 @@ textarea{resize:vertical;min-height:120px}
       <details open><summary>How do I get an estimate?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary><div class="ans"><p>Send a few photos of the piece from the front, side and back, with a line about what you’d like done. Use the estimate form on this page or email <a href="mailto:info@imperialdecorating.com">info@imperialdecorating.com</a>. Estimates are free.</p></div></details>
       <details><summary>Do you work on antiques?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary><div class="ans"><p>Yes. We re-upholster and restore antique and reproduction furniture from all periods, including Colonial, Colonial Revival, Victorian, Arts and Crafts and Shaker, and later pieces too.</p><p>Methods include frame repair, coil springs, horse hair, hand-stitched edges, tufting, channel backs, leather and nail head trim.</p></div></details>
       <details><summary>Is the work done in-house?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary><div class="ans"><p>Yes. Our workroom and fabric showroom share one building on Prescott Street, and caning and cord seats are woven on the premises.</p></div></details>
-      <details><summary>Can I choose fabric in person?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary><div class="ans"><p>Yes. The showroom carries upholstery, drapery and slipcover fabric and is open to the public. Please call ahead for hours.</p></div></details>
+      <details><summary>Can I choose fabric in person?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary><div class="ans"><p>Yes. The showroom carries upholstery, drapery and slipcover fabric and is open to the public.</p></div></details>
       <details><summary>What kinds of seats do you weave?<span class="pm" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"/></svg></span></summary><div class="ans"><p>Cane, rush, Shaker and Danish cord seats.</p></div></details>
     </div>
   </div>
