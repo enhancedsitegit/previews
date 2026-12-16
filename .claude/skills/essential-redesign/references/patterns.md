@@ -258,7 +258,8 @@ The rules, whatever the form:
 ```html
 <div class="field">
   <label for="f-phone">Phone</label>
-  <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone">
+  <p class="hint" id="h-phone">We only call about this estimate.</p>   <!-- optional -->
+  <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="h-phone e-phone" data-err="e-phone">
   <p class="err" id="e-phone" hidden>Enter a 10-digit phone number so we can call you back.</p>
 </div>
 ```
@@ -275,7 +276,7 @@ var checks={
   'f-phone':optional(isPhone)       // use isPhone directly when the phone number is required
 };
 function check(id,report){
-  var el=d.getElementById(id), ok=checks[id](el.value), err=d.getElementById(el.getAttribute('aria-describedby'));
+  var el=d.getElementById(id), ok=checks[id](el.value), err=d.getElementById(el.dataset.err);   // data-err, because aria-describedby may also list a hint
   if(report||el.getAttribute('aria-invalid')==='true'){el.setAttribute('aria-invalid',ok?'false':'true'); err.hidden=ok;}
   return ok;
 }
@@ -314,9 +315,10 @@ form.addEventListener('submit',function(e){
   var cur=form.querySelector('.step[data-step="'+step+'"]'), req=cur.dataset.require;  // e.g. data-require="need"
   if(req&&!val(req)){var er=d.getElementById(req+'-err'); er.hidden=false; cur.querySelector('input').focus({preventScroll:true});
     er.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}); return;}
-  if(step<last){show(step+1,true); return;}
-  var bad=null; Object.keys(checks).forEach(function(id){ if(d.getElementById(id)&&!check(id,true)&&!bad) bad=d.getElementById(id); });
+  // check this step's own fields before moving on, on every step, not only the last
+  var bad=null; cur.querySelectorAll('input,textarea,select').forEach(function(f){ if(checks[f.id]&&!check(f.id,true)&&!bad) bad=f; });
   if(bad){bad.focus(); return;}
+  if(step<last){show(step+1,true); return;}
   success();
 });
 ```

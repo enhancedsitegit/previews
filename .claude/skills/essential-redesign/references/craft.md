@@ -55,6 +55,8 @@ These rules come from real makeovers and the reviews they went through. They des
   - one tint for alternate sections;
   - hairlines.
 - **Keep the action colour for the primary action only.** People learn that this colour means "do this".
+  - The logo or wordmark may use it too, when that is how the brand looks.
+  - Don't use it for other links, icons, labels or decoration.
 - **Use colour in flat fields that reach the screen edges.** Give the page one dominant band in the brand's deep colour, where the strongest evidence lives.
 - **Check contrast:**
   - 4.5:1 for text;
@@ -87,6 +89,12 @@ These rules come from real makeovers and the reviews they went through. They des
   - The order comes from what the proof is:
     - a rating or credential sits as a line near the headline;
     - a photo that is itself the proof (finished work, a before and after) can lead the screen, with the headline and actions under it.
+  - If it doesn't all fit in 390×664, cut in this order:
+    1. the line under the headline;
+    2. the quote, shortened to its strongest clause;
+    3. the photo's height, cropped to a wider strip;
+    4. the headline, made shorter.
+  - Never cut the primary action or the proof.
 - **Lower sections are as finished as the first.** Reviewers scroll.
 - **Don't state the same fact twice in one view.** Count how often the page repeats the phone number and the hours. Keep them in the header or bar, the hero, the contact section and the footer.
 
@@ -96,14 +104,16 @@ These rules come from real makeovers and the reviews they went through. They des
 - **Size:**
   - the file is at least 1.5× its displayed width;
   - if it's smaller, show it smaller rather than soft;
-  - never upscale a photo and present it as a better one.
+  - never upscale a photo and present it as a better one;
+  - small files usually break at tablet widths (about 560–960px), where a one-column layout stretches photos wider than on a phone. Cap each photo with `max-width` at its usable width, or go to two columns earlier.
 - **Crop with care.** Remove photographer shadows and clutter at the edges, and keep the subject's focal point inside every aspect ratio you use.
 - **Captions say only what is visible,** for example "New water heater and copper venting". Never caption with something you don't know, like a town, a date or who did it.
 - **Missing a photo?**
   - Don't show placeholders to the public.
   - Design the no-photo state to look finished: strong type, a finished monogram seal for a person, a quote instead of an image.
   - Ask for the photo in Facts to confirm.
-- **Format:** WebP at about q78 in two sizes for large slots, with `width` and `height` set, lazy below the fold.
+- **Format:** WebP at about q78, with `width` and `height` set, lazy below the fold.
+  - Make a second, smaller size only when the photo is wide enough to need one, about 1,000px or more. A photo under that gets one file at its full usable size.
 
 ## 5. Components
 
@@ -114,7 +124,10 @@ Build only the components your decision table calls for. When you build one, bui
   - the logo at a size where its text is readable;
   - the primary action always present;
   - a subtle edge once scrolled;
-  - on phones: the logo, a primary-action icon button and a menu button, with the menu as a slide-over panel listing the sections and the actions.
+  - on phones: the logo, a compact primary-action button and a menu button, with the menu as a slide-over panel listing the sections and the actions.
+    - The compact button is a short word ("Call", "Book", "Estimate").
+    - Use an icon alone only for a phone call, which the phone icon says by itself.
+    - Check that the logo and both buttons fit at 360px.
 - **Review cards:**
   - **Structure:** name, then the job or service if you know it, then stars with source and date on their own line, then the review with its strongest sentence in bold, then "Read on Google" (or the source) linking to the original.
   - **Same structure and equal height** in every card. Clip long reviews.

@@ -1,89 +1,83 @@
 # Imperial Decorating & Upholstering: Essential home page
 
-## Job of the page
-Make someone with a chair, sofa or window they care about think "these people do the work themselves, and have for four generations", then make sending a photo for a free estimate (or calling) effortless.
+**Job of the page:** make someone holding a worn antique, an heirloom chair or a tired sofa believe Imperial will do right by it, then make "send a photo for a free estimate" the obvious next step.
 
-## Reader and situation
-A planned, considered job, not urgent. The piece goes to their West Hartford workroom; fabric is chosen in their showroom. Often an antique, an heirloom or a loved Mid-Century piece, so the fear is damage, wrong methods, work farmed out, and an unknown cost. No prices are published; estimates are free from an emailed photo. **No customer reviews were found** (reviews.md), so trust comes from the work itself, time, the owners' attributed words and CT Old House coverage. None of it is styled as a testimonial.
+**Who is reading:** West Hartford and Connecticut homeowners, collectors and designers with a planned, considered job. Nothing is urgent; the piece is often irreplaceable. They fear a cheapened job or work farmed out, and they compare upholsterers by the work they can see, by who actually does it, and by a quote. Reviews were **missing**: none could be found (reviews.md). The page uses no testimonials, stars or rating. Its trust evidence is the work, the years, and dated, attributed quotes.
 
 ## Decision table (ranked)
-| # | Customer question | Evidence | Page answer | Where |
-|---|---|---|---|---|
-| 1 | Can they handle a piece like mine, antique or modern? | CT Old House 2016: "top choices of museums and private collectors"; periods (2014); Mid-Century lounger (2016); methods (2013); 3 before/after pairs; NN/g: real photos get studied | H1 and line name the range; before/after straight after the hero | Hero, §2 |
-| 2 | Do they do the work, or send it out? | Rob Gallinoto 2018: "Selling fabric and farming the work out does not count in my book"; workroom and showroom share the building; clients watch the crew (2018) | Hero photo is work happening in their room; signature band | Hero, §3 |
-| 3 | Established? Careful with an heirloom? | "Since 1932" (their ad); four generations; founder learned upholstery in Florence | Proof line; four generations in the band | Hero, §3 |
-| 4 | Do they do my kind of job? | The ad's 8 services; methods list; caning, rush, Shaker and Danish cord on the premises | Service rows, each opens the estimate with that service picked | §4 |
-| 5 | What will it cost? | No prices; free estimates; "Attach a photo… a prompt response will follow"; NN/g up-front disclosure | Said plainly in hero line and services intro; photo-estimate panel | Hero, §4, panel, §7 |
-| 6 | Can I see fabric? | "extensive fabric showroom" (2018); 2 showroom photos; Teresa Muenkel on "taste, comfort, and budget" | Photo-led fabrics and drapery section | §5 |
-| 7 | Where are they? | 41 Prescott St, Elmwood; showroom open to the public; hours unconfirmed | Address, directions, building photo, no hours yet | §6, footer |
 
-## Contact paths, ranked
-1. **Send a photo for a free estimate**: their own stated route. A two-step panel (the piece, then where to reply), with every service row pre-filling it.
-2. **Call (860) 232-2277**: hero secondary, header on desktop, phone bar.
-3. **Email info@imperialdecorating.com** directly, in the closing band and footer.
-4. **Directions** to the showroom.
-Phone bar: "Free estimate" + "Call", only after the hero buttons scroll away; hidden over the closing band, footer and panels.
+| # | Customer question | Evidence | Page's answer | Where |
+|---|---|---|---|---|
+| 1 | Will they do right by a piece like mine? | 4 before/after pairs of their own work; CT Old House 2016: "one of the top choices of museums and private collectors for restoring Colonial and Victorian furniture"; NN/g *Photos as Web Content*: real work gets studied | Coverage line in the hero; the before/after pairs straight after it | Phone screen 1; section 2 |
+| 2 | Do they do the work themselves? | Rob, 2018: "Selling fabric and farming the work out does not count in my book"; 2018: clients "watch the crew through the showroom"; 2013: caning "done on the premises" | Headline "Upholstery done in our own workroom…"; hero photo of caning in the workroom; Rob's quote leads the dark band | Phone screen 1; band |
+| 3 | Are they established? | Founded 1932 in West Hartford; four generations; founder learned upholstery in Florence; archive photo of the shop | "Since 1932" in the wordmark, as on their ad; "four generations" in the headline; generations in the band | Header, hero, band |
+| 4 | How do I find out what it costs? | No prices published; free estimates by email with a photo (2018); NN/g *Trustworthy Design*: disclose how pricing works | The primary button says it: "Send a photo for a free estimate"; the closing band explains it | Everywhere |
+| 5 | Do they do my particular job? | The 8 services on their own ad; 2013 technique list | Service rows; each opens the estimate with that job filled in | Section 4 |
+| 6 | Can I see and choose fabric? | 2018 "extensive fabric showroom"; 2013, 2014 coverage; Teresa Muenkel's 2018 quote | Showroom photos and quotes | Section 5 |
+| 7 | Where are they, and when can I come? | 41 Prescott St, Elmwood; showroom open to the public; hours only from 2018 | Address with directions; "call ahead for showroom hours" | Section 5, footer |
+| 8 | Are they rated? | Nothing confirmed (BBB from search listings only) | Nothing on the page | Facts to confirm |
+
+BrightLocal LCRS 2026 (68% only use 4★+ businesses) is why collecting reviews heads the owner list.
+
+## Ranked contact paths
+1. **Send a photo for a free estimate:** a 3-step panel (the work, the piece and photos, how to reply). Underneath, it is a `mailto:` link to info@imperialdecorating.com.
+2. **Call (860) 232-2277:** secondary in the hero, and in the phone bar.
+3. **Visit the showroom:** 41 Prescott Street, with directions. Hours aren't shown; visitors are told to call ahead.
+
+Texting, booking and pickup are not known, so they aren't offered. The phone bar (estimate + call) appears once the hero buttons have scrolled away.
 
 ## Look
-| Token | Value | From / why |
+| Token | Value | From |
 |---|---|---|
-| `--umber` | #463C39 | The warm charcoal-brown band of their print ad. Header and the one dominant band. |
-| `--yellow` | #F2E01E | The ad's lemon wordmark. Wordmark and **primary action only**. On light bands it has a 2px umber edge (yellow on white is 1.4:1). |
-| `--ochre` | #7A6140 | The Empire sofa's wood and gold in the ad. Small labels (Before, After, generations). 5.2:1 on tint. |
-| `--ink` / `--muted` | #221C1B / #655A56 | The ad's near-black text; muted passes 5.9:1 on tint. |
-| `--tint` / `--line` | #F3F1EF / #DCD6D2 | A pale grey from the umber, not cream. |
+| `--umber` | #463C3B | the dark band of their print ad: header and the dominant band |
+| `--umber-deep` | #2B2423 | the same, deeper: closing band and footer |
+| `--yellow` | #E4DC3C | the ad's wordmark yellow: **primary action only**, plus the wordmark itself on umber |
+| `--ink` | #211B1A | the ad's black text |
+| `--muted` | #5E5553 | secondary text (7.2:1 on white, 6.4:1 on tint) |
+| `--tint` | #F3F1EE | alternate sections, a pale warm grey (not cream) |
 
-- **Jost** (variable): a Futura revival. Futura was the new typeface of the years Imperial opened, and it echoes the geometric sans of their own ad. Wordmark, headings, buttons, numbers.
-- **Libre Caslon Text**: Caslon was the type of Colonial America, for a shop known for Colonial and Victorian pieces; its italic carries the quoted words. Body text.
-- Scale: hero 36/58, section 30/44, card 21/24, body 18/19, small 15.
+Yellow fails on white (1.4:1), so on light bands the yellow button has ink text and a 2px umber edge.
 
-## Phone first screen (390×664)
-```
-[Imperial            ] [Estimate] [≡]   umber header, yellow wordmark
- Four generations of upholsterers since 1932
- Re-upholstery and
- restoration, done in our
- own workroom
- From Colonial chairs to Mid-Century loungers. Estimates are free…
- [ Send a photo for a free estimate ]   yellow
- [ Call (860) 232-2277 ]                outline
- ▔▔ caning photo begins ▔▔
-```
+**Type:**
+- **Libre Caslon Display** for headings: Caslon was the printing type of Colonial America, and Imperial restores Colonial, Federal and Victorian furniture.
+- **Nunito Sans** (variable) for the wordmark, text and UI: it echoes the rounded humanist sans on their own ad (two-storey a, open g), and its figures make the phone number clear.
 
-## Section order
-1. **Hero**: rows 1–3 and 5. The caning photo is the only file big enough to lead (864px).
-2. **The work, before and after**: row 1. Three real pairs and four finished pieces, framed by CT Old House lines from 2016 and 2013 (labelled as coverage).
-3. **Four generations at the bench** (dominant umber band, the signature): rows 2–3.
-4. **What we do**: row 4–5. Rows from their ad, with the methods they name.
-5. **Fabrics, drapery and slipcovers** (tint, photo-led): row 6.
-6. **Visit**: row 7.
-7. **Closing band**: row 5 restated: three ways to send a photo or ask.
+Scale (phone / desktop): h1 34 / 58, h2 32 / 46, row title 19 / 20, body 17 / 18, small 15.
 
-## Signature
-Rob Gallinoto's 2018 words, "four generations of upholsterers that have experience doing the actual work", set large beside the undated photo of the old "Imperial Upholstering Co." shop and truck, with the four generations beneath and the fact that clients can watch the crew from the showroom. It comes from the comparison customers actually make (a workroom against a shop that farms the work out), which no competitor can copy.
+### Phone first screen (390×664)
+Umber header: the "Imperial / Since 1932 / Decorating & Upholstering" lockup, a yellow "Estimate" button and Menu. Then the caning photo, full-bleed (a man weaving cane onto a blue rocker in the workroom), with a one-line caption. Then the Caslon headline, the CT Old House 2016 line with its attribution, the full-width yellow "Send a photo for a free estimate", and "Call (860) 232-2277" under it. The proof is the photo of real work plus third-party coverage. Nothing sits above the headline.
+
+### Section order
+1. **Hero:** rows 2, 1 and 3.
+2. **"From the frame up":** before/after pairs, the signature (row 1).
+3. **"Doing the actual work since 1932" (umber band, dominant):** Rob's "farming the work out" quote, the 2018 line about watching the crew, the archive shop photo, and the generations dated to 2018 (rows 2 and 3).
+4. **What we do:** the ad's services as rows that open the estimate pre-filled, plus 4 captioned photos (row 5).
+5. **Fabric showroom and visit:** photos, the 2013 and 2014 coverage, Teresa's 2018 quote, the address and directions (rows 6 and 7).
+6. **Closing band:** how estimates work, the estimate button, call and email (row 4).
+7. **Footer.**
+
+**Signature: "From the frame up."** Each of four pieces is shown stripped to its frame or springs, beside the finished piece, under small paper tags like the ones hanging on pieces in their own photos. It sits beside the 2013 list of old methods ("horse hair, hand-stitched edges, coil springs…"). This is the visible answer to "do they rebuild it properly?", the question a customer with an antique actually has. Everything else stays quiet.
 
 ## Rejected as generic
-- Cream + serif + terracotta: colours come from their ad instead.
-- Dark + one bright accent: the ad really is that, so kept, but de-risked: a white page, a brown rather than black, yellow only on the wordmark and actions.
-- A testimonial band or stars: there are no reviews; coverage is labelled as coverage where it answers a question.
-- A "by the numbers" strip (1932, four generations, 5,000 sq ft): each fact sits in its context.
-- Icon service cards: rows that open the estimate.
-- A blackletter wordmark copied from the truck, or a redrawn crest: that would invent a logo.
-- Numbered "how it works" steps: only one step is documented, so none invented.
-- Eyebrows, count-ups, fade-in on scroll, hours and "open now".
+- **Cream, serif and terracotta:** the brand already has umber and yellow.
+- **A "1932 / 4 generations / 5,000 sq ft" stat strip:** each fact sits where it means something.
+- **A "What people say" row of press quotes:** each quote sits beside what it backs, with no stars.
+- **A drag slider for before/after:** it's an effect; plain pairs at honest sizes are clearer.
+- **8 identical icon cards:** replaced by rows that act.
+- **Eyebrow labels, fade-in on scroll, hover lift and count-ups:** all left out.
 
-## Facts to confirm
-1. **Showroom hours.** 2018 article: Mon–Fri 9:00 am–5:00 pm, Sat 10:00 am–2:00 pm. Left off the page until confirmed; then add to Visit, footer and JSON-LD.
-2. **Family name spelling**: the page uses "Gallinoto" (3 articles and the old shop sign); one article has "Gallinato".
-3. **Who runs it today.** The page only quotes Rob, Michael Sr. and Teresa Muenkel as dated 2018 words. Are Rob and Keith still in the business, and is Teresa still the designer? If not, change or remove those attributions.
-4. **Rob's generation**: page follows 2018 (fourth generation, Joe's son); 2014 called him the founder's grandson.
-5. **Better Business Bureau A+ accreditation**: seen only in search listings. If confirmed, add it to the Visit section with a link to the BBB profile.
-6. **Pickup and delivery**: the photos show company trucks, but no service is stated. If you pick up, say so in the services intro.
-7. **Area served** and **house calls for drapery measuring**.
-8. **Slogan wording** ("Four Generation(s) of Excellence"); not used.
-9. **Logo file**: the wordmark is set in Jost from the ad; the truck's crest and blackletter "Imperial" could replace it.
-10. **Reply time** for emailed estimates ("a prompt response"). The page says only "prompt".
-11. **Customer reviews**: none found. Collect and link Google reviews, then a later plan can show them.
-12. **The estimate form** needs a live endpoint that accepts photos (or becomes a mailto link) before launch.
-13. **Parking** at 41 Prescott Street for showroom visitors.
-14. **Photo captions** taken from CT Old House: "Imperial reproduction of a Victorian tufted ottoman", "Cane chair from the 1940s…". Fine to keep?
+## Facts to confirm (owner)
+1. **Reviews:** collect Google reviews and link them; no rating or count is shown today.
+2. **BBB:** accreditation and the A+ rating were seen in search listings only. Confirm them and send the profile link to add.
+3. **Showroom hours:** in 2018 they were Mon–Fri 9–5 and Sat 10–2. They're off the page until confirmed.
+4. **People:** who runs Imperial today? Roles for Joe, Rob, Keith and Teresa Muenkel are shown as of 2018. Should Teresa be named on the site?
+5. **Spelling:** "Gallinoto" or "Gallinato"? Was Rob the founder's grandson (2014) or great-grandson (2018)?
+6. **Estimates:** are they still free, by email with a photo? How soon do you usually reply?
+7. **Logistics:** pickup and delivery (trucks appear in photos), drapery house calls or measuring, the area served, and texting.
+8. **Email:** is info@imperialdecorating.com current?
+9. **The form:** connect it to a form-to-email service that **accepts photo uploads**. Until then, the buttons fall back to email.
+10. **Logo:** send the crest and wordmark as a file. The wordmark is set in type for now.
+11. **Photos:** send larger originals if you have them (every photo here is under 900px wide), and more before/after pairs.
+12. **Captions:** the carved armchair's sources disagree ("frame carved by Pete Aleksa"; a Federal "lolling" chair), so the caption describes only what is visible. Which is it?
+13. **Slogan:** is it "Trust Four Generation(s) of Excellence"? It isn't used.
+14. **Parking:** is there visitor parking at 41 Prescott Street (the photo shows a lot)?

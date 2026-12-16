@@ -50,7 +50,10 @@ const ok = (cond, msg) => { cond ? pass++ : fail++; console.log((cond ? 'PASS ' 
 const shot = (page, name) => page.screenshot({ path: path.join(out, name + '.png') });
 const exists = async (page, sel) => sel && (await page.locator(sel).count()) > 0;
 const isOpen = (page, sel) => page.evaluate(s => { const d = document.querySelector(s); return !!(d && (d.open || (!d.hidden && getComputedStyle(d).display !== 'none'))); }, sel);
-const settle = page => page.waitForTimeout(450);
+// wait for transitions, and for any smooth scroll to finish (a fixed wait reads the page mid-scroll)
+const settle = async page => { await page.waitForTimeout(150); let last = -1;
+  for (let i = 0; i < 30; i++) { const y = await page.evaluate(() => scrollY); if (y === last) break; last = y; await page.waitForTimeout(100); }
+  await page.waitForTimeout(300); };
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
 // In-page colour helpers: any CSS colour (rgb, hex, oklch, color()) read back as one sRGB pixel,

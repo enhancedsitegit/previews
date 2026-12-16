@@ -162,6 +162,14 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
     });
 
     await page.screenshot({ path: path.join(out, `${w}-full.png`), fullPage: true });
+    // a phone page can be 8,000px+ tall, too tall to read as one image: also save it in readable pieces
+    if (w === 390 || w === 1440) {
+      const sliceH = w === 390 ? 1400 : 1800; let n = 0;
+      for (let y = 0; y < m.height; y += sliceH) {
+        n++; await page.screenshot({ path: path.join(out, `${w}-full-${n}.png`), fullPage: true, clip: { x: 0, y, width: m.vw, height: Math.min(sliceH, m.height - y) } });
+      }
+      R.slices = R.slices || {}; R.slices[w] = n;
+    }
     R.widths[w] = { ...m, errors: [...new Set(errors)], failed, bad };
 
     // phone-only checks at 390
@@ -171,7 +179,9 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
         const txt = el => (el.innerText || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 70);
         return {
           headings: [...document.querySelectorAll('h1,h2,h3')].filter(vis).map(txt),
-          actions: [...document.querySelectorAll('a[href],button')].filter(vis).filter(el => { const r = el.getBoundingClientRect(); return r.height >= 36; }).map(el => (el.href && el.href.startsWith('tel:') ? '[tel] ' : '') + txt(el)),
+          actions: [...document.querySelectorAll('a[href],button')].filter(vis).filter(el => { const r = el.getBoundingClientRect(), h = el.getAttribute('href');
+            const home = /logo|brand|wordmark/i.test(el.className) || h === '#' || h === '#top' || h === './' || h === '/';   // the logo link isn't an action
+            return r.height >= 36 && !home; }).map(el => (el.href && el.href.startsWith('tel:') ? '[tel] ' : '') + txt(el)),
           telVisible: [...document.querySelectorAll('a[href^="tel:"]')].some(vis),
           text: document.body.innerText.slice(0, 0)
         };
@@ -244,6 +254,7 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
       `  (expected "yes" only if phone calls are a ranked contact path; otherwise judge whether the main action is reachable)`);
   }
   L.push(``, `Screenshots: ${WIDTHS.map(([w]) => w + '-first.png / ' + w + '-full.png').join(', ')}`);
+  if (R.slices) L.push(`Full pages in readable pieces: ${Object.entries(R.slices).map(([w, n]) => `${w}-full-1.png … ${w}-full-${n}.png`).join(', ')}`);
   fs.writeFileSync(path.join(out, 'report.md'), L.join('\n') + '\n');
   fs.writeFileSync(path.join(out, 'report.json'), JSON.stringify(R, null, 1));
   console.log(L.join('\n'));

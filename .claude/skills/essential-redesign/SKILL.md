@@ -162,7 +162,7 @@ Other projects' folders and notes in the same repository (other businesses, LEAR
 - **Photos:**
   - WebP, sized to their slots, with `width` and `height` set.
   - Lazy-load everything below the fold; give the hero image `fetchpriority="high"`.
-  - Large slots get two sizes via `srcset`.
+  - Photos about 1,000px wide or more get a second, smaller size via `srcset`. Smaller photos get one file.
 - **First load budget:** about 500 KB and 10 requests at most for what the first screen needs: HTML, CSS, JS, fonts and eager images. `check.js` measures this and lists lazy images the browser fetched early separately.
 - **Head:** a title, a meta description, `noindex, nofollow` (it's a preview), a favicon (an SVG data URI is fine) and LocalBusiness JSON-LD with real facts only.
 - **Forms:** the preview has no backend.
@@ -204,7 +204,7 @@ Other projects' folders and notes in the same repository (other businesses, LEAR
      - an empty submit, a fixed error and success;
      - a filter changed;
      - the sticky bar shown and hidden.
-4. Look at its screenshots, including the two focus shots it saves: one control focused on a light band and one on a dark band. The script checks that a ring exists, but only your eyes can tell if it is easy to see on both.
+4. Look at its screenshots, including the two focus shots it saves: one control focused on a light band and one on a dark band. The script measures the ring's contrast, but only your eyes can tell if it is easy to see on both.
 
 ### 8. One critique pass, then fix
 
@@ -244,9 +244,10 @@ These are not negotiable, because the owner will be judged by every word on the 
 - **Facts from older sources:**
   - Lasting facts the business itself stated, and that nothing in the inputs contradicts, can go in the present tense. Examples are the founding year, the services and the techniques.
   - Facts that drift go in the past tense with a date, or into Facts to confirm. Examples are who works there, hours, prices and how fast they reply.
+  - A fact the main action depends on, such as "estimates are free", can stay on the page if the business stated it and nothing contradicts it. List it in Facts to confirm as well.
 - **People whose current role is unconfirmed:**
   - Quote them with the source and date ("Dana Reyes, in the Valley News, 2019").
-  - Don't present them as today's staff.
+  - Don't present them as today's staff. That includes a history or team section: date it ("as of 2018").
   - List the question in Facts to confirm.
 - **Time-sensitive claims** like "open now" are computed from the real hours, or left out.
 - **Anything unconfirmed** goes in Facts to confirm, not on the page.
