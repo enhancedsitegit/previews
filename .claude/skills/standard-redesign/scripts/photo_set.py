@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""
+Treat a business's photos as one set: crop, correct and export them the same way.
+
+Usage:
+  python3 photo_set.py <photo-dir> <out-dir> --plan photos.json [--sheet]
+
+photos.json maps each source file to its treatment:
+  {
+    "caning.jpg":   {"name": "caning", "ratio": "4:5", "focus": [0.45, 0.5], "widths": [480, 720]},
+    "showroom.jpg": {"name": "showroom", "ratio": "3:2", "correct": false},
+    "old-shop.jpg": {"name": "old-shop", "ratio": "3:2", "mono": true}
+  }
+
+  ratio    "w:h" crop around the focus point ("orig" keeps the frame)
+  focus    [x, y] from 0 to 1, the point to keep in view (default centre)
+  widths   output widths in px; any wider than the cropped file are skipped,
+           so a photo is never enlarged (default: the cropped width only)
+  correct  gentle exposure and white-balance correction (default true).
+           Turn it off if it visibly changes the colour of the work itself.
+  strength 0 to 1, how far the white balance moves toward neutral (default 0.35)
+  mono     convert to a warm monochrome (archive photos only)
+  quality  WebP quality (default 80)
+
+It prints each output with its size and the widest CSS slot it can fill
+(file width / 1.5), and with --sheet writes sheet.jpg showing the whole set at
+one height, so you can check it reads as one shoot.
+
+Correction is not retouching: exposure and white balance only. Nothing is
+added, removed or recoloured.
+"""
+import argparse
+import json
+import os
+import sys
+
+from PIL import Image, ImageOps, ImageStat
+
+
+def crop_ratio(img, ratio, focus):
+    if ratio in (None, "orig"):
+        return img
+    rw, rh = (float(x) for x in ratio.split(":"))
+    w, h = img.size
+    target = rw / rh
+    if w / h > target:  # too wide: crop width
+        nw = int(round(h * target))
+        cx = focus[0] * w
+        left = int(round(min(max(cx - nw / 2, 0), w - nw)))
+        return img.crop((left, 0, left + nw, h))
+    nh = int(round(w / target))
+    cy = focus[1] * h
+    top = int(round(min(max(cy - nh / 2, 0), h - nh)))
+    return img.crop((0, top, w, top + nh))
+
+
+def correct(img, strength):
+    # Exposure: stretch levels, clipping at most 0.5% at each end.
+    img = ImageOps.autocontrast(img, cutoff=0.5, preserve_tone=True)
+    # White balance: move each channel's mean part of the way toward grey.
+    r, g, b = ImageStat.Stat(img).mean[:3]
+    grey = (r + g + b) / 3
+    gains = [1 + strength * (grey / max(c, 1) - 1) for c in (r, g, b)]
+    gains = [min(max(x, 0.85), 1.15) for x in gains]
+    chans = [c.point(lambda v, k=k: min(255, int(v * k))) for c, k in zip(img.split()[:3], gains)]
+    return Image.merge("RGB", chans)
+
+
+def warm_mono(img):
+    g = ImageOps.grayscale(img)
+    g = ImageOps.autocontrast(g, cutoff=0.5)
+    return ImageOps.colorize(g, black="#231c18", white="#f4ecdf", mid="#8c7a68")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("src")
+    ap.add_argument("out")
+    ap.add_argument("--plan", required=True)
+    ap.add_argument("--sheet", action="store_true")
+    a = ap.parse_args()
+
+    plan = json.load(open(a.plan))
+    os.makedirs(a.out, exist_ok=True)
+    made = []
+    print(f"{'output':34} {'size':>10} {'KB':>5} {'max CSS @1.5x':>14}")
+    for src, p in plan.items():
+        path = os.path.join(a.src, src)
+        if not os.path.exists(path):
+            print(f"missing: {path}", file=sys.stderr)
+            continue
+        img = Image.open(path)
+        img = ImageOps.exif_transpose(img).convert("RGB")
+        img = crop_ratio(img, p.get("ratio"), p.get("focus", [0.5, 0.5]))
+        if p.get("mono"):
+            img = warm_mono(img)
+        elif p.get("correct", True):
+            img = correct(img, p.get("strength", 0.35))
+        name = p.get("name") or os.path.splitext(src)[0]
+        widths = sorted(set(p.get("widths") or [img.width]))
+        usable = [w for w in widths if w <= img.width] or [img.width]
+        for w in usable:
+            h = round(img.height * w / img.width)
+            out = img if w == img.width else img.resize((w, h), Image.LANCZOS)
+            suffix = "" if len(usable) == 1 else f"-{w}"
+            fn = os.path.join(a.out, f"{name}{suffix}.webp")
+            out.save(fn, "WEBP", quality=p.get("quality", 80), method=6)
+            made.append(fn)
+            print(f"{os.path.basename(fn):34} {f'{w}x{h}':>10} {os.path.getsize(fn)//1024:>5} {int(w/1.5):>12}px")
+        skipped = [w for w in widths if w > img.width]
+        if skipped:
+            print(f"  {name}: skipped {skipped}, wider than the {img.width}px crop (never enlarged)")
+
+    if a.sheet and made:
+        H = 260
+        thumbs = []
+        seen = set()
+        for fn in made:
+            base = os.path.basename(fn).rsplit("-", 1)[0] if fn[-9:-5].isdigit() else fn
+            if base in seen:
+                continue
+            seen.add(base)
+            im = Image.open(fn)
+            thumbs.append(im.resize((max(1, round(im.width * H / im.height)), H)))
+        cols, rows, x, row = [], [], 0, []
+        for t in thumbs:
+            if x + t.width > 1600 and row:
+                rows.append(row)
+                row, x = [], 0
+            row.append(t)
+            x += t.width + 10
+        rows.append(row)
+        sheet = Image.new("RGB", (1600, len(rows) * (H + 10) + 10), "#eeeeee")
+        y = 10
+        for r in rows:
+            x = 10
+            for t in r:
+                sheet.paste(t, (x, y))
+                x += t.width + 10
+            y += H + 10
+        sheet.save(os.path.join(a.out, "sheet.jpg"), quality=85)
+        print("wrote", os.path.join(a.out, "sheet.jpg"))
+
+
+if __name__ == "__main__":
+    main()
