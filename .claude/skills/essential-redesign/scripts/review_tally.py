@@ -146,11 +146,15 @@ def main():
 
     if a.themes:
         print("\nTHEMES (share of reviews mentioning it)")
-        for part in [p for p in a.themes.split(";") if p.strip()]:
-            name, _, alts = part.partition(":")
-            alts = [x.strip() for x in alts.split("|") if x.strip()]
+        # "name:alt|alt;name:alt" — or a plain list ("price, cost, mags"), where each word is its own theme
+        parts = a.themes.split(";") if (";" in a.themes or ":" in a.themes) else a.themes.split(",")
+        shown = 0
+        for part in [p for p in parts if p.strip()]:
+            name, colon, alts = part.partition(":")
+            alts = [x.strip() for x in (alts if colon else name).split("|") if x.strip()]
             if not alts:
                 continue
+            shown += 1
             rx = re.compile(r"\b(" + "|".join(re.escape(x) if not re.search(r"[\\\[\](){}.*+?^$]", x) else x
                                               for x in alts) + r")", re.I)
             hits = [r for r in revs if rx.search(r["text"])]
@@ -159,13 +163,16 @@ def main():
                 s = next((s for s in sentences(r["text"]) if rx.search(s)), r["text"][:160])
                 who = f" ({r['name']}{', ' + r['date'] if r['date'] else ''})" if r["name"] else ""
                 print(f"      “{s[:220]}”{who}")
+        if not shown:
+            print('  (no themes understood: use --themes "name:word|word;name:word")')
 
     if a.names:
         print("\nNAMES mentioned in 2+ reviews (check each one is staff, not the reviewer, a place or a brand)")
         excl = {w.lower() for w in re.findall(r"[A-Za-z]+", a.exclude)}
-        lower_seen = collections.Counter()
+        lower_seen, cap_seen = collections.Counter(), collections.Counter()
         for r in revs:
             lower_seen.update(re.findall(r"\b[a-z][a-z]+\b", r["text"]))
+            cap_seen.update(w.lower() for w in re.findall(r"\b[A-Z][a-z]+\b", r["text"]))
         cnt = collections.Counter()
         for r in revs:
             reviewer = {w.lower() for w in r["name"].split()} if r["name"] else set()
@@ -174,7 +181,9 @@ def main():
                 lw = w.lower()
                 if w in NOT_NAMES or lw in excl or lw in reviewer or lw in STOP:
                     continue
-                if lower_seen[lw] >= 2:  # an ordinary word that sometimes starts a sentence
+                # an ordinary word that sometimes starts a sentence is written in lowercase more often
+                # than capitalised; a name typed lowercase now and then ("dr mags") still counts
+                if lower_seen[lw] >= 2 and lower_seen[lw] >= cap_seen[lw]:
                     continue
                 found.add(w)
             cnt.update(found)
