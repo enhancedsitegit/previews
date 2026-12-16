@@ -15,7 +15,9 @@ Input:
 
 Prints: how many reviews and their date range, the rating spread, then
   --themes   count + share of reviews that mention each theme (regex alternatives,
-             case-insensitive, word-start match), with sample sentences;
+             case-insensitive, word-start match: "car" also counts "care", so write
+             "car\b" for the whole word), with sample sentences and first/last dates;
+  --dump F   write every matching review under each theme to F, to spot-check counts;
   --names    capitalised first names that recur across reviews (likely staff), with counts;
   --phrases  the most repeated 2-3 word phrases (minus filler).
 Read 15-20 reviews yourself first, then choose themes from what you read; the counts tell

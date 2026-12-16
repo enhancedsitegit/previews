@@ -200,8 +200,20 @@ async function extra(page) {
         if (el.hasAttribute('data-st-i')) return { wrapped: true };   // back at a stop already seen
         el.setAttribute('data-st-i', i);
         const cs = getComputedStyle(el), inside = parseFloat(cs.outlineOffset) < 0 || /inset/.test(cs.boxShadow);
-        // a ring drawn inside the element (negative offset, inset shadow) sits on the element's own fill
-        const band = __ct.bgOf(inside ? el : (el.parentElement || el)), rc = __ct.ringColour(el), L = __ct.lum(band);
+        // A ring drawn inside the element (negative offset, inset shadow) sits on the element's own fill.
+        // A ring outside it sits on whatever is really behind it, which for a positioned element (a skip link
+        // over the header) isn't its DOM parent: sample the page just outside the box.
+        let under = null;
+        if (!inside) {
+          const b = el.getBoundingClientRect(), off = Math.max(0, parseFloat(cs.outlineOffset) || 0) + 1;
+          for (const [x, y] of [[b.left - off, b.top + b.height / 2], [b.right + off, b.top + b.height / 2],
+                                [b.left + b.width / 2, b.top - off], [b.left + b.width / 2, b.bottom + off]]) {
+            if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+            under = document.elementsFromPoint(x, y).find(n => n !== el && !el.contains(n));
+            if (under) break;
+          }
+        }
+        const band = __ct.bgOf(inside ? el : (under || el.parentElement || el)), rc = __ct.ringColour(el), L = __ct.lum(band);
         const rr = rc && rc !== 'auto' && __ct.px(rc) ? __ct.ratio(__ct.px(rc), band) : null;
         return { ring: !!rc, rr, tone: L < 0.18 ? 'dark' : L > 0.5 ? 'light' : 'mid',
           name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40) }; }, i);

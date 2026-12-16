@@ -53,10 +53,13 @@ The business's own reviews are the best evidence you have. They are its real cus
    ```
    - **Input:** JSON (a list of objects with `text`, plus optional `name`, `rating`, `date`, `source`), CSV with the same columns, or a Markdown/text file with reviews separated by `---` lines.
    - **Output:** the date range, the rating spread, each theme's count and share with sample sentences, the names that recur across reviews (likely staff; check each one), and the most repeated phrases. The phrases help you find themes you missed.
+   - Theme words match at the start of a word, so `car` also counts "care" and `fee` counts "feel". End a word with `\b` to match it whole (`car\b|curbside`).
    - Read `--help` for options.
 3. **Pick quotes.** For each strong review, mark its single strongest sentence; you'll bold it on the card. Prefer quotes that answer a question in your table, and keep a spread across jobs and dates.
 4. **Look at the lower ratings, if any.** They show what customers fear. Can the page answer that fear honestly (for example how pricing works, or what happens after you call)?
 5. **Note comparisons and backstories**, such as "called five places", "after the dealer quoted double" or "our old dentist retired". They tell you who arrives at the site and what they're comparing against.
+
+Customers misspell staff names ("Sarah" for the team page's "Sara"). Count the spellings together. Putting such a review under that person is your inference, so do it only when the review fits their role, and note it in DESIGN.md.
 
 Record the counts with the date range, for example "Maria named in 14 of 100 reviews, Mar–Dec 2026". Counts shown on the page must be true and dated.
 

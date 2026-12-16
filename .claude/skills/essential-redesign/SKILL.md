@@ -107,7 +107,7 @@ Read `references/research.md`; it has the method and sourced figures. In short:
   - planned and considered → quote or book;
   - customers come to them → directions and hours;
   - appointment-based → book.
-- **If the business already books or quotes through a working online system** (a booking app, a scheduler, a quote tool), that is the request path. Link to it and say where it goes ("Book online, opens our booking page"). Build the preview form only when there's no such system, or its link can't be confirmed. Either way, list the choice in Facts to confirm.
+- **If the business already books or quotes through a working online system** (a booking app, a scheduler, a quote tool), that is the request path. Link to it and say where it goes ("Book online, opens our booking page"). Build the preview form when there's no such system, or when the inputs don't give a stable link to it (one carrying a session code isn't stable). If your job doesn't let you open the link, go by what the inputs say about it. Either way, list the choice in Facts to confirm.
 - **First screen:** the primary action plus at most one secondary.
 - **The header** keeps the primary action. A compact header button doesn't count against the first screen's limit.
 - **The first phone screen must show proof, not only claims.** That means something a visitor can see or check: the rating, a real photo of the work clearly in view (not just its top edge), or a credential with its number.
@@ -137,7 +137,7 @@ Read `references/research.md`; it has the method and sourced figures. In short:
 
 ### 5. Write DESIGN.md (short)
 
-Keep it to one or two screens. It should cover:
+Keep the reasoning to one or two screens. The decision table and Facts to confirm can run as long as they need to. It should cover:
 
 - the job of the page;
 - who is reading and in what situation;
@@ -152,7 +152,7 @@ Keep it to one or two screens. It should cover:
 
 ### 6. Build
 
-Build in the folder you were given: `index.html` plus `assets/` (`fonts/`, `img/`).
+Build in the folder you were given: `index.html` plus `assets/` (`fonts/`, `img/`). Put the CSS and JS inline in `index.html`. The page is small, and that saves requests. `assets/` holds only fonts and images.
 
 Other projects' folders and notes in the same repository (other businesses, LEARNINGS files, owner-question lists) aren't inputs, so leave them alone. Everything this job needs is in the skill and the brief.
 

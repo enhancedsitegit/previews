@@ -93,7 +93,7 @@ These rules come from real makeovers and the reviews they went through. They des
     - a rating or credential sits as a line near the headline;
     - a photo that is itself the proof (finished work, a before and after) can lead the screen, with the headline and actions under it.
   - If it doesn't all fit in 390×664, cut in this order:
-    1. the line under the headline;
+    1. the line under the headline (on phones you can move it below the actions instead of cutting it);
     2. the quote, shortened to its strongest clause;
     3. the photo's height, cropped to a wider strip;
     4. the headline, made shorter.
@@ -135,6 +135,8 @@ Build only the components your decision table calls for. When you build one, bui
     - Check that the logo and both buttons fit at 360px.
 - **Review cards:**
   - **Structure:** name, then the job or service if you know it, then stars with source and date on their own line, then the review with its strongest sentence in bold, then "Read on Google" (or the source) linking to the original.
+  - **The name is shown as the source shows it.** That might be a full name, a first name and initial, or a survey handle like "MaryD". If the source has none, write what it writes ("Anonymous").
+  - **No page for each review** (surveys, a printed list)? Leave out the per-card link. The source and date line is enough, and one "More reviews" link to the source's page goes after the cards.
   - **Same structure and equal height** in every card. Clip long reviews.
   - **On phones,** a horizontal snap row with the next card peeking in.
   - **Topic filters** only if there are enough reviews for each topic (at least 4).
@@ -228,7 +230,7 @@ Screenshot the states nobody screenshots: menu open, empty submit, selected opti
 
 ## 10. Accessibility
 
-- **A skip link,** one `h1` and headings in order.
+- **A skip link,** one `h1` and headings in order. When the skip link shows, its ring must contrast with what is really behind it, which is usually the header, not the page. The states script samples the page just outside each control to measure this.
 - **Landmarks:** `header`, `main`, `nav` and `footer`.
 - **Alt text on every content image.** Decorative images get `alt=""`.
 - **Tap targets of at least 44px.** An inline text link can reach that with padding and a matching negative margin.
