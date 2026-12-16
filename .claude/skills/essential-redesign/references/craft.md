@@ -241,6 +241,7 @@ Screenshot the states nobody screenshots: menu open, empty submit, selected opti
 - **Phone numbers never break.** Give each one a no-wrap class (`.nw{white-space:nowrap}`). If a component rule styles every span inside it, such as `.btn span{display:block}`, make the class win with a more specific selector, or use `style="white-space:nowrap"` on that one span. Use the same class for names and ranges that must stay whole, like "Dr. Reyes" and "2017–2021".
 - **Join pairs that belong together with a no-break space,** such as "48&nbsp;years" and "Dec&nbsp;2026".
 - **A button label is one span,** so the flex `gap` doesn't double up with a space.
+- **Button labels stay on one line.** Give `.btn` `white-space:nowrap` and let the row of buttons wrap (`flex-wrap:wrap`) rather than the words inside one. A two-line "Book an / appointment" next to a one-line neighbour looks broken. If a label is too long for a 360px phone, shorten it.
 - **No line starts with a separator.** Put meta details on their own lines, or draw separators in the gap so they disappear when a line wraps.
 - **Avoid "A · B · C" strings and "→" glued to link text.**
 - **Use curly quotes and apostrophes**, an en dash for ranges, and correct case for names.

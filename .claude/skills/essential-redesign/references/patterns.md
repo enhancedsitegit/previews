@@ -382,9 +382,10 @@ function fmtPhone(v){
 }
 ```
 
-**Open now, computed from the real hours in the business's time zone.** Use this only if the hours are confirmed facts.
-- If the hours are in Facts to confirm, leave them off the page; stale hours send people to a locked door.
-- Say how to find out instead ("Call ahead for showroom hours"), and list them in Facts to confirm.
+**Open now, computed from the real hours in the business's time zone.** Use this only for hours the owner has confirmed.
+- Hours that come only from the old site are still the business's own fact: show them as published and list them in Facts to confirm (SKILL.md, "Facts from older sources"). Marking today's row is fine.
+- Don't turn unconfirmed hours into live claims such as "Open now" or "Closes at 6 today". If the old hours are stale, those are the lines that send someone to a locked door.
+- Leave the hours off only when the sources disagree or none give them. Say how to find out instead ("Call ahead for showroom hours"), and list them in Facts to confirm.
 
 ```js
 var HOURS={1:[9,17],2:[9,17],3:[9,17],4:[9,17],5:[9,17],6:[10,14]};   // 0=Sun … from the facts, never guessed
