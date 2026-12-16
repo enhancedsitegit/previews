@@ -71,6 +71,11 @@ Many Essential businesses have little online review history. They might be an ol
 - **Third-party coverage:** a local paper or trade feature. Quote it with the outlet's name and date, as coverage.
 - **Up-front process:** how an estimate works, what happens to your item, what it costs to find out. Disclosure builds trust when ratings can't (see NN/g below).
 
+**How to show quotes on a page without reviews.** A row of attributed quotes still looks like testimonials, even when each one is credited to a newspaper.
+- Put each quote next to the thing it backs up: a coverage line in the hero, an owner's line beside the work it describes, a feature's line beside that service.
+- Attribute each in full: the person, their role, the outlet and the year.
+- Leave out stars, avatars and a "What people say" heading.
+
 In DESIGN.md, say that reviews were missing, and add "collect and link Google reviews" to Facts to confirm. The higher plans can add reviews later; the Essential page must not pretend.
 
 ## 4. Published evidence you can cite

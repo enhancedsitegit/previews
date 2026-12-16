@@ -85,6 +85,16 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
             if (!clipped) over.push(sel(el) + ' right=' + Math.round(r.right));
           } });
       }
+      // text wider than its own box: a long word, number or email in a narrow column.
+      // It can cause sideways scroll, or be cut off by a parent that hides overflow.
+      const wide = [];
+      document.querySelectorAll('body *').forEach(el => {
+        if (!vis(el)) return; const s = getComputedStyle(el);
+        if (s.display === 'inline' || s.overflowX !== 'visible' || el.closest('[style*="overflow"],.scroller')) return;
+        const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1); if (!own) return;
+        if (el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 2)
+          wide.push(`${sel(el)} "${el.textContent.trim().replace(/\s+/g, ' ').slice(0, 30)}" needs ${el.scrollWidth}px, has ${el.clientWidth}px`);
+      });
 
       // images
       const imgs = [...document.images].map(i => {
@@ -125,7 +135,9 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
 
       // contrast (approximate: walks up for a solid background, skips text over images)
       const lum = c => { const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4); }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-      const rgb = s => { const m = s.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { c: p.slice(0, 3), a: p.length > 3 ? p[3] : 1 }; };
+      const cv = document.createElement('canvas'); cv.width = cv.height = 1; const cx = cv.getContext('2d', { willReadFrequently: true });
+      const rgb = s => { if (!s || s === 'transparent' || !CSS.supports('color', s)) return null;   // any CSS colour, read back as one sRGB pixel
+        cx.clearRect(0, 0, 1, 1); cx.fillStyle = s; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return { c: [d[0], d[1], d[2]], a: d[3] / 255 }; };
       const lowC = []; const seen = new Set();
       document.querySelectorAll('p,li,a,button,span,h1,h2,h3,h4,label,small,figcaption,dt,dd,td,th,blockquote,cite,strong,em').forEach(el => {
         if (!vis(el)) return;
@@ -143,7 +155,7 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
       });
 
       const fonts = [...document.fonts].filter(f => f.status === 'loaded').map(f => `${f.family} ${f.weight} ${f.style}`);
-      return { over: over.slice(0, 12), docW: document.documentElement.scrollWidth, vw, broken, noAlt, soft, noWH, tiny: small.filter(x => x.tiny).map(x => x.t), small: small.filter(x => !x.tiny).map(x => x.t).slice(0, 25), smallCount: small.filter(x => !x.tiny).length,
+      return { over: over.slice(0, 12), wide: wide.slice(0, 12), docW: document.documentElement.scrollWidth, vw, broken, noAlt, soft, noWH, tiny: small.filter(x => x.tiny).map(x => x.t), small: small.filter(x => !x.tiny).map(x => x.t).slice(0, 25), smallCount: small.filter(x => !x.tiny).length,
         h1, headings: hs.join(' '), jumps, lowC: lowC.slice(0, 20), lowCount: lowC.length, fonts: [...new Set(fonts)], height: document.documentElement.scrollHeight,
         title: document.title, desc: (document.querySelector('meta[name=description]') || {}).content || '', robots: (document.querySelector('meta[name=robots]') || {}).content || '',
         ld: [...document.querySelectorAll('script[type="application/ld+json"]')].length, favicon: !!document.querySelector('link[rel~=icon]'), lang: document.documentElement.lang };
@@ -188,7 +200,7 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
   merged(must, 'Console/page errors', v => [...new Set(v.errors)]);
   merged(must, 'HTTP errors', v => [...new Set(v.bad)]);
   merged(must, 'Failed requests', v => [...new Set(v.failed)]);
-  merged(must, 'Sideways scroll', v => v.docW > v.vw + 1 ? (v.over.length ? v.over.map(x => x.replace(/ right=\d+/, '')) : ['source not found']) : []);
+  merged(must, 'Sideways scroll', v => v.docW > v.vw + 1 ? (v.over.length ? v.over.map(x => x.replace(/ right=\d+/, '')) : v.wide.length ? v.wide.map(x => 'likely ' + x) : ['source not found']) : []);
   merged(must, 'Broken images', v => v.broken);
   const w390 = R.widths[390] || {};
   if (w390.noAlt && w390.noAlt.length) must.push(`Images with no alt attribute: ${w390.noAlt.join(', ')}`);
@@ -203,6 +215,7 @@ const WIDTHS = [[360, 640], [390, 664], [768, 1024], [1024, 768], [1440, 900]];
   if (w390.smallCount) should.push(`${w390.smallCount} tap targets between 24 and 44px at 390px (aim for 44; text links inside paragraphs are already exempt): ${w390.small.join('; ')}`);
   if (w390.jumps && w390.jumps.length) should.push(`Heading levels skip: ${w390.jumps.join(', ')}`);
   merged(should, 'Low-contrast text (approximate; check by eye)', v => v.lowC);
+  merged(should, 'Text wider than its box (overflows or gets cut off; allow it to wrap, e.g. overflow-wrap:anywhere, or give the column more room)', v => v.docW > v.vw + 1 && !v.over.length ? [] : v.wide);
   if (w390.noWH && w390.noWH.length) should.push(`Images without width/height (layout shift): ${w390.noWH.join(', ')}`);
   if (R.load && (R.load.kb > 500 || R.load.requests > 10)) should.push(`Critical first load ${R.load.kb} KB in ${R.load.requests} requests (budget ~500 KB / 10): ${R.load.files.join(', ')}`);
   if (!w390.robots || !/noindex/.test(w390.robots)) should.push('No noindex robots meta (this is a preview)');

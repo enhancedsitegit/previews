@@ -2,7 +2,7 @@
 
 **Business:** Tony Marzano Plumbing & Heating, Hartford CT, a plumber.
 
-This file shows **how the evidence turned into decisions**. It is not a layout to reuse. The sections, palette, type and signature below belong to a 24/7 emergency trade in winter, whose 795 reviews name its crew. A dentist, an upholsterer or a garage will get a different page, because its customers ask different questions.
+This file shows **how the evidence turned into decisions**. It is not a layout to reuse. The sections, palette, type and signature below belong to a 24/7 emergency trade in winter, whose 795 reviews name its crew. A dentist, a tailor or a garage will get a different page, because its customers ask different questions.
 
 Don't open this project's HTML or CSS for layout or styling ideas. Read this, then go back to your own evidence.
 

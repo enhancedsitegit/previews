@@ -61,6 +61,12 @@ These rules come from real makeovers and the reviews they went through. They des
   - 3:1 for large text and for borders that carry meaning;
   - muted text checked on every background it sits on.
 - **Watch brand pairs that drift into a theme.** Red and green can read as Christmas; orange and black as Halloween. Use plenty of white and a deep, near-neutral version of one of the two colours.
+- **When the brand's action colour is pale** (yellow, lime, light orange):
+  - it fails as text or as a button edge on white;
+  - put dark text on it;
+  - on light sections give the button a dark 1–2px edge, or use the deep brand colour for buttons and keep the pale one for dark bands;
+  - check it against every background it sits on.
+- **Pale accent on a near-black page reads as a stock look** (section 11). If the brand is dark plus bright, warm or cool the dark, and keep most sections light, so the bright colour stays rare.
 
 ## 3. Layout and rhythm
 
@@ -77,7 +83,10 @@ These rules come from real makeovers and the reviews they went through. They des
 - **Alignment:** left-align text. Centre only one or two set pieces, such as a closing phone number. Columns in a row end together.
 - **The hero:** one message, two actions and one proof line, plus the strongest real photo.
   - Don't put stat strips, badges or pickers in the hero.
-  - On phones the order is: proof, headline, one short line, the primary action at full width, then the secondary action, then the photo.
+  - On phones, the primary action goes at full width with the secondary below or beside it. All of it must be visible together with the proof, without scrolling.
+  - The order comes from what the proof is:
+    - a rating or credential sits as a line near the headline;
+    - a photo that is itself the proof (finished work, a before and after) can lead the screen, with the headline and actions under it.
 - **Lower sections are as finished as the first.** Reviewers scroll.
 - **Don't state the same fact twice in one view.** Count how often the page repeats the phone number and the hours. Keep them in the header or bar, the hero, the contact section and the footer.
 
@@ -243,6 +252,7 @@ Look at the screenshots and answer each question honestly.
 7. **Type:** hero headline in 2–3 good lines, comfortable body line length, no orphaned single words in headings, phone numbers unbroken?
 8. **States:** every one designed and screenshotted?
 9. **Honesty:** every claim traceable to the inputs? Reviews verbatim? Unconfirmed facts off the page?
-10. **Checks:** does `check.js` report no errors, no sideways scroll, no tap targets under 24px, contrast passing and the critical first load under budget?
+10. **Checks:** does `check.js` report no errors, no sideways scroll, no tap targets under 24px, contrast passing and the critical first load under budget? Does the states script pass, and do `focus-light.png` and `focus-dark.png` show a ring you can see at a glance?
+11. **The page's last screen on a phone:** does the footer run to the bottom edge, with no strip of another colour under it?
 
 Fix what fails, re-run `check.js`, then stop.

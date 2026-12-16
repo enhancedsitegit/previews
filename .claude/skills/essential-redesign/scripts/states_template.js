@@ -4,10 +4,12 @@
 
   1. Copy it next to your notes:  cp states_template.js <work-dir>/states.js
   2. Edit CONFIG to match your page (set a selector to null to skip that check).
-  3. Add this page's own steps in pageSpecific() (form steps, errors, filters …).
+  3. Add this page's own steps in pageSpecific() (form steps, errors, filters …),
+     and list every other way into a panel in CONFIG.flows.
   4. Run:  node <work-dir>/states.js http://localhost:<port>/<folder>/ <out-dir>
 
-  It prints PASS/FAIL lines and writes phone screenshots of each state to <out-dir>.
+  It prints PASS/FAIL lines and writes phone screenshots of each state to <out-dir>,
+  plus focus-light.png and focus-dark.png (desktop): look at those to judge the focus ring.
   A FAIL can be a wrong selector in CONFIG. Check the screenshot before blaming the page.
 */
 const { chromium, devices } = require('playwright');
@@ -17,7 +19,8 @@ const fs = require('fs'), path = require('path');
 const CONFIG = {
   menuOpener: '[data-open="menu"]',         // button that opens the phone menu (null if none)
   menu: '#menu',                            // the menu <dialog>
-  formOpener: '[data-open="request"]',      // a visible button that opens the main form panel (null if the form is inline)
+  formOpener: '#hero-cta [data-open]',      // the HERO's button that opens the main form panel (null if the form is inline).
+                                            // Scope it to the hero: an unscoped selector finds the header's copy first.
   form: '#request',                         // the form's <dialog> (or the inline form's wrapper)
   next: '#next',                            // the button that advances / submits
   success: '#done',                         // element shown on success
@@ -25,6 +28,18 @@ const CONFIG = {
   barOnClass: 'on',                         // class the bar gets when shown
   heroCta: '#hero-cta',                     // the hero's own buttons
   closing: '#closing',                      // closing call-to-action band (bar hides over it)
+  // Every other way into a panel. Each flow starts from a fresh page load:
+  //   name, opener (selector), panel (the dialog it opens),
+  //   before(page)  optional steps first, e.g. open the menu,
+  //   check(page)   optional extra checks while it is open,
+  //   focusReturn   where focus should land after Esc (default: the opener itself).
+  flows: [
+    // { name: 'service row opens the form with its service chosen', opener: '.services [data-request] >> nth=0', panel: '#request',
+    //   check: async page => { ok(await page.locator('#for-chip').isVisible(), 'the "For: …" chip shows'); } },
+    // { name: 'menu hands over to the form', panel: '#request', opener: '#menu [data-open="request"]', focusReturn: '[data-open="menu"]',
+    //   before: async page => { await page.click('[data-open="menu"]'); await settle(page); },
+    //   check: async page => { ok(!(await isOpen(page, '#menu')), 'the menu closed, so panels never stack'); } },
+  ],
 };
 
 const url = process.argv[2], out = process.argv[3] || 'states-out';
@@ -36,6 +51,26 @@ const shot = (page, name) => page.screenshot({ path: path.join(out, name + '.png
 const exists = async (page, sel) => sel && (await page.locator(sel).count()) > 0;
 const isOpen = (page, sel) => page.evaluate(s => { const d = document.querySelector(s); return !!(d && (d.open || (!d.hidden && getComputedStyle(d).display !== 'none'))); }, sel);
 const settle = page => page.waitForTimeout(450);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
+
+// In-page colour helpers: any CSS colour (rgb, hex, oklch, color()) read back as one sRGB pixel,
+// the background an element really sits on (semi-transparent layers blended), and WCAG contrast.
+function colourTools() {
+  let cx;
+  const px = s => { if (!s || s === 'transparent' || !CSS.supports('color', s)) return null;
+    if (!cx) { const c = document.createElement('canvas'); c.width = c.height = 1; cx = c.getContext('2d', { willReadFrequently: true }); }
+    cx.clearRect(0, 0, 1, 1); cx.fillStyle = s; cx.fillRect(0, 0, 1, 1); const d = cx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c[0]) + 0.7152 * f(c[1]) + 0.0722 * f(c[2]); };
+  const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  const bgOf = el => { const layers = [];
+    for (let n = el; n && n.nodeType === 1; n = n.parentElement) { const c = px(getComputedStyle(n).backgroundColor); if (c && c[3] > 0) { layers.push(c); if (c[3] >= 0.99) break; } }
+    let base = [255, 255, 255]; for (let i = layers.length - 1; i >= 0; i--) { const c = layers[i]; base = [0, 1, 2].map(k => c[k] * c[3] + base[k] * (1 - c[3])); } return base; };
+  const ringColour = el => { const s = getComputedStyle(el);
+    if (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) return s.outlineStyle === 'auto' ? 'auto' : s.outlineColor;
+    if (s.boxShadow && s.boxShadow !== 'none') { const m = s.boxShadow.match(/(rgba?|hsla?|oklch|oklab|lab|lch|color)\([^)]*\)|#[0-9a-f]{3,8}/i); return m ? m[0] : null; }
+    return null; };
+  window.__ct = { px, lum, ratio, bgOf, ringColour };
+}
 
 async function pageSpecific(page) {
   // ---- EDIT ME: this page's own states. Examples (delete what you don't need): ----
@@ -60,6 +95,7 @@ async function pageSpecific(page) {
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });
+  await ctx.addInitScript(colourTools);
   const page = await ctx.newPage();
   page.setDefaultTimeout(ACTION_TIMEOUT);
   const errors = [];
@@ -84,6 +120,11 @@ async function pageSpecific(page) {
     ok(!(await on()), 'bar hidden while hero buttons are visible');
     await page.evaluate(s => { const h = document.querySelector(s); scrollTo(0, h.getBoundingClientRect().bottom + scrollY + 200); }, CONFIG.heroCta); await settle(page);
     ok(await on(), 'bar shown once hero buttons scroll away'); await shot(page, '02-bar-shown');
+    // check.js sees the page at the top, where the bar is hidden, so its buttons are checked here
+    const low = await page.evaluate(s => [...document.querySelectorAll(s + ' a, ' + s + ' button')].map(b => {
+      const r = __ct.ratio(__ct.px(getComputedStyle(b).color), __ct.bgOf(b));
+      return r < 4.5 ? `"${b.innerText.trim().slice(0, 30)}" ${r.toFixed(2)}:1` : null; }).filter(Boolean), CONFIG.bar);
+    ok(low.length === 0, 'bar buttons readable on the bar (text contrast ≥ 4.5:1)' + (low.length ? ' — low: ' + low.join(', ') : ''));
     if (await exists(page, CONFIG.closing)) {
       await page.locator(CONFIG.closing).scrollIntoViewIfNeeded(); await settle(page);
       ok(!(await on()), 'bar hidden over the closing band');
@@ -107,17 +148,59 @@ async function pageSpecific(page) {
     try { await pageSpecific(page); } catch (e) { ok(false, 'pageSpecific() stopped: ' + String(e.message).split('\n')[0]); }
   }
 
-  // Keyboard: every focus stop shows a visible ring (outline or box-shadow)
-  await page.evaluate(() => { document.activeElement && document.activeElement.blur(); scrollTo(0, 0); });
-  const noRing = [];
-  for (let i = 0; i < 40; i++) {
-    await page.keyboard.press('Tab');
-    const r = await page.evaluate(() => { const el = document.activeElement; if (!el || el === document.body) return null;
-      const s = getComputedStyle(el), ring = (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow && s.boxShadow !== 'none');
-      return { ring, name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().slice(0, 40) }; });
-    if (r && !r.ring) noRing.push(r.name);
+  // Other ways into a panel (CONFIG.flows)
+  for (const f of CONFIG.flows || []) {
+    try {
+      await page.goto(url, { waitUntil: 'load' }); await settle(page);
+      if (f.before) await f.before(page);
+      const opener = page.locator(f.opener).first();
+      await opener.scrollIntoViewIfNeeded(); await settle(page);
+      await opener.click(); await settle(page);
+      ok(await isOpen(page, f.panel), `${f.name}: panel opens`); await shot(page, 'flow-' + slug(f.name));
+      if (f.check) await f.check(page);
+      await page.keyboard.press('Escape'); await settle(page);
+      ok(!(await isOpen(page, f.panel)), `${f.name}: Esc closes it`);
+      const back = f.focusReturn ? page.locator(f.focusReturn + ':visible').first() : opener;
+      ok(await back.evaluate(el => el === document.activeElement), `${f.name}: focus returns to ${f.focusReturn || 'its opener'}`);
+    } catch (e) { ok(false, `${f.name}: stopped: ` + String(e.message).split('\n')[0] + ' (check the selector, then the screenshot)'); }
   }
-  ok(noRing.length === 0, 'focus ring visible on the first 40 tab stops' + (noRing.length ? ' — missing on: ' + [...new Set(noRing)].join(', ') : ''));
+
+  // Keyboard, at phone and desktop widths: every focus stop shows a ring, and the ring contrasts
+  // with the band behind it (3:1). Desktop also saves a close-up of one ring on a light band and one on a dark band.
+  const desk = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+  await desk.addInitScript(colourTools);
+  const dpage = await desk.newPage(); await dpage.goto(url, { waitUntil: 'load' }); await settle(dpage);
+  for (const [p, label] of [[page, 'phone'], [dpage, 'desktop']]) {
+    if (p === page) { await page.goto(url, { waitUntil: 'load' }); await settle(page); }
+    const noRing = [], faint = [], picks = {};
+    for (let i = 0; i < 120; i++) {
+      await p.keyboard.press('Tab');
+      const r = await p.evaluate(i => { const el = document.activeElement; if (!el || el === document.body) return null;
+        if (el.hasAttribute('data-st-i')) return { wrapped: true };   // back at a stop already seen
+        el.setAttribute('data-st-i', i);
+        const band = __ct.bgOf(el.parentElement || el), rc = __ct.ringColour(el), L = __ct.lum(band);
+        const rr = rc && rc !== 'auto' && __ct.px(rc) ? __ct.ratio(__ct.px(rc), band) : null;
+        return { ring: !!rc, rr, tone: L < 0.18 ? 'dark' : L > 0.5 ? 'light' : 'mid',
+          name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40) }; }, i);
+      if (!r) continue;
+      if (r.wrapped) break;
+      if (!r.ring) noRing.push(r.name);
+      else if (r.rr !== null && r.rr < 3) faint.push(`${r.name} ${r.rr.toFixed(2)}:1`);
+      if (r.ring && !picks[r.tone]) picks[r.tone] = i;
+    }
+    ok(noRing.length === 0, `${label}: focus ring on every tab stop` + (noRing.length ? ' — missing on: ' + [...new Set(noRing)].join(', ') : ''));
+    ok(faint.length === 0, `${label}: focus ring contrasts with the band behind it (≥ 3:1)` + (faint.length ? ' — faint on: ' + [...new Set(faint)].join(', ') : ''));
+    if (p === dpage) for (const tone of ['light', 'dark']) {
+      if (picks[tone] === undefined) { console.log(`NOTE no focusable control sits on a ${tone} band, so no focus-${tone}.png`); continue; }
+      await dpage.keyboard.press('Tab');   // keyboard mode, so the next focus() shows :focus-visible
+      await dpage.evaluate(i => { const el = document.querySelector(`[data-st-i="${i}"]`); el.focus(); el.scrollIntoView({ block: 'center' }); }, picks[tone]);
+      await settle(dpage);
+      const bb = await dpage.locator(`[data-st-i="${picks[tone]}"]`).boundingBox();
+      if (bb) { const pad = 48, x = Math.max(0, bb.x - pad), y = Math.max(0, bb.y - pad);
+        await dpage.screenshot({ path: path.join(out, `focus-${tone}.png`), clip: { x, y, width: Math.min(1280 - x, bb.width + pad * 2), height: Math.min(800 - y, bb.height + pad * 2) } }); }
+    }
+  }
+  await desk.close();
 
   // Reduced motion: transitions/animations effectively off
   const rm = await browser.newContext({ ...devices['iPhone 13'], reducedMotion: 'reduce' });

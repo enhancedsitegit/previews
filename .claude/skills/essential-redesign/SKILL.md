@@ -81,7 +81,7 @@ If something is missing, don't invent it.
   - List the other in Facts to confirm.
 - **Make a contact sheet of the photos:** `python3 scripts/photo_sheet.py <photo-dir> <out-dir> [--brand <logo-or-other-brand-image>]`.
   - It prints each file's pixel size and the largest width it can be shown at (file width ÷ 1.5).
-  - With `--brand`, it also prints the main colours of the logo, sign, ad or van photo you pass.
+  - With `--brand`, it also prints the main colours of the logo, sign, ad or van photo you pass. It measures the whole image, so crop a photo of a van or sign to the painted area first, or sky and tarmac will top the list.
   - Look at the sheet and write one line per usable photo, saying only what is visible.
   - Mark which photos are strong enough for the hero.
 
@@ -191,13 +191,20 @@ Other projects' folders and notes in the same repository (other businesses, LEAR
    - critical first-load weight;
    - what is in the first phone screen;
    - whether a call link stays reachable while scrolling.
-3. Copy `scripts/states_template.js`, fill in this page's selectors, and run it. It already handles the phone viewport, screenshots, Esc and focus return, the sticky bar, the keyboard focus ring and reduced motion. Add the steps that are specific to this page, and screenshot each state on a phone:
-   - menu open;
-   - each step of any form;
-   - an empty submit, a fixed error and success;
-   - a filter changed;
-   - the sticky bar shown and hidden.
-4. Look at its screenshots, and tab through the page once yourself. The script checks for focus rings, Esc, focus return and reduced motion, but only your eyes can tell if a ring is easy to see.
+3. Copy `scripts/states_template.js`, fill in this page's selectors, and run it.
+   - It already checks:
+     - Esc and focus return;
+     - the sticky bar's timing and its button contrast while shown;
+     - the focus ring at every tab stop, and its contrast;
+     - reduced motion.
+   - List every other way into a panel in `CONFIG.flows`, such as service rows or a menu link that opens the form.
+   - Add this page's own steps in `pageSpecific()`, and screenshot each state on a phone:
+     - menu open;
+     - each step of any form;
+     - an empty submit, a fixed error and success;
+     - a filter changed;
+     - the sticky bar shown and hidden.
+4. Look at its screenshots, including the two focus shots it saves: one control focused on a light band and one on a dark band. The script checks that a ring exists, but only your eyes can tell if it is easy to see on both.
 
 ### 8. One critique pass, then fix
 
@@ -233,14 +240,19 @@ These are not negotiable, because the owner will be judged by every word on the 
   - "family-owned" or "locally owned";
   - "best in town", or any other claim the inputs don't support.
 - **Photo captions describe only what is visible,** plus what the inputs state about that photo. A caption supplied with the photo counts as a fact from that source, so keep close to its wording. Don't add dates, places or stories nobody gave you.
+  - Quote text inside a photo (a sign, a van, a label) only if you can read every word of it at full size. Otherwise describe it ("the old shop sign") without quoting it.
+- **Facts from older sources:**
+  - Lasting facts the business itself stated, and that nothing in the inputs contradicts, can go in the present tense. Examples are the founding year, the services and the techniques.
+  - Facts that drift go in the past tense with a date, or into Facts to confirm. Examples are who works there, hours, prices and how fast they reply.
 - **People whose current role is unconfirmed:**
-  - Quote them with the source and date ("Rob Gallinoto, in CT Old House, 2018").
+  - Quote them with the source and date ("Dana Reyes, in the Valley News, 2019").
   - Don't present them as today's staff.
   - List the question in Facts to confirm.
 - **Time-sensitive claims** like "open now" are computed from the real hours, or left out.
 - **Anything unconfirmed** goes in Facts to confirm, not on the page.
   - That includes hours, prices, service areas and ratings.
   - The one exception is a dated, attributed quote, which stays true as a quote.
+- **Press and owner quotes are not reviews.** On a page with few reviews or none, set them apart from anything that looks like a review: say who said it, where and when, and never add stars or put them under a heading like "What customers say". `references/research.md` has more.
 
 ## The craft bar, in brief
 

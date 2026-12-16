@@ -33,7 +33,9 @@ The code is plain ES5-style JS, so there's no build step, and it all runs inside
 }
 html{scroll-padding-top:88px}       /* = sticky header height + a little, so anchors don't hide under it */
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
-/* on dark bands, switch --focus to a light colour so the ring stays visible */
+/* switch --focus to a light colour on EVERY dark surface: the header, dark bands, the closing band,
+   the footer, the phone bar and dark panels. Missing the header is the usual slip.
+   One way: give each dark surface a class such as .on-dark{--focus:#fff} */
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:0s!important;scroll-behavior:auto!important}
@@ -165,9 +167,10 @@ On phones only, a bar fixed to the bottom shows the one or two main actions. It 
 .bar.on{transform:none;visibility:visible;transition:transform .3s var(--out),visibility 0s}
 .bar .btn{min-height:50px}
 @media (min-width:760px){.bar{display:none}}
-/* make sure the last content isn't hidden behind it on phones */
-@media (max-width:759px){body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}}
 ```
+Don't add bottom padding to `body` for the bar. The bar hides over the footer, so the end of the page is never covered. Padding on `body` would also show the body's colour as a strip under a dark footer.
+
+The bar's buttons sit on the bar's own background, not on the section behind it. Give the secondary button a style that reads on that background: an outline in the bar's own colour disappears. `scripts/states_template.js` checks their contrast while the bar is showing, because `check.js` sees the page at the top, where the bar is hidden.
 ```js
 var bar=window.bar={el:d.getElementById('bar'),hero:true,close:false,foot:false,sync:function(){
   var open=!!d.querySelector('dialog[open]');
@@ -323,7 +326,7 @@ form.addEventListener('submit',function(e){
 Every service, offer or price row can open the form with that choice already made. The person then starts at the next step and sees a removable "For: …" chip.
 
 ```html
-<a href="mailto:owner@example.com?subject=Reupholstering%20a%20chair" data-request="reupholster" data-label="Reupholstering a chair">Ask about this</a>
+<a href="mailto:owner@example.com?subject=Replacing%20a%20gate" data-request="gate" data-label="Replacing a gate">Ask about this</a>
 ```
 ```js
 d.querySelectorAll('[data-request]').forEach(function(b){
