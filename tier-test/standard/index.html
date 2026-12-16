@@ -1025,7 +1025,7 @@ textarea{resize:vertical;min-height:120px}
   var work=d.getElementById('work');
   if(work&&'IntersectionObserver' in window){var wio=new IntersectionObserver(function(es){if(es[0].isIntersecting){var p=work.querySelector('.case:not([hidden]) .cmp'); hint(p); wio.disconnect()}},{threshold:.5}); wio.observe(work.querySelector('.cmp-wrap')||work)}
   /* images fade in when they arrive */
-  if(motion) d.querySelectorAll('img[loading="lazy"]').forEach(function(img){img.classList.add('lz'); function ld(){img.classList.add('ld')} if(img.complete) ld(); else {img.addEventListener('load',ld,{once:true}); img.addEventListener('error',ld,{once:true})}});
+  if(motion) d.querySelectorAll('img[loading="lazy"]:not(.cmp img)').forEach(function(img){img.classList.add('lz'); function ld(){img.classList.add('ld')} if(img.complete) ld(); else {img.addEventListener('load',ld,{once:true}); img.addEventListener('error',ld,{once:true})}});
   /* one open answer at a time is not forced; summary toggles natively */
 })();
 </script>
