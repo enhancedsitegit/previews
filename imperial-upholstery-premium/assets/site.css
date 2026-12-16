@@ -200,6 +200,19 @@ p{margin:0;text-wrap:pretty}
 .js .cmp input:focus-visible ~ .rail .knob{outline:2px solid var(--focus);outline-offset:4px}
 .cmp-hint{display:none}
 .js .cmp-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--muted)}
+
+/* round 5: a full-width stage, pieces as a row of tabs above it */
+@media (min-width:900px){
+  .entries{grid-column:1/13;position:static;display:grid;grid-template-columns:repeat(4,1fr);column-gap:24px;margin:40px 0 0;border-top:0}
+  .entries button{border-top:1px solid var(--ink);border-bottom:0;padding:16px 0 4px}
+  .entries button::after{top:-1px;bottom:auto}
+  .entries .t{font-size:24px}
+  .viewer{grid-column:1/13;margin-top:20px}
+  .entry .mount{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:48px;padding:28px}
+  .js .entry .cmp .pair{max-height:min(80svh,700px)}
+  .entry .cmp{max-width:none}
+  .entry .label-row h3{font-size:44px}
+}
 @media (max-width:899px){
   .record .head,.record .head + p,.entries,.viewer{grid-column:1/13}
   .record .head + p{margin-top:12px}
