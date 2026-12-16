@@ -4,8 +4,9 @@
 
   1. Copy it next to your notes:  cp states_template.js <work-dir>/states.js
   2. Edit CONFIG to match your page (set a selector to null to skip that check).
-  3. Add this page's own steps in pageSpecific() (form steps, errors, filters …),
-     and list every other way into a panel in CONFIG.flows.
+  3. Add this page's own form steps in pageSpecific() (it runs with the form panel open),
+     states outside the panels in extra() (filters, a header that changes on scroll,
+     live regions, menu links), and list every other way into a panel in CONFIG.flows.
   4. Run:  node <work-dir>/states.js http://localhost:<port>/<folder>/ <out-dir>
 
   It prints PASS/FAIL lines and writes phone screenshots of each state to <out-dir>,
@@ -27,7 +28,7 @@ const CONFIG = {
   bar: '#bar',                              // phone action bar (null if none)
   barOnClass: 'on',                         // class the bar gets when shown
   heroCta: '#hero-cta',                     // the hero's own buttons
-  closing: '#closing',                      // closing call-to-action band (bar hides over it)
+  closing: '#closing',                      // YOUR closing call-to-action band's selector (the bar hides over it)
   // Every other way into a panel. Each flow starts from a fresh page load:
   //   name, opener (selector), panel (the dialog it opens),
   //   before(page)  optional steps first, e.g. open the menu,
@@ -95,6 +96,19 @@ async function pageSpecific(page) {
   //   await page.click('.chip >> nth=1'); ok((await page.locator('.chip >> nth=1').getAttribute('aria-pressed')) === 'true', 'chip pressed');
 }
 
+// ---- EDIT ME: states outside the panels. Starts from a fresh page load. Examples: ----
+async function extra(page) {
+  // A filter chip changes what shows, and a live region says so:
+  //   await page.locator('.chips').scrollIntoViewIfNeeded(); await settle(page);
+  //   await page.click('.chip >> nth=1'); await settle(page);
+  //   ok((await page.locator('.chip >> nth=1').getAttribute('aria-pressed')) === 'true', 'chip pressed');
+  //   ok(/Showing/.test(await page.locator('[aria-live]').innerText()), 'live region announces the change');
+  //   await shot(page, 'filter-changed');
+  // A menu link closes the menu and lands on its section, below the sticky header:
+  //   await page.click('[data-open="menu"]'); await settle(page); await page.click('#menu a[href="#services"]'); await settle(page);
+  //   ok(await page.evaluate(() => { const t = document.querySelector('#services').getBoundingClientRect().top; return t >= 0 && t < 140; }), 'menu link lands on the section');
+}
+
 (async () => {
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ ...devices['iPhone 13'] });
@@ -151,6 +165,10 @@ async function pageSpecific(page) {
     try { await pageSpecific(page); } catch (e) { ok(false, 'pageSpecific() stopped: ' + String(e.message).split('\n')[0]); }
   }
 
+  // States outside the panels
+  try { await page.goto(url, { waitUntil: 'load' }); await settle(page); await extra(page); }
+  catch (e) { ok(false, 'extra() stopped: ' + String(e.message).split('\n')[0] + ' (check the selector, then the screenshot)'); }
+
   // Other ways into a panel (CONFIG.flows)
   for (const f of CONFIG.flows || []) {
     try {
@@ -181,7 +199,9 @@ async function pageSpecific(page) {
       const r = await p.evaluate(i => { const el = document.activeElement; if (!el || el === document.body) return null;
         if (el.hasAttribute('data-st-i')) return { wrapped: true };   // back at a stop already seen
         el.setAttribute('data-st-i', i);
-        const band = __ct.bgOf(el.parentElement || el), rc = __ct.ringColour(el), L = __ct.lum(band);
+        const cs = getComputedStyle(el), inside = parseFloat(cs.outlineOffset) < 0 || /inset/.test(cs.boxShadow);
+        // a ring drawn inside the element (negative offset, inset shadow) sits on the element's own fill
+        const band = __ct.bgOf(inside ? el : (el.parentElement || el)), rc = __ct.ringColour(el), L = __ct.lum(band);
         const rr = rc && rc !== 'auto' && __ct.px(rc) ? __ct.ratio(__ct.px(rc), band) : null;
         return { ring: !!rc, rr, tone: L < 0.18 ? 'dark' : L > 0.5 ? 'light' : 'mid',
           name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40) }; }, i);

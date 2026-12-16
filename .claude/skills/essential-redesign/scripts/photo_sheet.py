@@ -104,6 +104,7 @@ def main():
         p = os.path.join(a.photo_dir, f)
         try:
             im = Image.open(p)
+            real = (im.format or "").lower().replace("jpeg", "jpg")
             im = ImageOps.exif_transpose(im)
             w, h = im.size
         except Exception as e:  # unreadable file
@@ -116,6 +117,9 @@ def main():
             note = "small: thumbnail/inline only"
         elif maxw < 640:
             note = "medium: up to a half-width slot"
+        ext = os.path.splitext(f)[1].lower().lstrip(".").replace("jpeg", "jpg")
+        if real and ext != real:
+            note = (note + "; " if note else "") + f"really {real.upper()}, not {ext.upper()}: convert by content, not name"
         rows.append((i, f, w, h, orient, os.path.getsize(p), maxw, note))
         t = im.convert("RGB")
         t.thumbnail((360, 270))
@@ -150,10 +154,17 @@ def main():
         print(f"wrote {out}")
 
     if a.brand:
+        bf = (Image.open(a.brand).format or "").lower().replace("jpeg", "jpg")
+        be = os.path.splitext(a.brand)[1].lower().lstrip(".").replace("jpeg", "jpg")
+        if bf and bf != be:
+            print(f"\nNote: {os.path.basename(a.brand)} is really {bf.upper()}, not {be.upper()}.")
         print(f"\nBrand colours from {os.path.basename(a.brand)} (share of non-background pixels):")
         main, vivid = logo_colours(a.brand) or ([], [])
+        import colorsys
         for hx, share in main:
-            print(f"  {hx}  {share:5.1%}")
+            r, g, b = (int(hx[k:k + 2], 16) / 255 for k in (1, 3, 5))
+            sat = colorsys.rgb_to_hsv(r, g, b)[1]
+            print(f"  {hx}  {share:5.1%}" + ("  neutral (grey/black): for text or lines, not an accent" if sat < 0.15 else ""))
         if vivid:
             print("Vivid accents (saturated pixels only; share of all non-background pixels):")
             for hx, share in vivid:

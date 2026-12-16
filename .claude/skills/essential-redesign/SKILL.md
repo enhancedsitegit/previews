@@ -80,8 +80,8 @@ If something is missing, don't invent it.
   - Pick one source of truth for each.
   - List the other in Facts to confirm.
 - **Make a contact sheet of the photos:** `python3 scripts/photo_sheet.py <photo-dir> <out-dir> [--brand <logo-or-other-brand-image>]`.
-  - It prints each file's pixel size and the largest width it can be shown at (file width ÷ 1.5).
-  - With `--brand`, it also prints the main colours of the logo, sign, ad or van photo you pass. It measures the whole image, so crop a photo of a van or sign to the painted area first, or sky and tarmac will top the list.
+  - It prints each file's pixel size and the largest width it can be shown at (file width ÷ 1.5). It also flags files whose real format differs from their name, such as a `.png` that is really WebP. Convert those by content.
+  - With `--brand`, it also prints the main colours of the logo, sign, ad or van photo you pass. It measures the whole image, so crop a photo of a van or sign to the painted area first, or sky and tarmac will top the list. Colours it marks neutral (greys) are for text and lines; take accents from the rest.
   - Look at the sheet and write one line per usable photo, saying only what is visible.
   - Mark which photos are strong enough for the hero.
 

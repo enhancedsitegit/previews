@@ -44,6 +44,9 @@ These rules come from real makeovers and the reviews they went through. They des
   - `text-wrap: pretty`.
 - **Sentence case everywhere.** No tracked ALL-CAPS labels above headings.
 - **Use one weight per role.** Bold inside body text marks the one sentence a reader should catch, such as the strongest line of a review.
+- **Look at the digits before you commit to a face.** The phone number and the dates are some of the most-read text on these pages. Set them in the chosen body face. A slashed or dotted zero, or a hooked 1, makes a phone number look like code.
+  - Some faces offer a plain zero through a stylistic set.
+  - If yours doesn't, set numbers in the other family, or choose another face.
 
 ## 2. Colour
 
@@ -96,6 +99,8 @@ These rules come from real makeovers and the reviews they went through. They des
     4. the headline, made shorter.
   - Never cut the primary action or the proof.
 - **Lower sections are as finished as the first.** Reviewers scroll.
+- **Use the desktop width.** A single narrow column, such as a list of steps, leaves half a 1440px screen empty and looks unfinished. Put what belongs with it alongside, such as a photo, a quote or the related facts, or narrow the section so the emptiness reads as margin.
+  - A grid with an odd item out leaves a hole, for example five rows in two columns. Let the last item span both columns, or use a list.
 - **Don't state the same fact twice in one view.** Count how often the page repeats the phone number and the hours. Keep them in the header or bar, the hero, the contact section and the footer.
 
 ## 4. Photos
@@ -207,7 +212,7 @@ Screenshot the states nobody screenshots: menu open, empty submit, selected opti
 
 ## 8. Typesetting details
 
-- **Phone numbers never break.** Wrap each one in a no-wrap span with `style="all:unset;white-space:nowrap"`, so no page rule can restyle it.
+- **Phone numbers never break.** Give each one a no-wrap class (`.nw{white-space:nowrap}`). If a component rule styles every span inside it, such as `.btn span{display:block}`, make the class win with a more specific selector, or use `style="white-space:nowrap"` on that one span. Use the same class for names and ranges that must stay whole, like "Dr. Reyes" and "2017–2021".
 - **Join pairs that belong together with a no-break space,** such as "48&nbsp;years" and "Dec&nbsp;2026".
 - **A button label is one span,** so the flex `gap` doesn't double up with a space.
 - **No line starts with a separator.** Put meta details on their own lines, or draw separators in the gap so they disappear when a line wraps.
@@ -256,7 +261,7 @@ Avoid these unless this business's own brand really is one of them:
 
 Look at the screenshots and answer each question honestly.
 
-1. **First phone screen.** Does it answer the top row of the decision table? Is the primary action visible without scrolling at 390×664? Is there visible *proof* (a rating, real work clearly in view, a credential), not only claims?
+1. **First phone screen.** Does it answer the top row of the decision table? Is the primary action visible without scrolling at 390×664, with the proof? At 360×640 (a small phone), is the primary action still visible? Is there visible *proof* (a rating, real work clearly in view, a credential), not only claims?
 2. **Can a visitor act from anywhere?** Is a call or book link reachable at every scroll position on a phone?
 3. **The sameness test.** Would this page fit another trade with the names swapped? Compare your first phone screen with the description in `example-tony-marzano.md`. Is it the same composition with new words?
 4. **One dominant band and one signature,** with everything else quieter. Is any section the same weight as its neighbours, three times in a row?
@@ -267,5 +272,7 @@ Look at the screenshots and answer each question honestly.
 9. **Honesty:** every claim traceable to the inputs? Reviews verbatim? Unconfirmed facts off the page?
 10. **Checks:** does `check.js` report no errors, no sideways scroll, no tap targets under 24px, contrast passing and the critical first load under budget? Does the states script pass, and do `focus-light.png` and `focus-dark.png` show a ring you can see at a glance?
 11. **The page's last screen on a phone:** does the footer run to the bottom edge, with no strip of another colour under it?
+12. **Desktop at 1440:** does any section leave half the width empty, or a grid with a hole in it?
+13. **Does it read as current?** Find any date on the business's own facts (team, photos, services) that makes the new site look old on its first day. Dates belong on reviews and press.
 
 Fix what fails, re-run `check.js`, then stop.
