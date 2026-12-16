@@ -23,7 +23,7 @@
 | Do they treat what my pet needs? | Clinic's service pages; dogs and cats only | Seven grouped rows, each opening the request with that service chosen | Services |
 | My pet is sick today | 13 comments on quick or urgent visits; emergency process not stated | "Unwell today? Call" in the services row and the request form | Services; form |
 | I'm new: what do I bring? | 39 first-visit comments; the clinic's new-client policy | Four-item checklist | Find us |
-| Where, and when are they open? | Address confirmed; hours contradict across sources. Pets are brought in, so a visitor who decides to go needs the way there at once | Street and town with a one-tap Google Maps "Directions" link; "Call for current hours" | Hero (first phone screen), sticky bar, menu, Find us, footer |
+| Where, and when are they open? | Address confirmed; hours contradict across sources. Pets are brought in, so a visitor who decides to go needs the way there at once | Street and town with a one-tap Google Maps "Directions" link; a map under the address, loaded only when scrolled near; "Call for current hours" | Hero (first phone screen), sticky bar, menu, Find us, footer |
 
 ## Ways to act (ranked)
 
@@ -57,7 +57,7 @@ White header: paw mark, "Spring Glen / Veterinary Clinic" in teal serif, a call 
 3. **Who you'll meet:** Dr. Mags (97 mentions), Kayla, Sara and Abby, from the team page, with client lines.
 4. **Services:** the clinic's own pages, grouped as owners think (new puppy, something wrong, teeth, surgery, refills, goodbye).
 5. **Reviews:** six quotes spread over 2017 to 2021, covering cats, anxious dogs, urgent visits, money and end of life.
-6. **Find us and new clients:** address, directions, contact, the new-client checklist.
+6. **Find us, then new clients:** address and Directions, the map (beside the details on desktop, under the address on phones), contact, then the new-client checklist.
 7. **Closing band** (sky): call or request.
 8. **Footer.**
 
@@ -79,7 +79,7 @@ White header: paw mark, "Spring Glen / Veterinary Clinic" in teal serif, a call 
 6. **Reply promise.** The form's success screen says the front desk would call to find a time. Confirm how and how fast you reply.
 7. **Prices and estimates.** None are published. Is the "NEW Reduced Prices for annual visits" offer (about 2018) still running? Do you give estimates before treatment? A 2020 survey asked for one. A 2021 survey mentions a senior discount; confirm before adding it.
 8. **Pharmacy.** Do you still price match (the page says "call for details")? What is the online store (VetSource) address, so it can be linked?
-9. **Parking and entrance.** Surveys in 2020 asked for clearer signage and parking information (front on Whitney Ave versus the back lot). Send directions for the page.
+9. **Parking and entrance.** Surveys in 2020 asked for clearer signage and parking information (front on Whitney Ave versus the back lot). Send directions for the page. The map uses your Google listing found by name and address; if you have your own Google Maps embed code (Share, Embed a map), send it and we will use that.
 10. **Curbside or drive-up visits** (2020–21 surveys): left off the page as a pandemic measure. Do you still offer them?
 11. **Logo.** We only have a 251×80 copy. The page uses its paw mark and sets the name in type. Please send the original or vector logo.
 12. **Photos.** Current photos of the building, waiting room and exam rooms. Who are the people in the "puppy kisses" and "two kittens" photos (captioned without names)?

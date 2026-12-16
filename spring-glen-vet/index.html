@@ -202,7 +202,6 @@ p{margin:0;text-wrap:pretty}
 
 /* find us */
 .find{background:var(--tint);padding:64px 0}
-.find-grid{display:grid;gap:40px}
 .checklist{list-style:none;margin:18px 0 0;padding:0}
 .checklist li{position:relative;padding:12px 0 12px 36px;border-bottom:1px solid var(--line)}
 .checklist li:last-child{border-bottom:0}
@@ -211,6 +210,11 @@ p{margin:0;text-wrap:pretty}
 .kittens img{width:150px;border-radius:10px}
 .kittens figcaption{font-size:15px;color:var(--muted)}
 .contact dl{margin:18px 0 0;display:grid;gap:16px}
+.contact .c-more{margin-top:24px}
+.map{margin-top:20px;aspect-ratio:4/3;border-radius:12px;border:1px solid var(--line);background:var(--field)}
+.map iframe{display:block;width:100%;height:100%;border:0;border-radius:11px}
+.map iframe.in-focus{outline:3px solid var(--focus);outline-offset:4px}
+.newc{margin-top:56px;padding-top:48px;border-top:1px solid var(--line)}
 .contact dt{font-size:15px;color:var(--muted)}
 .contact dd{margin:2px 0 0;font-size:18px}
 .contact dd a:not(.btn){display:inline-block;padding:10px 0}
@@ -385,7 +389,15 @@ fieldset.field[data-bad]{outline:2px solid var(--err);outline-offset:8px;border-
   .rv-head p{margin:0}
   .cards{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);grid-auto-columns:auto;overflow:visible;margin:40px 0 0;padding:0;gap:20px}
   .find{padding:104px 0}
-  .find-grid{grid-template-columns:1fr 1fr;gap:72px}
+  .contact{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:72px;grid-template-areas:"h map" "a map" "m map";grid-template-rows:auto auto 1fr}
+  .contact h2{grid-area:h}
+  .c-addr{grid-area:a}
+  .c-more{grid-area:m}
+  .map{grid-area:map;aspect-ratio:auto;min-height:460px;margin:0}
+  .newc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:72px;grid-template-areas:"h list" "k list";align-items:start;margin-top:88px;padding-top:72px}
+  .newc h2{grid-area:h}
+  .newc .checklist{grid-area:list;margin:0}
+  .newc .kittens{grid-area:k}
   .closing{padding:96px 0}
   .closing h2{font-size:44px}
   .closing .cta{grid-template-columns:auto auto;justify-content:center;max-width:none}
@@ -674,28 +686,18 @@ fieldset.field[data-bad]{outline:2px solid var(--err);outline-offset:8px;border-
 </section>
 
 <section class="find" id="find" aria-labelledby="find-h">
-  <div class="wrap find-grid">
-    <div>
-      <h2 id="find-h">New to Spring Glen?</h2>
-      <ul class="checklist">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Call <a class="lnk nw" href="tel:+12032482104">203-248-2104</a> or <a class="lnk" href="mailto:info@springglenvetclinic.com?subject=Appointment%20request" data-open="request" aria-haspopup="dialog">request an appointment</a>.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Arrive at least 10&nbsp;minutes early to fill in the new-client form, or ask us for the online version when you book.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Bring your pet’s records from your previous vet.</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Bring your dog on a leash or your cat in a carrier.</li>
-      </ul>
-      <figure class="kittens">
-        <img src="assets/img/two-kittens.webp" width="272" height="306" alt="A young woman with red hair holds two tabby kittens against her grey sweatshirt." loading="lazy">
-        <figcaption>Holding two kittens.</figcaption>
-      </figure>
-    </div>
+  <div class="wrap">
     <div class="contact">
-      <h2>Find us</h2>
-      <dl>
+      <h2 id="find-h">Find us</h2>
+      <dl class="c-addr">
         <div>
           <dt>Address</dt>
           <dd><address class="addr"><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Spring+Glen+Veterinary+Clinic%2C+1632+Whitney+Ave%2C+Hamden%2C+CT+06517">1632 Whitney Ave, Hamden, CT <span class="nw">06517</span></a></address>
             <a class="btn sec dir-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=Spring+Glen+Veterinary+Clinic%2C+1632+Whitney+Ave%2C+Hamden%2C+CT+06517"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Directions in Google Maps</span></a></dd>
         </div>
+      </dl>
+      <div class="map"><iframe src="https://www.google.com/maps?q=Spring+Glen+Veterinary+Clinic%2C+1632+Whitney+Ave%2C+Hamden%2C+CT+06517&amp;z=15&amp;hl=en&amp;output=embed" title="Map showing Spring Glen Veterinary Clinic at 1632 Whitney Ave, Hamden" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      <dl class="c-more">
         <div>
           <dt>Where</dt>
           <dd>Just a couple of miles from Lake Whitney. We serve the Spring Glen area, including New Haven, East Haven and North Haven.</dd>
@@ -713,6 +715,19 @@ fieldset.field[data-bad]{outline:2px solid var(--err);outline-offset:8px;border-
           <dd><a href="mailto:info@springglenvetclinic.com">info@springglenvetclinic.com</a><br>Fax <span class="nw">203-287-8192</span></dd>
         </div>
       </dl>
+    </div>
+    <div class="newc">
+      <h2>New to Spring Glen?</h2>
+      <ul class="checklist">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Call <a class="lnk nw" href="tel:+12032482104">203-248-2104</a> or <a class="lnk" href="mailto:info@springglenvetclinic.com?subject=Appointment%20request" data-open="request" aria-haspopup="dialog">request an appointment</a>.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Arrive at least 10&nbsp;minutes early to fill in the new-client form, or ask us for the online version when you book.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Bring your pet’s records from your previous vet.</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Bring your dog on a leash or your cat in a carrier.</li>
+      </ul>
+      <figure class="kittens">
+        <img src="assets/img/two-kittens.webp" width="272" height="306" alt="A young woman with red hair holds two tabby kittens against her grey sweatshirt." loading="lazy">
+        <figcaption>Holding two kittens.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -788,7 +803,7 @@ fieldset.field[data-bad]{outline:2px solid var(--err);outline-offset:8px;border-
         <li><a href="#team" data-close>Who you’ll meet</a></li>
         <li><a href="#services" data-close>Services</a></li>
         <li><a href="#reviews" data-close>Reviews</a></li>
-        <li><a href="#find" data-close>New clients and directions</a></li>
+        <li><a href="#find" data-close>Directions and new clients</a></li>
       </ul>
       <div class="menu-acts">
         <a class="btn act" href="tel:+12032482104"><span>Call <span class="nw">203-248-2104</span></span></a>
@@ -1041,6 +1056,15 @@ fieldset.field[data-bad]{outline:2px solid var(--err);outline-offset:8px;border-
     });
   });
   /* the menu hands over to the request panel, so two panels never stack */
+  // The map is a tab stop, but an iframe never matches :focus, so mark it while it holds focus.
+  var mapFrame=d.querySelector('.map iframe');
+  if(mapFrame){
+    var markMap=function(){ mapFrame.classList.toggle('in-focus', d.activeElement===mapFrame); };
+    window.addEventListener('blur',function(){ setTimeout(markMap,0); });
+    window.addEventListener('focus',markMap);
+    d.addEventListener('focusin',markMap);
+    d.addEventListener('focusout',function(){ setTimeout(markMap,0); });
+  }
   var menu=d.getElementById('menu'), menuBtn=d.querySelector('[data-open="menu"]');
   d.querySelector('[data-handover="request"]').addEventListener('click',function(e){
     e.preventDefault();
