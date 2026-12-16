@@ -93,7 +93,7 @@ p{margin:0;text-wrap:pretty}
 .stage-q footer{margin-top:10px;font-size:14.5px;color:rgb(242 236 226/.7)}
 .stage-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
 .stage-art{grid-column:7/13;grid-row:1;position:relative;height:min(580px,calc(100svh - 270px));min-height:500px}
-.drawing{position:absolute;left:5%;bottom:12%;width:38%;aspect-ratio:520/660;color:var(--brass-l);opacity:.85}
+.drawing{position:absolute;left:4%;bottom:21%;width:36%;aspect-ratio:520/660;color:var(--brass-l);opacity:.85}
 .drawing svg{width:100%;height:100%}
 .arch{position:absolute;right:3%;top:5%;width:min(370px,60%);aspect-ratio:4/5.2;margin:0}
 .arch .win{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:var(--night-3)}
