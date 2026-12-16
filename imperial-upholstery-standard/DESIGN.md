@@ -24,4 +24,30 @@ Local check.js could not run here because this environment has no browser to ins
 
 ## Tier test
 
-See the round notes added after the blind ranking.
+The test compared the Essential, Standard and Premium builds of Imperial Upholstery. Spring Glen's inputs weren't available, so this build uses Imperial instead. Each round, a fresh reviewer saw unlabelled phone and desktop screenshots in a shuffled order.
+
+| Round | Ranking | Standard vs Essential | Premium vs Standard |
+|---|---|---|---|
+| 1 to 4 | Premium, Standard, Essential | noticeable, up to close to obvious | noticeable |
+| 5 | Premium, Standard, Essential | **obvious at a glance** | noticeable when you look |
+
+**Round 5, what separates Standard from Essential:**
+
+- Colour: restrained burgundy and cream, against Essential's bright yellow.
+- Type: one refined serif, against Essential's generic sans.
+- Layout care: framed photos with captions and roman-numeral generation columns, against Essential's uneven before/after grid.
+
+**Changes between rounds:**
+
+- The accent moved from a sign colour to wine.
+- The hero became a single upright framed photo with no overlaps.
+- The stats strip moved inside the first screen.
+- Before/after became a two-column card beside portrait photos.
+- Decorative dots and dashed rules came out, and the build now uses one corner radius.
+- Subgrid and balanced headings were added, and all photos got the same grade.
+- In round 5, the dark hero panel was cut to end at the photo, which removed a dead corner and an empty band.
+
+**What the round 5 reviewer still flagged:**
+
+- The stats panel looks a little misaligned behind the photo card.
+- The before/after photos are soft, because the source files are small.

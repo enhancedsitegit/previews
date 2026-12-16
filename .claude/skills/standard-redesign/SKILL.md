@@ -104,7 +104,7 @@ Standard gets two passes, not one:
 
 ### H. The tier test
 
-Read `references/tier-test.md`. Put your screenshots beside an Essential build of the same business (build one with `essential-redesign` if none exists, and don't hold it back on purpose) and list the visible differences. If someone who knows nothing about the two would not say at a glance that yours looks more professional, it fails. Rework the weakest sections and look again.
+Read `references/tier-test.md`. Put your screenshots beside an Essential build of the same business (build one with `essential-redesign` if none exists, and don't hold it back on purpose) and list the visible differences. If someone who knows nothing about the two would not say at a glance that yours looks more professional, it fails. Rework the weakest sections and look again. Section 5 of `references/tier-test.md` lists what the first full tier test taught; build those in from the start.
 
 ### I. Hand off
 

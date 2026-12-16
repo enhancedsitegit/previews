@@ -70,4 +70,25 @@ Not built. Nothing in the inputs shows customers who need one.
 
 ## Tier test
 
-See the end of this file once the blind ranking has run.
+The test compared the Essential, Standard and Premium builds of Imperial Upholstery. Each round, a fresh reviewer saw unlabelled phone and desktop screenshots in a shuffled order. Premium ranked first in every round, but the gap to Standard stayed at "noticeable when you look" and never reached "obvious at a glance".
+
+**Round 5, what separates Premium from Standard:**
+
+- The signature pieces: the arched photo with its line drawing, the drag-to-compare stage and the numbered seat diagram.
+- More distinctive type (high-contrast Bodoni with brass italics) and a richer dark hero.
+- More detail on each piece, and a strip of key facts under the hero.
+
+**Changes between rounds:**
+
+- The Fig. 1 label was moved clear of the Plate I caption.
+- On phone, the piece tabs became a 2×2 grid and the sticky bar now matches the main button.
+- In round 5, the compare stage became a large dark mount sized by height, with tabs in a row above it.
+
+**What the round 5 reviewer still flagged:**
+
+- Some empty dark space remains at the top right of the stage.
+- The header changes from dark to light on scroll.
+- The thin display serif is hard to read at small sizes, and the Fig. 1 label is faint.
+- On phone, the sticky bar covers the piece tabs.
+
+**To widen the gap:** push the whole-page art direction further rather than polishing more parts. See section 5 of the standard-redesign skill's `references/tier-test.md`.

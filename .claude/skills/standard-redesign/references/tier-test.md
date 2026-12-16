@@ -30,3 +30,31 @@ Get a fresh reviewer that has seen none of the work and knows nothing about the 
 ## 4. Record it
 
 In DESIGN.md, add a short **Tier test** note: the builds compared, the reviewer's ranking and gap words, the three separating things per pair, and what you changed between rounds.
+
+## 5. What the first tier test taught (Imperial Upholstery, five rounds)
+
+Every round ranked the three builds in the right order. What moved the gaps from "noticeable" to "obvious" was fixing the things below, so build them in from the start.
+
+**Standard, against Essential**
+
+- **Accent colour:** a refined accent (wine, brass, deep green). A bright sign colour such as yellow on brown reads as a template within seconds.
+- **First screen:** one upright hero photo in a frame with a plain caption, and no overlapping cards. A dark panel behind it only where it holds content, ending at the photo's bottom edge. No dead corner and no empty band under it.
+- **Stats strip:** keep it inside the first screen, not floating below it.
+- **Before/after:** put the photos side by side, both portrait, in one card with a title and a one-line note. Never an uneven grid where one pair stacks and its caption drifts.
+- **Ornament:** no decorative dots or dashed rules. One corner radius everywhere.
+- **Grid and type:** use subgrid for cards that must line up, and `text-wrap:balance` on headings.
+- **Photos:** give every photo the same grade (exposure, white balance, warmth).
+- **Header:** on a light stuck header, use a dark button.
+
+**Premium, against Standard**
+
+- **A signature piece no lower tier has:** the drag-to-compare stage, the numbered seat diagram and the line drawing beside the arched photo were what reviewers named first.
+- **The compare stage:** make it large and dark, and size it by the viewport's height. Keep each photo's own shape and never force a cropped aspect, because that upscales and crops small photos badly. Put the piece tabs in a row above it, the title top-left and the details bottom-right, and leave no big empty corner.
+- **Drawing labels:** keep them clear of photo captions.
+- **Phone:** show piece tabs as a 2×2 grid. Make the sticky estimate bar match the main button, and keep it from covering tabs or controls.
+- **Header:** the header changing from dark to light as you scroll reads as inconsistent to some reviewers, so keep one look or make the change subtle.
+- **Gap to Standard:** this was the hardest gap. It stayed at "noticeable when you look" because Standard was already custom and elegant. To widen it, push the art direction further (a bolder idea for the whole page, more drawn work), rather than polishing parts that are already good.
+
+**Screenshots without a local browser**
+
+`tier-test/frames.html` takes `p` (page path), `n` (frames), `w` and `h` (frame size), `s` (scale), `a` (an element id to scroll to) and `dy` (extra pixels). The frame shows the page top first and scrolls to `a` only after a few seconds, sometimes 10 to 15. Wait, and take the screenshot again until it has scrolled.
