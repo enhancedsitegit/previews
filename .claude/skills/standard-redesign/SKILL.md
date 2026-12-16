@@ -23,7 +23,7 @@ Standard is **what the best-designed websites do**, applied to a local business:
 - **Structured for a decision.** A split hero with a pill, two actions and a reassurance row; a proof strip under it; services as clickable cards; a numbered "How it works"; a FAQ; a dark closing band. Essential has a few of these; Standard has all that the business can fill truthfully.
 - **Interactive where it shows the work.** Segmented tabs and a drag-to-compare slider for before and after (or a filterable gallery or tabbed menu), an accordion FAQ, the current section highlighted in the header, cards that respond to hover.
 - **Finished.** Consistent radii, hairline borders, soft shadows, designed hover and focus states, a multi-column footer, a phone action bar.
-- **Smooth.** Quiet, consistent motion in the spirit of Apple's sites: one set of curves and timings, soft reveals, images that fade in as they load, a sliding section indicator and tab thumb, buttons that respond to a press, panels that glide in and leave quickly. Nothing bounces, loops or makes the visitor wait, and reduced motion is fully supported.
+- **Smooth.** Quiet, consistent motion in the spirit of Apple's sites: one set of curves and timings, images that fade in as they load, a sliding section indicator and tab thumb, buttons that respond to a press, panels that glide in and leave quickly. Content never fades or slides in on scroll; it is simply there. Nothing bounces, loops or makes the visitor wait, and reduced motion is fully supported.
 - **Still honest and fast.** No invented facts, no stock or AI imagery, under the same first-load budget, keyboard-friendly and accessible.
 
 What Standard is not:

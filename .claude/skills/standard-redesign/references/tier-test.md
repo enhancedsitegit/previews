@@ -73,6 +73,6 @@ The plan owner liked the round 6 direction and asked for smoother, Apple-like mo
 
 - Smoothness comes from consistency more than from effects: one small set of curves and times across every component.
 - Moving indicators (nav pill, tab thumb) read as more finished than backgrounds that snap between items. Place them once without a transition, or they slide in from the left on load.
-- Reveals must use `translate`, not `transform`, or they override card hover lifts.
+- The plan owner then rejected scroll-triggered fade-ins outright as overused ("every time I see it I cringe"). They and the hero entrance came out. Smoothness lives in the interactions: the nav pill, tab thumb, slider, presses, FAQ and panels.
 - A lazy-image fade inside a compare slider shows both photos at once; leave those images out.
 - Hover movement belongs behind `(hover: hover) and (pointer: fine)`.

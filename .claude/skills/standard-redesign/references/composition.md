@@ -95,7 +95,7 @@ Two columns on desktop: the heading, a sentence and the contact details on the l
 
 - Every card, button and link has a designed hover, press and focus state. Focus rings are visible.
 - The header shows the section in view with a pill that slides between links.
-- Motion follows `references/motion.md`: one set of curves and times, small distances, fades over movement, nothing looping or bouncing, and a full reduced-motion fallback.
+- Motion follows `references/motion.md`: one set of curves and times, no fade-in or slide-in on scroll, nothing looping or bouncing, and a full reduced-motion fallback.
 - Content is visible without JavaScript or motion. No parallax, no scroll-jacking, no page transitions.
 
 ## 12. Photos
