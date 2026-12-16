@@ -182,6 +182,7 @@
   var d=document, reduce=matchMedia('(prefers-reduced-motion: reduce)');
   /* load moment */
   var stage=d.querySelector('.stage');
+  [].forEach.call(d.querySelectorAll('.drawing g:not(:first-of-type) path'),function(p){try{p.style.setProperty('--l',Math.ceil(p.getTotalLength())+1)}catch(e){}});
   if(stage) requestAnimationFrame(function(){requestAnimationFrame(function(){stage.classList.add('is-loaded')})});
   /* reveals: never hide what is already in view */
   var rv=[].slice.call(d.querySelectorAll('[data-reveal]'));

@@ -84,7 +84,7 @@ p{margin:0;text-wrap:pretty}
 .stage-txt{grid-column:1/7;grid-row:1;padding-bottom:40px}
 .plate{display:flex;align-items:center;gap:14px;color:var(--brass-l)}
 .plate::after{content:"";flex:1;max-width:120px;height:1px;background:currentColor;opacity:.6}
-.stage h1{font-size:clamp(46px,6.6vw,100px);line-height:.96;letter-spacing:-.02em;margin-top:28px;font-weight:400;font-variation-settings:"opsz" 96}
+.stage h1{font-size:clamp(44px,5.3vw,84px);line-height:.96;letter-spacing:-.02em;margin-top:28px;font-weight:400;font-variation-settings:"opsz" 96}
 .stage h1 em{display:block;font-style:italic;color:var(--brass-l)}
 .stage-q{margin:34px 0 0;max-width:33rem;padding-left:22px;border-left:1px solid rgb(215 182 123/.5)}
 .stage-q p{font:italic 400 23px/1.4 var(--serif);font-variation-settings:"opsz" 20}
@@ -105,10 +105,11 @@ p{margin:0;text-wrap:pretty}
 .facts b{display:block;font:400 30px/1.1 var(--serif);font-variation-settings:"opsz" 36;color:var(--linen);margin-bottom:6px;font-variant-numeric:lining-nums}
 .facts ul{display:contents}
 /* load moment: the drawing draws itself, the arch rises */
-.js .drawing [pathLength]{stroke-dasharray:1;stroke-dashoffset:1}
-.js .is-loaded .drawing [pathLength]{animation:draw 1.5s var(--out) forwards}
-.js .is-loaded .drawing g:nth-child(2) [pathLength]{animation-delay:.15s}
-.js .is-loaded .drawing g:nth-child(3) [pathLength]{animation-delay:.3s}
+.js .drawing [style*="--l"]{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.js .is-loaded .drawing [style*="--l"]{animation:draw 1.6s var(--out) forwards}
+.js .is-loaded .drawing g:nth-child(3) [style*="--l"]{animation-delay:.3s}
+.js .drawing g:first-of-type{opacity:0;transition:opacity 1.2s .9s}
+.js .is-loaded .drawing g:first-of-type{opacity:.55}
 @keyframes draw{to{stroke-dashoffset:0}}
 .js .arch{opacity:0;transform:translateY(26px)}
 .js .is-loaded .arch{animation:rise .9s var(--out) .1s forwards}
@@ -428,7 +429,7 @@ input[type=file]{font:inherit;font-size:15px;max-width:100%}
 #done .pv{font-size:14.5px;color:var(--muted);background:var(--linen-2);padding:14px 16px;margin-bottom:20px}
 
 @media print{.hdr,.bar,.scrim,.p-head .icon-btn,#done .btn,#done .pv{display:none!important}body *{visibility:hidden}#done,#done *{visibility:visible}#done{position:absolute;left:0;top:0}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important}.js [data-reveal]{opacity:1;transform:none}.js .arch{opacity:1;transform:none}.js .drawing [pathLength]{stroke-dashoffset:0}::view-transition-group(*){animation:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:0s!important}.js [data-reveal]{opacity:1;transform:none}.js .arch{opacity:1;transform:none}.js .drawing path{stroke-dashoffset:0!important}.js .drawing g:first-of-type{opacity:.55}::view-transition-group(*){animation:none!important}}
 ::view-transition-old(mount){animation:.25s var(--in) both vt-out}
 ::view-transition-new(mount){animation:.4s var(--out) both vt-in}
 @keyframes vt-out{to{opacity:0;transform:translateX(-16px)}}
