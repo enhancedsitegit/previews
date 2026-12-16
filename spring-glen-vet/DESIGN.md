@@ -23,15 +23,15 @@
 | Do they treat what my pet needs? | Clinic's service pages; dogs and cats only | Seven grouped rows, each opening the request with that service chosen | Services |
 | My pet is sick today | 13 comments on quick or urgent visits; emergency process not stated | "Unwell today? Call" in the services row and the request form | Services; form |
 | I'm new: what do I bring? | 39 first-visit comments; the clinic's new-client policy | Four-item checklist | Find us |
-| Where, and when are they open? | Address confirmed; hours contradict across sources | Address with directions; "Call for current hours" | Find us; footer |
+| Where, and when are they open? | Address confirmed; hours contradict across sources. Pets are brought in, so a visitor who decides to go needs the way there at once | Street and town with a one-tap Google Maps "Directions" link; "Call for current hours" | Hero (first phone screen), sticky bar, menu, Find us, footer |
 
 ## Ways to act (ranked)
 
 1. **Call 203-248-2104.** The clinic lists it first, online requests are not instant bookings, hours are unconfirmed and sick pets need a call. Header, hero, sticky bar, closing band.
 2. **Request an appointment:** a two-step preview form (pet and reason, then contact). It is a `mailto:` link underneath. The current AppointMaster link carries a session code and can't be confirmed (see below). Choosing "Sick or hurt" shows a call-first callout.
-3. **Directions** to 1632 Whitney Ave. **Email** info@springglenvetclinic.com.
+3. **Directions** to 1632 Whitney Ave, opening Google Maps (hero, sticky bar, menu, Find us, footer). **Email** info@springglenvetclinic.com.
 
-Phone sticky bar: Call + Request. It appears after the hero buttons scroll away and hides over the closing band, the footer and open panels.
+Phone sticky bar: Call + Request + Directions. It appears after the hero buttons scroll away and hides over the closing band, the footer and open panels.
 
 ## Look
 
