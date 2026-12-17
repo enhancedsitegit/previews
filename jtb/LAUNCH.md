@@ -17,7 +17,7 @@ This folder is a **preview**. It's built to be shown on enhancedsite.com and han
 - Test one real submission end to end before launch.
 
 ## 4. Owner sign-off
-- Every open item in `OWNER-QUESTIONS.md` that touches this site must be answered, or its copy removed.
+- Every open item in `docs/elite-fcts-jtb/OWNER-QUESTIONS.md` that touches this site must be answered, or its copy removed.
 - Check hours, licence numbers, offers and review counts against the owner's current numbers on launch day.
 
 ## 5. After launch
