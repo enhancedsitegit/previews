@@ -26,6 +26,7 @@ Many businesses share a name. Before collecting anything:
 This session's network may only reach approved hosts. When a request is refused by the network (the proxy says the host isn't allowed, not an error from the site itself):
 
 - Ask for the exact host to be allowed, with the environment tool this session offers for that, and say in one sentence why (for example "Download the photos from the business's own website"). The person will approve it. Ask for all the hosts you can foresee at once (the site and its image host), not one at a time.
+- If the request is rejected outright (an error, rather than the person declining), one host in it may be refused by the service while the others would be fine. Ask again in smaller groups, the hosts you need most first (the business's own site and its photo hosts), and leave out archive and other optional hosts.
 - If access isn't granted, carry on with what you can reach and say what was blocked in DESIGN.md.
 
 ## 3. The business's own website
