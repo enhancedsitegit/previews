@@ -49,6 +49,6 @@ Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the r
 | `build/` | Source (`build/src/<site>/`), build script (`build.py`) and browser checks (`checks.js`, `check_edges.js`) for `standard/jtb`, `standard/elite` and `standard/fcts` |
 | `docs/elite-fcts-jtb/` | Working notes for those three sites: lessons learned, owner questions, photo list, routing plan, review screenshots |
 | `docs/design-playbook/` | The design playbook merged from the design skills, and a reviewer's favourite details |
-| `examples/bellwick-demo/` | A concept site for a fictional company, built to test the playbook |
-| [`examples/tier-test/`](https://enhancedsitegit.github.io/previews/examples/tier-test/) | The same business (Imperial) built at Essential, Standard and Premium, to test that each plan looks clearly better than the one below. `frames.html` shows a page in several scrolled frames for screenshots |
+| `design-tests/bellwick-demo/` | A concept site for a fictional company, built to test the playbook |
+| [`design-tests/tier-test/`](https://enhancedsitegit.github.io/previews/design-tests/tier-test/) | The same business (Imperial) built at Essential, Standard and Premium, to test that each plan looks clearly better than the one below. `frames.html` shows a page in several scrolled frames for screenshots |
 | `404.html`, `robots.txt` | Site-wide not-found page, and a robots file that keeps previews out of search |
