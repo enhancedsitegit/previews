@@ -5,6 +5,23 @@ Website makeover previews for local service businesses, published with GitHub Pa
 
 Every preview is marked as a preview in its footer, carries `noindex`, and its forms send nothing.
 
+## What's in this repository
+
+Every top-level folder and file, what it holds, and when you'd open it.
+
+| Folder or file | What it holds | When you'd use it |
+|---|---|---|
+| `essential-site-previews/` | Essential-plan previews: one single-page site per business | To show a business owner their Essential preview, or to review or edit one |
+| `standard-site-previews/` | Standard-plan previews: one multi-page site per business | To show a business owner their Standard preview, or to review one |
+| `standard-site-build/` | The source, build script and checks that generate three of the Standard previews (J.T. Burke, Elite, First Choice) | To change one of those three sites: edit the source here, then rebuild |
+| `design-notes/` | The design playbook, and working notes from building the Standard sites (lessons, owner questions, photo list) | To learn how the sites are designed, or to see what's still open with an owner |
+| `design-tests/` | Sites built only to test designs: a made-up company and one business built at all three plans | To compare plans side by side, or to try a design idea without touching a real preview |
+| `.claude/` | The two Claude Code skills, `essential-redesign` and `standard-redesign`, that build new previews | To make a new preview: ask Claude Code in this repository for an Essential or Standard site |
+| `README.md` | This guide | To find your way around |
+| `404.html` | The page visitors see when an address doesn't exist; for the three generated Standard sites it shows that site's own not-found page | Rarely; it's rebuilt by `standard-site-build/build.py` |
+| `robots.txt` | Tells search engines not to index anything here | Never; it keeps previews out of search |
+| `.gitignore` | Files Git should skip, like screenshots in the root and temporary build files | Never, unless a new kind of temporary file appears |
+
 ## Previews
 
 | Folder | What it is |
@@ -42,7 +59,7 @@ Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the r
 - **What it delivers:** a folder under `standard-site-previews/<business>/` with one folder per page, `assets/` and a `DESIGN.md` with the design direction, the page list and the Facts to confirm.
 - `SKILL.md` is the process; `references/` holds direction, composition, pages, motion and the tier test; `scripts/photo_set.py` prepares the photos as one set.
 
-## Other folders
+## Notes and tests in detail
 
 | Folder | What it is |
 |---|---|
@@ -51,4 +68,3 @@ Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the r
 | `design-notes/design-playbook/` | The design playbook merged from the design skills, and a reviewer's favourite details |
 | `design-tests/fictional-lighting-company/` | Bellwick Landscape Lighting, a concept site for a made-up company, built to test the playbook |
 | [`design-tests/imperial-plan-comparison/`](https://enhancedsitegit.github.io/previews/design-tests/imperial-plan-comparison/) | The same business (Imperial) built at Essential, Standard and Premium, to test that each plan looks clearly better than the one below. `frames.html` shows a page in several scrolled frames for screenshots |
-| `404.html`, `robots.txt` | Site-wide not-found page, and a robots file that keeps previews out of search |
