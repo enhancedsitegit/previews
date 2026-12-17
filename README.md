@@ -5,20 +5,19 @@ Website makeover previews for local service businesses, published with GitHub Pa
 
 Every preview is marked as a preview in its footer, carries `noindex`, and its forms send nothing.
 
-## Live previews
+## Previews
 
-Each folder at the top level is one site, and its name is its web address, so don't rename or move these.
-
-| Folder | Business | Plan |
-|---|---|---|
-| [`tony-marzano/`](https://enhancedsitegit.github.io/previews/tony-marzano/) | Tony Marzano Plumbing & Heating (plus `pitch.html`, the owner pitch) | Essential |
-| [`imperial-upholstery/`](https://enhancedsitegit.github.io/previews/imperial-upholstery/) | Imperial Decorating & Upholstering | Essential |
-| [`imperial-standard/`](https://enhancedsitegit.github.io/previews/imperial-standard/) | Imperial Decorating & Upholstering, multi-page | Standard |
-| [`spring-glen-vet/`](https://enhancedsitegit.github.io/previews/spring-glen-vet/) | Spring Glen Veterinary Clinic | Essential |
-| [`rockys-barber/`](https://enhancedsitegit.github.io/previews/rockys-barber/) | Rocky's Barber Shop | Essential |
-| [`acme-lock/`](https://enhancedsitegit.github.io/previews/acme-lock/) | Acme Lock & Safe (built by the skill from the name alone) | Essential |
-| [`tier-test/`](https://enhancedsitegit.github.io/previews/tier-test/) | Plan comparison test builds | — |
-| [`elite/`](https://enhancedsitegit.github.io/previews/elite/), [`fcts/`](https://enhancedsitegit.github.io/previews/fcts/), [`jtb/`](https://enhancedsitegit.github.io/previews/jtb/) | Three multi-page trade sites, built from `src/` | — |
+| Folder | What it is |
+|---|---|
+| `essential/` | Essential-plan home pages, one folder per business, each served at `/previews/essential/<business>/` |
+| [`essential/tony-marzano/`](https://enhancedsitegit.github.io/previews/essential/tony-marzano/) | Tony Marzano Plumbing & Heating, plus `pitch.html` (the owner pitch) and the audit |
+| [`essential/imperial-upholstery/`](https://enhancedsitegit.github.io/previews/essential/imperial-upholstery/) | Imperial Decorating & Upholstering |
+| [`essential/spring-glen-vet/`](https://enhancedsitegit.github.io/previews/essential/spring-glen-vet/) | Spring Glen Veterinary Clinic |
+| [`essential/rockys-barber/`](https://enhancedsitegit.github.io/previews/essential/rockys-barber/) | Rocky's Barber Shop |
+| [`essential/acme-lock/`](https://enhancedsitegit.github.io/previews/essential/acme-lock/) | Acme Lock & Safe (built by the skill from the name alone) |
+| `imperial-standard/` | Imperial Decorating & Upholstering, multi-page Standard build |
+| `tier-test/` | Plan comparison test builds |
+| `elite/`, `fcts/`, `jtb/` | Three multi-page trade sites, built from `src/` by `tools/build.py` |
 
 Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the reasoning and the **Facts to confirm** for the owner. That list is the reviewer's checklist before anything goes to a client.
 
@@ -35,7 +34,7 @@ Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the r
 
 | Folder | What it is |
 |---|---|
-| `src/`, `tools/` | Source and build script for the `elite`, `fcts` and `jtb` sites (`tools/build.py` writes their folders), plus their checks |
+| `src/`, `tools/` | Source, build script and checks for the `elite`, `fcts` and `jtb` sites |
 | `docs/elite-fcts-jtb/` | Working notes for those three sites: lessons learned, owner questions, photo list, routing plan, review screenshots |
 | `docs/design-playbook/` | The design playbook merged from the design skills, and a reviewer's favourite details |
 | `examples/bellwick-demo/` | A concept site for a fictional company, built to test the playbook |

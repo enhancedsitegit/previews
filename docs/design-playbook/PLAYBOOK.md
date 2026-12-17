@@ -36,7 +36,7 @@ showpiece.
    findings in the audit. Unconfirmed facts go to OWNER-QUESTIONS.md, not onto the page.
 9. **Deliverables:** DESIGN.md, AUDIT.md (sourced), OWNER-QUESTIONS.md, LAUNCH.md, the
    page, and a pitch page showing before and after, the measured change and the reason
-   for each change. Reference: `tony-marzano/`.
+   for each change. Reference: `essential/tony-marzano/`.
 
 ## 1. The bar for a makeover
 
