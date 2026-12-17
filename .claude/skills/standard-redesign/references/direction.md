@@ -31,6 +31,13 @@ Seven qualities. Each has a check you can run on your own screenshots.
 
 Essential already does the first and fifth lightly. Standard does all seven, at a level an owner reads as "a real company's website".
 
+**Against Essential.** A blind reviewer comparing an Essential and a Standard page of the same business called the gap "noticeable when you look" when the Standard page was the same kind of page done better. What reviewers name when the gap is obvious:
+
+- **Scale:** photos run edge to edge in at least two places, and the headline is bigger; Essential frames its photos in a column.
+- **Depth:** more real content per screen: the work in a filterable set, the people, prices, an hours table with today marked, the policies in plain words.
+- **Proof as a centrepiece:** the rating as a large designed number with its count and source, near reviews with names and dates.
+- **Finish:** no empty boxes, no half-filled cards, no repeated sentences, nothing that looks like a placeholder.
+
 ## 2. Two ways this went wrong before
 
 **The luxury mood.** An early Standard build used an italic serif, wine and brass colours, and a decorative "workroom tag" motif. The plan owner called it "going in the direction of a luxury feel": decoration standing in for structure. The lesson: character must come from the business's own identity, not from a borrowed idea of "premium". No ornaments, seals, gold, faux textures or script fonts that the business doesn't own.
@@ -83,7 +90,7 @@ Their competitors in town are research for the decision table (Essential step 2)
 
 ## 7. Photography as layout
 
-- **The best photo leads**, big. Which photo is "best" is decided on the contact sheet: sharp, well lit, shows the place or the work, says something about this business only.
+- **The best photo leads**, big. Which photo is "best" is decided on the contact sheet: sharp, well lit, shows the place or the work, says something about this business only. Between an empty room and the same room with people at work, prefer the people when the photo is as good: customers choose people.
 - **Never show a photo larger than its file allows.** The file must be at least 1.5 times as wide as the photo is shown, in CSS pixels (Essential's rule): a 1500px file can fill 1000px of the layout and no more. `../essential-redesign/scripts/photo_sheet.py` prints each file's limit. This decides the hero form (`composition.md` §2): a full-width hero on a 1440px screen needs a file about 2200px wide; a 1200px file makes a strong split or a framed hero instead. `scripts/photo_set.py` won't enlarge, and `scripts/site_check.js` flags any photo shown above its size.
 - **Crop with intent.** Tight crops for craft and detail (hands, tools, a finish), wide ones for the place. Decide each photo's focal point and ratio in `photos.json`, so the set reads as one.
 - **Grade them as one set** (`scripts/photo_set.py`): exposure and white balance only, never the colour of the work.

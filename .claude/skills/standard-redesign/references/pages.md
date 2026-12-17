@@ -117,6 +117,6 @@ Follow `local-search.md` §3 and §4 on every page: titles, descriptions, one H1
 
 ## 11. Checking a page set
 
-- Run `scripts/site_check.js` on the whole folder (SKILL.md step 7). It runs Essential's `check.js` on every page and adds the site-wide checks: unique titles and descriptions, one H1 per page, internal links that resolve, structured data that parses, the same phone everywhere, and no leaked template text ("None", "undefined", "null").
+- Run `scripts/site_check.js` on the whole folder (SKILL.md step 8). It runs Essential's `check.js` on every page and adds the site-wide checks: unique titles and descriptions, one H1 per page, internal links that resolve, structured data that parses, the same phone everywhere, and no leaked template text ("None", "undefined", "null").
 - Click through every nav item, the services menu, the phone menu, every breadcrumb and every action button, and check that the form or booking link starts on the right service.
-- The critique passes (step G) apply to each page; the motion check applies once to the shared parts and once to anything only one page has.
+- The critique passes (SKILL.md step 9) apply to each page; the motion check applies once to the shared parts and once to anything only one page has.

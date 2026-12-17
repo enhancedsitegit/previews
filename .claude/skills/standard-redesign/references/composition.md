@@ -64,7 +64,7 @@ Choose the form that fits how customers choose:
 - **Photo index** (trades, studios): a list of services; on desktop, hovering or focusing a name shows its photo large beside the list; on phones each row has a small photo.
 - **Cards with photos:** only when every service has its own good photo. Cards in a set may differ in size (one large, others smaller) to show what matters most.
 
-Every service links to its own page (on a page set) and has a direct action with the service filled in (`?work=` or the booking link for that service).
+Every service links to its own page (on a page set) and has a direct action, with the service filled in where the system allows it (`?work=` on our own form, or the booking system's link for that service if it has one; otherwise its general booking link).
 
 ## 5. The signature interaction
 
@@ -80,7 +80,8 @@ One per site, built from the strongest visible proof. It is the section owners r
 
 - Portraits with names and roles, from the business's own pages or photos. A line from a review that names the person, with the reviewer's name, says more than a bio.
 - People only customers or the press name follow Essential's honesty rules.
-- No photos of people: names and roles as type, or leave the section out. Never initials in circles as stand-ins for faces on a Standard site.
+- Cards in a row are all the same kind: all with photos, or none. Someone without a photo gets a line under the cards ("Also cutting: Sam, Tuesdays to Saturdays"), not a half-empty card beside a full one.
+- No photos of anyone: names and roles as type, or leave the section out. Never initials in circles as stand-ins for faces on a Standard site.
 
 ## 7. Process
 
@@ -126,8 +127,10 @@ Run on screenshots at 390 and 1440, for the home page and each page type. Fix ev
 7. **Photos:** the best one leads, the set graded as one, none shown above its size?
 8. **Proof:** rating with count designed and linked; reviews verbatim with names and dates; none repeated?
 9. **Signature interaction:** works by touch, keyboard and without JavaScript?
-10. **Every service** reaches its page and the action with the service chosen?
+10. **Every service** reaches its page and the action, with the service chosen where the booking system allows it?
 11. **Local search** (`local-search.md` §3): titles, the same name, address and phone everywhere, review and listing links, Directions and map where they belong?
 12. **Phone layout** designed, not squeezed; nothing overflows at 360?
-13. **Motion check** (`motion.md` §8)?
-14. **Gates:** `scripts/site_check.js` passes?
+13. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none.
+14. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere).
+15. **Motion check** (`motion.md` §8)?
+16. **Gates:** `scripts/site_check.js` passes?

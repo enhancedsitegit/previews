@@ -21,7 +21,7 @@ If a section doesn't serve one of these, cut it. Readable in four minutes.
 
 You need three sets of facts before you write a word.
 
-**The current site** (SKILL.md step 1): `scripts/audit_site.js` on their home page, and on one or two pages that matter (the booking or contact page, the main service page). It measures on a throttled phone and saves screenshots. Then look at the screenshots yourself and add what a script can't judge. Note each finding with where it is and how you know.
+**The current site** (SKILL.md step 2): `scripts/audit_site.js` on their home page, and on one or two pages that matter (the booking or contact page, the main service page). It measures on a throttled phone and saves screenshots. Then look at the screenshots yourself and add what a script can't judge. Note each finding with where it is and how you know.
 
 - Where is the phone number, the rating and the main action, in phone screens from the top? (A phone screen is 664px tall at 390px wide. Divide the element's distance from the top by 664.)
 - Does the first screen say what the business does and where?
@@ -78,7 +78,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words. If the page needs scrolling past ten screens on a phone, cut.
+- **Short.** Each block under about 60 words. Aim for about twelve phone screens in all; if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 
@@ -91,6 +91,6 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 ## 5. Checking it
 
 - `node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/pitch/ <out>`: no must-fix.
-- `python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/pitch/index.html`: every review quote passes.
+- `python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/pitch/index.html --also <facts> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`.
 - Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
 - Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

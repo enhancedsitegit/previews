@@ -49,7 +49,10 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
     if (!R.error) {
       R.lcpSeconds = +((await p.evaluate(() => window.__lcp)) / 1000).toFixed(1);
       R.transferKB = Math.round(bytes / 1024); R.requests = requests; R.failedRequests = failed.slice(0, 10);
-      R.hostsThatFailedHere = [...netFailed]; // often this machine's network, not the site: never report these as the site's fault
+      // often this machine's network, not the site: never report these as the site's fault. Tracking and analytics hosts don't change what a visitor sees.
+      const TRACK = /google-analytics|googletagmanager|doubleclick|googlesyndication|googleadservices|facebook\.net|connect\.facebook|pinterest|p\.typekit\.net|hotjar|clarity\.ms|segment|mixpanel|tiktok|bing\.com|ads\.|pixel|stats\.|analytics/i;
+      R.hostsThatFailedHere = [...netFailed].filter(h => !TRACK.test(h));
+      R.trackingHostsBlockedHere = [...netFailed].filter(h => TRACK.test(h));
       await p.screenshot({ path: path.join(out, 'phone-first.png') });
       Object.assign(R, await p.evaluate(() => {
         const W = innerWidth, H = innerHeight;
@@ -77,7 +80,8 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
         const sizes = []; const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) { const n = walker.currentNode; if (n.textContent.trim().length < 3) continue; const el = n.parentElement; if (!el || !vis(el)) continue; sizes.push(parseFloat(getComputedStyle(el).fontSize)); }
         const small = sizes.filter(s => s < 12).length;
-        const taps = [...document.querySelectorAll('a,button,input,select')].filter(vis).map(e => e.getBoundingClientRect()).filter(r => r.height < 24 || r.width < 24).length;
+        // links inside running text are exempt, as in check.js and WCAG 2.2
+        const taps = [...document.querySelectorAll('a,button,input,select')].filter(vis).filter(e => !(e.tagName === 'A' && e.closest('p,li'))).map(e => e.getBoundingClientRect()).filter(r => r.height < 24 || r.width < 24).length;
         const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent).join(' ');
         const years = (text.match(/(?:©|copyright)\s*(?:\d{4}\s*[-–]\s*)?(\d{4})/i) || [])[1];
         const navLinks = new Set(links.filter(a => a.host === location.host && !a.hash).map(a => a.pathname)).size;
@@ -144,7 +148,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
   R.findings = F;
   fs.writeFileSync(path.join(out, 'audit.json'), JSON.stringify(R, null, 2));
   const md = [`# Current site audit`, ``, `${url}, measured ${R.measuredAt.slice(0, 10)}. ${R.network}.`, ``,
-    R.hostsThatFailedHere && R.hostsThatFailedHere.length ? `**Blocked here:** this machine could not reach ${R.hostsThatFailedHere.join(', ')}. Analytics and ad hosts don't matter. If any of them serves the site's fonts, images or booking widget, the screenshots and timings differ from what customers get: ask for access to those hosts (gather.md, Network access) and run this again, or don't use the screenshots to show how the site looks.\n` : '',
+    R.hostsThatFailedHere && R.hostsThatFailedHere.length ? `**Blocked here:** this machine could not reach ${R.hostsThatFailedHere.join(', ')} (tracking and analytics hosts are left out of this list: they don't change what a visitor sees). If any of them serves the site's fonts, images or booking widget, the screenshots and timings differ from what customers get: ask for access to those hosts (gather.md, Network access) and run this again, or don't use the screenshots to show how the site looks.\n` : '',
     R.error ? `**${R.error}**` : `Load: ${R.loadSeconds}s to load, main content at ${R.lcpSeconds}s, ${R.transferKB} KB in ${R.requests} requests. Title: "${R.title}". H1: ${R.h1.length ? R.h1.map(h => '"' + h + '"').join(', ') : 'none'}.`, ``,
     `## Findings, most serious first`, ``,
     ...['critical', 'high', 'medium', 'low', 'info', 'unverified'].flatMap(s => F.filter(f => f.sev === s).map(f => `- **${s}**: ${f.what} ${f.why}`)),

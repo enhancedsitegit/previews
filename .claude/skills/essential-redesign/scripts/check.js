@@ -53,11 +53,12 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
       if (inFrame(r.request())) embed.push(t); else bad.push(t); });
 
     // first-load weight, measured once at 390
-    const net = new Map();   // requestId -> {url, type, bytes}
+    const net = new Map();   // requestId -> {url, type, frame, bytes}
+    let cdp = null;
     if (w === 390) {
-      const cdp = await ctx.newCDPSession(page);
+      cdp = await ctx.newCDPSession(page);
       await cdp.send('Network.enable');
-      cdp.on('Network.requestWillBeSent', e => net.set(e.requestId, { url: e.request.url, type: e.type, bytes: 0 }));
+      cdp.on('Network.requestWillBeSent', e => net.set(e.requestId, { url: e.request.url, type: e.type, frame: e.frameId, bytes: 0 }));
       cdp.on('Network.loadingFinished', e => { const r = net.get(e.requestId); if (r) r.bytes = e.encodedDataLength; });
     }
 
@@ -71,7 +72,12 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
         const pic = i.closest('picture'); if (pic) pic.querySelectorAll('source[srcset]').forEach(so => so.getAttribute('srcset').split(',').forEach(c => { const x = c.trim().split(/\s+/)[0]; if (x) u.push(new URL(x, location.href).href); }));
         return u.filter(Boolean); })));
       const all = [...net.values()].filter(r => !r.url.startsWith('data:'));
-      const early = all.filter(r => r.type === 'Image' && lazy.has(r.url)), crit = all.filter(r => !early.includes(r));
+      // A lazy-loaded embed (the map) that the browser starts early because it sits within a couple of screens
+      // isn't needed for the first screen: its requests are listed apart, like early lazy images.
+      const allLazyFrames = await page.evaluate(() => { const f = [...document.querySelectorAll('iframe')]; return f.length > 0 && f.every(x => x.loading === 'lazy'); });
+      const mainId = allLazyFrames ? (await cdp.send('Page.getFrameTree')).frameTree.frame.id : null;
+      const inLazyFrame = r => allLazyFrames && r.frame && r.frame !== mainId;
+      const early = all.filter(r => (r.type === 'Image' && lazy.has(r.url)) || inLazyFrame(r)), crit = all.filter(r => !early.includes(r));
       const kb = a => Math.round(a.reduce((t, r) => t + r.bytes, 0) / 1024);
       R.load = { kb: kb(crit), requests: crit.length, lazyKb: kb(early), lazyRequests: early.length,
         files: crit.map(r => `${r.type} ${r.url.split('/').pop().split('?')[0] || '/'} ${Math.round(r.bytes / 1024)} KB`),
@@ -291,7 +297,7 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
   { const e = [...new Set(Object.values(R.widths).flatMap(v => v.embed || []))];
     if (e.length) L.push(`- Inside embedded frames (maps, videos), not counted above: ${e.length} issue(s), e.g. ${e.slice(0, 4).join('; ')}`); }
   if (R.load) L.push(`- Critical first load at 390px: ${R.load.kb} KB in ${R.load.requests} requests (HTML, CSS, JS, fonts, eager images; ${R.load.note})`,
-    `- Plus lazy images the browser fetched early because they sit near the first screen: ${R.load.lazyKb} KB in ${R.load.lazyRequests} requests (not counted against the budget)`,
+    `- Plus lazy images and lazy embeds (the map) the browser fetched early because they sit within a few screens of the top: ${R.load.lazyKb} KB in ${R.load.lazyRequests} requests (not counted against the budget)`,
     `- Critical files: ${R.load.files.join(', ')}`);
   L.push(`- Fonts loaded: ${(w390.fonts || []).join(', ') || 'none detected'}`);
   L.push(`- Title: ${w390.title || '(none)'}`, `- Description: ${w390.desc || '(none)'}`, `- Robots: ${w390.robots || '(none)'}`);
