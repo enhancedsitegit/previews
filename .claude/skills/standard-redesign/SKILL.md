@@ -71,6 +71,7 @@ As Essential step 6, with these changes:
 - **Interaction and motion:** `references/composition.md` §11 and `references/motion.md`. Add motion last, once layout, copy and photos are right. Content is visible without JavaScript or motion, and a reload halfway down shows everything.
 - **Budget:** the same first-load budget as Essential (about 500 KB and 10 requests). One variable font file is the norm.
 
+- **Folder:** build in the folder you were given. If none was given and you're in this repository, use `standard-site-previews/<business-name>/` (lowercase, hyphens), as `standard-site-previews/imperial-upholstery/` is. Keep the brief and working files outside the repository.
 - **Pages:** build the full page set in `references/pages.md`: home, a page per main service, and the work, about, visit and estimate pages the business can fill, up to ten. Shared `assets/site.css` and `assets/site.js`, the same parts on every page, and a title and description per page written for local search. A client gets the whole site, never a single long page.
 
 ### F. Run the built-in checks

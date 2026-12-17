@@ -1,0 +1,39 @@
+# R9 LCP, iPhone 13 @3x, Slow 4G (1.6 Mb/s, 150 ms RTT), 4x CPU, cache off. Measured on the local build, one run per route.
+# Before R9: jtb/ 5.19s (after-hd.jpg), jtb/work/ 1.27s, elite/careers/ 1.95s (van.jpg), fcts/ 0.83s (76K, mostly logo.png).
+jtb/                   LCP 1.40s / 1.40s   IMG after.webp                     311K
+jtb/about/             LCP 2.05s / 2.05s   IMG team.webp                      143K
+jtb/estimate/          LCP 1.24s / 1.24s   P Three short steps. The v         143K
+jtb/guarantee/         LCP 1.17s / 1.17s   P We are 100% committed to         51K
+jtb/porches/           LCP 2.28s / 2.28s   IMG porch.webp                     197K
+jtb/reviews/           LCP 1.11s / 1.11s   P Full reviews, word for w         51K
+jtb/roofing/           LCP 2.24s / 2.24s   IMG roofing.webp                   196K
+jtb/siding/            LCP 1.79s / 1.79s   IMG siding.webp                    143K
+jtb/windows/           LCP 1.98s / 1.98s   IMG windows.webp                   158K
+jtb/work/              LCP 1.30s / 1.30s   H1 Real Connecticut homes,         418K
+elite/                 LCP 1.06s / 1.06s   H1 AC blowing warm? Tell us        1K
+elite/about/           LCP 1.71s / 1.71s   IMG van.webp                       140K
+elite/areas/           LCP 0.63s / 0.63s   H1 Fourteen towns, all with        1K
+elite/careers/         LCP 1.70s / 1.70s   IMG van.webp                       140K
+elite/contact/         LCP 0.69s / 0.69s   P Booking a visit is faste         1K
+elite/cooling/         LCP 0.60s / 0.60s   H1 Air conditioning repair         1K
+elite/financing/       LCP 0.74s / 0.74s   P A new furnace or AC is a         1K
+elite/heat-pumps/      LCP 0.71s / 0.71s   P Thinking about a heat pu         1K
+elite/heating/         LCP 0.59s / 0.59s   P No heat on a cold night?         1K
+elite/plan/            LCP 0.70s / 0.70s   H1 Epic Agreement maintenan        1K
+elite/reviews/         LCP 0.58s / 0.58s   H1 Customers name Alex, Kev        1K
+elite/specials/        LCP 0.72s / 0.72s   P Going electric with a he         1K
+elite/thermostat/      LCP 0.71s / 0.71s   P A thermostat built for y         1K
+fcts/                  LCP 0.87s / 0.87s   H1 Tree down or in the way?        18K
+fcts/about/            LCP 0.64s / 0.64s   H1 A family business with r        18K
+fcts/areas/            LCP 0.64s / 0.64s   H1 Five areas, one crew yar        18K
+fcts/careers/          LCP 0.64s / 0.64s   H1 Join the First Choice cr        18K
+fcts/contact/          LCP 0.63s / 0.63s   H1 Contact First Choice            18K
+fcts/financing/        LCP 0.65s / 0.65s   H1 Tree service financing          18K
+fcts/land-clearing/    LCP 0.72s / 0.72s   H1 Bush hogging and land cl        18K
+fcts/quote/            LCP 0.59s / 0.59s   H1 Free quote from a photo         18K
+fcts/reviews/          LCP 0.62s / 0.62s   H1 4.8 stars from 476 Googl        18K
+fcts/storm/            LCP 0.67s / 0.67s   H1 Tree down? Call now, 24/        18K
+fcts/stump-grinding/   LCP 0.66s / 0.66s   H1 Stump gone. No big hole.        18K
+fcts/tree-removal/     LCP 1.14s / 1.14s   H1 Tree removal, close to t        18K
+fcts/trimming/         LCP 0.66s / 0.66s   H1 Trimming that keeps tree        18K
+fcts/work/             LCP 0.60s / 0.60s   H1 Jobs, in our customers’         18K

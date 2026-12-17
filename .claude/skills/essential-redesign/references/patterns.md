@@ -168,6 +168,8 @@ On phones only, a bar fixed to the bottom shows the one or two main actions. It 
 .bar .btn{min-height:50px}
 @media (min-width:760px){.bar{display:none}}
 ```
+If customers come to the business, one of the bar's buttons is Directions, linking to Google Maps (see craft.md, "Location and hours"). With three actions (Call, Book, Directions), make Directions a compact icon-and-word button so all three fit at 360px.
+
 Don't add bottom padding to `body` for the bar. The bar hides over the footer, so the end of the page is never covered. Padding on `body` would also show the body's colour as a strip under a dark footer.
 
 The bar's buttons sit on the bar's own background, not on the section behind it. Give the secondary button a style that reads on that background: an outline in the bar's own colour disappears. `scripts/states_template.js` checks their contrast while the bar is showing, because `check.js` sees the page at the top, where the bar is hidden.
@@ -310,10 +312,16 @@ function show(n,focus){
   if(focus){var h=form.querySelector('.step[data-step="'+n+'"] h3'); h&&h.focus({preventScroll:true});}
 }
 back.addEventListener('click',function(){show(step-1,true)});
+form.addEventListener('change',function(e){   // a choice error clears as soon as one is picked
+  if(e.target.type==='radio'){var er=d.getElementById(e.target.name+'-err'); if(er) er.hidden=true;}
+});
 form.addEventListener('submit',function(e){
   e.preventDefault();
-  var cur=form.querySelector('.step[data-step="'+step+'"]'), req=cur.dataset.require;  // e.g. data-require="need"
-  if(req&&!val(req)){var er=d.getElementById(req+'-err'); er.hidden=false; cur.querySelector('input').focus({preventScroll:true});
+  var cur=form.querySelector('.step[data-step="'+step+'"]');
+  // data-require lists this step's required choice groups by name: data-require="need" or data-require="species seen"
+  var miss=(cur.dataset.require||'').split(/\s+/).filter(function(n){return n&&!val(n)});
+  miss.forEach(function(n){d.getElementById(n+'-err').hidden=false});
+  if(miss.length){var er=d.getElementById(miss[0]+'-err'); form.querySelector('input[name="'+miss[0]+'"]').focus({preventScroll:true});
     er.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}); return;}
   // check this step's own fields before moving on, on every step, not only the last
   var bad=null; cur.querySelectorAll('input,textarea,select').forEach(function(f){ if(checks[f.id]&&!check(f.id,true)&&!bad) bad=f; });
@@ -359,7 +367,7 @@ function success(){
 <div id="done" hidden>
   <h3 id="done-h" tabindex="-1">Request ready</h3>
   <p id="done-p"></p>
-  <p class="pv">This is a preview of the new site, so nothing was sent. On the live site this goes straight to the owner.</p>
+  <p class="preview-note">This is a preview of the new site, so nothing was sent. On the live site this goes straight to the owner.</p>
 </div>
 ```
 
@@ -374,9 +382,10 @@ function fmtPhone(v){
 }
 ```
 
-**Open now, computed from the real hours in the business's time zone.** Use this only if the hours are confirmed facts.
-- If the hours are in Facts to confirm, leave them off the page; stale hours send people to a locked door.
-- Say how to find out instead ("Call ahead for showroom hours"), and list them in Facts to confirm.
+**Open now, computed from the real hours in the business's time zone.** Use this only for hours the owner has confirmed.
+- Hours that come only from the old site are still the business's own fact: show them as published and list them in Facts to confirm (SKILL.md, "Facts from older sources"). Marking today's row is fine.
+- Don't turn unconfirmed hours into live claims such as "Open now" or "Closes at 6 today". If the old hours are stale, those are the lines that send someone to a locked door.
+- Leave the hours off only when the sources disagree or none give them. Say how to find out instead ("Call ahead for showroom hours"), and list them in Facts to confirm.
 
 ```js
 var HOURS={1:[9,17],2:[9,17],3:[9,17],4:[9,17],5:[9,17],6:[10,14]};   // 0=Sun … from the facts, never guessed

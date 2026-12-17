@@ -1,6 +1,6 @@
 ---
 name: essential-redesign
-description: Design and build an Essential-plan website for a local service business that has no website, or one roughly ten or more years out of date. The result is one launch-quality home page. Its structure comes from what that business's customers weigh before choosing, built only from the business's own facts, reviews and photos, with professional craft. Use this whenever you are asked to design, redesign, make over or build a home page or preview site for a local business at the Essential level, including trades, clinics, shops, salons, studios, garages and firms. Also use it when you are handed a business's facts, reviews and photos and asked for "a site", even if the word Essential isn't used. Do not use it for Standard or Premium work, for finding businesses, for outreach emails or for audits.
+description: Design and build an Essential-plan website for a local service business that has no website, or one roughly ten or more years out of date. The result is one launch-quality home page. Its structure comes from what that business's customers weigh before choosing, built only from the business's own facts, reviews and photos, with professional craft. Use this whenever you are asked to design, redesign, make over or build a home page or preview site for a local business at the Essential level, including trades, clinics, shops, salons, studios, garages and firms. Also use it when you are given just a business's name and location and asked to make its site (the skill gathers the facts, reviews, ratings and photos itself), or handed a business's facts, reviews and photos and asked for "a site", even if the word Essential isn't used. Do not use it for Standard or Premium work, for prospecting for businesses to approach, for outreach emails or for audits.
 ---
 
 # Essential redesign
@@ -46,6 +46,8 @@ So **the content and the order of the page come from research on this business's
 
 ## Inputs
 
+**Given only a name and location?** Then gathering is your job: follow `references/gather.md` first. It is a short, fixed checklist (the business's website, its Google listing, its own social pages, Yelp), not open research. It confirms the right business, collects the rating and count, readable reviews and the business's own photos, and writes the brief.
+
 You should have:
 
 - **Facts:**
@@ -80,8 +82,8 @@ If something is missing, don't invent it.
   - Pick one source of truth for each.
   - List the other in Facts to confirm.
 - **Make a contact sheet of the photos:** `python3 scripts/photo_sheet.py <photo-dir> <out-dir> [--brand <logo-or-other-brand-image>]`.
-  - It prints each file's pixel size and the largest width it can be shown at (file width ÷ 1.5).
-  - With `--brand`, it also prints the main colours of the logo, sign, ad or van photo you pass. It measures the whole image, so crop a photo of a van or sign to the painted area first, or sky and tarmac will top the list.
+  - It prints each file's pixel size and the largest width it can be shown at (file width ÷ 1.5). It also flags files whose real format differs from their name, such as a `.png` that is really WebP. Convert those by content.
+  - With `--brand`, it also prints the main colours of the logo, sign, ad or van photo you pass. It measures the whole image, so crop a photo of a van or sign to the painted area first, or sky and tarmac will top the list. Colours it marks neutral (greys) are for text and lines; take accents from the rest.
   - Look at the sheet and write one line per usable photo, saying only what is visible.
   - Mark which photos are strong enough for the hero.
 
@@ -90,7 +92,7 @@ If something is missing, don't invent it.
 Read `references/research.md`; it has the method and sourced figures. In short:
 
 - **Name the buying situation.** How urgent is it? Where does the service happen (their home, the shop, remotely)? Is it one-off or ongoing? How visible are prices? How risky is it, and is it regulated? How does the customer feel?
-- **Mine the reviews.** Run `python3 scripts/review_tally.py`. If there are few reviews or none, use the "If there are few reviews, or none" section of research.md instead. Never fill the gap.
+- **Mine the reviews.** Run `python3 scripts/review_tally.py`. If you have a rating and count but little or no review text, the rating is still your proof: show it with its source and count (gather.md, section 4). If there are few reviews or none, use the "If there are few reviews, or none" section of research.md instead. Never fill the gap.
   - Read 15–20 reviews first, then choose the themes and count them.
   - Count which staff are named.
   - Collect the strongest sentence from the best reviews.
@@ -107,6 +109,16 @@ Read `references/research.md`; it has the method and sourced figures. In short:
   - planned and considered → quote or book;
   - customers come to them → directions and hours;
   - appointment-based → book.
+- **Decide whether getting there is part of the action.** Go back to step 2's buying situation: where does the service happen?
+  - **Customers come to the business** (a clinic, a shop, a salon, a garage, a showroom). Picture a visitor who likes the page and the reviews and decides to go. They must be able to open the place in Google Maps in one tap, from anywhere on the page. If they have to search the name in Maps themselves, the results can put a competitor or a paid Maps ad in front of them. So:
+    - the first phone screen shows the street and town, with a "Directions" link that opens Google Maps;
+    - the phone action bar carries Directions next to the main action;
+    - the menu shows the address and Directions near the top;
+    - the location section has the address, Directions, a map that loads only when scrolled near, and parking and the entrance if known, and it sits as high as its rank in the decision table.
+  - **The business comes to the customer** (a plumber, a cleaner, a mobile groomer). Show the area served instead. The address can live in the footer and the JSON-LD.
+  - **Both** (a shop that also does house calls): follow what the reviews and facts show most customers do.
+  - The link format and the map embed are in `references/craft.md` under "Location and hours".
+- **If the business already books or quotes through a working online system** (a booking app, a scheduler, a quote tool), that is the request path. Link to it and say where it goes ("Book online, opens our booking page"). Build the preview form when there's no such system, or when the inputs don't give a stable link to it (one carrying a session code isn't stable). If your job doesn't let you open the link, go by what the inputs say about it. Either way, list the choice in Facts to confirm.
 - **First screen:** the primary action plus at most one secondary.
 - **The header** keeps the primary action. A compact header button doesn't count against the first screen's limit.
 - **The first phone screen must show proof, not only claims.** That means something a visitor can see or check: the rating, a real photo of the work clearly in view (not just its top edge), or a credential with its number.
@@ -136,7 +148,7 @@ Read `references/research.md`; it has the method and sourced figures. In short:
 
 ### 5. Write DESIGN.md (short)
 
-Keep it to one or two screens. It should cover:
+Keep the reasoning to one or two screens. The decision table and Facts to confirm can run as long as they need to. It should cover:
 
 - the job of the page;
 - who is reading and in what situation;
@@ -151,7 +163,7 @@ Keep it to one or two screens. It should cover:
 
 ### 6. Build
 
-Build in the folder you were given: `index.html` plus `assets/` (`fonts/`, `img/`).
+Build in the folder you were given. If none was given and you're in this repository, use `essential-site-previews/<business-name>/` (lowercase, hyphens), and keep the brief and your working files in a scratch folder outside the repository: only the page, `assets/` and `DESIGN.md` are delivered. The page is `index.html` plus `assets/` (`fonts/`, `img/`). Put the CSS and JS inline in `index.html`. The page is small, and that saves requests. `assets/` holds only fonts and images.
 
 Other projects' folders and notes in the same repository (other businesses, LEARNINGS files, owner-question lists) aren't inputs, so leave them alone. Everything this job needs is in the skill and the brief.
 
@@ -191,25 +203,29 @@ Other projects' folders and notes in the same repository (other businesses, LEAR
    - critical first-load weight;
    - what is in the first phone screen;
    - whether a call link stays reachable while scrolling.
-3. Copy `scripts/states_template.js`, fill in this page's selectors, and run it.
+3. Run `python3 scripts/verify_quotes.py <reviews file> <folder>/index.html [--also <facts or press files>]`.
+   - It checks every `<blockquote>`, `<q>` and `[data-quote]` against the reviews word for word, with "…" cuts in order. It also checks that the reviewer's name and year sit next to each quote, and prints each review's rating.
+   - It lists any other curly-quoted text it couldn't check, so put every quote in one of those elements, including a short one inside a bio or caption.
+   - Fix every FAIL. A FAIL means the words on the page aren't the customer's.
+4. Copy `scripts/states_template.js`, fill in this page's selectors, and run it.
    - It already checks:
      - Esc and focus return;
      - the sticky bar's timing and its button contrast while shown;
      - the focus ring at every tab stop, and its contrast;
      - reduced motion.
    - List every other way into a panel in `CONFIG.flows`, such as service rows or a menu link that opens the form.
-   - Add this page's own steps in `pageSpecific()`, and screenshot each state on a phone:
+   - Add this page's own form steps in `pageSpecific()`, and states outside the panels (filters, a header that changes on scroll, live regions) in `extra()`. Screenshot each state on a phone:
      - menu open;
      - each step of any form;
      - an empty submit, a fixed error and success;
      - a filter changed;
      - the sticky bar shown and hidden.
-4. Look at its screenshots, including the two focus shots it saves: one control focused on a light band and one on a dark band. The script measures the ring's contrast, but only your eyes can tell if it is easy to see on both.
+5. Look at its screenshots, including the two focus shots it saves: one control focused on a light band and one on a dark band. The script measures the ring's contrast, but only your eyes can tell if it is easy to see on both.
 
 ### 8. One critique pass, then fix
 
 - Look at the screenshots, not the code. Go through the critique list at the end of `references/craft.md`, the sameness test and the honesty rules below.
-- Write the findings as must-fix and should-fix, fix them, and run `check.js` once more.
+- Write the findings as must-fix and should-fix, fix them, and run `check.js` and `verify_quotes.py` once more.
 - Then stop. Essential is one careful pass, not endless polishing.
 
 ### 9. Hand off
@@ -231,7 +247,9 @@ These are not negotiable, because the owner will be judged by every word on the 
   - mark cuts with "…";
   - use the reviewer's name as given;
   - show the source and date;
-  - link to the original when you have the link.
+  - link to the original when you have the link;
+  - if the source system mangled characters, such as apostrophes dropped ("I m", "who s") or `&amp;` left in, restore only those characters. Never change a word, and say so in DESIGN.md. Prefer quotes that need no repair.
+  - `scripts/verify_quotes.py` checks every quote on the page against the reviews (step 7).
 - **Never invent anything**, including:
   - testimonials, ratings or counts;
   - prices, guarantees or warranties;
@@ -241,18 +259,25 @@ These are not negotiable, because the owner will be judged by every word on the 
   - "best in town", or any other claim the inputs don't support.
 - **Photo captions describe only what is visible,** plus what the inputs state about that photo. A caption supplied with the photo counts as a fact from that source, so keep close to its wording. Don't add dates, places or stories nobody gave you.
   - Quote text inside a photo (a sign, a van, a label) only if you can read every word of it at full size. Otherwise describe it ("the old shop sign") without quoting it.
-- **Facts from older sources:**
-  - Lasting facts the business itself stated, and that nothing in the inputs contradicts, can go in the present tense. Examples are the founding year, the services and the techniques.
-  - Facts that drift go in the past tense with a date, or into Facts to confirm. Examples are who works there, hours, prices and how fast they reply.
-  - A fact the main action depends on, such as "estimates are free", can stay on the page if the business stated it and nothing contradicts it. List it in Facts to confirm as well.
-- **People whose current role is unconfirmed:**
+- **Facts from older sources.** The page is the business's own site on its launch day, and the owner approves it before then. So:
+  - **The business's own facts** (its services, its team as listed on its own pages, its policies, its founding year) go in the present tense, as the business last published them, as long as nothing in the inputs contradicts them. Each one that could have changed (who works there, prices, how fast they reply, offers) also goes in Facts to confirm.
+  - **Don't put "as of 2022" on the business's own facts** in headings, bios or photo captions. A new site that dates its own team reads as stale on its first day, which is the very problem it replaces. The Facts to confirm list is where that check belongs.
+  - **Dates belong on evidence from other people:** reviews, press, awards. There the date is part of what's claimed.
+  - **Leave off what is contradicted or clearly over.** Examples: two sources with different hours, a holiday notice, a pandemic-only measure. Say how to find out instead ("Call for current hours") and list it.
+  - **Durations:** a lower bound stays true while the thing continues, so "over 10 years with us" from an old bio can stay if the person is still listed. An exact count goes stale ("in business 25 years"), so turn it into a start year ("since 1998") or drop it.
+  - **Staff bios** keep to the role, how long they've been there, and what customers say about them. Leave out personal details from old bios, such as school or plans, especially for junior staff. They date fast, and the page doesn't need them.
+- **People only customers or the press name** (they're not on the business's own pages, or the inputs say they left):
   - Quote them with the source and date ("Dana Reyes, in the Valley News, 2019").
-  - Don't present them as today's staff. That includes a history or team section: date it ("as of 2018").
+  - Don't present them as today's staff.
   - List the question in Facts to confirm.
+- **Offers and discounts.** An offer goes on the page only when the inputs say what the customer gets (an amount, a percentage, a free item, a named package with a price) and nothing suggests it has ended. Show it exactly as published, with its terms, next to the service it applies to, and list it in Facts to confirm.
+  - A vague or old one ("NEW reduced prices!" from years back, "ask about our specials", a coupon with a past expiry date) stays off the page: a visitor who calls for a deal that isn't there blames the business.
+  - Turn it into a line for the owner in Facts to confirm instead, as an opportunity: "Your old site announced reduced prices for annual visits. Tell us the current offer and we'll show it beside wellness exams."
 - **Time-sensitive claims** like "open now" are computed from the real hours, or left out.
-- **Anything unconfirmed** goes in Facts to confirm, not on the page.
+- **Anything the inputs don't state, or state in ways that conflict,** goes in Facts to confirm, not on the page.
   - That includes hours, prices, service areas and ratings.
   - The one exception is a dated, attributed quote, which stays true as a quote.
+- **The page speaks as the business, never as the researcher.** How you found things stays in DESIGN.md: which site you read a review on, mirror sites, approximate dates, what was blocked, "the reviews we read". A visitor on the business's own site should never see that. On the page a review shows the name, the source, the year and a link to the original; a count is stated as a fact of the source ("4.8 from 212 Google reviews"), and a theme count is either left out or put plainly ("Customers name Dana in most of them"), never "41 of the 67 we read".
 - **Press and owner quotes are not reviews.** On a page with few reviews or none, set them apart from anything that looks like a review: say who said it, where and when, and never add stars or put them under a heading like "What customers say". `references/research.md` has more.
 
 ## The craft bar, in brief

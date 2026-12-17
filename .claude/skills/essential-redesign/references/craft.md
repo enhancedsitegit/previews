@@ -44,6 +44,9 @@ These rules come from real makeovers and the reviews they went through. They des
   - `text-wrap: pretty`.
 - **Sentence case everywhere.** No tracked ALL-CAPS labels above headings.
 - **Use one weight per role.** Bold inside body text marks the one sentence a reader should catch, such as the strongest line of a review.
+- **Look at the digits before you commit to a face.** The phone number and the dates are some of the most-read text on these pages. Set them in the chosen body face. A slashed or dotted zero, or a hooked 1, makes a phone number look like code.
+  - Some faces offer a plain zero through a stylistic set.
+  - If yours doesn't, set numbers in the other family, or choose another face.
 
 ## 2. Colour
 
@@ -90,12 +93,14 @@ These rules come from real makeovers and the reviews they went through. They des
     - a rating or credential sits as a line near the headline;
     - a photo that is itself the proof (finished work, a before and after) can lead the screen, with the headline and actions under it.
   - If it doesn't all fit in 390×664, cut in this order:
-    1. the line under the headline;
+    1. the line under the headline (on phones you can move it below the actions instead of cutting it);
     2. the quote, shortened to its strongest clause;
     3. the photo's height, cropped to a wider strip;
     4. the headline, made shorter.
   - Never cut the primary action or the proof.
 - **Lower sections are as finished as the first.** Reviewers scroll.
+- **Use the desktop width.** A single narrow column, such as a list of steps, leaves half a 1440px screen empty and looks unfinished. Put what belongs with it alongside, such as a photo, a quote or the related facts, or narrow the section so the emptiness reads as margin.
+  - A grid with an odd item out leaves a hole, for example five rows in two columns. Let the last item span both columns, or use a list.
 - **Don't state the same fact twice in one view.** Count how often the page repeats the phone number and the hours. Keep them in the header or bar, the hero, the contact section and the footer.
 
 ## 4. Photos
@@ -130,6 +135,8 @@ Build only the components your decision table calls for. When you build one, bui
     - Check that the logo and both buttons fit at 360px.
 - **Review cards:**
   - **Structure:** name, then the job or service if you know it, then stars with source and date on their own line, then the review with its strongest sentence in bold, then "Read on Google" (or the source) linking to the original.
+  - **The name is shown as the source shows it.** That might be a full name, a first name and initial, or a survey handle like "MaryD". If the source has none, write what it writes ("Anonymous").
+  - **No page for each review** (surveys, a printed list)? Leave out the per-card link. The source and date line is enough, and one "More reviews" link to the source's page goes after the cards.
   - **Same structure and equal height** in every card. Clip long reviews.
   - **On phones,** a horizontal snap row with the next card peeking in.
   - **Topic filters** only if there are enough reviews for each topic (at least 4).
@@ -142,7 +149,7 @@ Build only the components your decision table calls for. When you build one, bui
   - Names and roles only if confirmed. Use their own words or a customer's line about them.
   - With no photo, a finished monogram seal in the brand's display face, never a grey silhouette.
 - **Offers and prices:**
-  - exactly as published;
+  - exactly as published, and only if they say what you get and nothing suggests they ended (see "Offers and discounts" in the honesty rules);
   - terms shown;
   - visible early if customers in this trade expect prices.
 - **Process ("what happens when you get in touch"):**
@@ -151,7 +158,31 @@ Build only the components your decision table calls for. When you build one, bui
   - each step backed by a customer's sentence where possible.
 - **Credentials:** licences and memberships with numbers. Link to the official lookup if one exists.
 - **Location and hours:**
-  - The address links to directions.
+  - **Link to Google Maps with Google's Maps URLs.** They need no key and open the Maps app on phones. Put the business's name and full address after the `=`, URL-encoded:
+    - Directions: `https://www.google.com/maps/dir/?api=1&destination=`
+    - The place itself (for the address text): `https://www.google.com/maps/search/?api=1&query=`
+    - Include the name, so the link lands on their own listing and not on a list of nearby businesses. If the facts give their own Maps link, you can use that for the place.
+  - **A map in the location section, when customers come to the business.** The Directions link gets people there; the map answers the question they have before deciding, "is this near me?", which an address alone doesn't answer for someone new to the area.
+    - Put it right under the address and the Directions button, in the section where the page answers "where are you?". Never in the hero, and never instead of the Directions link: the link is what phone visitors tap, and a map at the top slows the first screen and pushes the main action down.
+    - Use Google's embed, loaded only when the visitor scrolls near it:
+      ```html
+      <div class="map"><iframe src="https://www.google.com/maps?q=NAME%2C+FULL+ADDRESS&amp;z=15&amp;hl=en&amp;output=embed"
+        title="Map showing NAME at STREET, TOWN" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+      ```
+      If the owner sends their own embed code (Google Maps, Share, Embed a map), use its `src` instead, and list "send your Google Maps embed code" in Facts to confirm either way.
+    - `loading="lazy"` keeps it out of the first load. The `title` names it for screen readers. The address text and Directions button stay beside it, because the map can't be read aloud or tapped into a route as easily.
+    - Give its box a fixed shape so nothing jumps when it loads: full column width, about 4:3 on phones (`aspect-ratio:4/3`), a taller box on desktop where it can sit beside the address and contact details. Same corner radius and border as the photos. Give the box a quiet background colour, so it reads as a box if the map is slow.
+    - The map is a tab stop, but an iframe never matches `:focus` or `:focus-visible`, so no CSS-only ring will show on it. Mark it by script while it holds focus, and round the iframe itself (`border-radius`) rather than clipping the box with `overflow:hidden`, which would cut the ring off:
+      ```js
+      var f = document.querySelector('.map iframe');
+      if (f) { var mark = function () { f.classList.toggle('in-focus', document.activeElement === f); };
+        addEventListener('blur', function () { setTimeout(mark, 0); }); addEventListener('focus', mark);
+        document.addEventListener('focusin', mark); document.addEventListener('focusout', function () { setTimeout(mark, 0); }); }
+      ```
+      with `.map iframe.in-focus{outline:3px solid <focus colour>;outline-offset:4px}`.
+    - On phones, Google's embedded map asks for two fingers to move it, so it doesn't trap one-finger scrolling.
+    - Seen from a cloud machine, Google may refuse a few map tiles ("your network may be sending automated queries"), leaving grey "no imagery" squares in your screenshots. That is the machine's network, not the page; `scripts/check.js` lists such refusals apart and doesn't count them.
+    - If the business comes to the customer, no map of the shop. Name the towns served in words.
   - Hours are written once from one source.
   - For businesses customers visit, mention parking, transit and accessibility if known.
 - **FAQ:** native `<details>`, with questions taken from the reviews and the facts, never invented.
@@ -207,9 +238,10 @@ Screenshot the states nobody screenshots: menu open, empty submit, selected opti
 
 ## 8. Typesetting details
 
-- **Phone numbers never break.** Wrap each one in a no-wrap span with `style="all:unset;white-space:nowrap"`, so no page rule can restyle it.
+- **Phone numbers never break.** Give each one a no-wrap class (`.nw{white-space:nowrap}`). If a component rule styles every span inside it, such as `.btn span{display:block}`, make the class win with a more specific selector, or use `style="white-space:nowrap"` on that one span. Use the same class for names and ranges that must stay whole, like "Dr. Reyes" and "2017–2021".
 - **Join pairs that belong together with a no-break space,** such as "48&nbsp;years" and "Dec&nbsp;2026".
 - **A button label is one span,** so the flex `gap` doesn't double up with a space.
+- **Button labels stay on one line.** Give `.btn` `white-space:nowrap` and let the row of buttons wrap (`flex-wrap:wrap`) rather than the words inside one. A two-line "Book an / appointment" next to a one-line neighbour looks broken. If a label is too long for a 360px phone, shorten it.
 - **No line starts with a separator.** Put meta details on their own lines, or draw separators in the gap so they disappear when a line wraps.
 - **Avoid "A · B · C" strings and "→" glued to link text.**
 - **Use curly quotes and apostrophes**, an en dash for ranges, and correct case for names.
@@ -223,7 +255,7 @@ Screenshot the states nobody screenshots: menu open, empty submit, selected opti
 
 ## 10. Accessibility
 
-- **A skip link,** one `h1` and headings in order.
+- **A skip link,** one `h1` and headings in order. When the skip link shows, its ring must contrast with what is really behind it, which is usually the header, not the page. The states script samples the page just outside each control to measure this.
 - **Landmarks:** `header`, `main`, `nav` and `footer`.
 - **Alt text on every content image.** Decorative images get `alt=""`.
 - **Tap targets of at least 44px.** An inline text link can reach that with padding and a matching negative margin.
@@ -256,8 +288,8 @@ Avoid these unless this business's own brand really is one of them:
 
 Look at the screenshots and answer each question honestly.
 
-1. **First phone screen.** Does it answer the top row of the decision table? Is the primary action visible without scrolling at 390×664? Is there visible *proof* (a rating, real work clearly in view, a credential), not only claims?
-2. **Can a visitor act from anywhere?** Is a call or book link reachable at every scroll position on a phone?
+1. **First phone screen.** Does it answer the top row of the decision table? Is the primary action visible without scrolling at 390×664, with the proof? At 360×640 (a small phone), is the primary action still visible? Is there visible *proof* (a rating, real work clearly in view, a credential), not only claims?
+2. **Can a visitor act from anywhere?** Is a call or book link reachable at every scroll position on a phone? If customers come to the business, can they open it in Google Maps in one tap from the first phone screen, and from the bar while scrolling? Is there a lazy-loaded map under the address in the location section?
 3. **The sameness test.** Would this page fit another trade with the names swapped? Compare your first phone screen with the description in `example-tony-marzano.md`. Is it the same composition with new words?
 4. **One dominant band and one signature,** with everything else quieter. Is any section the same weight as its neighbours, three times in a row?
 5. **Generic tells** (section 11): any left?
@@ -267,5 +299,7 @@ Look at the screenshots and answer each question honestly.
 9. **Honesty:** every claim traceable to the inputs? Reviews verbatim? Unconfirmed facts off the page?
 10. **Checks:** does `check.js` report no errors, no sideways scroll, no tap targets under 24px, contrast passing and the critical first load under budget? Does the states script pass, and do `focus-light.png` and `focus-dark.png` show a ring you can see at a glance?
 11. **The page's last screen on a phone:** does the footer run to the bottom edge, with no strip of another colour under it?
+12. **Desktop at 1440:** does any section leave half the width empty, or a grid with a hole in it?
+13. **Does it read as current?** Find any date on the business's own facts (team, photos, services) that makes the new site look old on its first day. Dates belong on reviews and press.
 
 Fix what fails, re-run `check.js`, then stop.

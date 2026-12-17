@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocky’s Barber Shop, Milford CT | Haircuts and hot-lather shaves</title>
+<meta name="description" content="Traditional barber shop at 876 Boston Post Rd. in Milford, CT, established 1969. Men’s and children’s haircuts and hot-lather shaves. Walk in or book an appointment.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/webp" href="assets/img/favicon.webp">
+<link rel="preload" href="assets/fonts/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/libre-franklin-var.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HairSalon",
+  "name": "Rocky's Barber Shop",
+  "description": "A traditional barber shop offering men's and children's haircuts and hot-lather shaves. Walk-ins and appointments.",
+  "foundingDate": "1969",
+  "telephone": "+1-203-202-9533",
+  "email": "rockysbarbershopct@gmail.com",
+  "image": "assets/img/shop-floor-1266.webp",
+  "logo": "assets/img/logo.webp",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "876 Boston Post Rd.",
+    "addressLocality": "Milford",
+    "addressRegion": "CT",
+    "postalCode": "06460",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "16:00" }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/rockysbarbershopct",
+    "https://www.facebook.com/rockysmilford",
+    "https://www.yelp.com/biz/rockys-barber-shop-milford"
+  ]
+}
+</script>
+<style>
+@font-face{font-family:"Young Serif";src:url(assets/fonts/young-serif-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Libre Franklin";src:url(assets/fonts/libre-franklin-var.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+
+:root{
+  --espresso:#26180F; --espresso-2:#1B110A; --gold:#D4BA78;
+  --red:#B3242B; --red-dk:#931C22; --red-press:#7C171C;
+  --ink:#1D1612; --muted:#5F554E; --tint:#F1EFEC; --line:#DDD7D0; --paper:#fff;
+  --on-dark:#EDE6DA; --on-dark-muted:#C2B6A8;
+  --focus:var(--espresso);
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"Libre Franklin",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --out:cubic-bezier(.16,1,.3,1); --in:cubic-bezier(.7,0,.84,0);
+  --hdr:64px;
+}
+@media (min-width:760px){:root{--hdr:80px}}
+.on-dark{--focus:#fff}
+
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:calc(var(--hdr) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@media (min-width:960px){body{font-size:18px}}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+p{margin:0 0 1em;text-wrap:pretty}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance;color:inherit}
+h2{font-size:30px;margin-bottom:16px}
+h3{font-size:21px;line-height:1.2}
+@media (min-width:960px){h2{font-size:42px;margin-bottom:20px}h3{font-size:24px}}
+ul,ol{margin:0;padding:0}
+figure{margin:0}
+address{font-style:normal}
+.nw{white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+@media (min-width:760px){.wrap{padding:0 32px}}
+section{padding:64px 0}
+@media (min-width:960px){section{padding:104px 0}}
+
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-100px;z-index:100;background:var(--espresso);color:#fff;padding:12px 18px;border-radius:4px;font-weight:600;text-decoration:none}
+.skip:focus{top:8px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:10px 22px;border-radius:4px;border:2px solid transparent;
+  font:600 17px/1.2 var(--sans);text-decoration:none;text-align:center;cursor:pointer;
+  transition:background-color .15s var(--out),border-color .15s var(--out),color .15s var(--out),transform .1s var(--out)}
+.btn:active{transform:translateY(1px)}
+.btn svg{flex:none;width:20px;height:20px}
+.btn-book{background:var(--red);color:#fff}
+.btn-book:hover{background:var(--red-dk)}
+.btn-book:active{background:var(--red-press)}
+.btn-line{background:#fff;color:var(--espresso);border-color:var(--espresso)}
+.btn-line:hover{background:var(--tint)}
+.btn-line:active{background:#E4E0DB}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.btn-ghost:active{background:rgba(255,255,255,.16)}
+.btn-lg{min-height:56px;font-size:18px;padding:12px 26px}
+.link{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;padding:10px 0;margin:-10px 0}
+.link:hover{text-decoration-thickness:2px}
+
+/* header */
+.hdr{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid transparent;transition:border-color .2s var(--out),box-shadow .2s var(--out)}
+.hdr.is-stuck{border-bottom-color:var(--line);box-shadow:0 2px 10px rgb(38 24 15/.06)}
+.hdr-in{display:flex;align-items:center;gap:8px;height:var(--hdr)}
+.logo{display:block;margin-right:auto;flex:none;padding:4px 0}
+.logo img{width:124px;height:auto}
+@media (min-width:760px){.logo img{width:158px}}
+.nav{display:none}
+.nav a{font-weight:500;font-size:16px;text-decoration:none;padding:12px 2px;border-bottom:2px solid transparent;transition:border-color .15s var(--out)}
+.nav a:hover{border-bottom-color:var(--espresso)}
+.hdr-act{display:flex;align-items:center;gap:6px}
+.hdr-tel{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;min-height:44px;color:var(--espresso);text-decoration:none;font-weight:600;font-size:16px;border-radius:4px}
+.hdr-tel:hover{background:var(--tint)}
+.hdr-tel svg{width:22px;height:22px}
+.hdr-tel .tel-txt{display:none}
+.hdr-book{min-height:44px;padding:8px 16px;font-size:16px}
+.hdr-book .lg{display:none}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;color:var(--espresso);border-radius:4px;cursor:pointer}
+.menu-btn:hover{background:var(--tint)}
+.menu-btn svg{width:26px;height:26px}
+@media (min-width:760px){
+  .hdr-act{gap:12px}
+  .hdr-tel{padding:0 8px}
+  .hdr-tel .tel-txt{display:inline}
+  .hdr-book{padding:8px 20px}
+  .hdr-book .lg{display:inline}.hdr-book .sm{display:none}
+}
+@media (min-width:1120px){
+  .nav{display:flex;gap:28px;margin-right:28px}
+  .menu-btn{display:none}
+}
+
+/* hero */
+.hero{padding:0 0 48px}
+.hero-grid{display:grid;grid-template-columns:1fr}
+.hero-fig{margin:0 -20px}
+.hero-fig img{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:50% 45%}
+.hero-fig figcaption{font-size:14px;line-height:1.4;color:var(--muted);padding:8px 20px 0}
+.hero-copy{display:flex;flex-direction:column;padding-top:18px}
+.hero h1{font-size:34px;line-height:1.06;max-width:9em;margin-bottom:18px}
+.hero .lede{order:4;color:var(--muted);margin:14px 0 0;max-width:34em}
+.hero-cta{order:2;display:grid;gap:10px}
+.walkin{order:3;margin:12px 0 0;font-weight:500;text-wrap:balance}
+.btn-dir{justify-content:flex-start;text-align:left;padding:8px 18px;min-height:60px}
+.btn-dir .dir-t{display:flex;flex-direction:column;line-height:1.25}
+.btn-dir .dir-t small{font-weight:400;font-size:15px;color:var(--muted);white-space:nowrap}
+@media (min-width:760px){
+  .hero{padding:32px 0 72px}
+  .hero-fig{margin:0}
+  .hero-fig img{border-radius:3px;aspect-ratio:3/2}
+  .hero-fig figcaption{padding:10px 0 0}
+  .hero h1{font-size:46px;max-width:14em}
+  .hero-cta{grid-template-columns:auto auto;justify-content:start}
+}
+@media (min-width:960px){
+  .hero{padding:48px 0 104px}
+  .hero-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+  .hero-fig{grid-column:2;grid-row:1}
+  .hero-copy{grid-column:1;grid-row:1;padding-top:0}
+  .hero h1{font-size:46px;margin-bottom:22px;max-width:9em}
+  .hero .lede{order:1;margin:0 0 28px;font-size:19px}
+  .hero-cta{order:2;grid-template-columns:1fr;max-width:400px}
+  .walkin{order:3;margin-top:16px}
+}
+@media (min-width:1200px){.hero-cta{grid-template-columns:auto auto;max-width:none}.hero h1{font-size:56px}}
+
+/* cuts */
+.cuts{background:var(--tint)}
+.sec-head{max-width:40em}
+.sec-head p{color:var(--muted);margin:0}
+.gallery{list-style:none;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 20px 8px;scroll-padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.gallery li{flex:0 0 68%;max-width:300px;scroll-snap-align:start}
+.gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;background:#e4e0db}
+.gallery figcaption{font-size:15px;line-height:1.4;color:var(--muted);margin-top:8px}
+@media (min-width:600px){
+  .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;overflow:visible;max-width:1200px;margin:0 auto;padding:36px 32px 0}
+  .gallery li{max-width:none}
+}
+.more{margin:20px 0 0}
+.svc-grid{display:grid;gap:32px;margin-top:48px}
+.svc h3{margin-bottom:8px}
+.svc-list{list-style:none;border-top:1px solid var(--line)}
+.svc-list li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:10px 0;min-height:68px}
+.svc-name{font-family:var(--serif);font-size:21px;line-height:1.2}
+.svc-act{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;font-weight:600;color:var(--espresso);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-align:right}
+.svc-act:hover{text-decoration-thickness:2px}
+.price-note{margin:16px 0 0;color:var(--muted);font-size:16px;max-width:36em}
+.chair{display:none}
+.chair img{border-radius:3px;width:100%}
+.chair figcaption{font-size:15px;line-height:1.4;color:var(--muted);margin-top:8px}
+@media (min-width:760px){
+  .svc-grid{margin-top:64px;gap:40px}
+  .chair{display:block;max-width:760px}
+}
+@media (min-width:960px){
+  .svc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;margin-top:72px}
+}
+@media (min-width:960px){.svc-name{font-size:24px}}
+
+/* story: the dominant band */
+.story{background:var(--espresso);color:var(--on-dark)}
+.story-grid{display:grid;grid-template-columns:1fr;grid-template-areas:"head" "pics" "tl" "quote";gap:32px}
+.story-head{grid-area:head}
+.story-head p{color:var(--on-dark-muted);max-width:34em;margin:0}
+.story h2{color:#fff}
+.story h2 span{display:block}
+.portraits{grid-area:pics;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.portraits img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;background:#3a2a20}
+.portraits figcaption{font-size:15px;line-height:1.4;color:var(--on-dark-muted);margin-top:10px}
+.portraits figcaption strong{display:block;color:#fff;font-family:var(--serif);font-weight:400;font-size:20px;margin-bottom:2px}
+.timeline{grid-area:tl;list-style:none;border-left:1px solid rgb(212 186 120/.45);margin-left:6px}
+.timeline li{position:relative;padding:0 0 22px 26px}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-5px;top:13px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.timeline .yr{display:block;font-family:var(--serif);font-size:28px;line-height:1.2;color:var(--gold)}
+.timeline p{margin:2px 0 0;color:var(--on-dark)}
+.timeline .plaque{display:flex;gap:16px;align-items:flex-start;margin-top:12px}
+.timeline .plaque img{width:96px;height:96px;border-radius:2px;flex:none}
+.timeline .plaque figcaption{font-size:15px;line-height:1.4;color:var(--on-dark-muted)}
+.quote{grid-area:quote;border-top:1px solid rgb(212 186 120/.35);padding-top:24px}
+.quote blockquote{margin:0}
+.quote blockquote p{font-family:var(--serif);font-size:24px;line-height:1.3;color:#fff;margin:0;max-width:22em;text-wrap:balance}
+.quote figcaption{margin-top:12px;color:var(--on-dark-muted);font-size:16px}
+@media (min-width:760px){
+  .portraits{gap:20px}
+}
+@media (min-width:960px){
+  .story-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"pics head" "pics tl" "quote tl";grid-template-rows:auto auto 1fr;column-gap:72px;row-gap:36px;align-items:start}
+  .quote{align-self:start}
+  .quote blockquote p{font-size:28px}
+  .story h2{font-size:38px}
+}
+
+/* visit: walk in or book */
+.visit-grid{display:grid;gap:40px;margin-top:8px}
+.walk h3,.book-card h3{margin-bottom:12px}
+.rules{list-style:none}
+.rules li{position:relative;padding-left:22px;margin-bottom:10px;max-width:34em}
+.rules li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;background:var(--espresso);transform:rotate(45deg)}
+.hours-h{margin-top:28px}
+.hours{margin:0;border-top:1px solid var(--line);max-width:28em}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hrow dt{display:flex;align-items:center;gap:10px}
+.hrow dd{margin:0;font-variant-numeric:tabular-nums}
+.hrow.is-today{font-weight:600}
+.today{display:inline-block;font-size:13px;line-height:1;font-weight:600;padding:5px 8px;border-radius:3px;background:var(--espresso);color:#fff}
+.book-card{background:var(--tint);border:1px solid var(--line);border-radius:8px;padding:28px 22px}
+.book-card .intro{margin-bottom:18px}
+.policy{list-style:none;margin:0 0 24px;display:grid;gap:16px}
+.policy li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+.policy svg{width:24px;height:24px;color:var(--espresso);margin-top:2px}
+.policy strong{font-weight:600}
+.book-card .btn{width:100%}
+.book-card .small{margin:14px 0 0;font-size:16px;color:var(--muted)}
+.book-card .small a{color:var(--ink);font-weight:600}
+@media (min-width:760px){
+  .book-card{padding:36px 36px;max-width:640px}
+  .book-card .btn{width:auto}
+}
+@media (min-width:960px){
+  .visit-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+}
+
+/* find */
+.find{background:var(--tint)}
+.find-grid{display:grid;gap:32px}
+.find address{font-size:18px;line-height:1.5;margin-bottom:22px}
+.find address a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.find-act{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.find-act .btn{flex:1 1 200px}
+.find p{margin-bottom:10px}
+.find .also{color:var(--muted);margin-top:22px;max-width:30em}
+.find .also a,.find .mail a{color:var(--ink);font-weight:500}
+.map{position:relative;aspect-ratio:4/3;background:#E2DDD7;border:1px solid var(--line);border-radius:4px}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:4px}
+.map iframe.in-focus{outline:3px solid var(--focus);outline-offset:4px}
+@media (min-width:960px){
+  .find-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px;align-items:stretch}
+  .map{aspect-ratio:auto;min-height:440px}
+}
+
+/* closing */
+.closing{background:var(--espresso);color:var(--on-dark);text-align:center;padding:72px 0}
+.closing h2{color:#fff;margin-bottom:10px}
+.closing p{color:var(--on-dark-muted);margin:0 0 28px}
+.closing-act{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+@media (min-width:960px){.closing{padding:96px 0}}
+
+/* footer */
+.ftr{background:var(--espresso-2);color:var(--on-dark-muted);font-size:16px;padding:56px 0 40px;border-top:1px solid #3a2a20}
+.ftr-grid{display:grid;gap:32px}
+.ftr .name{font-family:var(--serif);font-size:24px;color:#fff;margin-bottom:4px}
+.ftr h2{font-family:var(--sans);font-size:16px;font-weight:600;color:#fff;letter-spacing:0;margin:0 0 10px}
+.ftr a{color:var(--on-dark);text-decoration:none;display:inline-block;padding:10px 0;margin:-6px 0;min-width:44px}
+.ftr a:hover{text-decoration:underline;text-underline-offset:3px}
+.ftr ul{list-style:none}
+.ftr p{margin:0 0 6px}
+.ftr dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.ftr dd{margin:0}
+.preview{margin-top:40px;padding-top:20px;border-top:1px solid #3a2a20;font-size:15px;color:var(--on-dark-muted)}
+@media (min-width:600px){.ftr-grid{grid-template-columns:1fr 1fr}}
+@media (min-width:960px){.ftr-grid{grid-template-columns:1.3fr 1fr 1fr 1fr}}
+
+/* phone action bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--espresso);border-top:1px solid #4a3828;
+  transform:translateY(110%);visibility:hidden;transition:transform .2s var(--in),visibility 0s linear .2s}
+.bar.on{transform:none;visibility:visible;transition:transform .3s var(--out),visibility 0s}
+.bar .btn{min-height:50px;padding:6px 10px;font-size:16px;gap:6px}
+.bar .btn-bar{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.bar .btn-bar:hover{background:rgba(255,255,255,.08)}
+.bar .btn-bar svg{width:18px;height:18px}
+@media (min-width:760px){.bar{display:none}}
+/* keep anything scrolled into view (keyboard focus, anchors) above the bar */
+@media (max-width:759px){html{scroll-padding-bottom:84px}}
+
+/* slide-over panels */
+dialog.sheet{padding:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;overflow:clip;color:var(--ink)}
+dialog.sheet::backdrop{background:transparent}
+.scrim{position:absolute;inset:0;background:rgb(20 12 6/.5);opacity:0;transition:opacity .2s var(--out)}
+.panel{position:absolute;top:0;right:0;bottom:0;width:min(480px,100%);display:flex;flex-direction:column;overflow:clip;background:#fff;
+  transform:translateX(100%);transition:transform .3s var(--out)}
+.sheet.is-in .scrim{opacity:1}
+.sheet.is-in .panel{transform:none}
+.sheet.is-out .scrim{opacity:0;transition:opacity .15s var(--in)}
+.sheet.is-out .panel{transform:translateX(100%);transition:transform .15s var(--in)}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line);min-height:64px}
+.p-head h2{font-size:24px;margin:0}
+.x{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--espresso);border-radius:4px;cursor:pointer}
+.x:hover{background:var(--tint)}
+.x svg{width:24px;height:24px}
+.p-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 20px 32px}
+
+/* menu panel */
+.m-visit{background:var(--tint);border-radius:6px;padding:16px;margin-bottom:20px}
+.m-visit address{font-weight:600;line-height:1.45}
+.m-visit p{font-size:15px;color:var(--muted);margin:6px 0 14px}
+.m-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.m-act .btn{min-height:48px;font-size:16px;padding:6px 10px}
+.m-nav{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-bottom:24px}
+.m-nav a{font-family:var(--serif);font-size:22px;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+.m-nav a:hover{color:var(--red-dk)}
+.p-body > .btn{width:100%}
+
+/* booking form */
+.step-n{font-size:15px;color:var(--muted);margin:0 0 6px}
+.step{border:0;margin:0;padding:0;min-width:0}
+.step > legend{padding:0;margin:0 0 6px;float:left;width:100%}
+.step > legend + *{clear:both}
+.step h3{font-size:22px}
+.grp{border:0;margin:20px 0 0;padding:0;min-width:0}
+.grp legend{padding:0;font-weight:600;margin-bottom:8px}
+.opts{display:grid;gap:8px}
+.opts-2{grid-template-columns:1fr 1fr}
+.opts-3{grid-template-columns:repeat(3,1fr)}
+.opt{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 14px;border:1px solid #BDB4AB;border-radius:6px;cursor:pointer;background:#fff;
+  transition:border-color .15s var(--out),background-color .15s var(--out)}
+.opt:hover{border-color:var(--espresso)}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.opt .dot{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #8A7F76;display:grid;place-items:center}
+.opt .dot::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--espresso);transform:scale(0);transition:transform .15s var(--out)}
+.opt:has(input:checked){border:2px solid var(--espresso);background:#F3EEE8;font-weight:600;padding:11px 13px}
+.opt:has(input:checked) .dot{border-color:var(--espresso)}
+.opt:has(input:checked) .dot::after{transform:scale(1)}
+.opt:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.opt-sm{justify-content:center;text-align:center;padding:10px 8px}
+.opt-sm .dot{display:none}
+.opt-sm small{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.err{display:flex;gap:8px;align-items:flex-start;color:#9B1C22;font-size:15px;font-weight:600;margin:4px 0 10px}
+.err[hidden]{display:none}
+.err svg{flex:none;width:18px;height:18px;margin-top:2px}
+.grp.has-err .opt{border-color:#9B1C22}
+.field{margin-top:20px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input{width:100%;min-height:52px;padding:12px 14px;font:400 16px/1.3 var(--sans);color:var(--ink);border:1px solid #8A7F76;border-radius:6px;background:#fff}
+.field input:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--espresso)}
+.field input[aria-invalid="true"]{border:2px solid #9B1C22}
+.callout{margin:14px 0 0;background:#FBF4E6;border:1px solid #E3CFA4;border-radius:6px;padding:14px}
+.callout p{margin:0 0 10px;font-size:16px}
+.callout .btn{width:100%;min-height:48px}
+.policy-mini{margin-top:24px;font-size:15px;color:var(--muted);background:var(--tint);border-radius:6px;padding:14px}
+.policy-mini p{margin:0 0 6px}
+.policy-mini p:last-child{margin:0}
+.policy-mini strong{color:var(--ink)}
+.form-nav{display:flex;gap:10px;margin-top:24px}
+.form-nav .btn{flex:1}
+.form-nav #back{flex:0 0 auto}
+.for-note{font-size:15px;color:var(--muted);margin:0 0 4px}
+#done h3{font-size:26px;margin-bottom:10px}
+.sum{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:16px 0 20px;padding:16px;border:1px solid var(--line);border-radius:6px}
+.sum dt{color:var(--muted)}
+.sum dd{margin:0;font-weight:600}
+.preview-note{font-size:15px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:0s!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .btn:active{transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr" id="top">
+  <div class="wrap hdr-in">
+    <a class="logo" href="#top"><img src="assets/img/logo.webp" width="250" height="101" alt="Rocky’s Barber Shop, back to top"></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#cuts">The cuts</a>
+      <a href="#story">Our story</a>
+      <a href="#visit">Walk in or book</a>
+      <a href="#find">Find us</a>
+    </nav>
+    <div class="hdr-act">
+      <a class="hdr-tel" href="tel:+12032029533" aria-label="Call (203) 202-9533"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="tel-txt nw">(203) 202-9533</span></a>
+      <a class="btn btn-book hdr-book" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request" data-open="book" aria-haspopup="dialog"><span class="lg">Book an appointment</span><span class="sm">Book</span></a>
+      <button class="menu-btn" type="button" data-open="menu" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <figure class="hero-fig">
+        <img src="assets/img/shop-floor-800.webp" srcset="assets/img/shop-floor-800.webp 800w, assets/img/shop-floor-1266.webp 1266w" sizes="(min-width:1200px) 610px, (min-width:960px) 52vw, (min-width:760px) calc(100vw - 64px), 100vw" width="1266" height="844" fetchpriority="high"
+          alt="Inside Rocky’s: four barbers cutting hair at once along a row of carved wood stations, a vintage barber chair with a red seat and white porcelain base in front.">
+        <figcaption>Four barbers at work at once. The near chair is a vintage one.</figcaption>
+      </figure>
+      <div class="hero-copy">
+        <h1 id="hero-h">Every haircut finished with a <span class="nw">straight-razor</span> neck shave.</h1>
+        <p class="lede">A traditional barber shop, established 1969. Classic cuts and modern styles for men and children, and hot-lather shaves.</p>
+        <div class="hero-cta" id="hero-cta">
+          <a class="btn btn-book btn-lg" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request" data-open="book" aria-haspopup="dialog">Book an appointment</a>
+          <a class="btn btn-line btn-dir" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rocky%27s%20Barber%20Shop%2C%20876%20Boston%20Post%20Rd%2C%20Milford%2C%20CT%2006460"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg><span class="dir-t">Directions <small>876 Boston Post Rd., Milford</small></span></a>
+        </div>
+        <p class="walkin">Walk in Monday to Saturday, or book ahead to skip the line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cuts" id="cuts" aria-labelledby="cuts-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cuts-h">From a classic side part to a high fade</h2>
+        <p>We do traditional men’s cutting as well as the modern styles, for men and children. Every haircut is finished with a straight-razor neck shave.</p>
+      </div>
+    </div>
+    <ul class="gallery" aria-label="Haircuts from the shop">
+      <li><figure><img src="assets/img/cut-fade-beard-2.webp" width="512" height="640" loading="lazy" alt="Man in profile with a high fade, the top combed back, and a full beard."><figcaption>High fade, top combed back, full beard</figcaption></figure></li>
+      <li><figure><img src="assets/img/cut-side-part.webp" width="512" height="640" loading="lazy" alt="Young man in profile with a blond swept side part and a short taper, barbers working behind him."><figcaption>Swept side part with a short taper</figcaption></figure></li>
+      <li><figure><img src="assets/img/cut-boy-fade.webp" width="512" height="640" loading="lazy" alt="Boy in profile with a short fade and a combed top, the shop busy behind him."><figcaption>Boy’s short fade with a combed top</figcaption></figure></li>
+      <li><figure><img src="assets/img/cut-back-taper.webp" width="512" height="640" loading="lazy" alt="The back of a man’s head with a short, clean taper at the neckline."><figcaption>A short, clean taper at the neckline</figcaption></figure></li>
+      <li><figure><img src="assets/img/cut-slick-back.webp" width="512" height="640" loading="lazy" alt="Man in profile with slicked-back dark hair and a short beard, in a red cape."><figcaption>Slicked back, with a short beard</figcaption></figure></li>
+      <li><figure><img src="assets/img/cut-front-window.webp" width="512" height="640" loading="lazy" alt="Young man in profile with a long blond side part and short sides, the shop’s front window and checkered floor behind him."><figcaption>Long side part and short sides, by the front window</figcaption></figure></li>
+      <li><figure><img src="assets/img/cut-fade-beard-1.webp" width="512" height="640" loading="lazy" alt="Man with a short fade and a beard, a barber’s hand resting on his head."><figcaption>Short fade and beard</figcaption></figure></li>
+      <li><figure><img src="assets/img/cut-boy-side.webp" width="512" height="640" loading="lazy" alt="Boy in profile with a short fade, red walls and the open front door behind."><figcaption>Boy’s short fade</figcaption></figure></li>
+    </ul>
+    <div class="wrap">
+      <p class="more">More cuts on Instagram: <a class="link" href="https://www.instagram.com/rockysbarbershopct">@rockysbarbershopct</a></p>
+      <div class="svc-grid">
+        <div class="svc">
+          <h3>Book by service</h3>
+          <ul class="svc-list">
+            <li><span class="svc-name">Men’s haircut</span><a class="svc-act" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request%3A%20men%E2%80%99s%20haircut" data-request="haircut">Book a haircut</a></li>
+            <li><span class="svc-name">Children’s haircut</span><a class="svc-act" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request%3A%20children%E2%80%99s%20haircut" data-request="kids">Book for a child</a></li>
+            <li><span class="svc-name">Hot-lather shave</span><a class="svc-act" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request%3A%20hot-lather%20shave" data-request="shave">Book a shave</a></li>
+          </ul>
+          <p class="price-note">Prices are listed on our online booking page. Walk in, and you pay $5 less than the online price.</p>
+        </div>
+        <figure class="chair">
+          <img src="assets/img/shop-chair-700.webp" srcset="assets/img/shop-chair-700.webp 700w, assets/img/shop-chair-1200.webp 1200w" sizes="(min-width:1200px) 544px, calc(50vw - 56px)" width="1200" height="800" loading="lazy" alt="A vintage barber chair with a round red back and seat, white porcelain base, chrome arms and footrest, in front of a carved wood station.">
+          <figcaption>One of the shop’s vintage barber chairs: red seat, white porcelain base, chrome arms and footrest.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="story on-dark" id="story" aria-labelledby="story-h">
+    <div class="wrap story-grid">
+      <div class="story-head">
+        <h2 id="story-h"><span>Founded by Rocky.</span> <span>Owned by Eddie since&nbsp;2011.</span></h2>
+        <p>The shop still carries its founder’s name. Rocky became a hometown celebrity in Milford, and his style, skill and demeanor kept customers happy for generations, from toddlers to seniors.</p>
+      </div>
+      <div class="portraits">
+        <figure>
+          <img src="assets/img/rocky-560.webp" srcset="assets/img/rocky-560.webp 560w, assets/img/rocky-900.webp 900w" sizes="(min-width:1200px) 254px, (min-width:960px) 22vw, 45vw" width="900" height="1125" loading="lazy" alt="Rocky, smiling, in a dark barber’s smock and tie, comb in hand, leaning on a barber chair. Black and white.">
+          <figcaption><strong>Rocky</strong>Founder. Retired in 2017.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/eddie-576.webp" sizes="(min-width:1200px) 254px, (min-width:960px) 22vw, 45vw" width="576" height="720" loading="lazy" alt="Eddie, in glasses, cutting a customer’s hair. Black and white.">
+          <figcaption><strong>Eddie</strong>Owner and master barber.</figcaption>
+        </figure>
+      </div>
+      <ol class="timeline" aria-label="The shop’s history">
+        <li><span class="yr">1969</span><p>Rocky’s Barber Shop is established.</p></li>
+        <li><span class="yr">1995</span><p>Eddie becomes a master barber.</p></li>
+        <li><span class="yr">2011</span><p>Eddie takes ownership of the shop and works alongside Rocky.</p></li>
+        <li><span class="yr">2017</span><p>Rocky retires, after over 45 years as a fixture in Connecticut.</p></li>
+        <li><span class="yr">2018</span><p>The shop receives a Best of 2018 plaque from the Milford Award Program.</p>
+          <figure class="plaque">
+            <img src="assets/img/best-of-milford-2018.webp" width="480" height="480" loading="lazy" alt="Framed plaque reading Rocky’s Barber Shop, Local Business, Best of 2018, Milford, presented by Milford Award Program, on a red, white and blue star.">
+            <figcaption>The plaque: Rocky’s Barber Shop, Local Business, Best of 2018, Milford.</figcaption>
+          </figure>
+        </li>
+      </ol>
+      <figure class="quote">
+        <blockquote data-quote><p>“This shop is my passion and you will never leave unsatisfied.”</p></blockquote>
+        <figcaption>Eddie, owner and master barber</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 id="visit-h">Walk in, or book ahead and skip the line</h2>
+      <div class="visit-grid">
+        <div class="walk">
+          <h3>Walking in</h3>
+          <ul class="rules">
+            <li>Walk-ins are welcome. Eddie and Dragan take walk-ins, but appointments come first.</li>
+            <li>Walk-ins pay $5 less than the online price.</li>
+          </ul>
+          <h3 class="hours-h" id="hours-h">Opening hours</h3>
+          <dl class="hours" aria-labelledby="hours-h">
+            <div class="hrow" data-d="1 2 3 4 5"><dt>Monday to Friday</dt><dd class="nw">9am–6pm</dd></div>
+            <div class="hrow" data-d="6"><dt>Saturday</dt><dd class="nw">9am–4pm</dd></div>
+            <div class="hrow" data-d="0"><dt>Sunday</dt><dd>Closed</dd></div>
+          </dl>
+        </div>
+        <div class="book-card">
+          <h3>Booking ahead</h3>
+          <p class="intro">Skip the line by booking an appointment. Please read the shop’s policy first:</p>
+          <ul class="policy">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span><strong>A card is needed to book.</strong> It’s held as no-show protection only, not used for payment.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><strong>Be on time.</strong> If you’re late, your barber will take the next customer and won’t wait.</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span><strong>Can’t make it?</strong> Call at least one hour before, or there’s a $35 cancellation fee.</span></li>
+          </ul>
+          <a class="btn btn-book btn-lg" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request" data-open="book" aria-haspopup="dialog">Book an appointment</a>
+          <p class="small">Questions first? Call <a class="nw" href="tel:+12032029533">(203) 202-9533</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="find" id="find" aria-labelledby="find-h">
+    <div class="wrap find-grid">
+      <div class="find-copy">
+        <h2 id="find-h">On the Boston Post Road in Milford</h2>
+        <address><a href="https://www.google.com/maps/search/?api=1&amp;query=Rocky%27s%20Barber%20Shop%2C%20876%20Boston%20Post%20Rd%2C%20Milford%2C%20CT%2006460">Rocky’s Barber Shop<br>876 Boston Post Rd.<br>Milford, CT 06460</a></address>
+        <div class="find-act">
+          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rocky%27s%20Barber%20Shop%2C%20876%20Boston%20Post%20Rd%2C%20Milford%2C%20CT%2006460"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Directions</a>
+          <a class="btn btn-line" href="tel:+12032029533"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span class="nw">Call (203) 202-9533</span></a>
+        </div>
+        <p class="mail">Email: <a class="link" href="mailto:rockysbarbershopct@gmail.com">rockysbarbershopct@gmail.com</a></p>
+        <p class="also">See more of our work on <a class="link" href="https://www.instagram.com/rockysbarbershopct">Instagram</a>, follow the shop on <a class="link" href="https://www.facebook.com/rockysmilford">Facebook</a>, or read customer reviews on <a class="link" href="https://www.yelp.com/biz/rockys-barber-shop-milford">Yelp</a>.</p>
+      </div>
+      <div class="map"><iframe src="https://www.google.com/maps?q=Rocky%27s+Barber+Shop%2C+876+Boston+Post+Rd%2C+Milford%2C+CT+06460&amp;z=15&amp;hl=en&amp;output=embed" title="Map showing Rocky’s Barber Shop at 876 Boston Post Rd., Milford" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+    </div>
+  </section>
+
+  <section class="closing on-dark" id="closing" aria-labelledby="closing-h">
+    <div class="wrap">
+      <h2 id="closing-h">Book your next haircut</h2>
+      <p>Or walk in, Monday to Saturday.</p>
+      <div class="closing-act">
+        <a class="btn btn-book btn-lg" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request" data-open="book" aria-haspopup="dialog">Book an appointment</a>
+        <a class="btn btn-ghost btn-lg" href="tel:+12032029533"><span class="nw">Call (203) 202-9533</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr on-dark">
+  <div class="wrap">
+    <div class="ftr-grid">
+      <div>
+        <p class="name">Rocky’s Barber Shop</p>
+        <p>Established 1969</p>
+        <address>
+          <p>876 Boston Post Rd.<br>Milford, CT 06460</p>
+          <p><a class="nw" href="tel:+12032029533">(203) 202-9533</a><br><a href="mailto:rockysbarbershopct@gmail.com">rockysbarbershopct@gmail.com</a></p>
+        </address>
+      </div>
+      <div>
+        <h2>Hours</h2>
+        <dl>
+          <dt>Mon–Fri</dt><dd class="nw">9am–6pm</dd>
+          <dt>Saturday</dt><dd class="nw">9am–4pm</dd>
+          <dt>Sunday</dt><dd>Closed</dd>
+        </dl>
+      </div>
+      <nav aria-label="Footer">
+        <h2>On this page</h2>
+        <ul>
+          <li><a href="#cuts">The cuts</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#visit">Walk in or book</a></li>
+          <li><a href="#find">Find us</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://www.instagram.com/rockysbarbershopct">Instagram</a></li>
+          <li><a href="https://www.facebook.com/rockysmilford">Facebook</a></li>
+          <li><a href="https://www.yelp.com/biz/rockys-barber-shop-milford">Yelp</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="preview">This is a preview of a proposed new website for Rocky’s Barber Shop. It is not the shop’s live site.</p>
+  </div>
+</footer>
+
+<div class="bar on-dark" id="bar" inert>
+  <a class="btn btn-book" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request" data-open="book" aria-haspopup="dialog">Book</a>
+  <a class="btn btn-bar" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rocky%27s%20Barber%20Shop%2C%20876%20Boston%20Post%20Rd%2C%20Milford%2C%20CT%2006460"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>Directions</a>
+  <a class="btn btn-bar" href="tel:+12032029533" aria-label="Call (203) 202-9533"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+</div>
+
+<dialog class="sheet" id="menu" aria-labelledby="menu-h">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="p-head">
+      <h2 id="menu-h" tabindex="-1">Menu</h2>
+      <button class="x" type="button" aria-label="Close menu" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="p-body">
+      <div class="m-visit">
+        <address>876 Boston Post Rd.<br>Milford, CT 06460</address>
+        <p>Monday to Friday 9am–6pm, Saturday 9am–4pm, closed Sunday</p>
+        <div class="m-act">
+          <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rocky%27s%20Barber%20Shop%2C%20876%20Boston%20Post%20Rd%2C%20Milford%2C%20CT%2006460">Directions</a>
+          <a class="btn btn-line" href="tel:+12032029533" aria-label="Call (203) 202-9533">Call</a>
+        </div>
+      </div>
+      <nav class="m-nav" aria-label="Sections">
+        <a href="#cuts" data-close>The cuts</a>
+        <a href="#story" data-close>Our story</a>
+        <a href="#visit" data-close>Walk in or book</a>
+        <a href="#find" data-close>Find us</a>
+      </nav>
+      <a class="btn btn-book btn-lg" href="mailto:rockysbarbershopct@gmail.com?subject=Appointment%20request" data-swap="book">Book an appointment</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="book" aria-labelledby="book-h">
+  <div class="scrim" data-close></div>
+  <div class="panel">
+    <div class="p-head">
+      <h2 id="book-h" tabindex="-1">Book an appointment</h2>
+      <button class="x" type="button" aria-label="Close booking" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="p-body">
+      <form id="req-form" novalidate>
+        <div id="form-steps">
+          <p class="step-n" id="step-n" aria-live="polite">Step 1 of 2</p>
+
+          <fieldset class="step" data-step="1" data-require="service">
+            <legend><h3 tabindex="-1">What would you like?</h3></legend>
+            <div class="grp" id="grp-service">
+              <p class="err" id="service-err" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Choose a service to continue.</p>
+              <div class="opts" role="radiogroup" aria-label="Service" aria-describedby="service-err">
+                <label class="opt"><input type="radio" name="service" value="haircut" data-label="Men’s haircut"><span class="dot" aria-hidden="true"></span><span>Men’s haircut</span></label>
+                <label class="opt"><input type="radio" name="service" value="kids" data-label="Children’s haircut"><span class="dot" aria-hidden="true"></span><span>Children’s haircut</span></label>
+                <label class="opt"><input type="radio" name="service" value="shave" data-label="Hot-lather shave"><span class="dot" aria-hidden="true"></span><span>Hot-lather shave</span></label>
+              </div>
+            </div>
+            <fieldset class="grp">
+              <legend>Any barber you’d like?</legend>
+              <div class="opts opts-3">
+                <label class="opt opt-sm"><input type="radio" name="barber" value="Eddie"><span class="dot" aria-hidden="true"></span><span>Eddie</span></label>
+                <label class="opt opt-sm"><input type="radio" name="barber" value="Dragan"><span class="dot" aria-hidden="true"></span><span>Dragan</span></label>
+                <label class="opt opt-sm"><input type="radio" name="barber" value="First available" checked><span class="dot" aria-hidden="true"></span><span>Either</span></label>
+              </div>
+            </fieldset>
+          </fieldset>
+
+          <fieldset class="step" data-step="2" data-require="day time" hidden>
+            <legend><h3 tabindex="-1">When, and how do we reach you?</h3></legend>
+            <fieldset class="grp" id="grp-day">
+              <legend>Which day?</legend>
+              <p class="err" id="day-err" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Choose a day.</p>
+              <div class="opts opts-3" id="day-opts"></div>
+              <div class="callout" id="today-callout" hidden>
+                <p><strong>Want a cut today?</strong> Walk-ins are welcome until <span id="today-close">closing</span>, and appointments go first. Or call the shop to ask about today.</p>
+                <a class="btn btn-line" href="tel:+12032029533"><span class="nw">Call (203) 202-9533</span></a>
+              </div>
+            </fieldset>
+            <fieldset class="grp" id="grp-time">
+              <legend>What time of day?</legend>
+              <p class="err" id="time-err" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Choose morning or afternoon.</p>
+              <div class="opts opts-2">
+                <label class="opt opt-sm"><input type="radio" name="time" value="Morning"><span class="dot" aria-hidden="true"></span><span>Morning</span></label>
+                <label class="opt opt-sm"><input type="radio" name="time" value="Afternoon"><span class="dot" aria-hidden="true"></span><span>Afternoon</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" aria-describedby="e-name" data-err="e-name">
+              <p class="err" id="e-name" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Enter your name so the shop knows who’s coming.</p>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(203) 555-0100" aria-describedby="e-phone" data-err="e-phone">
+              <p class="err" id="e-phone" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>Enter a 10-digit phone number so the shop can reach you.</p>
+            </div>
+            <div class="policy-mini">
+              <p><strong>Before you book:</strong> a card holds your appointment as no-show protection only, not for payment.</p>
+              <p>Please be on time. Call at least one hour ahead if you can’t make it, or there’s a $35 fee.</p>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="form-nav" id="form-nav">
+          <button type="button" class="btn btn-line" id="back" hidden>Back</button>
+          <button type="submit" class="btn btn-book" id="next">Continue</button>
+        </div>
+
+        <div id="done" hidden>
+          <h3 id="done-h" tabindex="-1">Request ready</h3>
+          <p id="done-p"></p>
+          <dl class="sum" id="done-sum"></dl>
+          <p class="preview-note">This is a preview of the proposed new site, so nothing was sent. On the live site, Book opens the shop’s online booking page.</p>
+          <button type="button" class="btn btn-line" data-close>Close</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var d=document, root=d.documentElement; root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  var TZ='America/New_York';
+  // published hours (site footer): 0=Sun … 6=Sat, [open, close] in 24h
+  var HOURS={1:[9,18],2:[9,18],3:[9,18],4:[9,18],5:[9,18],6:[9,16]};
+
+  /* header edge */
+  var hdr=d.querySelector('.hdr');
+  var onScroll=function(){hdr.classList.toggle('is-stuck',scrollY>8)};
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  /* phone bar */
+  var bar=window.bar={el:d.getElementById('bar'),hero:true,close:false,foot:false,sync:function(){
+    var open=!!d.querySelector('dialog[open]');
+    var on=!this.hero&&!this.close&&!this.foot&&!open;
+    this.el.classList.toggle('on',on); this.el.inert=!on;
+  }};
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){bar.hero=e.isIntersecting||e.boundingClientRect.top>0}); bar.sync()}).observe(d.getElementById('hero-cta'));
+    new IntersectionObserver(function(es){es.forEach(function(e){bar.close=e.isIntersecting}); bar.sync()}).observe(d.getElementById('closing'));
+    new IntersectionObserver(function(es){es.forEach(function(e){bar.foot=e.isIntersecting}); bar.sync()}).observe(d.querySelector('footer'));
+  }
+  bar.sync();
+
+  /* slide-over panels */
+  var opener=null;
+  function openSheet(dlg,from){
+    opener=from||d.activeElement; dlg.classList.remove('is-out');
+    dlg.showModal(); root.style.overflow='hidden';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){dlg.classList.add('is-in')})});
+    var h=dlg.querySelector('.p-head h2'); h&&h.focus({preventScroll:true});
+    bar.sync();
+  }
+  function closeSheet(dlg,thenFn){
+    if(!dlg.open) return;
+    dlg.classList.remove('is-in'); dlg.classList.add('is-out');
+    setTimeout(function(){
+      dlg.close(); dlg.classList.remove('is-out'); root.style.overflow='';
+      bar.sync();
+      if(thenFn) thenFn(); else if(opener&&opener.focus) opener.focus({preventScroll:true});
+    }, reduce.matches?0:150);
+  }
+  d.querySelectorAll('dialog.sheet').forEach(function(dlg){
+    dlg.addEventListener('cancel',function(e){e.preventDefault(); closeSheet(dlg)});
+    dlg.addEventListener('click',function(e){
+      var c=e.target.closest('[data-close]'); if(!c) return;
+      var href=c.getAttribute('href');
+      if(href&&href.charAt(0)==='#'){
+        e.preventDefault();
+        closeSheet(dlg,function(){var t=d.querySelector(href); if(!t) return;
+          t.scrollIntoView({behavior:reduce.matches?'auto':'smooth'});
+          t.setAttribute('tabindex','-1'); t.focus({preventScroll:true});});
+      } else closeSheet(dlg);
+    });
+  });
+
+  var bookDlg=d.getElementById('book'), menuDlg=d.getElementById('menu');
+  d.querySelectorAll('[data-open]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      var dlg=d.getElementById(b.dataset.open);
+      if(dlg===bookDlg) resetForm();
+      openSheet(dlg,b);
+    });
+  });
+  // the menu's Book button: close the menu first, so two panels never stack
+  d.querySelectorAll('[data-swap]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      var menuBtn=d.querySelector('.menu-btn');
+      closeSheet(menuDlg,function(){resetForm(); openSheet(bookDlg,menuBtn);});
+    });
+  });
+
+  /* booking form */
+  var form=d.getElementById('req-form'), steps=form.querySelectorAll('.step'), stepN=d.getElementById('step-n'),
+      next=d.getElementById('next'), back=d.getElementById('back'), step=1, last=steps.length;
+  function val(n){var c=form.querySelector('input[name="'+n+'"]:checked'); return c?c.value:''}
+  function label(n){var c=form.querySelector('input[name="'+n+'"]:checked'); return c?(c.dataset.label||c.value):''}
+  function show(n,focus){
+    step=n;
+    var body=form.closest('.p-body'); if(body) body.scrollTop=0;
+    steps.forEach(function(s){s.hidden=+s.dataset.step!==n});
+    stepN.textContent='Step '+n+' of '+last;
+    back.hidden=n===1; next.textContent=n===last?'Send my request':'Continue';
+    if(focus){var h=form.querySelector('.step[data-step="'+n+'"] h3'); h&&h.focus({preventScroll:true});}
+  }
+  function setGrpErr(name,on){
+    var er=d.getElementById(name+'-err'); if(er) er.hidden=!on;
+    var g=d.getElementById('grp-'+name); if(g) g.classList.toggle('has-err',on);
+  }
+  function isPhone(v){var n=v.replace(/\D/g,''); if(n.length===11&&n[0]==='1') n=n.slice(1); return n.length===10}
+  var checks={'f-name':function(v){return v.trim().length>1},'f-phone':isPhone};
+  function check(id,report){
+    var el=d.getElementById(id), ok=checks[id](el.value), err=d.getElementById(el.dataset.err);
+    if(report||el.getAttribute('aria-invalid')==='true'){el.setAttribute('aria-invalid',ok?'false':'true'); err.hidden=ok;}
+    return ok;
+  }
+  Object.keys(checks).forEach(function(id){
+    var el=d.getElementById(id);
+    el.addEventListener('blur',function(){if(el.value) check(id,true)});
+    el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true') check(id,false)});
+  });
+  function resetForm(){
+    form.reset(); buildDays();
+    ['service','day','time'].forEach(function(n){setGrpErr(n,false)});
+    Object.keys(checks).forEach(function(id){var el=d.getElementById(id); el.removeAttribute('aria-invalid'); d.getElementById(el.dataset.err).hidden=true;});
+    d.getElementById('today-callout').hidden=true;
+    d.getElementById('form-steps').hidden=false; d.getElementById('form-nav').hidden=false; d.getElementById('done').hidden=true;
+    show(1,false);
+  }
+  back.addEventListener('click',function(){show(step-1,true)});
+  form.addEventListener('change',function(e){
+    if(e.target.type==='radio'){
+      setGrpErr(e.target.name,false);
+      if(e.target.name==='day') d.getElementById('today-callout').hidden=e.target.value!=='Today';
+    }
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var cur=form.querySelector('.step[data-step="'+step+'"]');
+    var miss=(cur.dataset.require||'').split(/\s+/).filter(function(n){return n&&!val(n)});
+    miss.forEach(function(n){setGrpErr(n,true)});
+    var bad=null; cur.querySelectorAll('input').forEach(function(f){ if(checks[f.id]&&!check(f.id,true)&&!bad) bad=f; });
+    if(miss.length){
+      var er=d.getElementById(miss[0]+'-err');
+      form.querySelector('input[name="'+miss[0]+'"]').focus({preventScroll:true});
+      er.scrollIntoView({block:'nearest',behavior:reduce.matches?'auto':'smooth'}); return;
+    }
+    if(bad){bad.focus(); return;}
+    if(step<last){show(step+1,true); return;}
+    success();
+  });
+  function fmtPhone(v){
+    var dg=v.replace(/\D/g,'').replace(/^1(?=\d{10}$)/,'');
+    return dg.length===10?'('+dg.slice(0,3)+') '+dg.slice(3,6)+'-'+dg.slice(6):v.trim();
+  }
+  function success(){
+    var name=d.getElementById('f-name').value.trim().split(/\s+/)[0];
+    d.getElementById('done-p').textContent='Thanks, '+name+'. Here’s what you asked for:';
+    var sum=d.getElementById('done-sum'); sum.textContent='';
+    [['Service',label('service')],['Barber',val('barber')==='First available'?'Either barber':val('barber')],['Day',label('day')],['Time',val('time')],['Phone',fmtPhone(d.getElementById('f-phone').value)]].forEach(function(r){
+      var dt=d.createElement('dt'), dd=d.createElement('dd'); dt.textContent=r[0]; dd.textContent=r[1]; if(r[0]==='Phone') dd.className='nw'; sum.append(dt,dd);
+    });
+    d.getElementById('form-steps').hidden=true; d.getElementById('form-nav').hidden=true; d.getElementById('done').hidden=false;
+    var body=form.closest('.p-body'); if(body) body.scrollTop=0;
+    d.getElementById('done-h').focus({preventScroll:true});
+  }
+  // every service row opens booking with that service already chosen
+  d.querySelectorAll('[data-request]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      e.preventDefault();
+      resetForm();
+      var r=form.querySelector('input[name="service"][value="'+b.dataset.request+'"]'); if(r) r.checked=true;
+      openSheet(bookDlg,b);
+    });
+  });
+
+  /* time in the shop's own time zone */
+  function nowParts(date){
+    var p=new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(date||new Date());
+    var g=function(t){return (p.find(function(x){return x.type===t})||{}).value};
+    return {day:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(g('weekday')), h:+g('hour')+(+g('minute'))/60};
+  }
+  function fmtHour(h){return (h>12?h-12:h)+(h>=12?'pm':'am')}
+  // day choices: the next six days the shop is open, from the published hours
+  function buildDays(){
+    var box=d.getElementById('day-opts'); box.textContent='';
+    var now=nowParts(), n=0, i=0;
+    while(n<6&&i<14){
+      var dt=new Date(Date.now()+i*864e5), wd=(now.day+i)%7, span=HOURS[wd];
+      if(span&&!(i===0&&now.h>=span[1]-0.5)){
+        var lab=i===0?'Today':i===1?'Tomorrow':new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short'}).format(dt);
+        var sub=new Intl.DateTimeFormat('en-US',{timeZone:TZ,month:'short',day:'numeric'}).format(dt);
+        var l=d.createElement('label'); l.className='opt opt-sm';
+        var inp=d.createElement('input'); inp.type='radio'; inp.name='day'; inp.value=i===0?'Today':lab+' '+sub; inp.dataset.label=(i<2?lab+', ':lab+' ')+sub;
+        var t=d.createElement('span'); t.textContent=lab; var s=d.createElement('small'); s.textContent=sub; t.appendChild(s);
+        l.append(inp,t); box.appendChild(l); n++;
+        if(i===0) d.getElementById('today-close').textContent=fmtHour(span[1]);
+      }
+      i++;
+    }
+  }
+  buildDays();
+
+  /* mark today in the hours list (a reading aid, not an "open now" claim) */
+  var today=nowParts().day;
+  d.querySelectorAll('.hrow').forEach(function(r){
+    if(r.dataset.d.split(' ').indexOf(String(today))>-1){
+      r.classList.add('is-today');
+      var tag=d.createElement('span'); tag.className='today'; tag.textContent='Today'; r.querySelector('dt').appendChild(tag);
+    }
+  });
+
+  /* the map iframe never matches :focus-visible, so mark it while it has focus */
+  var f=d.querySelector('.map iframe');
+  if(f){var mark=function(){var on=d.activeElement===f; f.classList.toggle('in-focus',on);
+      // the browser only nudges a focused frame into view, which can leave it under the phone bar
+      if(on){var r=f.getBoundingClientRect(); if(r.top<parseFloat(getComputedStyle(root).scrollPaddingTop)||r.bottom>innerHeight-84) f.scrollIntoView({block:'center',behavior:'auto'});}};
+    addEventListener('blur',function(){setTimeout(mark,0)}); addEventListener('focus',mark);
+    d.addEventListener('focusin',mark); d.addEventListener('focusout',function(){setTimeout(mark,0)});}
+})();
+</script>
+</body>
+</html>
