@@ -33,7 +33,8 @@ This session's network may only reach approved hosts. When a request is refused 
 
 - Read every page linked from its menu and footer, not only the home page: services, about, team, booking, policies, contact, FAQ, coupons.
 - If a page is empty without JavaScript (Squarespace, Wix and similar), render it in the browser. A browser for a page that needs JavaScript is fine.
-- Record the facts listed under "Inputs" in SKILL.md, each **in the site's own words**, with the page it came from. Note anything dated (a notice, a copyright year, "new for 2019") and any contradictions between pages.
+- Record the facts listed under "Inputs" in SKILL.md, each **in the site's own words**, with the page it came from.
+- **Whose words is it?** A fact counts as the business's own only if the business wrote it or controls it: its website, a profile it has claimed (its "About" text, owner replies), its signs, van and photos. Fields filled in by a directory or an unclaimed profile ("amenities", "highlights", auto-generated descriptions, a "Senior discount" tick box) are not the business speaking. Use them to know what to ask, and put them in Facts to confirm, never on the page. That matters most for offers and promises: a visitor who asks for a discount the business never offered blames the business. Note anything dated (a notice, a copyright year, "new for 2019") and any contradictions between pages.
 - Note how old the site looks and whether it works on a phone. If the site is recent, well made and current, say so at the top of DESIGN.md: the Essential plan may not be the right offer. Build the page anyway.
 - **No website?** Build the facts from the Google listing, Facebook page and directories instead, under the same two-match rule.
 
