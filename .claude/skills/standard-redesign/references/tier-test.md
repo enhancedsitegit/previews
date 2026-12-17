@@ -57,7 +57,7 @@ Every round ranked the three builds in the right order. What moved the gaps from
 
 **Screenshots without a local browser**
 
-`examples/tier-test/frames.html` takes `p` (page path from the repository root, for example `examples/tier-test/standard/index.html`), `n` (frames), `w` and `h` (frame size), `s` (scale), `a` (an element id to scroll to) and `dy` (extra pixels). The frame shows the page top first and scrolls to `a` only after a few seconds, sometimes 10 to 15. Wait, and take the screenshot again until it has scrolled.
+`design-tests/tier-test/frames.html` takes `p` (page path from the repository root, for example `design-tests/tier-test/standard/index.html`), `n` (frames), `w` and `h` (frame size), `s` (scale), `a` (an element id to scroll to) and `dy` (extra pixels). The frame shows the page top first and scrolls to `a` only after a few seconds, sometimes 10 to 15. Wait, and take the screenshot again until it has scrolled.
 
 ## 6. Round 6: the plan owner's correction
 
