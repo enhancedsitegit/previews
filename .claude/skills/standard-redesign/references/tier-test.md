@@ -1,0 +1,78 @@
+# The tier test
+
+The plans are priced apart, so the designs must look apart. This test checks that a Standard page looks clearly better than an Essential page of the same business, and that a Premium page looks clearly better than a Standard one. Both `standard-redesign` and `premium-redesign` use it.
+
+## 1. Build the comparison fairly
+
+- **Same business, same inputs.** Use the same facts, reviews and photos for every tier.
+- **An honest lower tier.** If an Essential (or Standard) build of the business exists, use it. If not, build one with that tier's skill and follow it properly. A lower tier held back on purpose proves nothing.
+- **The same screens.** For each build: the first phone screen (390×844), the first desktop screen (1440×900), and a full-page desktop capture.
+
+## 2. Look side by side yourself
+
+Put the matching screenshots next to each other and list the **visible** differences a customer would notice, not the ones you know about from the code. Aim for at least eight, spread across: the first screen, type, photos, composition, colour and rhythm, the signature section, details, and the footer.
+
+If a difference only shows in the code or in an interaction nobody screenshots, it doesn't count for this test.
+
+## 3. The blind ranking
+
+Get a fresh reviewer that has seen none of the work and knows nothing about the tiers (a new subagent, with no context but this brief):
+
+- Give it the screenshots under neutral labels (A, B, C) in a shuffled order. Remove anything in the images or file names that says which tier is which.
+- Ask it to:
+  1. rank the builds from most to least professional-looking, as a small-business owner choosing which to buy;
+  2. say for each neighbouring pair whether the gap is **obvious at a glance**, **noticeable when you look**, or **hard to tell**;
+  3. name the three things that most separate each pair;
+  4. name anything that looks broken, cheap or generic in each.
+- **Pass:** the ranking matches the tiers and every neighbouring gap is "obvious at a glance".
+- **Fail:** fix the higher tier's weakest areas named by the reviewer (never weaken the lower tier), re-shoot and run a **new** reviewer. Don't reuse a reviewer that has seen an earlier round.
+
+## 4. Record it
+
+In DESIGN.md, add a short **Tier test** note: the builds compared, the reviewer's ranking and gap words, the three separating things per pair, and what you changed between rounds.
+
+## 5. What the first tier test taught (Imperial Upholstery, five rounds)
+
+Every round ranked the three builds in the right order. What moved the gaps from "noticeable" to "obvious" was fixing the things below, so build them in from the start.
+
+**Standard, against Essential**
+
+- **Accent colour:** a refined accent (wine, brass, deep green). A bright sign colour such as yellow on brown reads as a template within seconds.
+- **First screen:** one upright hero photo in a frame with a plain caption, and no overlapping cards. A dark panel behind it only where it holds content, ending at the photo's bottom edge. No dead corner and no empty band under it.
+- **Stats strip:** keep it inside the first screen, not floating below it.
+- **Before/after:** put the photos side by side, both portrait, in one card with a title and a one-line note. Never an uneven grid where one pair stacks and its caption drifts.
+- **Ornament:** no decorative dots or dashed rules. One corner radius everywhere.
+- **Grid and type:** use subgrid for cards that must line up, and `text-wrap:balance` on headings.
+- **Photos:** give every photo the same grade (exposure, white balance, warmth).
+- **Header:** on a light stuck header, use a dark button.
+
+**Premium, against Standard**
+
+- **A signature piece no lower tier has:** the drag-to-compare stage, the numbered seat diagram and the line drawing beside the arched photo were what reviewers named first.
+- **The compare stage:** make it large and dark, and size it by the viewport's height. Keep each photo's own shape and never force a cropped aspect, because that upscales and crops small photos badly. Put the piece tabs in a row above it, the title top-left and the details bottom-right, and leave no big empty corner.
+- **Drawing labels:** keep them clear of photo captions.
+- **Phone:** show piece tabs as a 2×2 grid. Make the sticky estimate bar match the main button, and keep it from covering tabs or controls.
+- **Header:** the header changing from dark to light as you scroll reads as inconsistent to some reviewers, so keep one look or make the change subtle.
+- **Gap to Standard:** this was the hardest gap. It stayed at "noticeable when you look" because Standard was already custom and elegant. To widen it, push the art direction further (a bolder idea for the whole page, more drawn work), rather than polishing parts that are already good.
+
+**Screenshots without a local browser**
+
+`examples/tier-test/frames.html` takes `p` (page path from the repository root, for example `examples/tier-test/standard/index.html`), `n` (frames), `w` and `h` (frame size), `s` (scale), `a` (an element id to scroll to) and `dy` (extra pixels). The frame shows the page top first and scrolls to `a` only after a few seconds, sometimes 10 to 15. Wait, and take the screenshot again until it has scrolled.
+
+## 6. Round 6: the plan owner's correction
+
+After round 5 the plan owner looked at the Standard build and said it had "fancier fonts and stuff" and was "going in the direction of a luxury feel", which was not what they meant. They wanted "actual things": to study the best-designed, most premium websites and do what they do. The blind test had ranked Standard above Essential, but for the wrong reason: decoration, not structure.
+
+- Judge Standard by **structure and interaction**, not by how expensive the type looks. The tier test question is "does this look like a professional, well-designed site?", and the reference is Stripe, Linear and the best sites in the trade, not a luxury brand.
+- Round 6 rebuilt Imperial Standard with one sans family (Hanken Grotesk), a split hero with a pill, two actions and a reassurance row, a proof strip with four stats, six linked service cards, before and after with tabs and a drag-to-compare slider, three numbered steps, generation cards, press quote cards, a visit card, an accordion FAQ and a dark closing band. `direction.md` and `composition.md` were rewritten around these.
+- Build bugs from that round: browser default margins on `figure` and `blockquote` indented photos and quotes by 40px; nav links and the header button wrapped at 1440px; the H1 at 66px ran to five lines; the proof-strip quote was repeated in the press section; a `footer` element inside a quote broke Essential's script, which looks up the first `footer` on the page to hide the phone bar. Use `div class="by"` for quote attribution.
+
+## 7. Round 7: smoothness
+
+The plan owner liked the round 6 direction and asked for smoother, Apple-like motion with attention to detail. What came out of it, now in `references/motion.md`:
+
+- Smoothness comes from consistency more than from effects: one small set of curves and times across every component.
+- Moving indicators (nav pill, tab thumb) read as more finished than backgrounds that snap between items. Place them once without a transition, or they slide in from the left on load.
+- The plan owner then rejected scroll-triggered fade-ins outright as overused ("every time I see it I cringe"). They and the hero entrance came out. Smoothness lives in the interactions: the nav pill, tab thumb, slider, presses, FAQ and panels.
+- A lazy-image fade inside a compare slider shows both photos at once; leave those images out.
+- Hover movement belongs behind `(hover: hover) and (pointer: fine)`.

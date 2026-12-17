@@ -96,7 +96,7 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Subpages are built from the home's shell (header, footer, scripts) with one content file per route and one shared sub.css per site. Changes to the shell then reach every page, and each site keeps its own template: JTB editorial with a quiet consultation rail, Elite cards with a sticky Comfort Concierge, First Choice a job sheet with a sticky orange call block (which comes first on phones).
 - Reuse the business's own wording for subpage copy and check each claim against the source with grep before publishing.
 - A width cap added for content (`.w{max-width}`) also caps full-bleed bands that share the class. Look at every band edge-to-edge on a wide screen after a layout change.
-- Check every route for text at the window edge (x<16 at 1440): a partial cut from a larger page can leave a loose line outside its band. tools/check_edges.js does this and found 4 leaks on an old build that the other checks missed.
+- Check every route for text at the window edge (x<16 at 1440): a partial cut from a larger page can leave a loose line outside its band. build/check_edges.js does this and found 4 leaks on an old build that the other checks missed.
 
 ## Round R3 (bars, retina, separators, checks as code)
 - Remove every count-up on every site in one pass and grep for the hook (`data-count`). Fixing one site and forgetting the others is how it came back.
@@ -110,7 +110,7 @@ Each entry: what was wrong -> what fixed it -> the rule to reuse.
 - Customer quotes with typos: show a verbatim excerpt and mark skipped text with an ellipsis. Never correct the customer's words.
 - Line length is in characters, not `ch`: a narrow face at 14px fits about 80 characters in 58ch. Measure characters per rendered line.
 - Links inside sentences get vertical padding (14px top and bottom) so their tap area reaches 48px without moving any text.
-- tools/checks.js now runs count, title404, img, sep, bar and edge checks over every route. Run it before every send.
+- build/checks.js now runs count, title404, img, sep, bar and edge checks over every route. Run it before every send.
 
 ## Round R4 (path rewrites, revealed text, honest pixels)
 - A path rewriter has to handle every candidate in a srcset, not just the first match after `srcset="`. Test what each density actually downloads (1x, 2x and 3x): a 2x desktop and 3x phone pass never request the 1x file, so a broken first candidate stays hidden. checks.js now requests every src/srcset URL on every page and fails on anything that isn't a 200.
