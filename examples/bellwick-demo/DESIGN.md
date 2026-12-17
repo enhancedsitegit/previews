@@ -1,6 +1,6 @@
 # Bellwick Landscape Lighting: design plan
 
-A concept site for a fictional company, built to test the playbook in reviewer/PLAYBOOK.md.
+A concept site for a fictional company, built to test the playbook in docs/design-playbook/PLAYBOOK.md.
 
 **Audience:** homeowners in a well-off suburb who have a nice house that disappears after dark.
 **Primary job:** get them to book a free night demo (a designer lights their own house at sunset).

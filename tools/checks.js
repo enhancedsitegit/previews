@@ -21,7 +21,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const BASE = process.env.BASE || 'http://localhost:8124/previews/';
 const SITES = ['jtb', 'elite', 'fcts'];
-// Photos that exist only at their original small size: shown no wider than 1x until the owner sends originals (PHOTO-LIST.md). Upscales don't count as detail.
+// Photos that exist only at their original small size: shown no wider than 1x until the owner sends originals (docs/elite-fcts-jtb/PHOTO-LIST.md). Upscales don't count as detail.
 const LOWRES = ['after.webp', 'before-m.webp'];
 const fails = [];
 const fail = (k, u, m) => { fails.push(`${k} ${u} ${m}`); console.log('FAIL', k, u, m); };
