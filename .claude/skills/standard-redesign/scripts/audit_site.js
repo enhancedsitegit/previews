@@ -34,7 +34,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
     cdp.on('Network.loadingFinished', e => { bytes += e.encodedDataLength || 0; });
     const netFailed = new Set();
     p.on('response', r => { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url().slice(0, 120)); });
-    p.on('requestfailed', r => { try { netFailed.add(new URL(r.url()).host); } catch (e) {} });
+    p.on('requestfailed', r => { try { const h = new URL(r.url()).host; if (h) netFailed.add(h); } catch (e) {} });
     await p.addInitScript(() => {
       window.__lcp = 0;
       try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
