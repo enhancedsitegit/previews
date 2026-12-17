@@ -7,6 +7,7 @@ The plans are priced apart, so the designs must look apart. This test checks tha
 - **Same business, same inputs.** Use the same facts, reviews and photos for every tier.
 - **An honest lower tier.** If an Essential (or Standard) build of the business exists, use it. If not, build one with that tier's skill and follow it properly. A lower tier held back on purpose proves nothing.
 - **The same screens.** For each build: the first phone screen (390×844), the first desktop screen (1440×900), and a full-page desktop capture.
+- **Include the business's current site** when testing Standard. Its owner compares against what they have, not against our Essential. The ranking must put Standard first by an obvious gap over both.
 
 ## 2. Look side by side yourself
 
@@ -63,8 +64,8 @@ Every round ranked the three builds in the right order. What moved the gaps from
 
 After round 5 the plan owner looked at the Standard build and said it had "fancier fonts and stuff" and was "going in the direction of a luxury feel", which was not what they meant. They wanted "actual things": to study the best-designed, most premium websites and do what they do. The blind test had ranked Standard above Essential, but for the wrong reason: decoration, not structure.
 
-- Judge Standard by **structure and interaction**, not by how expensive the type looks. The tier test question is "does this look like a professional, well-designed site?", and the reference is Stripe, Linear and the best sites in the trade, not a luxury brand.
-- Round 6 rebuilt Imperial Standard with one sans family (Hanken Grotesk), a split hero with a pill, two actions and a reassurance row, a proof strip with four stats, six linked service cards, before and after with tabs and a drag-to-compare slider, three numbered steps, generation cards, press quote cards, a visit card, an accordion FAQ and a dark closing band. `direction.md` and `composition.md` were rewritten around these.
+- Judge Standard by **structure and interaction**, not by how expensive the type looks. The tier test question is "does this look like a professional, well-designed site?", not "does it look like a luxury brand?".
+- Round 6 rebuilt Imperial Standard with one sans family (Hanken Grotesk), a split hero with a pill, two actions and a reassurance row, a proof strip with four stats, six linked service cards, before and after with tabs and a drag-to-compare slider, three numbered steps, generation cards, press quote cards, a visit card, an accordion FAQ and a dark closing band. (Round 8 below found that this went too far the other way.)
 - Build bugs from that round: browser default margins on `figure` and `blockquote` indented photos and quotes by 40px; nav links and the header button wrapped at 1440px; the H1 at 66px ran to five lines; the proof-strip quote was repeated in the press section; a `footer` element inside a quote broke Essential's script, which looks up the first `footer` on the page to hide the phone bar. Use `div class="by"` for quote attribution.
 
 ## 7. Round 7: smoothness
@@ -76,3 +77,14 @@ The plan owner liked the round 6 direction and asked for smoother, Apple-like mo
 - The plan owner then rejected scroll-triggered fade-ins outright as overused ("every time I see it I cringe"). They and the hero entrance came out. Smoothness lives in the interactions: the nav pill, tab thumb, slider, presses, FAQ and panels.
 - A lazy-image fade inside a compare slider shows both photos at once; leave those images out.
 - Hover movement belongs behind `(hover: hover) and (pointer: fine)`.
+
+## 8. Round 8: identity, the pitch and the gates
+
+A review of the round 6 and 7 Imperial Standard site against the Essential pages found it tidy but generic: one neutral sans, an eyebrow and a grey half-headline on every section, identical icon cards, 01/02/03 steps, a dark rounded closing panel and small grey text. It had less personality than the Essential page of the same business, which used the shop's own yellow and a serif headline. An owner would have called it "better, marginally". It also shipped with bugs a gate would have caught: sideways scroll on phones from the menu button, phone and email links 21px tall, eleven photos shown above their file size, and the word "None" printed in the hero caption of four service pages.
+
+What changed in the skill:
+
+- **Art direction from the business's identity** (`direction.md`): a concept drawn from their sign, logo, premises and trade; photography leading; type at real scale; a list of template tells to count on the screenshots. Serif and display faces are allowed when their identity calls for them; a borrowed luxury mood still isn't.
+- **A toolbox, not a section order** (`composition.md`): the first-screen contract (name, what and where, rating with count, the main action, Directions for visit businesses, a real photo), hero forms chosen by the photos, rhythm rules.
+- **The owner pitch** (`pitch.md`) with the audit of the current site (`scripts/audit_site.js`), and **local search** done from Google's own words (`local-search.md`).
+- **Gates** (`scripts/site_check.js`): every page through Essential's `check.js`, plus leaked text, titles, H1s, links, structured data and phone numbers across the site.

@@ -1,6 +1,6 @@
 # The page set
 
-A Standard site is a real multi-page site, built the way a paying business gets it: up to ten pages, each with its own job, its own title and its own way to ask for an estimate. A single long page is only for testing the skill. The worked example is `standard-site-previews/imperial-upholstery/` on the previews site.
+A Standard site is a real multi-page site, built the way a paying business gets it: up to ten pages, each with its own job, its own title and its own way to ask for an estimate. A single long page is only for testing the skill. Other sites in this repository are not templates: don't open their HTML or CSS.
 
 ## Contents
 
@@ -26,19 +26,20 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 | One page per main service | Each service with its own photos and at least three facts that are specific to it | Answer "do they do my job, and how well?" for people who search for that service |
 | Our work | Six or more photos of finished work, or before-and-after pairs | Let people see all the work in one place, each piece linked to its service |
 | About | A history, named people or press | Answer "who are they, and do they do the work themselves?" |
-| Visit (showroom, office, shop) | Customers come to a place | Address, directions, what to expect and photos of the place |
-| Free estimate, quote or booking | Always | The form on the page, the other ways to get in touch, and what happens next |
+| Visit (showroom, office, shop) | Customers come to a place | Address, directions, the map, hours, parking, what to expect and photos of the place |
+| Reviews | Thirty or more readable reviews | All the reviews, filterable by theme, with the rating and links to the listing |
+| Free estimate, quote or booking | Always | How to get started: the booking link or the form, the other ways to get in touch, and what happens next |
 
 - **Group thin services.** If a service has one photo and two facts, put it on a page with its neighbours ("Repairs, new foam and custom pieces"), so no page is padding.
 - **No FAQ page.** Each FAQ answer sits on the page whose question it answers. The estimate page carries the questions about estimates.
-- **No pages without content:** no blog, no reviews page without reviews, no careers page, no town pages unless the inputs list towns served (town pages are Premium).
+- **No pages without content:** no blog, no reviews page without plenty of reviews, no careers page, no town pages unless the inputs list towns served (town pages are Premium).
 
 ## 2. URLs, files and shared parts
 
 - **Real URLs.** One folder per page with its own `index.html` (`/upholstery/`, `/free-estimate/`). Links are relative, so the site works in any folder.
 - **One stylesheet and one script.** `assets/site.css` and `assets/site.js`, shared and cached by every page. A tiny inline script in the head sets the `js` and `motion` classes before first paint, as on a one-page build.
-- **Same parts everywhere.** Header, footer, closing band, buttons, cards, tabs, compare slider, steps and FAQ are written once in the build and reused. Two pages never style the same thing differently.
-- **Closing band** on every page except the estimate page, which is itself the closing action.
+- **Same parts everywhere.** Header, footer, closing section, buttons, cards, tabs, the signature interaction, the rating badge and FAQ are written once in the build and reused. Two pages never style the same thing differently.
+- **Closing section** (`composition.md` §10) on every page except the estimate or booking page, which is itself the closing action.
 - **Phone action bar** on every page except the estimate page.
 - **Preview builds:** every page has `<meta name="robots" content="noindex, nofollow">`, the site root's robots.txt disallows crawling, and the footer says the site is a preview and the form sends nothing.
 
@@ -52,10 +53,10 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 
 ## 4. The home page in a set
 
-The home page keeps the one-page section order (`composition.md` §1) but becomes a summary that sends people on:
+The home page is built from `composition.md`, in the order of the decision table, and sends people on:
 
 - Service cards link to their service pages, not to the form. Their link text says "See [service]".
-- The before-and-after section ends with "See all our work".
+- The signature section ends with a link to the work page, if there is one.
 - The people section keeps the photo and the strongest quote, and links to About. The full generations, team or history live on About.
 - The visit section keeps the card and links to the visit page.
 - The FAQ keeps the four or five general questions only.
@@ -65,16 +66,16 @@ The home page keeps the one-page section order (`composition.md` §1) but become
 Each service page follows the same order, so the set reads as one system:
 
 1. **Breadcrumb:** Home / Services / [Service], small, above the hero.
-2. **Compact hero:** pill, a two-part H1 that names the service and the town ("Chair caning in West Hartford. Woven in our own workroom."), a lead with the two or three facts that matter most for this service, the estimate and call buttons, and one photo of this work with a caption chip. The H1 tops out around 52px.
-3. **What's included:** three to six cards, each a thing the business does for this service, from the inputs, with an icon, a short name and one line. A general explanation of a term ("horse hair, the traditional stuffing for period seats") is fine; a claim about the business must come from the inputs.
-4. **The work:** the before-and-after pairs or photos for this service only, in the same tabs and compare slider as the home page. With one pair, show it without tabs. With photos only, a two- or three-photo grid with captions.
-5. **One piece of proof:** a quote or press line about this service, with its source and year, in a split with a photo. Leave it out if the inputs have none.
-6. **How it works:** the shared numbered steps.
+2. **Compact hero:** an H1 that names the service and the town ("Chair caning in West Hartford"), a lead with the two or three facts that matter most for this service, the main action for this service and the call button, the rating badge, and one photo of this work. It meets the first-screen contract (`composition.md` §1).
+3. **What's included:** the things the business does for this service, from the inputs, as a list or a few short blocks (prices beside them if published). A general explanation of a term ("horse hair, the traditional stuffing for period seats") is fine; a claim about the business must come from the inputs.
+4. **The work:** the signature interaction showing this service only, or its photos in a grid with captions.
+5. **Proof for this service:** reviews that mention it, word for word with name and source, or a press line with source and year. Leave it out if the inputs have none.
+6. **How it works,** only if the business has a real sequence (`composition.md` §7).
 7. **Service FAQ:** two to four questions specific to this service, every answer from the inputs.
 8. **Other services:** three cards linking to the other service pages.
-9. **Closing band.**
+9. **Closing section.**
 
-The estimate buttons on a service page link to the estimate page with the service already chosen (`../free-estimate/?work=caning`), so the form opens on its second step.
+The action buttons on a service page carry the service: the estimate page with it already chosen (`../free-estimate/?work=caning`, so the form opens on its second step), or the booking system's link for that service if it has one.
 
 ## 6. The work page
 
@@ -87,37 +88,35 @@ The estimate buttons on a service page link to the estimate page with the servic
 - A compact hero with the history in one sentence and a photo of the place or the people.
 - The story in dated steps (founded, handed on, today), each from the inputs, with the source and year under it.
 - The people as cards (name, role, one line), with "as of [year]" where the source is old.
-- Press or customer quotes as cards, each with a source and year, none repeated from the home page proof strip.
+- Press or customer quotes as cards, each with a source and year, none repeated from the home page.
 - A split on how the work is done (in-house, by whom), with the photo that shows it.
 
 ## 8. The visit page
 
 - Compact hero: where it is, and whether it is open to the public.
-- The visit card: address, hours (or "call ahead" when hours aren't confirmed), phone and email, directions and call buttons. Link to directions; don't embed a map, which costs weight and sends visitor data to a third party.
+- The visit card: address, hours (or "call ahead" when hours aren't confirmed), phone and email, Directions and call buttons, and the lazy-loaded map under them (Essential's rule, `../essential-redesign/references/craft.md` under "Location and hours").
+- Parking, the entrance, public transport, accessibility: only from the inputs.
 - Photos of the place with captions.
 - "Before you come": two or three practical lines, only from the inputs or plain good sense ("call ahead for hours", "bring a photo of the piece").
 
-## 9. The estimate page
+## 9. The estimate or booking page
+
+**If the business books through a working online system** (a booking app or scheduler with a stable link), this page doesn't rebuild it: it says how booking works (the business's own policies, such as deposits, cancellations and walk-ins, in their words), links to the system with a big button ("Book online, opens our booking page"), offers the phone as the other way, and lists the services with their prices if published, each linking to the system. Every "Book" button on the site goes to the system, or to the service's own booking link if there is one. List the choice in Facts to confirm.
+
+**Otherwise, an estimate or request form:**
 
 - Compact hero: the promise in one line ("A few photos are enough") and no photo.
 - The step form on the page, in a card, not in a slide-over panel. It reads `?work=` from the URL and starts on the second step when a service is given. On a preview, the last step shows what would be sent and says plainly that nothing was sent, with the email and phone to use today.
 - Beside it on desktop, under it on phone: cards for the other ways to get in touch (call, email, visit), and the numbered "what happens next".
 - The estimate FAQ (is it free, what photos help, do I need an appointment) from the inputs.
-- No closing band and no phone action bar.
+- No closing section and no phone action bar.
 
 ## 10. Titles, descriptions and local search
 
-Standard includes local search setup, so every page is written for the people who search for it.
-
-- **Title:** "[Service] in [Town], [State] | [Business]". The home page leads with the business name.
-- **Meta description:** one sentence with the service, the town and the strongest fact, under about 155 characters.
-- **One H1 per page**, naming the service and the town where it reads naturally.
-- **LocalBusiness JSON-LD** on the home page with only confirmed facts: name, address, phone, email, founding year. No hours, rating or price unless the inputs confirm them.
-- **Search terms:** note in DESIGN.md the plain "service + town" phrase each page is written for. Don't claim search volumes you didn't measure.
+Follow `local-search.md` §3 and §4 on every page: titles, descriptions, one H1, the same name, address and phone as the Google listing, listing and review links, internal links and structured data. Note in DESIGN.md the plain "service + town" phrase each page is written for. Don't claim search volumes you didn't measure.
 
 ## 11. Checking a page set
 
-- Run the checks (SKILL.md step F) on every page, at 390×844 and 1440×900.
-- Click through every nav item, the services menu, the phone menu, every breadcrumb and every estimate button, and check that the form starts on the right step.
-- Check that no two pages share a title or description, every page has one H1, and every internal link resolves.
+- Run `scripts/site_check.js` on the whole folder (SKILL.md step 7). It runs Essential's `check.js` on every page and adds the site-wide checks: unique titles and descriptions, one H1 per page, internal links that resolve, structured data that parses, the same phone everywhere, and no leaked template text ("None", "undefined", "null").
+- Click through every nav item, the services menu, the phone menu, every breadcrumb and every action button, and check that the form or booking link starts on the right service.
 - The critique passes (step G) apply to each page; the motion check applies once to the shared parts and once to anything only one page has.
