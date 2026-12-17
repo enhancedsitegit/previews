@@ -46,7 +46,7 @@ So **the content and the order of the page come from research on this business's
 
 ## Inputs
 
-**Given only a name and location?** Then gathering is your job: follow `references/gather.md` first. It confirms you have the right business, reads its website, collects reviews (and at the very least the rating and count), downloads its own photos and writes the brief. Nobody will hand you more information, so what you can find is the input.
+**Given only a name and location?** Then gathering is your job: follow `references/gather.md` first. It is a short, fixed checklist (the business's website, its Google listing, its own social pages, Yelp), not open research. It confirms the right business, collects the rating and count, readable reviews and the business's own photos, and writes the brief.
 
 You should have:
 
