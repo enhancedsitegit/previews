@@ -1,6 +1,6 @@
 ---
 name: essential-redesign
-description: Design and build an Essential-plan website for a local service business that has no website, or one roughly ten or more years out of date. The result is one launch-quality home page. Its structure comes from what that business's customers weigh before choosing, built only from the business's own facts, reviews and photos, with professional craft. Use this whenever you are asked to design, redesign, make over or build a home page or preview site for a local business at the Essential level, including trades, clinics, shops, salons, studios, garages and firms. Also use it when you are handed a business's facts, reviews and photos and asked for "a site", even if the word Essential isn't used. Do not use it for Standard or Premium work, for finding businesses, for outreach emails or for audits.
+description: Design and build an Essential-plan website for a local service business that has no website, or one roughly ten or more years out of date. The result is one launch-quality home page. Its structure comes from what that business's customers weigh before choosing, built only from the business's own facts, reviews and photos, with professional craft. Use this whenever you are asked to design, redesign, make over or build a home page or preview site for a local business at the Essential level, including trades, clinics, shops, salons, studios, garages and firms. Also use it when you are given just a business's name and location and asked to make its site (the skill gathers the facts, reviews, ratings and photos itself), or handed a business's facts, reviews and photos and asked for "a site", even if the word Essential isn't used. Do not use it for Standard or Premium work, for prospecting for businesses to approach, for outreach emails or for audits.
 ---
 
 # Essential redesign
@@ -46,6 +46,8 @@ So **the content and the order of the page come from research on this business's
 
 ## Inputs
 
+**Given only a name and location?** Then gathering is your job: follow `references/gather.md` first. It confirms you have the right business, reads its website, collects reviews (and at the very least the rating and count), downloads its own photos and writes the brief. Nobody will hand you more information, so what you can find is the input.
+
 You should have:
 
 - **Facts:**
@@ -90,7 +92,7 @@ If something is missing, don't invent it.
 Read `references/research.md`; it has the method and sourced figures. In short:
 
 - **Name the buying situation.** How urgent is it? Where does the service happen (their home, the shop, remotely)? Is it one-off or ongoing? How visible are prices? How risky is it, and is it regulated? How does the customer feel?
-- **Mine the reviews.** Run `python3 scripts/review_tally.py`. If there are few reviews or none, use the "If there are few reviews, or none" section of research.md instead. Never fill the gap.
+- **Mine the reviews.** Run `python3 scripts/review_tally.py`. If you have a rating and count but little or no review text, the rating is still your proof: show it with its source and count (gather.md, section 4). If there are few reviews or none, use the "If there are few reviews, or none" section of research.md instead. Never fill the gap.
   - Read 15–20 reviews first, then choose the themes and count them.
   - Count which staff are named.
   - Collect the strongest sentence from the best reviews.

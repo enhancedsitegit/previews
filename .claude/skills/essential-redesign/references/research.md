@@ -75,6 +75,8 @@ Some businesses have their reviews somewhere else: post-visit surveys from their
 
 ### If there are few reviews, or none
 
+**First, a rating with its count is not "no reviews".** If you could read a rating and count anywhere but not the review text, show the rating (number, stars, count, source, linked to the listing) and use the rest of this section for the quotes you can't have.
+
 Many Essential businesses have little online review history. They might be an older shop whose customers come by word of mouth, or a new business. **Never fill the gap with invented or "representative" testimonials, and never imply a rating you don't have.** Look for trust evidence the business *does* have, and let the research decide which of it leads:
 
 - **Proof of the work itself:** before/after pairs, finished jobs, the workshop or premises, the people doing the work.
