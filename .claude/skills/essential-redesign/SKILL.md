@@ -277,7 +277,7 @@ These are not negotiable, because the owner will be judged by every word on the 
 - **Anything the inputs don't state, or state in ways that conflict,** goes in Facts to confirm, not on the page.
   - That includes hours, prices, service areas and ratings.
   - The one exception is a dated, attributed quote, which stays true as a quote.
-- **The page speaks as the business, never as the researcher.** How you found things stays in DESIGN.md: which site you read a review on, mirror sites, approximate dates, what was blocked, "the reviews we read". A visitor on the business's own site should never see that. On the page a review shows the name, the source, the year and a link to the original; a count is stated as a fact of the source ("4.9 from 70 Google reviews"), and a theme count is either left out or put plainly ("Customers name Jerry in most of them"), never "41 of the 67 we read".
+- **The page speaks as the business, never as the researcher.** How you found things stays in DESIGN.md: which site you read a review on, mirror sites, approximate dates, what was blocked, "the reviews we read". A visitor on the business's own site should never see that. On the page a review shows the name, the source, the year and a link to the original; a count is stated as a fact of the source ("4.8 from 212 Google reviews"), and a theme count is either left out or put plainly ("Customers name Dana in most of them"), never "41 of the 67 we read".
 - **Press and owner quotes are not reviews.** On a page with few reviews or none, set them apart from anything that looks like a review: say who said it, where and when, and never add stars or put them under a heading like "What customers say". `references/research.md` has more.
 
 ## The craft bar, in brief
