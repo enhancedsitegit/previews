@@ -9,21 +9,21 @@ Every preview is marked as a preview in its footer, carries `noindex`, and its f
 
 | Folder | What it is |
 |---|---|
-| `essential/` | Essential-plan home pages, one folder per business, each served at `/previews/essential/<business>/` |
-| [`essential/tony-marzano/`](https://enhancedsitegit.github.io/previews/essential/tony-marzano/) | Tony Marzano Plumbing & Heating, plus `pitch.html` (the owner pitch) and the audit |
-| [`essential/imperial-upholstery/`](https://enhancedsitegit.github.io/previews/essential/imperial-upholstery/) | Imperial Decorating & Upholstering |
-| [`essential/spring-glen-vet/`](https://enhancedsitegit.github.io/previews/essential/spring-glen-vet/) | Spring Glen Veterinary Clinic |
-| [`essential/rockys-barber/`](https://enhancedsitegit.github.io/previews/essential/rockys-barber/) | Rocky's Barber Shop |
-| [`essential/acme-lock/`](https://enhancedsitegit.github.io/previews/essential/acme-lock/) | Acme Lock & Safe (built by the skill from the name alone) |
-| `standard/` | Standard-plan multi-page sites, one folder per business, each served at `/previews/standard/<business>/` |
-| [`standard/imperial-upholstery/`](https://enhancedsitegit.github.io/previews/standard/imperial-upholstery/) | Imperial Decorating & Upholstering, 10 pages, the Standard skill's worked example |
-| [`standard/jtb/`](https://enhancedsitegit.github.io/previews/standard/jtb/) | J.T. Burke & Sons (roofing, siding, windows), West Hartford, CT |
-| [`standard/elite/`](https://enhancedsitegit.github.io/previews/standard/elite/) | Elite Heating & Air Conditioning, Elk Grove, CA |
-| [`standard/fcts/`](https://enhancedsitegit.github.io/previews/standard/fcts/) | First Choice Lawn & Tree Service, Knoxville, TN |
+| `essential-site-previews/` | Essential-plan home pages, one folder per business, each served at `/previews/essential-site-previews/<business>/` |
+| [`essential-site-previews/tony-marzano/`](https://enhancedsitegit.github.io/previews/essential-site-previews/tony-marzano/) | Tony Marzano Plumbing & Heating, plus `pitch.html` (the owner pitch) and the audit |
+| [`essential-site-previews/imperial-upholstery/`](https://enhancedsitegit.github.io/previews/essential-site-previews/imperial-upholstery/) | Imperial Decorating & Upholstering |
+| [`essential-site-previews/spring-glen-vet/`](https://enhancedsitegit.github.io/previews/essential-site-previews/spring-glen-vet/) | Spring Glen Veterinary Clinic |
+| [`essential-site-previews/rockys-barber/`](https://enhancedsitegit.github.io/previews/essential-site-previews/rockys-barber/) | Rocky's Barber Shop |
+| [`essential-site-previews/acme-lock/`](https://enhancedsitegit.github.io/previews/essential-site-previews/acme-lock/) | Acme Lock & Safe (built by the skill from the name alone) |
+| `standard-site-previews/` | Standard-plan multi-page sites, one folder per business, each served at `/previews/standard-site-previews/<business>/` |
+| [`standard-site-previews/imperial-upholstery/`](https://enhancedsitegit.github.io/previews/standard-site-previews/imperial-upholstery/) | Imperial Decorating & Upholstering, 10 pages, the Standard skill's worked example |
+| [`standard-site-previews/jt-burke-roofing/`](https://enhancedsitegit.github.io/previews/standard-site-previews/jt-burke-roofing/) | J.T. Burke & Sons (roofing, siding, windows), West Hartford, CT |
+| [`standard-site-previews/elite-heating-air/`](https://enhancedsitegit.github.io/previews/standard-site-previews/elite-heating-air/) | Elite Heating & Air Conditioning, Elk Grove, CA |
+| [`standard-site-previews/first-choice-lawn-tree/`](https://enhancedsitegit.github.io/previews/standard-site-previews/first-choice-lawn-tree/) | First Choice Lawn & Tree Service, Knoxville, TN |
 
 Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the reasoning and the **Facts to confirm** for the owner. That list is the reviewer's checklist before anything goes to a client.
 
-`standard/jtb/`, `standard/elite/` and `standard/fcts/` are generated: edit their source in `build/src/` and run `python3 build/build.py`, never the built pages. Each has a `DESIGN.md` and a `LAUNCH.md` (what to change before a site goes live). `standard/imperial-upholstery/` is edited directly, like the Essential folders.
+`standard-site-previews/jt-burke-roofing/`, `standard-site-previews/elite-heating-air/` and `standard-site-previews/first-choice-lawn-tree/` are generated: edit their source in `standard-site-build/source/` and run `python3 standard-site-build/build.py`, never the built pages. Each has a `DESIGN.md` and a `LAUNCH.md` (what to change before a site goes live). `standard-site-previews/imperial-upholstery/` is edited directly, like the Essential folders.
 
 ## The Essential skill
 
@@ -39,16 +39,16 @@ Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the r
 `.claude/skills/standard-redesign/` builds a Standard-plan site: the full page set (up to ten pages) for one local business, a clear visual step up from Essential.
 
 - **Use:** in a Claude Code session on this repository, ask for a Standard site for a business. It reads and follows the Essential skill first, then adds its own design research, direction, photo set, signature section, motion and extra critique passes.
-- **What it delivers:** a folder under `standard/<business>/` with one folder per page, `assets/` and a `DESIGN.md` with the design direction, the page list and the Facts to confirm.
+- **What it delivers:** a folder under `standard-site-previews/<business>/` with one folder per page, `assets/` and a `DESIGN.md` with the design direction, the page list and the Facts to confirm.
 - `SKILL.md` is the process; `references/` holds direction, composition, pages, motion and the tier test; `scripts/photo_set.py` prepares the photos as one set.
 
 ## Other folders
 
 | Folder | What it is |
 |---|---|
-| `build/` | Source (`build/src/<site>/`), build script (`build.py`) and browser checks (`checks.js`, `check_edges.js`) for `standard/jtb`, `standard/elite` and `standard/fcts` |
-| `docs/elite-fcts-jtb/` | Working notes for those three sites: lessons learned, owner questions, photo list, routing plan, review screenshots |
-| `docs/design-playbook/` | The design playbook merged from the design skills, and a reviewer's favourite details |
-| `design-tests/bellwick-demo/` | A concept site for a fictional company, built to test the playbook |
-| [`design-tests/tier-test/`](https://enhancedsitegit.github.io/previews/design-tests/tier-test/) | The same business (Imperial) built at Essential, Standard and Premium, to test that each plan looks clearly better than the one below. `frames.html` shows a page in several scrolled frames for screenshots |
+| `standard-site-build/` | Source (`standard-site-build/source/<site>/`), build script (`build.py`) and browser checks (`checks.js`, `check_edges.js`, results in `speed-test-results/`) for `standard-site-previews/jt-burke-roofing`, `standard-site-previews/elite-heating-air` and `standard-site-previews/first-choice-lawn-tree` |
+| `design-notes/standard-site-build-notes/` | Working notes for those three sites: lessons learned, owner questions, photo list, routing plan, review screenshots |
+| `design-notes/design-playbook/` | The design playbook merged from the design skills, and a reviewer's favourite details |
+| `design-tests/fictional-lighting-company/` | Bellwick Landscape Lighting, a concept site for a made-up company, built to test the playbook |
+| [`design-tests/imperial-plan-comparison/`](https://enhancedsitegit.github.io/previews/design-tests/imperial-plan-comparison/) | The same business (Imperial) built at Essential, Standard and Premium, to test that each plan looks clearly better than the one below. `frames.html` shows a page in several scrolled frames for screenshots |
 | `404.html`, `robots.txt` | Site-wide not-found page, and a robots file that keeps previews out of search |

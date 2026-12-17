@@ -1,6 +1,6 @@
 # The page set
 
-A Standard site is a real multi-page site, built the way a paying business gets it: up to ten pages, each with its own job, its own title and its own way to ask for an estimate. A single long page is only for testing the skill. The worked example is `standard/imperial-upholstery/` on the previews site.
+A Standard site is a real multi-page site, built the way a paying business gets it: up to ten pages, each with its own job, its own title and its own way to ask for an estimate. A single long page is only for testing the skill. The worked example is `standard-site-previews/imperial-upholstery/` on the previews site.
 
 ## Contents
 

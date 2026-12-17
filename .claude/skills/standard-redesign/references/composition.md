@@ -1,6 +1,6 @@
 # Page structure and components
 
-A Standard page is built from the sections the best sites use, in an order that walks a visitor from "what is this" to "I'll ask for an estimate". Each section has one job, a clear heading, and its own call to action where one makes sense. The worked example is `design-tests/tier-test/standard/` (round 6).
+A Standard page is built from the sections the best sites use, in an order that walks a visitor from "what is this" to "I'll ask for an estimate". Each section has one job, a clear heading, and its own call to action where one makes sense. The worked example is `design-tests/imperial-plan-comparison/standard/` (round 6).
 
 ## Contents
 

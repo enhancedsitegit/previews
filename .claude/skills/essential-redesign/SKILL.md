@@ -163,7 +163,7 @@ Keep the reasoning to one or two screens. The decision table and Facts to confir
 
 ### 6. Build
 
-Build in the folder you were given. If none was given and you're in this repository, use `essential/<business-name>/` (lowercase, hyphens), and keep the brief and your working files in a scratch folder outside the repository: only the page, `assets/` and `DESIGN.md` are delivered. The page is `index.html` plus `assets/` (`fonts/`, `img/`). Put the CSS and JS inline in `index.html`. The page is small, and that saves requests. `assets/` holds only fonts and images.
+Build in the folder you were given. If none was given and you're in this repository, use `essential-site-previews/<business-name>/` (lowercase, hyphens), and keep the brief and your working files in a scratch folder outside the repository: only the page, `assets/` and `DESIGN.md` are delivered. The page is `index.html` plus `assets/` (`fonts/`, `img/`). Put the CSS and JS inline in `index.html`. The page is small, and that saves requests. `assets/` holds only fonts and images.
 
 Other projects' folders and notes in the same repository (other businesses, LEARNINGS files, owner-question lists) aren't inputs, so leave them alone. Everything this job needs is in the skill and the brief.
 
