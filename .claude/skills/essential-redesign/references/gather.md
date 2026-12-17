@@ -9,7 +9,7 @@ Use this when you're given only a business and something that identifies it (a t
 | # | Source | Take from it | Never take from it |
 |---|---|---|---|
 | 1 | **The business's own website** (every page in its menu and footer) | Facts in its own words, photos, logo, booking link | — |
-| 2 | **Its Google listing** (Google Maps) | Rating and review count, reviews you can read there, photos marked as posted by the owner, phone, hours, website link | Photos posted by customers |
+| 2 | **Its Google listing** (Google Maps, read in the browser, see step 3) | Rating and review count, reviews you can read there, photos marked as posted by the owner, phone, hours, website link | Photos posted by customers |
 | 3 | **Its own Facebook and Instagram pages**, if the website or Google listing links to them | Photos, its own posts and About text | Comments by others |
 | 4 | **Yelp**, plus at most one site of its trade where customers really review (a dentist's on Healthgrades, a salon's on Booksy) | Rating and count; reviews if readable | Anything not written by a reviewer or the business |
 
@@ -21,7 +21,11 @@ Use web search only to find these pages. A search result is a pointer, not a sou
 
 1. **Find the right business.** Search the name with the identifier. Accept the website and the Google listing only if each matches on two of: name, street address, phone, website. If two businesses can't be told apart, or the listing says it has closed or moved, stop and report.
 2. **Read the website** (source 1). Record each fact in its own words with the page it came from: services, area served, address and whether customers come to it, hours, phones, how to contact or book, licences, year founded, people, offers and prices. Note dated notices and contradictions. If it has no website, or the site is down, say so; Essential suits it, and the facts come from the Google listing instead.
-3. **Read the Google listing** (source 2). Record the rating and count with the date you read them, and every review you can read there, word for word, with name, date and stars. Download photos posted by the owner.
+3. **Read the Google listing** (source 2) **in the browser, never with curl or a page fetch.** Fetched Google pages are stripped down: they leave out the rating, the reviews and the photos, and can look like a listing with none. Open `https://www.google.com/maps/search/?api=1&query=` + the name, town and phone (URL-encoded), wait a few seconds for the place panel, and read its text.
+   - Record the rating and count shown beside the name, with the date. Only if the panel itself shows no stars and no count does the listing have no rating.
+   - Open the Reviews tab and copy every review it shows, word for word, with name, date and stars (click "More" to expand long ones). A signed-out browser shows only some of them; that's fine.
+   - Under Photos, open "By owner" and download those photos at full size. Text in them (a van, a sign) is the business's own words.
+   - Read the business details in the panel: category, phone, hours, website, and its own description if it has one.
 4. **Check sources 3 and 4** only for what the table allows: their own photos and words, and a second rating and count.
 5. **Write the brief** in a `brief/` folder next to the page:
    - `facts.md`: each fact with its source; a ratings block (source, rating, count, link, date read); dated or conflicting items marked;
