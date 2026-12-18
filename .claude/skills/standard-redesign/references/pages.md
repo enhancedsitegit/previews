@@ -86,8 +86,8 @@ The action buttons on a service page carry the service: the estimate page with i
 ## 7. The about page
 
 - A compact hero with the history in one sentence and a photo of the place or the people.
-- The story in dated steps (founded, handed on, today), each from the inputs, with the source and year under it.
-- The people as cards (name, role, one line), with "as of [year]" where the source is old.
+- The story in dated steps (founded, handed on, today), each from the inputs. The year in each step is part of the story; don't print sources or "as of" dates under the steps or the people. Where a source is old or unsure, put it in Facts to confirm instead (Essential's honesty rules).
+- The people as cards (name, role, one line), all with photos or none (composition.md §6).
 - Press or customer quotes as cards, each with a source and year, none repeated from the home page.
 - A split on how the work is done (in-house, by whom), with the photo that shows it.
 
@@ -101,7 +101,7 @@ The action buttons on a service page carry the service: the estimate page with i
 
 ## 9. The estimate or booking page
 
-**If the business books through a working online system** (a booking app or scheduler with a stable link), this page doesn't rebuild it: it says how booking works (the business's own policies, such as deposits, cancellations and walk-ins, in their words), links to the system with a big button ("Book online, opens our booking page"), offers the phone as the other way, and lists the services with their prices if published, each linking to the system. Every "Book" button on the site goes to the system, or to the service's own booking link if there is one. List the choice in Facts to confirm.
+**If the business books through a working online system** (a booking app or scheduler with a stable link), this page doesn't rebuild it. Its first screen is a compact hero with no photo (the first-screen photo rule in `composition.md` §1 doesn't apply to this page): the heading, the big booking button and the phone. Below it, the page says how booking works (the business's own policies, such as deposits, cancellations and walk-ins, in their words), links to the system with a big button ("Book online, opens our booking page"), offers the phone as the other way, and lists the services with their prices if published, each linking to the system. A service the system lists without a description gets none on the site, or only what its name already says; don't write one. Every "Book" button on the site goes to the system, or to the service's own booking link if there is one. List the choice in Facts to confirm.
 
 **Otherwise, an estimate or request form:**
 

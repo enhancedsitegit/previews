@@ -33,9 +33,9 @@ You need three sets of facts before you write a word.
 
 If they have no website, the "current site" is what a customer sees when they search for them: the Google listing with no website link, or one pointing nowhere. Audit that instead, and make the pitch about what they miss.
 
-**The new site:** run `scripts/audit_site.js` on the new home page too, served locally, so both are measured the same way on the same day. The new site should clear every finding the old one had. If it doesn't, fix the site first.
+**The new site:** run `scripts/audit_site.js` on the new home page too, served locally, so both are measured the same way on the same day. The script uses a phone browser's identity for both; some site builders (Squarespace, Wix) serve phones a different page than desktops, so never compare a phone measure of one with a desktop measure of the other. The new site should clear every finding the old one had. If it doesn't, fix the site first.
 
-**The listing** (from gather): rating, count, the category, how many of the visible reviews have an owner reply, how many photos are the owner's, whether hours and a website link are shown. Only what you saw.
+**The listing** (from gather): rating, count, the category, how many of the visible reviews have an owner reply, how many photos are the owner's, whether hours and a website link are shown. Only what you saw. In Google's limited view (signed out) the reviews, owner replies and photo counts don't show: leave those items out of the pitch and the listing actions, or put them as questions in "What we need from you". Never guess a count.
 
 ## 2. The page, section by section
 
@@ -78,7 +78,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words. Aim for about twelve phone screens in all; if it runs much longer, cut findings and gains before cutting the compares.
+- **Short.** Each block under about 60 words. Aim for about fifteen phone screens in all; if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 
@@ -87,10 +87,11 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - The compares: copy `assets/pitch-compare.html` and restyle it with the site's tokens. Screenshots: the `phone-first.png` and `desktop-first.png` that `audit_site.js` saved for each site, converted to WebP (phones 780 × 1328, desktops 1440 × 900). If the audit said hosts were blocked that serve the current site's fonts or images, its screenshot isn't what customers see: get access and re-run, or leave that compare out and say why in DESIGN.md.
 - Cropped evidence images (a covered first screen, a broken widget) come from the same screenshots, cropped, never edited.
 - Phone first: one column, the compare at full width, blocks stacked. Desktop: the opening in two columns, findings with Today and New site side by side.
+- Each Today and New site box is as tall as its own words (`align-items: start` on the row). A box stretched to match a screenshot beside it reads as an empty, unfinished panel; put the screenshot under the finding's text or inside the Today box instead.
 
 ## 5. Checking it
 
-- `node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/pitch/ <out>`: no must-fix.
+- `node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
 - `python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/pitch/index.html --also <facts> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`.
 - Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
 - Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

@@ -59,7 +59,7 @@ Between the two is the answer: **their identity, art-directed.** Take what is al
 
 ## 4. Look at the best in the trade
 
-Ten minutes, three sites at most. Search for well-designed independent businesses in the same trade elsewhere (not chains, not franchises, not software companies): "[trade] website design", a design gallery, or the best-known independents in big cities. For each, write one thing it does well that this business could use, and one thing it does that doesn't fit. Don't copy a layout, a palette or a brand; take the idea. If you can't browse, skip this and say so.
+Optional: do it only if the web is open to you. It isn't worth a network request or a question to anyone, and a blocked site is a reason to skip it, not to ask. Ten minutes, three sites at most. Search for well-designed independent businesses in the same trade elsewhere (not chains, not franchises, not software companies): "[trade] website design", a design gallery, or the best-known independents in big cities. For each, write one thing it does well that this business could use, and one thing it does that doesn't fit. Don't copy a layout, a palette or a brand; take the idea. If you can't browse, skip this and say so.
 
 Their competitors in town are research for the decision table (Essential step 2), not design references. Most of them will have weak sites; that is the gap the pitch points to.
 

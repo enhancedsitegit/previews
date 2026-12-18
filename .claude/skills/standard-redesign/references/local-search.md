@@ -17,7 +17,7 @@ Read on Google's own help pages on 17 December 2026. Quote these, with the page,
 
 **"Tips to improve your local ranking on Google"** (support.google.com/business/answer/7091):
 
-- "Local results are mainly based on relevance, distance, and popularity. Together, these factors help Google find the best match for customers' searches." The page then explains three factors:
+- "Local results are mainly based on relevance, distance, and popularity. Together, these factors help Google find the best match for customers' searches." The page then explains three factors (its sentence says "popularity", its heading says "Prominence"; quote each as written and don't swap one for the other):
   - **Relevance:** "how well a Business Profile matches what someone is searching for. To help Google better understand your business and match it to relevant searches, provide complete and detailed business info."
   - **Distance:** "how far each business is from the customer who's searching."
   - **Prominence:** "how well-known a business is… This factor's also based on info like how many websites link to your business and how many reviews you have. More reviews and positive ratings can help your business's local ranking."

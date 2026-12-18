@@ -53,7 +53,7 @@ Folders: build in the folder you were given. If none was given and you're in thi
 
 If you were given only a name and an identifier, follow `../essential-redesign/references/gather.md`: the same fixed sources, the same budget, the same rules. Two additions for Standard:
 
-- **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked.
+- **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked. Some hosts only show up once the first ones work (a site's font or image servers, a booking system's own image host): ask again for those, in one request.
 - From the Google listing, also note the category it shows, whether hours and a website link appear, how many of the visible reviews have a reply from the owner, and roughly how many photos are the owner's. The pitch uses these (`references/local-search.md` §5).
 - Save the identity material: the logo at the best size available, photos of the sign, storefront, van or premises, and anything that shows how they present themselves.
 
@@ -100,7 +100,7 @@ node scripts/site_check.js http://localhost:<port>/<folder>/ <folder> <scratch>/
 python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/<page>/index.html --also <facts>   # every page with quotes
 ```
 
-and a copy of `../essential-redesign/scripts/states_template.js` filled in for the home page and the booking or estimate page. Its reduced-motion check expects every transition to be off; Standard keeps short opacity and colour fades under reduced motion (`references/motion.md` §5), so a reduced-motion failure that lists only opacity or colour fades is expected. Say so in DESIGN.md; any movement it lists is a real failure. The site passes when:
+and a copy of `../essential-redesign/scripts/states_template.js` filled in for the home page and the booking or estimate page. Its reduced-motion check expects every transition to be off; Standard keeps short opacity and colour fades under reduced motion (`references/motion.md` §5), so set `reducedMotionAllows` in its CONFIG to the list its comment gives for Standard. Anything it still lists as moving is a real failure. If the site books through an outside system, the booking page's copy has no form: set the form selectors to null and check the booking buttons, the phone menu and the bar instead. The site passes when:
 
 - `site_check.js` says PASS: no must-fix on any page (no sideways scroll at 360 or 390, no tap target under 24px, no photo shown above its size, no leaked "None" or "undefined", unique titles, one H1 per page, links that resolve, structured data that parses);
 - every quote passes `verify_quotes.py`;

@@ -6,7 +6,7 @@ The plans are priced apart, so the designs must look apart. This test checks tha
 
 - **Same business, same inputs.** Use the same facts, reviews and photos for every tier.
 - **An honest lower tier.** If an Essential (or Standard) build of the business exists, use it. If not, build one with that tier's skill and follow it properly. A lower tier held back on purpose proves nothing.
-- **The same screens.** For each build: the first phone screen (390×844), the first desktop screen (1440×900), and a full-page desktop capture. Before a full-page capture, scroll slowly to the bottom and wait until embedded maps have drawn: a lazy map that hasn't loaded shows as an empty box, and reviewers judge it as broken.
+- **The same screens.** For each build: the first phone screen (390×844), the first desktop screen (1440×900), and a full-page desktop capture. Full-page captures (Playwright's `fullPage`) leave embedded maps blank even when they work, and reviewers judge an empty box as broken. Scroll each map into view, wait a few seconds, screenshot that element, and paste it into the full-page capture at the same position.
 - **Include the business's current site** when testing Standard. Its owner compares against what they have, not against our Essential. The ranking must put Standard first by an obvious gap over both.
 
 ## 2. Look side by side yourself
