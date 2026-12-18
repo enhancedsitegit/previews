@@ -55,6 +55,7 @@ All forms: the H1 is short and specific (what, where, what sets them apart), the
 - **Reviews that name people** go next to those people (§6).
 - **Press, awards, credentials:** only what the inputs state, with source and year; logos only if the business has them. Never draw anything that looks like a seal they don't have.
 - Never repeat the same quote twice on one page.
+- **Few or old readable reviews** (a handful, or none from the last two years): the rating and count become the centrepiece instead, a band of its own with the number set large, the stars, the count, the source and the two links. Put at most one quote with its year beside it. A small badge on the hero alone is not proof designed as a centrepiece.
 
 ## 4. Services and prices
 
@@ -119,18 +120,19 @@ Run `scripts/photo_set.py <photo-dir> <out-dir> --plan photos.json`. `photos.jso
 Run on screenshots at 390 and 1440, for the home page and each page type. Fix every "no".
 
 1. **Owner's eyes.** Put the new home page's first phone and desktop screens beside the current site's (from the audit). Is the difference obvious at a glance, and would the owner still recognise it as theirs?
-2. **Swap test.** Would this fit a competitor with the name changed?
-3. **First-screen contract** (§1): every item on phone and desktop, on every page type?
-4. **Template tells** (`direction.md` §9): each one left carries information?
-5. **Rhythm** (§11): no three sections alike in a row, one dominant section, a second photo moment?
-6. **Type:** H1 big and confident, at most three lines on desktop; body comfortable; nothing under 14px?
-7. **Photos:** the best one leads, the set graded as one, none shown above its size?
-8. **Proof:** rating with count designed and linked; reviews verbatim with names and dates; none repeated?
-9. **Signature interaction:** works by touch, keyboard and without JavaScript?
-10. **Every service** reaches its page and the action, with the service chosen where the booking system allows it?
-11. **Local search** (`local-search.md` §3): titles, the same name, address and phone everywhere, review and listing links, Directions and map where they belong?
-12. **Phone layout** designed, not squeezed; nothing overflows at 360?
-13. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none.
-14. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere).
-15. **Motion check** (`motion.md` §8)?
-16. **Gates:** `scripts/site_check.js` passes?
+2. **Against Essential** (`direction.md` §1): count on the 1440 home screenshot. Photos edge to edge (no side margins) in at least two places? The rating as a large designed number in a section of its own, not only a hero badge? The story or people section led by its sharpest photo shown large? A reviewer who saw this page next to a one-page Essential site should say "obvious at a glance", not "noticeable when you look".
+3. **Swap test.** Would this fit a competitor with the name changed?
+4. **First-screen contract** (§1): every item on phone and desktop, on every page type?
+5. **Template tells** (`direction.md` §9): each one left carries information?
+6. **Rhythm** (§11): no three sections alike in a row, one dominant section, a second photo moment?
+7. **Type:** H1 big and confident, at most three lines on desktop; body comfortable; nothing under 14px?
+8. **Photos:** the best one leads, the set graded as one, none shown above its size?
+9. **Proof:** rating with count designed and linked; reviews verbatim with names and dates; none repeated?
+10. **Signature interaction:** works by touch, keyboard and without JavaScript?
+11. **Every service** reaches its page and the action, with the service chosen where the booking system allows it?
+12. **Local search** (`local-search.md` §3): titles, the same name, address and phone everywhere, review and listing links, Directions and map where they belong?
+13. **Phone layout** designed, not squeezed; nothing overflows at 360?
+14. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none.
+15. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere).
+16. **Motion check** (`motion.md` §8)?
+17. **Gates:** `scripts/site_check.js` passes?

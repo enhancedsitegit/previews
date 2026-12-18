@@ -88,3 +88,11 @@ What changed in the skill:
 - **A toolbox, not a section order** (`composition.md`): the first-screen contract (name, what and where, rating with count, the main action, Directions for visit businesses, a real photo), hero forms chosen by the photos, rhythm rules.
 - **The owner pitch** (`pitch.md`) with the audit of the current site (`scripts/audit_site.js`), and **local search** done from Google's own words (`local-search.md`).
 - **Gates** (`scripts/site_check.js`): every page through Essential's `check.js`, plus leaked text, titles, H1s, links, structured data and phone numbers across the site.
+
+## 9. Rounds 9 and 10: a second business, built from the name alone
+
+Two fresh builders got only the skill and the business's name and town (a walk-in shop with a booking app, a dated site, few readable reviews). A blind reviewer ranked four home pages: both Standard builds first and second ("hard to tell" between them), then Essential ("noticeable when you look"), then the current site ("obvious at a glance"). It called the better Standard build "levels ahead" of the current site.
+
+- **Against the current site the skill delivers.** The pitch, the gates and the first-screen contract did their jobs: every measure and quote checked out, and the audit found problems the owner can verify (notices covering the first phone screen, hidden hours that disagree with the visible ones, a builder's demo page still linked).
+- **Against Essential it is not yet obvious.** What the reviewer named as the gap, both ways: the Standard build with a dark branded hero, a rating band of its own and a large, sharp story photo beat the one with a rating card floating over the hero photo; the Essential page's dark story section, with its photos and timeline, beat the Standard build's soft enlarged photo. These are now in the critique list (`composition.md` §13, item 2), the proof rules for few or old reviews (§3) and the template tells (`direction.md` §9).
+- **Two builds of one business look alike.** Same photos, same identity, same device. That is expected; the swap test across businesses is what matters.

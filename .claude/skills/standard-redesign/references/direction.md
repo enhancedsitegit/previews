@@ -91,7 +91,7 @@ Their competitors in town are research for the decision table (Essential step 2)
 ## 7. Photography as layout
 
 - **The best photo leads**, big. Which photo is "best" is decided on the contact sheet: sharp, well lit, shows the place or the work, says something about this business only. Between an empty room and the same room with people at work, prefer the people when the photo is as good: customers choose people.
-- **Never show a photo larger than its file allows.** The file must be at least 1.5 times as wide as the photo is shown, in CSS pixels (Essential's rule): a 1500px file can fill 1000px of the layout and no more. `../essential-redesign/scripts/photo_sheet.py` prints each file's limit. This decides the hero form (`composition.md` §2): a full-width hero on a 1440px screen needs a file about 2200px wide; a 1200px file makes a strong split or a framed hero instead. `scripts/photo_set.py` won't enlarge, and `scripts/site_check.js` flags any photo shown above its size.
+- **Never show a photo larger than its file allows.** The file must be at least 1.5 times as wide as the photo is shown, in CSS pixels (Essential's rule): a 1500px file can fill 1000px of the layout and no more. `../essential-redesign/scripts/photo_sheet.py` prints each file's limit. This decides the hero form (`composition.md` §2): a full-width hero on a 1440px screen needs a file about 2200px wide; a 1200px file makes a strong split or a framed hero instead. `scripts/photo_set.py` won't enlarge, and `scripts/site_check.js` flags any photo shown above its size. A file can be wide enough and still soft (upscaled, a video still, a phone photo out of focus): look at each large photo at 100% on the screenshot, and show a soft one smaller.
 - **Crop with intent.** Tight crops for craft and detail (hands, tools, a finish), wide ones for the place. Decide each photo's focal point and ratio in `photos.json`, so the set reads as one.
 - **Grade them as one set** (`scripts/photo_set.py`): exposure and white balance only, never the colour of the work.
 - **People:** if there are photos of the owner or staff, show them as portraits with names. People choose people.
@@ -123,6 +123,8 @@ Each of these is fine when the content asks for it and a tell when it's there by
 - white and off-white alternating as the only rhythm;
 - the same section width, padding and heading treatment for every section;
 - hover lift on every card;
+- a rating card floating over the edge of the hero photo;
+- a quote dropped into a grid of photos as if it were one;
 - everything centred.
 
 Plus everything in `../essential-redesign/references/craft.md` §11 (stock palettes, label tells, number tells, motion tells, filler copy).
