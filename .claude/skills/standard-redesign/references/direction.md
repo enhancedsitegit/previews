@@ -1,88 +1,161 @@
-# Design research and the design system
+# Art direction
 
-Standard is not a fancier look. It is the **structure and craft that the best-designed websites share**, applied to a local business. The step up from Essential comes from clearer hierarchy, more useful sections, proof placed where people decide, and finished interaction, not from ornate fonts, italics or a "luxury" mood.
-
-The first Standard build for Imperial Upholstery used a high-contrast serif with italics, wine and brass colours and a "workroom tag" motif. The plan owner judged it as "going in the direction of a luxury feel", which was not the point. What they wanted was "actual things": the techniques the best sites use. This file is the result of that correction. Don't drift back.
+A Standard site has to make the owner say "this is levels ahead of what I have", within seconds, before reading a word. That comes from art direction: one clear idea drawn from the business itself, carried out with confident type, big photography and finished details. This file is how to get there. `composition.md` has the building blocks; `pages.md` the page set.
 
 ## Contents
 
-1. What the best sites do
-2. Design research for this business
-3. Type
-4. Colour and surfaces
-5. Shape, depth and spacing
-6. Writing it down
+1. The bar
+2. Two ways this went wrong before
+3. Find the concept
+4. Look at the best in the trade
+5. Type
+6. Colour
+7. Photography as layout
+8. Details that read as finished
+9. Template tells
+10. Write it down, with sketches
 
-## 1. What the best sites do
+## 1. The bar
 
-Studied: stripe.com, linear.app, and benchmademodern.com (a custom upholstery maker, so the closest in trade). The same techniques appear on all three, and on most sites that people call "well designed".
+Seven qualities. Each has a check you can run on your own screenshots.
 
-| Technique | What it looks like | Why it works |
+| Quality | What it means | Check |
 |---|---|---|
-| **One clean sans family** | One modern grotesque in 2 or 3 weights for everything. Headings at weight 600 to 700 with tight letter-spacing (about −0.02 to −0.035em). | Looks current and confident. Hierarchy comes from size and weight, not from a second "decorative" face. |
-| **Two-part headlines** | A dark statement, then a muted continuation ("Upholstery and antique restoration, *done in our own workroom.*" with the second part in grey). | Gives a heading a hook and an explanation at once, and adds hierarchy without another font. |
-| **Pill above the hero headline** | A small rounded tag with one fact ("Since 1932 · Family-run in West Hartford"). | Places the strongest fact before the headline. |
-| **Two calls to action** | One filled primary button and one outlined secondary (call, or learn more), same shape. | A clear first choice and a lower-commitment second one. |
-| **Reassurance row** | Three short facts with check icons under the buttons ("Free estimates from a photo"). | Answers the doubts that stop a click, right where the click happens. |
-| **Proof strip under the hero** | A band directly after the hero with a quote or logos and 3 or 4 large numbers, divided by hairlines. | Proof before the visitor has to scroll for it. Big numbers scan in a second. |
-| **Cards that are links** | Each service is a card with a photo, a title, one sentence and an arrow link ("Start an estimate →"). The whole card is clickable, lifts on hover, and the arrow moves. | Turns a list of services into a set of next steps. |
-| **Numbered "How it works"** | Three numbered steps, each with an icon, a short title and one sentence. | Removes the fear of the unknown. Most local sites never explain the process. |
-| **Interactive proof** | Segmented tabs to switch examples; a drag slider to compare before and after. | The visitor does something, which holds attention and shows the work better than two static photos. |
-| **Quotes as cards with attribution** | Each quote in a card with a quote mark, the words, and a footer with an initial avatar, the name and the role or source. | Reads as real testimony, not decoration. |
-| **FAQ accordion** | Questions that open in place, with a + that turns into ×. | Answers objections without a wall of text. |
-| **Dark closing band** | A rounded dark panel near the end with a two-part headline and two buttons. | A last strong ask, visually different from everything above it. |
-| **Multi-column footer** | Brand and one line about the business, then columns for visit, contact and page links, then a small legal line. | Signals a real, complete site. |
-| **Sticky header with an action** | A white, slightly translucent header that gains a hairline once you scroll, with the nav, the phone number and the primary button. The current section is highlighted. | The primary action never leaves the screen. |
-| **Restraint** | White space, one action colour, hairline borders, very soft shadows, no textures, no ornaments. | Lets the content and the photos carry the page. |
+| **It looks like them, only better** | Built from their own identity: sign, logo, colours, premises, era, town, trade. A regular customer knows it's theirs at once; a competitor couldn't wear it. | Swap the name for a competitor's down the street. If it still fits, push the concept further. |
+| **Photography leads** | Their best photo is shown big. Photos are part of the layout all the way down (a full-width band, a portrait of the people, a mosaic of the work), not thumbnails in boxes. | At 1440, does the first screen give a real photo at least half its area? Is there a second big photo moment below? |
+| **Type with a voice, at real scale** | A display face that fits their identity, set big against a quiet, very readable text face. The hierarchy is obvious from across the room. | Desktop H1 at least 4× the body size. Squint at the screenshot: can you still see the order of things? |
+| **Composition with rhythm** | Sections differ in shape and density: a full-width moment, an asymmetric split, a tight list, a quiet text band, one dominant section. | Write down each home section's shape. No three in a row the same. |
+| **Proof up front, designed** | The rating and their best reviews are designed objects (a rating badge, a review wall with names), placed where the decision happens, not a line of grey text. | Rating with count visible on the first phone screen, linked to the listing. |
+| **Finished in every detail** | Every state designed, one icon style, consistent radii and borders, optical alignment, nothing stretched, nothing broken at 360px. | `scripts/site_check.js` passes; the screenshots survive a close look at 200%. |
+| **One interaction that shows the work** | A signature interaction built from their strongest proof (compare slider, filterable gallery, tabbed menu or price list, a team picker that books with the chosen person…), smooth and restrained. | It works by touch, mouse, keyboard and without JavaScript. |
 
-What they don't do: italic display serifs, ornamental rules, stamps or seals, distressed textures, script fonts, gold, drop caps, or a "story" told through decoration. Leave those out of Standard.
+Essential already does the first and fifth lightly. Standard does all seven, at a level an owner reads as "a real company's website".
 
-## 2. Design research for this business
+**Against Essential.** A blind reviewer comparing an Essential and a Standard page of the same business called the gap "noticeable when you look" when the Standard page was the same kind of page done better. What reviewers name when the gap is obvious:
 
-About 20 minutes.
+- **Scale:** photos run edge to edge in at least two places, and the headline is bigger; Essential frames its photos in a column.
+- **Depth:** more real content per screen: the work in a filterable set, the people, prices, an hours table with today marked, the policies in plain words.
+- **Proof as a centrepiece:** the rating as a large designed number with its count and source, near reviews with names and dates.
+- **Finish:** no empty boxes, no half-filled cards, no repeated sentences, nothing that looks like a placeholder.
 
-- Look at **three to five competitors** in the same trade and area, favouring those with the best reviews. Note the sections they have and the ones they lack (most lack a process, a FAQ and proof near the top).
-- Look at **one or two of the best-designed sites in or near the trade**, nationally (for upholstery, a custom furniture maker; for a vet, a well-known clinic group). Note the §1 techniques they use and how they adapt them.
-- Write down, in DESIGN.md, which §1 techniques the page will use, which it leaves out, and why.
-- If you can't browse, say so and work from §1.
+## 2. Two ways this went wrong before
 
-## 3. Type
+**The luxury mood.** An early Standard build used an italic serif, wine and brass colours, and a decorative "workroom tag" motif. The plan owner called it "going in the direction of a luxury feel": decoration standing in for structure. The lesson: character must come from the business's own identity, not from a borrowed idea of "premium". No ornaments, seals, gold, faux textures or script fonts that the business doesn't own.
 
-- **One sans family**, variable if possible, so one font file covers every weight. Good choices are neutral grotesques with a little character: Hanken Grotesk, Inter, Manrope, Plus Jakarta Sans, DM Sans. Use one that is available and licensed for the web, and keep its licence file next to it.
-- **Weights:** 400 for body, 500 to 600 for labels and buttons, 650 to 750 for headings. No more than three.
-- **Scale (desktop):** hero H1 about 56 to 60px, line-height about 1.02, letter-spacing about −0.035em, in three or four lines at most. Section H2 about 40 to 48px. Card titles 19 to 22px. Body 17px, line-height 1.6. Lead paragraphs 19px in a slightly softer ink. On phones the H1 drops to about 38 to 44px.
-- **Muted continuation:** the second half of a two-part heading is the same weight and size in the muted colour. Use it on most section headings, not every one.
-- **Eyebrow labels:** a short label above each section heading, in the action colour, weight 600, about 14px, sentence case. No letter-spaced capitals.
-- **Never** italic display type, a serif display face, or decorative figures. Numbers in the proof strip are the same family at a large size.
+**The SaaS kit.** The rebuild over-corrected into the look of a software landing page: one neutral sans everywhere, an eyebrow label and a grey second half on every heading, identical icon cards, 01/02/03 steps, a dark rounded closing panel, small grey text. It was tidy and had less personality than the business's Essential page. The owner's verdict would have been "better, marginally". The lesson: structure and polish don't replace identity.
 
-## 4. Colour and surfaces
+Between the two is the answer: **their identity, art-directed.** Take what is already theirs and present it the way a good studio would.
 
-Six to eight tokens:
+## 3. Find the concept
 
-- `--bg` white, and `--bg-2` a barely tinted off-white for alternating sections (about #f6f5f2). Alternating section backgrounds is how the page shows its rhythm.
-- `--ink` near-black, `--ink-2` a softer dark for body, `--muted` a warm grey for supporting text and the muted half of headings.
-- `--line` a light hairline for borders and dividers.
-- **One action colour**, taken from the business (a sign, a truck, a uniform, the photos), deep enough for white text at 4.5:1. Used only for primary buttons, eyebrow labels, links and small icon tiles (on a very light tint of the same colour). For Imperial, a brick red.
-- `--dark` near-black for the closing band.
+1. **Collect their identity material** from gather (website, listing photos by the owner, social pages): the logo and how the name is written; the sign, the storefront, the van, uniforms; the inside of the place; price boards or menus; old photos; the founding year and what was around then; the town; the tools and vocabulary of the trade; what customers praise in their own words.
+2. **Write the concept in one sentence:** what the site should feel like, as a concrete image taken from that material. Examples from made-up businesses:
+   - A 1950s corner hardware store: "The shop's painted window sign, made into a website: chunky condensed capitals in the sign's green, cream paper, photos of the aisles shot straight on."
+   - A family dental practice in a converted house: "Calm and domestic: soft daylight photos of the rooms, a friendly rounded sans, the practice's sage door colour, lots of air."
+   - A mobile mechanic with a liveried van: "The van's livery: high-contrast orange and charcoal, a sturdy industrial sans, photos of engines close up and the van on the job."
+3. **Let the concept decide** the display face, the palette, the photo treatment (warm or neutral, tight crops or wide), the shape language (square and solid, or soft and round), and at most **one graphic device taken from their material** (the stripe of their awning, the shape of their sign's border, the rule under their name on the menu board). Use the device in one or two places as a frame or divider, never as wallpaper, never as content.
+4. **Keep their brand equity.** If their logo file is good, use it as it is, big enough to read. If it's only available small or blurry, set the name in the chosen display face, and put "send us your logo file" in Facts to confirm. Never redraw their logo.
+5. **Test it.** The swap test (§1). The regular-customer test: would someone who has been going there for ten years recognise it as theirs?
 
-Check contrast for every pair in use.
+## 4. Look at the best in the trade
 
-## 5. Shape, depth and spacing
+Optional: do it only if the web is open to you. It isn't worth a network request or a question to anyone, and a blocked site is a reason to skip it, not to ask. Ten minutes, three sites at most. Search for well-designed independent businesses in the same trade elsewhere (not chains, not franchises, not software companies): "[trade] website design", a design gallery, or the best-known independents in big cities. For each, write one thing it does well that this business could use, and one thing it does that doesn't fit. Don't copy a layout, a palette or a brand; take the idea. If you can't browse, skip this and say so.
 
-- **Radius:** one family. Pill (999px) for buttons, pills and tabs; about 12px for cards; about 20px for large photos and panels.
-- **Depth:** a hairline border plus a very soft two-layer shadow on cards. Hover lifts a card by 2 to 3px and deepens the shadow. No heavy shadows.
-- **Spacing:** an 8px scale. About 112px between sections on desktop and 72px on phones; about 56px from a section heading to its content. Content width about 1200px with 20 to 40px gutters.
-- **Reset the browser defaults** for `figure`, `blockquote`, `dl` and `dd` (margin 0). The first build of this design had every photo and quote pushed 40px in by the default margin.
-- **Header:** 72px, translucent white with a backdrop blur, a hairline once scrolled. Nav links and buttons never wrap (`white-space: nowrap`); hide the nav behind the menu button below the width where it fits (about 1180px for six links, the phone number and a button).
+Their competitors in town are research for the decision table (Essential step 2), not design references. Most of them will have weak sites; that is the gap the pitch points to.
 
-## 6. Writing it down
+## 5. Type
 
-Add a **Design direction** section to DESIGN.md before the build:
+- **Two families at most:** a display face chosen from the concept, and a text face that is easy to read at 17 to 18px. One family is fine when it has the range (a grotesque with a condensed width, say). Variable fonts, self-hosted woff2, two files is the norm.
+- **Choose by character,** not by habit. Some open-licence starting points (check the licence and keep its file next to the font):
+  - sturdy, signage, workshop: Archivo (has a width axis), Barlow Condensed, Big Shoulders Display, Saira Condensed;
+  - friendly, neighbourhood: Bricolage Grotesque, Figtree, Outfit, Rubik;
+  - crisp, professional: Hanken Grotesk, Schibsted Grotesk, Public Sans, IBM Plex Sans;
+  - established, heritage: Newsreader, Source Serif 4, Literata, Young Serif, Zilla Slab;
+  - text faces: Source Sans 3, Public Sans, Figtree, Hanken Grotesk, Atkinson Hyperlegible, Literata.
+  
+  Avoid the faces generated pages reach for by default: Inter as a display face, Space Grotesk, Poppins, Montserrat, Playfair Display, Fraunces, Instrument Serif. A serif is welcome when the identity is heritage; an italic only when their own brand uses one.
+- **Scale with confidence.** Headline length and size are one decision: a short H1 (up to about 8 words) can run 72 to 104px on desktop and 44 to 56px on phones; a longer one comes down. Never more than three lines on desktop or four on phones. Section headings 40 to 60px. Body 17 to 18px, line-height 1.55 to 1.65, lines under about 70 characters. Small text never under 14px.
+- **Contrast between levels,** not decoration. Size, weight and width make the hierarchy. Tracked capitals only for very short labels, and only if the concept calls for them (a sign-painter look), never above every heading.
+- `text-wrap:balance` on headings, `text-wrap:pretty` on paragraphs; phone numbers and prices never break (`white-space:nowrap`).
 
-1. **Sites studied** and the techniques taken from each.
-2. **Section plan:** the sections in order, each with its job (`composition.md` §1).
-3. **Type:** the family, the weights and the scale.
-4. **Colour:** the tokens with their values, and where the action colour comes from.
-5. **Shape and depth:** the radii and shadows.
-6. **Interaction:** what moves or responds, and why.
-7. **Left out:** §1 techniques this page doesn't use, and why.
+## 6. Colour
+
+- **From their identity:** sign, logo, van, paint, uniform, the colour of the place in their photos. Refine it (a sign's pure red becomes a deeper, richer red that holds white text), don't replace it.
+- **Five to seven tokens:** a background and a second surface; ink and a muted ink; a line colour; the brand colour; an action colour (the brand colour itself if it gives 4.5:1 with its text, otherwise a deeper shade of it); a dark surface.
+- **Tune the neutrals to the photos.** Warm photos (wood, brick, tungsten light) want warm whites and greys; cool photos (tile, steel, daylight) want cooler ones. Sample them from the photos.
+- **Use colour for rhythm.** At least one section on the brand colour or the dark surface, so the page isn't white-and-off-white all the way down.
+- **One colour means "act":** the primary buttons and the phone bar. Don't use it for decoration.
+- Check contrast for every pair in use, including text over photos (with its scrim) at every width.
+- The stock palettes in `../essential-redesign/references/craft.md` §11 are out unless they really are this business's colours.
+
+## 7. Photography as layout
+
+- **The best photo leads**, big. Which photo is "best" is decided on the contact sheet: sharp, well lit, shows the place or the work, says something about this business only. Between an empty room and the same room with people at work, prefer the people when the photo is as good: customers choose people.
+- **Never show a photo larger than its file allows.** The file must be at least 1.5 times as wide as the photo is shown, in CSS pixels (Essential's rule): a 1500px file can fill 1000px of the layout and no more. `../essential-redesign/scripts/photo_sheet.py` prints each file's limit. This decides the hero form (`composition.md` §2): a full-width hero on a 1440px screen needs a file about 2200px wide; a 1200px file makes a strong split or a framed hero instead. `scripts/photo_set.py` won't enlarge, and `scripts/site_check.js` flags any photo shown above its size. A file can be wide enough and still soft (upscaled, a video still, a phone photo out of focus): look at each large photo at 100% on the screenshot, and show a soft one smaller.
+- **Crop with intent.** Tight crops for craft and detail (hands, tools, a finish), wide ones for the place. Decide each photo's focal point and ratio in `photos.json`, so the set reads as one.
+- **Grade them as one set** (`scripts/photo_set.py`): exposure and white balance only, never the colour of the work.
+- **People:** if there are photos of the owner or staff, show them as portraits with names. People choose people.
+- **Weak or few photos:** go type-led. Big type on the brand colour, the rating as a designed badge, and the few good photos shown smaller and framed. Never stock, never AI, never a photo of another business.
+- Every photo has alt text that says what it shows.
+
+## 8. Details that read as finished
+
+- **Radii in a hierarchy,** not one value everywhere: small (4 to 6px) for inputs and chips, medium for cards, large or none for big photos, depending on the shape language. Square and solid suits a workshop; soft suits a clinic.
+- **Icons:** one hand-drawn inline SVG set, one stroke weight, drawn for this site (a few simple shapes). No icon fonts, no emoji, no mixed sets. Leave icons out where a word is clearer.
+- **Buttons:** at least 48px tall, the label says what happens ("Book a visit", "Call (555) 010-0199"), a designed hover, press and focus state.
+- **Borders and shadows:** hairlines where structure is needed, shadows only to lift what floats (menus, the phone bar, a badge over a photo).
+- **The header:** the logo at a size you can read, the nav, the phone number, the main action. On scroll it stays, compact. It never wraps.
+- **The footer:** a designed ending, not a link dump: the name, address and phone as on the listing, hours, the main action, the page links, their social links, the preview line.
+- **Optical alignment:** the text column's left edge, the logo and the photos line up on one grid. Check at 1440, 1024, 768, 390 and 360.
+
+## 9. Template tells
+
+Each of these is fine when the content asks for it and a tell when it's there by reflex. Count them on your screenshots, and keep each only where it carries information:
+
+- an eyebrow label above every section heading;
+- a two-tone headline (dark first half, grey second half) on every section;
+- a pill or badge above the hero headline;
+- a row of three check-mark reassurances under the hero buttons;
+- three or six identical icon cards in a grid;
+- 01 / 02 / 03 on anything that isn't a real sequence the customer goes through;
+- a strip of big numbers when the numbers aren't the strongest proof;
+- a dark rounded panel as the closing section;
+- white and off-white alternating as the only rhythm;
+- the same section width, padding and heading treatment for every section;
+- hover lift on every card;
+- a rating card floating over the edge of the hero photo;
+- a quote dropped into a grid of photos as if it were one;
+- everything centred.
+
+Plus everything in `../essential-redesign/references/craft.md` §11 (stock palettes, label tells, number tells, motion tells, filler copy).
+
+## 10. Write it down, with sketches
+
+Before building, add a **Design direction** section to DESIGN.md:
+
+1. **Identity material found,** each with its source.
+2. **The concept** in one sentence, and what it decides (type, colour, photo treatment, shape language, the one device if any).
+3. **References** (§4): each site and the one idea taken.
+4. **Type:** the faces, why each fits, the scale (H1, H2, body, small, on desktop and phone).
+5. **Colour:** the tokens with hex values, where each comes from, and the contrast of each text pair.
+6. **Photos:** which photo goes where, its crop and why.
+7. **The signature interaction** and the proof it shows.
+8. **Sketches in ASCII**, before any code: the home page's first phone screen (390×664) and first desktop screen (1440×900), the home page as a sequence of section shapes, and one service page. For example, a phone first screen:
+
+   ```
+   +------------------------------+
+   | [logo]          Call  [Book] |
+   |##############################|
+   |##  best photo, 4:3, edge  ###|
+   |##  to edge                ###|
+   |##############################|
+   | Name of the business,        |
+   | what they do, where (H1)     |
+   | ★ 4.8 · 212 Google reviews > |
+   | [ Book a visit ][ Call ]     |
+   +------------------------------+
+   ```
+
+9. **Template tells checked** (§9): which ones you kept and the information each carries.
+
+Then build to the sketches. If the build drifts from them, update the sketch or fix the build, so DESIGN.md stays true.

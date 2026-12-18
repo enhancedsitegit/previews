@@ -9,13 +9,17 @@ photos.json maps each source file to its treatment:
   {
     "caning.jpg":   {"name": "caning", "ratio": "4:5", "focus": [0.45, 0.5], "widths": [480, 720]},
     "showroom.jpg": {"name": "showroom", "ratio": "3:2", "correct": false},
-    "old-shop.jpg": {"name": "old-shop", "ratio": "3:2", "mono": true}
+    "old-shop.jpg": {"name": "old-shop", "ratio": "3:2", "mono": true},
+    "shop-wide":    {"src": "shop.jpg", "name": "shop-wide", "ratio": "16:9"},
+    "shop-tall":    {"src": "shop.jpg", "name": "shop-tall", "ratio": "4:5", "focus": [0.6, 0.5]}
   }
 
+  src      the source file, when the key is a label (two crops of one photo)
   ratio    "w:h" crop around the focus point ("orig" keeps the frame)
   focus    [x, y] from 0 to 1, the point to keep in view (default centre)
-  widths   output widths in px; any wider than the cropped file are skipped,
-           so a photo is never enlarged (default: the cropped width only)
+  widths   output widths in px; any wider than the cropped file are replaced
+           by the crop's own width, so a photo is never enlarged (default: the
+           cropped width only)
   correct  gentle exposure and white-balance correction (default true).
            Turn it off if it visibly changes the colour of the work itself.
   strength 0 to 1, how far the white balance moves toward neutral (default 0.35)
@@ -84,7 +88,8 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     made = []
     print(f"{'output':34} {'size':>10} {'KB':>5} {'max CSS @1.5x':>14}")
-    for src, p in plan.items():
+    for key, p in plan.items():
+        src = p.get("src", key)
         path = os.path.join(a.src, src)
         if not os.path.exists(path):
             print(f"missing: {path}", file=sys.stderr)
@@ -96,9 +101,11 @@ def main():
             img = warm_mono(img)
         elif p.get("correct", True):
             img = correct(img, p.get("strength", 0.35))
-        name = p.get("name") or os.path.splitext(src)[0]
+        name = p.get("name") or os.path.splitext(key)[0]
         widths = sorted(set(p.get("widths") or [img.width]))
-        usable = [w for w in widths if w <= img.width] or [img.width]
+        usable = [w for w in widths if w <= img.width]
+        if len(usable) < len(widths) and img.width not in usable:
+            usable.append(img.width)  # the widest honest file instead of nothing
         for w in usable:
             h = round(img.height * w / img.width)
             out = img if w == img.width else img.resize((w, h), Image.LANCZOS)
@@ -109,7 +116,7 @@ def main():
             print(f"{os.path.basename(fn):34} {f'{w}x{h}':>10} {os.path.getsize(fn)//1024:>5} {int(w/1.5):>12}px")
         skipped = [w for w in widths if w > img.width]
         if skipped:
-            print(f"  {name}: skipped {skipped}, wider than the {img.width}px crop (never enlarged)")
+            print(f"  {name}: {skipped} is wider than the {img.width}px crop, so it was written at {img.width}px instead (never enlarged)")
 
     if a.sheet and made:
         H = 260

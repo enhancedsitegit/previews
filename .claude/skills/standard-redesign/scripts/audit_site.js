@@ -1,0 +1,158 @@
+#!/usr/bin/env node
+// Audit a business's CURRENT website the way a customer meets it: on a phone, on a mobile network.
+// The findings feed the owner pitch ("issues you never knew you had"), so every number here is measured, not guessed.
+//
+// Usage: node audit_site.js <url> <out-dir>
+// Writes <out-dir>/audit.json, <out-dir>/audit.md and screenshots:
+//   phone-first.png (390x664 at 2x, what a phone shows before scrolling), phone-full.png (first 9000px), desktop-first.png (1440x900).
+// Run it on the new site too (served locally): the pitch compares the two with the same measurements and the same screenshots.
+// Needs Playwright (require('playwright')). If the page needs JavaScript to render, it gets it, like a real browser.
+
+const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const [, , url, out] = process.argv;
+if (!url || !out) { console.error('Usage: node audit_site.js <url> <out-dir>'); process.exit(2); }
+fs.mkdirSync(out, { recursive: true });
+
+const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+
+(async () => {
+  const R = { url, measuredAt: new Date().toISOString(), network: 'Throttled like a slow 4G phone connection (1.6 Mbps down, 150 ms latency, CPU slowed 4x)' };
+  const b = await chromium.launch();
+  try {
+    // ---- Phone, throttled ----
+    const ctx = await b.newContext({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: PHONE_UA });
+    const p = await ctx.newPage();
+    const cdp = await ctx.newCDPSession(p);
+    await cdp.send('Network.enable');
+    await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    let bytes = 0, requests = 0; const failed = [];
+    cdp.on('Network.requestWillBeSent', () => requests++);
+    cdp.on('Network.loadingFinished', e => { bytes += e.encodedDataLength || 0; });
+    const netFailed = new Set();
+    p.on('response', r => { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url().slice(0, 120)); });
+    p.on('requestfailed', r => { try { const h = new URL(r.url()).host; if (h) netFailed.add(h); } catch (e) {} });
+    await p.addInitScript(() => {
+      window.__lcp = 0;
+      try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
+    });
+    const t0 = Date.now();
+    let resp;
+    try { resp = await p.goto(url, { waitUntil: 'load', timeout: 90000 }); }
+    catch (e) { R.error = 'The page did not load: ' + e.message.split('\n')[0]; }
+    R.loadSeconds = +((Date.now() - t0) / 1000).toFixed(1);
+    if (resp) { R.status = resp.status(); R.finalUrl = p.url(); R.https = p.url().startsWith('https:'); }
+    await p.waitForTimeout(2500);
+    if (!R.error) {
+      R.lcpSeconds = +((await p.evaluate(() => window.__lcp)) / 1000).toFixed(1);
+      R.transferKB = Math.round(bytes / 1024); R.requests = requests; R.failedRequests = failed.slice(0, 10);
+      // often this machine's network, not the site: never report these as the site's fault. Tracking and analytics hosts don't change what a visitor sees.
+      const TRACK = /google-analytics|googletagmanager|doubleclick|googlesyndication|googleadservices|facebook\.net|connect\.facebook|pinterest|p\.typekit\.net|hotjar|clarity\.ms|segment|mixpanel|tiktok|bing\.com|ads\.|pixel|stats\.|analytics/i;
+      R.hostsThatFailedHere = [...netFailed].filter(h => !TRACK.test(h));
+      R.trackingHostsBlockedHere = [...netFailed].filter(h => TRACK.test(h));
+      await p.screenshot({ path: path.join(out, 'phone-first.png') });
+      Object.assign(R, await p.evaluate(() => {
+        const W = innerWidth, H = innerHeight;
+        const vis = e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0; };
+        // In the first screen = on screen AND not hidden behind a menu, a cookie notice or a banner (the top element at its centre is it or inside it).
+        const inFirst = e => {
+          const r = e.getBoundingClientRect();
+          if (!vis(e) || r.top >= H || r.bottom <= 0 || r.left >= W || r.right <= 0) return false;
+          const x = Math.min(Math.max((r.left + r.right) / 2, 1), W - 1), y = Math.min(Math.max((r.top + r.bottom) / 2, 1), H - 1);
+          const hit = document.elementFromPoint(x, y);
+          return !!hit && (hit === e || e.contains(hit) || hit.contains(e));
+        };
+        // Fixed or sticky layers taller than a header that cover the first screen (cookie notices, announcement bars, chat bubbles, pop-ups)
+        const covers = [...document.querySelectorAll('body *')].filter(e => { const s = getComputedStyle(e); return (s.position === 'fixed' || s.position === 'sticky') && vis(e); })
+          .map(e => { const r = e.getBoundingClientRect(); const h = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)), w = Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)); return { e, area: w * h, h, text: (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 70) }; })
+          .filter(c => c.h > 90 && c.area > W * H * 0.08 && c.text)
+          .filter((c, i, a) => !a.some((d, j) => j !== i && d.e.contains(c.e)));
+        const links = [...document.querySelectorAll('a[href]')];
+        const tel = links.filter(a => a.href.startsWith('tel:'));
+        const maps = links.filter(a => /google\.[a-z.]+\/maps|maps\.google|goo\.gl\/maps|maps\.app\.goo\.gl|maps\.apple\.com/.test(a.href));
+        const text = document.body.innerText || '';
+        const ctaWords = /book|appointment|schedule|estimate|quote|call|contact|request|order|reserve/i;
+        const firstCtas = [...document.querySelectorAll('a,button')].filter(e => inFirst(e) && ctaWords.test(e.innerText || e.getAttribute('aria-label') || '')).map(e => (e.innerText || e.getAttribute('aria-label')).trim().replace(/\s+/g, ' ').slice(0, 40));
+        // smallest readable text
+        const sizes = []; const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) { const n = walker.currentNode; if (n.textContent.trim().length < 3) continue; const el = n.parentElement; if (!el || !vis(el)) continue; sizes.push(parseFloat(getComputedStyle(el).fontSize)); }
+        const small = sizes.filter(s => s < 12).length;
+        // links inside running text are exempt, as in check.js and WCAG 2.2
+        const taps = [...document.querySelectorAll('a,button,input,select')].filter(vis).filter(e => !(e.tagName === 'A' && e.closest('p,li'))).map(e => e.getBoundingClientRect()).filter(r => r.height < 24 || r.width < 24).length;
+        const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent).join(' ');
+        const years = (text.match(/(?:©|copyright)\s*(?:\d{4}\s*[-–]\s*)?(\d{4})/i) || [])[1];
+        const navLinks = new Set(links.filter(a => a.host === location.host && !a.hash).map(a => a.pathname)).size;
+        const imgs = [...document.images];
+        return {
+          title: document.title, metaDescription: (document.querySelector('meta[name=description]') || {}).content || '',
+          viewportMeta: !!document.querySelector('meta[name=viewport]'),
+          sidewaysScroll: document.documentElement.scrollWidth > W + 2, pageWidth: document.documentElement.scrollWidth,
+          h1: [...document.querySelectorAll('h1')].map(h => h.innerText.trim().slice(0, 80)),
+          h1Visible: [...document.querySelectorAll('h1')].filter(vis).length,
+          telLinks: tel.length, telInFirstScreen: tel.some(inFirst), phoneTextInFirstScreen: /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test([...document.querySelectorAll('body *')].filter(e => inFirst(e) && e.children.length === 0).map(e => e.innerText).join(' ')),
+          mapsLinks: maps.length, mapsInFirstScreen: maps.some(inFirst), mapEmbed: !!document.querySelector('iframe[src*="google.com/maps"],iframe[src*="maps.google"]'),
+          ctasInFirstScreen: firstCtas,
+          mentionsReviews: /review|★|stars?\b|rated/i.test(text), mentionsRating: /\b[1-5]\.\d\s*(?:★|stars?|out of)/i.test(text),
+          localBusinessSchema: /LocalBusiness|"@type"\s*:\s*"(?:[A-Z][a-z]+)+(?:Store|Shop|Service|Business|Clinic|Contractor|Salon|Restaurant)"/.test(ld),
+          copyrightYear: years ? +years : null, internalPages: navLinks,
+          textSamples: sizes.length, textUnder12px: small, tapTargetsUnder24px: taps,
+          brokenImages: imgs.filter(i => i.complete && i.naturalWidth === 0).length, images: imgs.length,
+          iframes: [...document.querySelectorAll('iframe')].map(f => (f.src || '').split('/')[2]).filter(Boolean),
+          wordCount: text.split(/\s+/).length,
+          coveringLayers: covers.map(c => ({ text: c.text, percentOfScreen: Math.round(c.area / (W * H) * 100) })),
+        };
+      }));
+      const fullH = await p.evaluate(() => document.documentElement.scrollHeight);
+      await p.screenshot({ path: path.join(out, 'phone-full.png'), fullPage: true, clip: { x: 0, y: 0, width: 390, height: Math.min(fullH, 9000) } }).catch(() => {});
+    }
+    await ctx.close();
+    // ---- Desktop, unthrottled ----
+    if (!R.error) {
+      const d = await b.newPage({ viewport: { width: 1440, height: 900 } });
+      await d.goto(url, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
+      await d.waitForTimeout(2000);
+      await d.screenshot({ path: path.join(out, 'desktop-first.png') });
+      await d.close();
+    }
+  } finally { await b.close(); }
+
+  // ---- Findings in plain words ----
+  const F = [];
+  const add = (sev, what, why) => F.push({ sev, what, why });
+  if (R.error) add('critical', R.error, 'Anyone who clicks the website link on Google, a directory or a business card gets nothing.');
+  else {
+    if (R.status >= 400) add('critical', `The site answers with an error (${R.status}).`, 'Visitors and Google see a broken page.');
+    if (!R.https) add('high', 'The site is not served over a secure (https) address.', 'Browsers label it "Not secure" next to the address.');
+    if (!R.viewportMeta || R.sidewaysScroll) add('high', `On a phone the page is not laid out for the screen${R.sidewaysScroll ? ` (it is ${R.pageWidth}px wide on a 390px phone, so it slides sideways)` : ' (no mobile viewport setting)'}.`, 'Most local searches happen on phones.');
+    if (R.lcpSeconds >= 4) add('high', `On a phone connection the main content takes about ${R.lcpSeconds} seconds to appear.`, 'People leave slow pages before they see the phone number.');
+    else if (R.lcpSeconds >= 2.5) add('medium', `On a phone connection the main content takes about ${R.lcpSeconds} seconds to appear.`, 'Google treats over 2.5 seconds as needing improvement.');
+    if (!R.telInFirstScreen) add('high', R.telLinks ? 'The phone number is not a tap-to-call button on the first phone screen.' : 'There is no tap-to-call link anywhere on the page.', 'Calling is the main way people contact a local business from a phone.');
+    if (!R.mapsLinks && !R.mapEmbed) add('medium', 'There is no one-tap link to directions in Google Maps.', 'Someone ready to visit has to search the name again, and Maps may show a competitor or an ad first.');
+    if (!R.mentionsReviews) add('high', 'No reviews or rating appear on the page.', 'Star ratings are one of the first things people check before choosing a local business.');
+    if (R.coveringLayers && R.coveringLayers.length) add('high', `On a phone, ${R.coveringLayers.map(c => `a layer covering about ${c.percentOfScreen}% of the first screen ("${c.text}…")`).join(' and ')}.`, 'Whatever covers the first screen is what the visitor reads first, before the business.');
+    if (!R.ctasInFirstScreen.length) add('medium', 'The first phone screen has no clear action (call, book, estimate).', 'Visitors have to hunt for the next step.');
+    if (R.textUnder12px > R.textSamples * 0.2) add('medium', `${R.textUnder12px} of ${R.textSamples} pieces of text are smaller than 12px on a phone.`, 'Hard to read without zooming.');
+    if (R.tapTargetsUnder24px > 5) add('low', `${R.tapTargetsUnder24px} links or buttons are smaller than 24px.`, 'Easy to mis-tap on a phone.');
+    if (!R.title || R.title.length < 15) add('medium', 'The page title is missing or too short to say what the business does and where.', 'The title is the blue link people see in Google.');
+    if (!R.metaDescription) add('low', 'There is no search description.', 'Google writes its own snippet, often from random text on the page.');
+    if (!R.localBusinessSchema) add('low', 'The page does not describe the business to search engines in their structured format (name, address, phone, hours).', 'It helps Google match the site to the business listing.');
+    if (R.internalPages <= 2) add('medium', 'There is no separate page for each service.', 'Someone searching for one service in town finds nothing that answers exactly that.');
+    if (R.copyrightYear && R.copyrightYear < new Date().getFullYear() - 2) add('low', `The footer says © ${R.copyrightYear}.`, 'It tells visitors the site hasn\'t been looked after.');
+    if (R.brokenImages) add(R.hostsThatFailedHere.length ? 'unverified' : 'medium', `${R.brokenImages} images failed to load${R.hostsThatFailedHere.length ? ` here, but this machine could not reach ${R.hostsThatFailedHere.join(', ')}, so it may be our network, not the site. Check on a real phone before you mention it` : ''}.`, 'Broken images make a business look closed or careless.');
+    if (R.h1.length !== 1) add('low', R.h1.length ? `The page has ${R.h1.length} main headings (H1)${R.h1.some(h => !h) ? ', one of them empty' : ''}, where one is expected.` : 'The page has no main heading (H1).', 'The main heading tells Google and screen readers what the page is about.');
+    if (R.iframes.length) add('info', `Content loaded from other sites: ${[...new Set(R.iframes)].join(', ')}.`, 'Embedded widgets are often slow, blank or broken on phones; check them in the screenshots.');
+  }
+  R.findings = F;
+  fs.writeFileSync(path.join(out, 'audit.json'), JSON.stringify(R, null, 2));
+  const md = [`# Current site audit`, ``, `${url}, measured ${R.measuredAt.slice(0, 10)}. ${R.network}.`, ``,
+    R.hostsThatFailedHere && R.hostsThatFailedHere.length ? `**Blocked here:** this machine could not reach ${R.hostsThatFailedHere.join(', ')} (tracking and analytics hosts are left out of this list: they don't change what a visitor sees). If any of them serves the site's fonts, images or booking widget, the screenshots and timings differ from what customers get: ask for access to those hosts (gather.md, Network access) and run this again, or don't use the screenshots to show how the site looks.\n` : '',
+    R.error ? `**${R.error}**` : `Load: ${R.loadSeconds}s to load, main content at ${R.lcpSeconds}s, ${R.transferKB} KB in ${R.requests} requests. Title: "${R.title}". H1: ${R.h1.length ? R.h1.map(h => '"' + h + '"').join(', ') : 'none'}.`, ``,
+    `## Findings, most serious first`, ``,
+    ...['critical', 'high', 'medium', 'low', 'info', 'unverified'].flatMap(s => F.filter(f => f.sev === s).map(f => `- **${s}**: ${f.what} ${f.why}`)),
+    ``, `Screenshots: phone-first.png, phone-full.png, desktop-first.png. Check every finding against them before using it; a script can misread a page.`].join('\n');
+  fs.writeFileSync(path.join(out, 'audit.md'), md);
+  console.log(md);
+})();

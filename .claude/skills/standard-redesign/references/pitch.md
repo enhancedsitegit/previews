@@ -1,0 +1,97 @@
+# The owner pitch
+
+The site is half of a Standard delivery. The other half is one page written to the owner, explaining what is wrong today, what the new site does about it and how it helps on Google Maps. It is what we send first. An owner who opens it should think, in this order:
+
+1. **"This is levels ahead of my current website."** They see their site and the new one on the same phone screen.
+2. **"This fixes problems I never knew I had."** Each problem is something they can check on their own phone, with numbers.
+3. **"This will bring me more customers."** Every fix is tied to what their customers weigh, in their customers' own words and in published figures.
+4. **"This helps me on Google Maps too."** Plain words about how Google decides, what the site does, and three or four things they can do on their listing.
+
+If a section doesn't serve one of these, cut it. Readable in four minutes.
+
+## Contents
+
+1. Gather the evidence
+2. The page, section by section
+3. Writing it
+4. Building it
+5. Checking it
+
+## 1. Gather the evidence
+
+You need three sets of facts before you write a word.
+
+**The current site** (SKILL.md step 2): `scripts/audit_site.js` on their home page, and on one or two pages that matter (the booking or contact page, the main service page). It measures on a throttled phone and saves screenshots. Then look at the screenshots yourself and add what a script can't judge. Note each finding with where it is and how you know.
+
+- Where is the phone number, the rating and the main action, in phone screens from the top? (A phone screen is 664px tall at 390px wide. Divide the element's distance from the top by 664.)
+- Does the first screen say what the business does and where?
+- Is anything stale or wrong: old hours, a dated notice, a copyright year, a dead link, an announcement that reads as a warning?
+- Does the site disagree with the Google listing (hours, phone, address, name)? A mismatch is a real problem the owner almost never knows about (`local-search.md` §3).
+- Is the booking or contact path broken, slow or hidden on a phone?
+- Stock photos, a Yelp or Instagram widget that shows blank or other businesses, a cookie notice or a pop-up covering the first screen.
+- What the site does well and what of it we kept (the logo, the colours, the name style, the photos). Owners care that it's still theirs.
+
+If they have no website, the "current site" is what a customer sees when they search for them: the Google listing with no website link, or one pointing nowhere. Audit that instead, and make the pitch about what they miss.
+
+**The new site:** run `scripts/audit_site.js` on the new home page too, served locally, so both are measured the same way on the same day. The script uses a phone browser's identity for both; some site builders (Squarespace, Wix) serve phones a different page than desktops, so never compare a phone measure of one with a desktop measure of the other. The new site should clear every finding the old one had. If it doesn't, fix the site first.
+
+**The listing** (from gather): rating, count, the category, how many of the visible reviews have an owner reply, how many photos are the owner's, whether hours and a website link are shown. Only what you saw. In Google's limited view (signed out) the reviews, owner replies and photo counts don't show: leave those items out of the pitch and the listing actions, or put them as questions in "What we need from you". Never guess a count.
+
+## 2. The page, section by section
+
+A single page at `<site-folder>/pitch/index.html`. In order:
+
+**1. Opening.**
+- A small line: "Prepared for [Business] by Enhanced Site, [Month Year]".
+- The H1 says what their customers already value and what the new site does with it, in one sentence. Not about us. ("Customers already trust you. Now your website shows it on the first screen.")
+- A lead paragraph of two or three sentences: their strongest facts (rating and count, years, what customers praise), then the main thing today's site gets wrong, measured.
+- A button: "Open the new site" (to the site's home page, relative link `../`).
+- Beside it on desktop, under it on phones: the **phone compare**, today's first phone screen against the new one (`assets/pitch-compare.html`), with a one-line key under it saying what each screen shows and the date.
+
+**2. "What we found on your current site"** (goal 2). Four to seven findings, the costliest first. Each is a block:
+- A heading that states the problem in the owner's terms ("Your phone number is three screens down").
+- One or two sentences on why it costs customers, from the research (a published figure with its source, or a line from one of their own reviews).
+- **Today:** the evidence, measured and specific ("2.8 phone screens down", "11 seconds on a phone connection", "the listing says closed Mondays, the site says open"). A small cropped screenshot helps where words don't (a covered first screen, a broken widget).
+- **New site:** what it does instead, in one sentence, with the same measure ("On the first screen, and in a bar that follows you down the page").
+
+Only findings you can show. Leave out anything the owner can't see or check, and anything the script marked unverified.
+
+**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `../essential-redesign/references/research.md` with its source. Then the **desktop compare** (the same component, class `wide`).
+
+**4. "How it helps you on Google Maps"** (goal 4). From `local-search.md`:
+- One sentence on what Google says decides local results, quoted, with the source: relevance, distance and prominence.
+- Three short blocks, one per factor: what Google means, in a line; what the new site does about it, specific to them ("Each service has its own page, named the way people search: Drain cleaning, Water heaters, Boiler repair").
+- What happens after the tap: Maps sends people to the website link, and the site turns them into calls and bookings.
+- "On your Google listing": three or four actions, each with what you saw ("You've replied to 2 of your 20 newest reviews").
+- Google's own line, near the end of the section: "There's no way to request or pay for a better local ranking on Google." We never promise a position.
+
+**5. "What we kept"** — one short paragraph or list: their logo, colours, photos, words. Optional, but owners care.
+
+**6. "What we need from you"** — the five most important items from Facts to confirm, in the owner's words ("Are you still open Sundays?"). Not the whole list.
+
+**7. Closing.** "Have a look on your phone", the button again, one line on what works in the preview (the booking flow, the menu, the gallery) and that nothing goes live until they say so. A footnote: where the reviews and ratings come from and the date read, how the measurements were taken ("on a simulated phone connection, [date]"), and that the site is a preview.
+
+## 3. Writing it
+
+- **To the owner, as "you" and "your customers".** Warm, direct, plain. Sign as Enhanced Site.
+- **Respect the current site.** Someone they know may have built it. State what it does, measured; never mock it, never call it ugly, old-fashioned or embarrassing. The evidence makes the case.
+- **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
+- **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
+- **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
+- **Short.** Each block under about 60 words. Aim for about fifteen phone screens in all; if it runs much longer, cut findings and gains before cutting the compares.
+
+## 4. Building it
+
+- One `index.html` in `pitch/`, inline CSS and JS, images in `pitch/img/` as WebP with width and height set. It can use the new site's fonts (`../assets/fonts/…`) and colours, so it reads as part of the same delivery, but it isn't part of the site: no site header or footer, not linked from any site page.
+- `<meta name="robots" content="noindex, nofollow">` and a title: "[Business]: your new website, and why".
+- The compares: copy `assets/pitch-compare.html` and restyle it with the site's tokens. Screenshots: the `phone-first.png` and `desktop-first.png` that `audit_site.js` saved for each site, converted to WebP (phones 780 × 1328, desktops 1440 × 900). If the audit said hosts were blocked that serve the current site's fonts or images, its screenshot isn't what customers see: get access and re-run, or leave that compare out and say why in DESIGN.md.
+- Cropped evidence images (a covered first screen, a broken widget) come from the same screenshots, cropped, never edited.
+- Phone first: one column, the compare at full width, blocks stacked. Desktop: the opening in two columns, findings with Today and New site side by side.
+- Each Today and New site box is as tall as its own words (`align-items: start` on the row). A box stretched to match a screenshot beside it reads as an empty, unfinished panel; put the screenshot under the finding's text or inside the Today box instead.
+
+## 5. Checking it
+
+- `node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
+- `python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/pitch/index.html --also <facts> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`.
+- Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
+- Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

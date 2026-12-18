@@ -34,13 +34,14 @@ Every top-level folder and file, what it holds, and when you'd open it.
 | [`essential-site-previews/acme-lock/`](https://enhancedsitegit.github.io/previews/essential-site-previews/acme-lock/) | Acme Lock & Safe (built by the skill from the name alone) |
 | `standard-site-previews/` | Standard-plan multi-page sites, one folder per business, each served at `/previews/standard-site-previews/<business>/` |
 | [`standard-site-previews/imperial-upholstery/`](https://enhancedsitegit.github.io/previews/standard-site-previews/imperial-upholstery/) | Imperial Decorating & Upholstering, 10 pages, the Standard skill's worked example |
+| [`standard-site-previews/rockys-barber/`](https://enhancedsitegit.github.io/previews/standard-site-previews/rockys-barber/) | Rocky's Barber Shop, Milford, CT, 7 pages plus [`pitch/`](https://enhancedsitegit.github.io/previews/standard-site-previews/rockys-barber/pitch/) (the owner pitch). Built by the Standard skill from the name alone |
 | [`standard-site-previews/jt-burke-roofing/`](https://enhancedsitegit.github.io/previews/standard-site-previews/jt-burke-roofing/) | J.T. Burke & Sons (roofing, siding, windows), West Hartford, CT |
 | [`standard-site-previews/elite-heating-air/`](https://enhancedsitegit.github.io/previews/standard-site-previews/elite-heating-air/) | Elite Heating & Air Conditioning, Elk Grove, CA |
 | [`standard-site-previews/first-choice-lawn-tree/`](https://enhancedsitegit.github.io/previews/standard-site-previews/first-choice-lawn-tree/) | First Choice Lawn & Tree Service, Knoxville, TN |
 
 Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the reasoning and the **Facts to confirm** for the owner. That list is the reviewer's checklist before anything goes to a client.
 
-`standard-site-previews/jt-burke-roofing/`, `standard-site-previews/elite-heating-air/` and `standard-site-previews/first-choice-lawn-tree/` are generated: edit their source in `standard-site-build/source/` and run `python3 standard-site-build/build.py`, never the built pages. Each has a `DESIGN.md` and a `LAUNCH.md` (what to change before a site goes live). `standard-site-previews/imperial-upholstery/` is edited directly, like the Essential folders.
+`standard-site-previews/jt-burke-roofing/`, `standard-site-previews/elite-heating-air/` and `standard-site-previews/first-choice-lawn-tree/` are generated: edit their source in `standard-site-build/source/` and run `python3 standard-site-build/build.py`, never the built pages. Each has a `DESIGN.md` and a `LAUNCH.md` (what to change before a site goes live). `standard-site-previews/imperial-upholstery/` and `standard-site-previews/rockys-barber/` are edited directly, like the Essential folders.
 
 ## The Essential skill
 
@@ -55,9 +56,9 @@ Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the r
 
 `.claude/skills/standard-redesign/` builds a Standard-plan site: the full page set (up to ten pages) for one local business, a clear visual step up from Essential.
 
-- **Use:** in a Claude Code session on this repository, ask for a Standard site for a business. It reads and follows the Essential skill first, then adds its own design research, direction, photo set, signature section, motion and extra critique passes.
-- **What it delivers:** a folder under `standard-site-previews/<business>/` with one folder per page, `assets/` and a `DESIGN.md` with the design direction, the page list and the Facts to confirm.
-- `SKILL.md` is the process; `references/` holds direction, composition, pages, motion and the tier test; `scripts/photo_set.py` prepares the photos as one set.
+- **Use:** in a Claude Code session on this repository, ask for a Standard site and give the business name plus a town, address or phone number, as for Essential. It gathers the facts the same way, audits the business's current site on a simulated phone, and art-directs the site from the business's own identity (sign, logo, premises, colours).
+- **What it delivers:** a folder under `standard-site-previews/<business>/` with one folder per page, `assets/`, a `DESIGN.md` with the design direction and the Facts to confirm, and `pitch/`: a page written to the owner showing what's wrong with their current site (measured), why the new one brings in more customers, and how it helps on Google Maps. The pitch is not linked from the site and is kept out of search.
+- `SKILL.md` is the process; `references/` holds direction, composition, pages, local search, the pitch, motion and the tier test; `scripts/` holds the current-site audit (`audit_site.js`), the whole-site check (`site_check.js`) and the photo set (`photo_set.py`).
 
 ## Notes and tests in detail
 

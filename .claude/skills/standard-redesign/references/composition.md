@@ -1,127 +1,138 @@
-# Page structure and components
+# Composition: the toolbox
 
-A Standard page is built from the sections the best sites use, in an order that walks a visitor from "what is this" to "I'll ask for an estimate". Each section has one job, a clear heading, and its own call to action where one makes sense. The worked example is `design-tests/imperial-plan-comparison/standard/` (round 6).
+There is no fixed section order. The home page's order comes from the decision table (Essential step 2): the questions customers weigh most are answered first. This file gives the first-screen contract every page must meet, the components to build each answer from, and the rhythm rules that keep the page from reading as a template. `direction.md` decides how it looks; this file decides what goes where.
 
 ## Contents
 
-1. The section order
-2. The hero
-3. The proof strip
-4. Services as linked cards
-5. Before and after: tabs and a compare slider
-6. How it works
-7. People and press
-8. Visit
+1. The first-screen contract
+2. Hero forms
+3. Proof
+4. Services and prices
+5. The signature interaction
+6. People
+7. Process
+8. Location and hours
 9. FAQ
-10. Closing band, footer and phone bar
-11. Interaction and motion
+10. Closing, footer and phone bar
+11. Rhythm
 12. Photos
-13. Inner pages
-14. Standard critique list
+13. Standard critique list
 
-## 1. The section order
+## 1. The first-screen contract
 
-| # | Section | Job | Background |
-|---|---|---|---|
-| 1 | Sticky header | Brand, section nav, phone, primary button | translucent white |
-| 2 | Hero (split) | Say what the business does, for whom and where; give the two actions | white |
-| 3 | Proof strip | The strongest quote and 3 or 4 big numbers | white with hairlines |
-| 4 | Services | Every service as a card that starts an estimate | white |
-| 5 | Signature proof | The work itself, interactive (before/after for a trade, a gallery or menu for others) | tinted |
-| 6 | How it works | Three numbered steps from first contact to the job | white |
-| 7 | People | Who does the work, with a real quote | tinted |
-| 8 | Press or reviews | Three quote cards with names and sources | white |
-| 9 | Visit | Photo, address, hours, phone, directions | tinted |
-| 10 | FAQ | Five or six real questions answered from facts | white |
-| 11 | Closing band | Dark panel with a two-part headline and two buttons | dark |
-| 12 | Footer | Brand, visit, contact, page links, legal line | white |
+**Phone, 390×664, before any scrolling:**
 
-Alternate white and tinted backgrounds so the rhythm is visible. Drop a section only when the business has nothing true to put in it (no quotes means no press section, never invented ones). Every section heading has an eyebrow label and, on most, a two-part headline.
+- the logo or the name, readable;
+- what the business does and where (in the H1 or right under it);
+- the proof: the Google rating with stars and the count, linked to the listing, when it is 4.0 or higher (gather.md); otherwise the strongest visible proof (real work, a credential with its number);
+- the primary action, full width or nearly, and at most one secondary;
+- for businesses customers visit, the street and town with a Directions link;
+- a real photo clearly in view, unless the design is type-led (`direction.md` §7).
 
-## 2. The hero
+At 360×640 the primary action is still visible.
 
-- **Split layout** on desktop: text about 55%, photo about 45%, vertically centred. On phones the text comes first, then the photo.
-- **Text column:** the pill (one fact), the H1 (three or four lines at most, muted continuation), a lead paragraph of one or two sentences, the two buttons, then the reassurance row of three check items.
-- **Photo:** the best real photo of the work in progress, in a large rounded frame with a soft shadow, and a small white caption chip at the bottom saying what it shows and where. Don't overlap the photo with cards or stats; the proof strip below carries those.
-- **Phones:** H1, lead, primary button and the first reassurance item visible at 390×664. Buttons go full width and stack.
+**Desktop, 1440×900:** the same, with the photo at a size that carries the page, and the header showing the phone number and the main action.
 
-## 3. The proof strip
+Each inner page meets the same contract, with its own subject in the H1 and the action that fits it.
 
-Directly under the hero, a full-width band between two hairlines: a quote with its source on the left, then 3 or 4 stat cells divided by hairlines. Each stat is a large number or short word (36px, weight 650) and a one-line label. Only confirmed facts: a founding year, generations, a count the business states. On narrow screens the quote spans the top and the stats form a 2×2 grid.
+## 2. Hero forms
 
-## 4. Services as linked cards
+Choose by the photos you have and the concept. Sketch the choice in DESIGN.md.
 
-- A 3-column grid on desktop, 2 on tablet, 1 on phone.
-- Each card: a photo (4:3, cropped to the piece), a title, one sentence, and an arrow link in the action colour. The whole card is the link and opens the estimate with that service chosen.
-- Hover: lift 3px, deeper shadow, the photo scales 1.03, the arrow moves 3px.
-- On phones the card turns into a row (120px photo on the left, text on the right) so six services fit in about two screens.
-- Under the grid, a tinted bar: "Not sure what it needs?" with a secondary button. It catches people who don't recognise their job in the list.
+| Form | When | Notes |
+|---|---|---|
+| **Full-width photo** | A strong photo about 2200px wide or more (1.5 × a 1440px screen) | Text on a scrim or a solid panel in one corner, never floating over busy detail. Check text contrast over the photo at every width. On phones the photo sits above the text, or the text sits on the scrim's darkest part. |
+| **Big split** | A strong photo about 1100 to 2200px wide | The photo runs to the page edge on one side (no frame on that side), 50 to 60% of the width; the text column on the other side. On phones, photo first at 4:3 or 1:1, then text. |
+| **Mosaic** | Several good photos, and variety is the strength (a menu, a range of work) | Three photos in an asymmetric grid around the headline. Each shown within its file size. |
+| **Type-led** | Weak or few photos | The headline very large on the brand colour or the dark surface, the rating as a designed badge, the actions; a strip of the good photos below. |
 
-## 5. Before and after: tabs and a compare slider
+All forms: the H1 is short and specific (what, where, what sets them apart), the lead is one or two sentences, and nothing overlaps the photo except one caption or the rating badge if the design calls for it.
 
-The signature section for any trade that changes how something looks.
+## 3. Proof
 
-- **Segmented tabs** (a pill-shaped track with the selected tab filled dark) to choose the piece. Arrow keys move between tabs; the panel fades up when it changes.
-- **Compare slider:** the before and after photos stacked; the after is clipped with `clip-path: inset(0 0 0 var(--p))`; a full-height white line and a round handle with arrows mark the split. An invisible `input type=range` over the whole image drives `--p`, so dragging, clicking and arrow keys all work and it is accessible. Without JavaScript the two photos sit side by side with Before and After labels.
-- **Beside it,** a card with the piece's name, a "piece 1 of 4" label, two facts as a definition list (Work, Finished in), a one-line hint ("Drag the handle, or use the arrow keys"), and a primary button ("Estimate a similar piece").
-- Use only photos that show the same piece from the same angle. Facts come from the business or the source that published the photos.
+- **Rating badge:** the number large, five drawn stars with partial fill, the count, the source and a link ("4.8 from 212 Google reviews"). In the first screen of the home page; smaller in the header or near the action on inner pages. The date read goes in DESIGN.md, not on the page.
+- **Review wall:** their reviews word for word, with name, date or year, stars and source. One review set large as a pull quote, the rest in columns or a masonry grid of varied lengths. With twelve or more readable reviews, theme chips that filter them (Essential's filter pattern). A "See all [count] reviews on Google" link and a "Leave us a review" link (`local-search.md` §3).
+- **Reviews that name people** go next to those people (§6).
+- **Press, awards, credentials:** only what the inputs state, with source and year; logos only if the business has them. Never draw anything that looks like a seal they don't have.
+- Never repeat the same quote twice on one page.
+- **Few or old readable reviews** (a handful, or none from the last two years): the rating and count become the centrepiece instead, a band of its own with the number set large, the stars, the count, the source and the two links. Put at most one quote with its year beside it. A small badge on the hero alone is not proof designed as a centrepiece.
 
-For businesses without before/after photos, use the same structure with a different interactive core: a filterable gallery, a menu with tabs, or a price list with tabs.
+## 4. Services and prices
 
-## 6. How it works
+Choose the form that fits how customers choose:
 
-Three cards in a row (stacked on phones), each with an icon tile in the action tint, a step number in the corner ("01"), a short title and one sentence. Centred heading above, one primary button below. Steps describe what the visitor does, from their side ("Photograph the piece", "Tell us what you'd like", "Send it, and we'll reply"). Don't promise a reply time the business hasn't stated.
+- **Price list or menu** (barbers, salons, cleaners, anyone who publishes prices): a clean two-column list, service and price on one line joined by a dotted or plain leader, a one-line description under each, grouped with tabs or headings when there are more than eight. Prices exactly as published, with "from" where the business says so. If prices aren't published, no prices.
+- **Photo index** (trades, studios): a list of services; on desktop, hovering or focusing a name shows its photo large beside the list; on phones each row has a small photo.
+- **Cards with photos:** only when every service has its own good photo. Cards in a set may differ in size (one large, others smaller) to show what matters most.
 
-## 7. People and press
+Every service links to its own page (on a page set) and has a direct action, with the service filled in where the system allows it (`?work=` on our own form, or the booking system's link for that service if it has one; otherwise its general booking link).
 
-- **People:** a split with a real photo (an old shop photo works well in black and white) and the heading, a short paragraph and one quote with a coloured left rule and its source. Under it, a row of cards, one per person or generation, each with a small pill label, the name and one sentence.
-- **Press or reviews:** three cards with a quote mark in the action colour, the quote, and a footer with an initial avatar, the name and the role or source with year. Don't repeat the proof-strip quote here.
+## 5. The signature interaction
 
-## 8. Visit
+One per site, built from the strongest visible proof. It is the section owners remember.
 
-A large photo of the showroom or premises (rounded, filling its column) beside a card with a heading, one sentence, three rows with icon tiles (address, hours, phone and email) and two buttons (directions, call). Two smaller captioned photos underneath if available. If hours are unconfirmed, say "call ahead for hours", never invent them.
+- **Before and after compare** (work that changes how things look): a drag-to-compare slider over a pair taken from the same angle. The after photo is clipped with `clip-path: inset(0 0 0 var(--p))`; a full-height line and a round handle mark the split; an invisible `input type=range` over the image drives `--p`, so drag, click and arrow keys all work and it is accessible. Segmented tabs choose the piece. Beside it, the piece's name and two facts. Without JavaScript the two photos sit side by side with Before and After labels. Never force both photos into a crop that enlarges either.
+- **Filterable gallery** (a range of work or styles): chips filter a grid; each photo opens larger in a dialog with its caption and a link to the service. Works without JavaScript as a plain grid.
+- **Tabbed menu or price list** (§4) when the offer itself is what people compare.
+- **Team picker** (businesses where customers choose a person): a card per person with a portrait, the name, what customers say about them (a review quote naming them) and a button that books with that person, if the booking system supports it.
+- Each must work by touch, mouse and keyboard, and degrade to plain content without JavaScript.
+
+## 6. People
+
+- Portraits with names and roles, from the business's own pages or photos. A line from a review that names the person, with the reviewer's name, says more than a bio.
+- People only customers or the press name follow Essential's honesty rules.
+- Cards in a row are all the same kind: all with photos, or none. Someone without a photo gets a line under the cards ("Also cutting: Sam, Tuesdays to Saturdays"), not a half-empty card beside a full one.
+- No photos of anyone: names and roles as type, or leave the section out. Never initials in circles as stand-ins for faces on a Standard site.
+
+## 7. Process
+
+Numbered steps only when there is a real sequence a customer goes through and knowing it removes a worry (estimates, projects, a first visit to a clinic). Walk-in and booking businesses usually need a short "how booking works" paragraph or the policy instead (cancellation, deposits, walk-ins), from the business's own words. Never promise a reply time or a duration the business hasn't stated.
+
+## 8. Location and hours
+
+For businesses customers visit, follow Essential's rule (`../essential-redesign/SKILL.md` step 3 and `../essential-redesign/references/craft.md` under "Location and hours"): the address, a Directions link, and a lazy-loaded map under them, plus parking and the entrance if known. Hours as a table with today highlighted, and "open now" computed from the real hours only when they are confirmed. On a page set, this section links to the visit page. For businesses that come to the customer: the towns served, in words, no map of the shop.
 
 ## 9. FAQ
 
-Two columns on desktop: the heading, a sentence and the contact details on the left; the accordion on the right. Use `details` and `summary` so it works without JavaScript. The first item is open. A round + icon on the right rotates 45° to become × when open. Five or six questions, each answered only from the inputs.
+`details` and `summary`, so it works without JavaScript; a + that turns into × when open. Questions customers actually ask (from reviews, the business's own pages and the decision table), each answered only from the inputs. Four to six on the home page; specific ones on each service page.
 
-## 10. Closing band, footer and phone bar
+## 10. Closing, footer and phone bar
 
-- **Closing band:** a dark rounded panel (radius about 24px) inside the content width, two-part headline with the muted half in translucent white, one sentence, and a stack of two buttons (white primary, outlined secondary) plus the email as a small link.
-- **Footer:** four columns (brand and one line, visit, contact, page links), then a hairline and the legal or preview line.
-- **Phone action bar:** a fixed bar with the primary button and a call button, shown once the hero buttons scroll away and hidden near the closing band and footer (Essential's script does this).
+- **Closing action:** a section near the end that asks for the primary action once more, with the phone number and, for visit businesses, the address. Its form comes from the concept: a full-width photo with the action, a band on the brand colour, the hours and the map together. Not a dark rounded panel by reflex.
+- **Footer:** `direction.md` §8.
+- **Phone action bar:** Essential's pattern: appears once the hero's buttons scroll away, hides over forms, the closing section and the footer; carries the primary action, plus Directions for visit businesses or Call.
 
-## 11. Interaction and motion
+## 11. Rhythm
 
-- Every card, button and link has a designed hover, press and focus state. Focus rings are visible.
-- The header shows the section in view with a pill that slides between links.
-- Motion follows `references/motion.md`: one set of curves and times, no fade-in or slide-in on scroll, nothing looping or bouncing, and a full reduced-motion fallback.
-- Content is visible without JavaScript or motion. No parallax, no scroll-jacking, no page transitions.
+- **Vary the shape.** Full-width, split, list, grid, quiet text, band. No more than two sections in a row with the same layout, and no three with the same background.
+- **Vary the density.** A dense section (prices, reviews) next to an open one (one big photo and a sentence).
+- **One dominant section** below the hero (usually the signature), clearly the biggest thing on the page after the hero.
+- **A second photo moment:** at least one full-width or large photo below the hero, when the photos allow.
+- **Spacing:** about 120 to 160px between major sections on desktop and 72 to 96px on phones; tighter inside a group. Content width about 1200 to 1320px, text columns narrower.
+- **Section headings** share one style, but not every section needs one: a full-width photo with a caption or a big pull quote can stand on its own.
 
 ## 12. Photos
 
-Run `scripts/photo_set.py` as before for consistent crops and gentle exposure and white-balance correction. Small photos go in cards and frames at their true size, never stretched across the screen. Every photo gets alt text that says what it shows.
+Run `scripts/photo_set.py <photo-dir> <out-dir> --plan photos.json`. `photos.json` names each photo's ratio, focal point and the widths its slots need. The script corrects exposure and white balance gently, crops around the focal point, never enlarges, and writes WebP at each width the file can fill. Then check the sheet it prints: does the set read as one? Don't let a correction change the colour of the work itself; turn it off for that photo.
 
-## 13. Inner pages
+## 13. Standard critique list
 
-A Standard site is a page set, not one page. `references/pages.md` says which pages to build and lays out each kind: service, work, about, visit and estimate. Every inner page reuses the header, footer, closing band and components from the home page.
+Run on screenshots at 390 and 1440, for the home page and each page type. Fix every "no".
 
-## 14. Standard critique list
-
-Fix every "no" before the tier test:
-
-1. Is there exactly one type family, with no italic or serif display text?
-2. Does the hero H1 fit in four lines or fewer on desktop and does nothing in the header wrap?
-3. Is there a proof strip with real facts directly under the hero?
-4. Is every service a clickable card that leads to its service page (or starts an estimate on a one-page build)?
-5. Does the signature section let the visitor do something (tabs, slider, filter)?
-6. Is the process explained in numbered steps?
-7. Does every quote have a name or source and a year, and is none repeated?
-8. Is there a FAQ, and is every answer from the inputs?
-9. Is there a dark closing band with two actions?
-10. Do white and tinted sections alternate?
-11. Are `figure` and `blockquote` margins reset, so nothing is indented by accident?
-12. Is there one action colour, used only for actions, labels and icon tiles?
-13. Does every interactive part work by keyboard and without JavaScript?
-14. Is the phone layout designed (rows for service cards, stacked buttons, the action bar), not just squeezed?
-15. Does the page pass the motion check in `references/motion.md` §8?
+1. **Owner's eyes.** Put the new home page's first phone and desktop screens beside the current site's (from the audit). Is the difference obvious at a glance, and would the owner still recognise it as theirs?
+2. **Against Essential** (`direction.md` §1): count on the 1440 home screenshot. Photos edge to edge (no side margins) in at least two places? The rating as a large designed number in a section of its own, not only a hero badge? The story or people section led by its sharpest photo shown large? A reviewer who saw this page next to a one-page Essential site should say "obvious at a glance", not "noticeable when you look".
+3. **Swap test.** Would this fit a competitor with the name changed?
+4. **First-screen contract** (§1): every item on phone and desktop, on every page type?
+5. **Template tells** (`direction.md` §9): each one left carries information?
+6. **Rhythm** (§11): no three sections alike in a row, one dominant section, a second photo moment?
+7. **Type:** H1 big and confident, at most three lines on desktop; body comfortable; nothing under 14px?
+8. **Photos:** the best one leads, the set graded as one, none shown above its size?
+9. **Proof:** rating with count designed and linked; reviews verbatim with names and dates; none repeated?
+10. **Signature interaction:** works by touch, keyboard and without JavaScript?
+11. **Every service** reaches its page and the action, with the service chosen where the booking system allows it?
+12. **Local search** (`local-search.md` §3): titles, the same name, address and phone everywhere, review and listing links, Directions and map where they belong?
+13. **Phone layout** designed, not squeezed; nothing overflows at 360?
+14. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none.
+15. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere).
+16. **Motion check** (`motion.md` §8)?
+17. **Gates:** `scripts/site_check.js` passes?

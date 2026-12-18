@@ -41,6 +41,11 @@ const CONFIG = {
     //   before: async page => { await page.click('[data-open="menu"]'); await settle(page); },
     //   check: async page => { ok(!(await isOpen(page, '#menu')), 'the menu closed, so panels never stack'); } },
   ],
+  // Properties allowed to keep a short transition under reduced motion. Essential: none, every
+  // transition is off. Standard keeps opacity and colour fades (its motion.md §5), so it sets
+  // ['opacity', 'color', 'background-color', 'border-color', 'outline-color',
+  //  'text-decoration-color', 'box-shadow', 'fill', 'stroke'].
+  reducedMotionAllows: [],
 };
 
 const url = process.argv[2], out = process.argv[3] || 'states-out';
@@ -242,9 +247,26 @@ async function extra(page) {
   // Reduced motion: transitions/animations effectively off
   const rm = await browser.newContext({ ...devices['iPhone 13'], reducedMotion: 'reduce' });
   const p2 = await rm.newPage(); await p2.goto(url, { waitUntil: 'load' });
-  const longest = await p2.evaluate(() => { let m = 0; document.querySelectorAll('*').forEach(el => { const s = getComputedStyle(el);
-    const t = Math.max(...s.transitionDuration.split(',').map(parseFloat), ...s.animationDuration.split(',').map(parseFloat)); if (t > m) m = t; }); return m; });
-  ok(longest <= 0.01, `reduced motion: longest transition/animation ${longest}s`);
+  // Lists what still moves: each transitioned property or animation name, its longest duration
+  // and an element that has it, so a failure says what to fix.
+  const moving = await p2.evaluate(() => {
+    const found = {};
+    const name = el => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/)[0] : '');
+    const note = (key, t, el) => { if (t > 0.01 && (!found[key] || t > found[key].t)) found[key] = { t, el: name(el) }; };
+    document.querySelectorAll('*').forEach(el => {
+      const s = getComputedStyle(el);
+      const props = s.transitionProperty.split(',').map(x => x.trim()), durs = s.transitionDuration.split(',').map(parseFloat);
+      props.forEach((pr, i) => note(pr, durs[i % durs.length], el));
+      const names = s.animationName.split(',').map(x => x.trim()), adurs = s.animationDuration.split(',').map(parseFloat);
+      names.forEach((n, i) => { if (n !== 'none') note('animation ' + n, adurs[i % adurs.length], el); });
+    });
+    return found;
+  });
+  const allowed = new Set(CONFIG.reducedMotionAllows || []);
+  const bad = Object.entries(moving).filter(([k]) => !allowed.has(k));
+  const list = es => es.map(([k, v]) => `${k} ${v.t}s (${v.el})`).join('; ');
+  ok(bad.length === 0, 'reduced motion: ' + (bad.length ? 'still moving: ' + list(bad) : 'nothing moves')
+    + (bad.length < Object.keys(moving).length ? ' | allowed fades: ' + list(Object.entries(moving).filter(([k]) => allowed.has(k))) : ''));
   await rm.close();
 
   ok(errors.length === 0, 'no console/page errors' + (errors.length ? ': ' + errors.join(' | ') : ''));

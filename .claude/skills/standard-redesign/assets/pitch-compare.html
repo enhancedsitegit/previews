@@ -1,0 +1,119 @@
+<!--
+  Before/after compare for the owner pitch: "Today" (their current site) and "New site" (ours), one image clipped over the other.
+  Proven on an earlier pitch the owner liked. Copy the three parts into pitch/index.html and restyle with the new site's tokens.
+  - Both screenshots must be the same size, taken at the same viewport (audit_site.js shoots 390x664 phones and 1440x900 desktops).
+  - Export them as WebP: phones at 780 x 1328 (390x664 at 2x), desktops at 1440 x 900. Set width and height on each img.
+  - Add class "wide" to the figure for the desktop pair.
+  - Alt text says what each screenshot shows that matters (where the rating, the phone number and the main action are).
+  - The caption key says, in one line each, what Today and New site show on that screen, and the date the screenshots were taken.
+  - On load it shows Today, then sweeps to New site once and settles in the middle, unless the visitor prefers reduced motion or has touched it.
+  - The labels are "Today" and "New site"; keep the same words in the buttons, the hint, the key and the slider's aria-valuetext.
+-->
+<style>
+:root{--cmp-today:#9a2b2b;--cmp-new:#1f5f4a;--cmp-tint:#eef1f0;--cmp-line:#d6dcda;--cmp-ink:#1a1f1e;--cmp-muted:#4d5755}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cmpx{--p:50%;margin:0;max-width:400px}
+.cmpx.wide{max-width:none;margin-top:40px}
+.cmpx.anim{transition:--p 300ms cubic-bezier(.16,1,.3,1)}
+.cmpx-legend{display:flex;justify-content:space-between;margin:0 -8px 8px}
+.cmpx-legend button{appearance:none;border:0;background:none;font:650 15px/1 inherit;color:var(--cmp-muted);min-height:44px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:background-color 150ms cubic-bezier(.16,1,.3,1),color 150ms cubic-bezier(.16,1,.3,1)}
+.cmpx-legend button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cmp-today)}
+.cmpx-legend [data-show=after]::before{background:var(--cmp-new)}
+.cmpx-legend button:hover,.cmpx-legend button[aria-pressed=true]{background:var(--cmp-tint);color:var(--cmp-ink)}
+.cmpx-frame{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--cmp-line);background:var(--cmp-tint);box-shadow:0 24px 50px -28px rgb(0 0 0/.45);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.wide .cmpx-frame{border-radius:14px}
+.cmpx-frame img{width:100%;pointer-events:none;-webkit-user-drag:none}
+.cmpx-after{position:absolute;inset:0;overflow:hidden;transform:translateX(var(--p))}
+.cmpx-after img{position:absolute;inset:0;height:100%;transform:translateX(calc(var(--p) * -1))}
+.cmpx-rule{position:absolute;inset:0;transform:translateX(var(--p));pointer-events:none}
+.cmpx-rule::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.2)}
+.cmpx-knob{position:absolute;top:50%;left:clamp(calc(26px - var(--p)),0px,calc(100% - 26px - var(--p)));width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--cmp-ink);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgb(0 0 0/.55),0 0 0 1px rgb(0 0 0/.14);pointer-events:auto;touch-action:none;cursor:ew-resize}
+.cmpx-knob:focus-visible{outline:3px solid var(--cmp-new);outline-offset:3px;border-radius:50%}
+.cmpx figcaption{margin-top:16px}
+.cmpx-hint{font-size:15px;color:var(--cmp-muted)}
+.cmpx-key{margin:14px 0 0;display:grid;gap:12px}
+.wide .cmpx-key{gap:12px 40px}
+@media (min-width:760px){.wide .cmpx-key{grid-template-columns:1fr 1fr}}
+.cmpx-key div{font-size:15.5px;line-height:1.5;color:var(--cmp-muted)}
+.cmpx-key dt{display:inline;font-weight:700;color:var(--cmp-ink)}
+.cmpx-key dt::after{content:": "}
+.cmpx-key dd{display:inline;margin:0}
+</style>
+
+<figure class="cmpx" aria-label="Your home page on a phone, today and on the new site">
+      <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>New site</button></div>
+      <div class="cmpx-frame">
+        <img src="img/today-phone.webp" width="780" height="1328" alt="Today, on a phone: SAY WHAT IS AND ISN'T ON THE FIRST SCREEN (rating? phone? main action?)" draggable="false">
+        <div class="cmpx-after"><img src="img/new-phone.webp" width="780" height="1328" alt="The new site, on a phone: SAY WHAT THE FIRST SCREEN SHOWS" draggable="false"></div>
+        <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the new site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+      <figcaption>
+        <p class="cmpx-hint">Drag the line to compare, or tap Today or New site.</p>
+        <dl class="cmpx-key"><div><dt>Today</dt><dd>ONE LINE: what the first screen lacks.</dd></div><div><dt>New site</dt><dd>ONE LINE: what it shows before any scrolling.</dd></div></dl>
+        <p class="note">Both taken at the same phone screen size on DATE.</p>
+      </figcaption>
+    </figure>
+
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cmpx').forEach(function(c){
+    var f=c.querySelector('.cmpx-frame'), k=c.querySelector('.cmpx-knob'),
+        bB=c.querySelector('[data-show=before]'), bA=c.querySelector('[data-show=after]'),
+        p=50, touched=false, drag=null;
+    function set(v,anim){
+      p=Math.max(0,Math.min(100,v));
+      c.classList.toggle('anim',!!anim);
+      c.style.setProperty('--p',p+'%');
+      var r=Math.round(p);
+      k.setAttribute('aria-valuenow',r);
+      k.setAttribute('aria-valuetext',r===100?'Today’s site only':r===0?'New site only':r+'% today, '+(100-r)+'% new site');
+      bB.setAttribute('aria-pressed',String(r===100));
+      bA.setAttribute('aria-pressed',String(r===0));
+    }
+    function fromX(x,anim){var b=f.getBoundingClientRect(); set((x-b.left)/b.width*100,anim)}
+    f.addEventListener('pointerdown',function(e){
+      if(e.button>0) return; touched=true;
+      drag={id:e.pointerId,x:e.clientX,moved:false,mouse:e.pointerType==='mouse'};
+      if(drag.mouse){f.setPointerCapture(e.pointerId); fromX(e.clientX,false); e.preventDefault()}
+    });
+    f.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id) return;
+      if(!drag.mouse&&!drag.moved){ if(Math.abs(e.clientX-drag.x)<6) return; f.setPointerCapture(e.pointerId) }
+      drag.moved=true; fromX(e.clientX,false);
+    });
+    f.addEventListener('pointerup',function(e){
+      if(drag&&!drag.mouse&&!drag.moved) fromX(e.clientX,!reduce);
+      drag=null;
+    });
+    f.addEventListener('pointercancel',function(){drag=null});
+    k.addEventListener('keydown',function(e){
+      var step={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-20,PageUp:20}[e.key];
+      touched=true;
+      if(e.key==='Home') set(0,!reduce);
+      else if(e.key==='End') set(100,!reduce);
+      else if(step) set(p+step,false);
+      else return;
+      e.preventDefault();
+    });
+    bB.addEventListener('click',function(){touched=true; set(p===100?50:100,!reduce)});
+    bA.addEventListener('click',function(){touched=true; set(p===0?50:0,!reduce)});
+    if(reduce||!('IntersectionObserver' in window)){ set(50,false); return }
+    set(100,false);
+    var io=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      io.disconnect();
+      var imgs=[].slice.call(c.querySelectorAll('img'));
+      Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){
+        setTimeout(function(){
+          if(touched) return;
+          set(0,true);
+          setTimeout(function(){ if(!touched) set(50,true) },1400);
+        },350);
+      });
+    },{threshold:.55});
+    io.observe(f);
+  });
+})();
+</script>

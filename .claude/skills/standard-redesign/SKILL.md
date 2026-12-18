@@ -1,109 +1,142 @@
 ---
 name: standard-redesign
-description: Design and build a Standard-plan website for a local service business, a clear visual step up from an Essential site. The result uses the structure and craft of the best-designed websites (one clean sans font, two-part headlines, a proof strip, services as linked cards, interactive before and after, numbered steps, FAQ, a dark closing band, finished hover and phone states), not a fancier or luxury look, while keeping every Essential honesty and quality rule. Use it whenever you are asked to design, redesign or build a Standard site, home page, inner page or preview site for a local business, or to "make it look more professional than Essential". It builds the full page set (up to ten pages: home, service pages, work, about, visit and a free estimate page with the quote form) with page titles and descriptions written for local search. Do not use it for Essential or Premium work, outreach or audits.
+description: Design and build a Standard-plan website for a local business, a full multi-page site (up to ten pages) art-directed from the business's own identity, plus an owner pitch page that audits their current site, shows the problems it fixes, makes the case for more customers and explains how the site helps on Google Maps. Use it whenever you are asked for a Standard site, a Standard redesign or makeover, a multi-page preview site for a local business, or a site that must look clearly a level above Essential, including when you are given only a business's name and town or phone (the skill gathers the facts, reviews, rating and photos itself). Do not use it for Essential or Premium work, for prospecting, or for outreach emails.
 ---
 
 # Standard redesign
 
-An Essential page is clear, fast and honest. A Standard page is all of that, and it is **built the way the best-designed websites are built**. Put the two side by side and a visitor should say, without being told which is which, that the Standard one looks more expensive, more finished and more professional.
+A Standard delivery is two things: **a multi-page website** for the business, and **a pitch page** written to the owner. Together they have to make the owner think four things:
 
-This skill sits on top of `essential-redesign`. **Read `../essential-redesign/SKILL.md` and its references first.** Everything there still applies: the inputs, the research and decision table, the contact paths, the honesty rules, the craft bar, the checks. This file only adds to it, and where the two differ, this file wins. The design detail lives in `references/`:
+1. **"This is levels ahead of my current website."** Not cleaner, not a bit more modern: a different league, and still unmistakably theirs.
+2. **"This fixes problems I never knew I had."** Measured on their own site, shown on their own phone screen.
+3. **"This will bring me more customers."** Every change tied to what their customers weigh, in their customers' words and in published figures.
+4. **"This helps me on Google Maps too."** How Google decides, what the site does about it, and what to do on their listing, without promises we can't keep.
 
-- `references/direction.md`: what the best sites do, design research, type, colour, shape, and writing the direction (steps A and B).
-- `references/composition.md`: the section order and each component, interaction, photos, inner pages and the critique list (steps C to G).
-- `references/pages.md`: the page set: which pages to build, the services menu, and the layout of service, work, about, visit and estimate pages (steps E and F).
-- `references/motion.md`: the motion and polish layer, with curves, timings, component recipes, reduced motion and a motion check (steps E and G).
-- `references/tier-test.md`: how to prove the design is visibly better than Essential, when the skill itself is being tested (step H). Shared with `premium-redesign`.
-- `scripts/photo_set.py`: crops, corrects and exports a photo set with one consistent treatment.
+If the owner's reaction would be "it's better than mine, marginally", they won't reply. That is the failure this skill exists to prevent.
 
-## What "Standard" means for the design
+## How it relates to Essential
 
-Standard is **what the best-designed websites do**, applied to a local business: Stripe, Linear and the best sites in the trade. It is not a fancier or more "luxurious" look. The first Standard test used a serif with italics and wine and brass colours, and the plan owner rejected it as a luxury feel. They want "actual things": structure, hierarchy and interaction. `references/direction.md` §1 lists the techniques.
+This skill sits on top of `essential-redesign`. **Read `../essential-redesign/SKILL.md` and its references first.** Everything there holds: gathering from a name, the research and decision table, the contact paths (including the Google Maps link and the map for businesses customers visit), the honesty rules, the craft bar and the checks. This file adds to it, and where they differ, this file wins.
 
-- **Clean and current.** One sans family in two or three weights, headings set tight and confident, two-part headlines with a muted second half, white and off-white backgrounds, one action colour.
-- **Structured for a decision.** A split hero with a pill, two actions and a reassurance row; a proof strip under it; services as clickable cards; a numbered "How it works"; a FAQ; a dark closing band. Essential has a few of these; Standard has all that the business can fill truthfully.
-- **Interactive where it shows the work.** Segmented tabs and a drag-to-compare slider for before and after (or a filterable gallery or tabbed menu), an accordion FAQ, the current section highlighted in the header, cards that respond to hover.
-- **Finished.** Consistent radii, hairline borders, soft shadows, designed hover and focus states, a multi-column footer, a phone action bar.
-- **Smooth.** Quiet, consistent motion in the spirit of Apple's sites: one set of curves and timings, images that fade in as they load, a sliding section indicator and tab thumb, buttons that respond to a press, panels that glide in and leave quickly. Content never fades or slides in on scroll; it is simply there. Nothing bounces, loops or makes the visitor wait, and reduced motion is fully supported.
-- **Still honest and fast.** No invented facts, no stock or AI imagery, under the same first-load budget, keyboard-friendly and accessible.
+What Standard adds:
 
-What Standard is not:
+| | Essential | Standard |
+|---|---|---|
+| Pages | One home page | Up to ten: home, a page per main service, work, about, visit, reviews, booking or estimate |
+| Design | Clear and well crafted, colours and type from the business | Art-directed: a concept drawn from the business's identity, photography leading, type at real scale, finished in every detail |
+| Interaction | Only what the page needs | One signature interaction built from their strongest proof, plus smooth, restrained motion |
+| Local search | Title, description, structured data | Pages and words matched to how people search and to their Google listing (`references/local-search.md`) |
+| For the owner | A short summary | The pitch page: audit of their current site, the case for more customers, Google Maps explained (`references/pitch.md`) |
+| Quality | One critique pass | Hard gates on every page, three critique passes and the owner's-eyes test |
 
-- Not a mood. No italic or serif display type, ornaments, seals, textures, gold, or a motif standing in for content.
-- Not Premium. Custom illustration, art-directed explainers, page transitions and a second language belong to `premium-redesign`.
+## The references
+
+- `references/direction.md`: art direction. The bar, the concept from their identity, type, colour, photography, finishing details, template tells, and the Design direction with sketches.
+- `references/composition.md`: the toolbox. The first-screen contract, hero forms, proof, services and prices, the signature interaction, people, location, FAQ, rhythm, the Standard critique list.
+- `references/pages.md`: the page set, the header and menus, and the layout of each page type.
+- `references/local-search.md`: what Google says decides local results, what the site does about each part, the build checklist, structured data, and what the owner can do on their listing.
+- `references/pitch.md`: the owner pitch page.
+- `references/motion.md`: the motion layer.
+- `references/tier-test.md`: only when the skill itself is being tested.
+- `scripts/audit_site.js`: measures a site on a throttled phone and screenshots it (the current site, then the new one).
+- `scripts/photo_set.py`: crops, grades and exports the photos as one set.
+- `scripts/site_check.js`: the gate. Runs Essential's `check.js` on every page plus site-wide checks.
+- `assets/pitch-compare.html`: the Today and New site compare for the pitch.
+
+Scripts need Playwright (`require('playwright')`; if it isn't found, set `NODE_PATH=$(npm root -g)`) and Python 3 with Pillow.
 
 ## The process
 
-Run Essential's steps 1 to 3 as written (inventory, research, contact paths). Then replace Essential's steps 4 and 5 with steps A to D below, build (E), check (F, G) and hand off (I). Step H is only for testing the skill.
+Folders: build in the folder you were given. If none was given and you're in this repository, use `standard-site-previews/<business-name>/` (lowercase, hyphens). The brief, the audit and working files go in a scratch folder outside the repository; the delivered folder holds the pages, `assets/`, `pitch/` and `DESIGN.md`. Other sites in the repository are not inputs or templates: don't open them.
 
-### A. Design research (about 20 minutes)
+### 1. Gather
 
-Read `references/direction.md` §1 and §2. Look at three to five competitors and one or two of the best-designed sites in or near the trade, and note which of the §1 techniques each uses. If you can't browse, say so in DESIGN.md and work from §1. Never invent what a site shows.
+If you were given only a name and an identifier, follow `../essential-redesign/references/gather.md`: the same fixed sources, the same budget, the same rules. Two additions for Standard:
 
-### B. Write the design direction
+- **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked. Some hosts only show up once the first ones work (a site's font or image servers, a booking system's own image host): ask again for those, in one request.
+- From the Google listing, also note the category it shows, whether hours and a website link appear, how many of the visible reviews have a reply from the owner, and roughly how many photos are the owner's. The pitch uses these (`references/local-search.md` §5).
+- Save the identity material: the logo at the best size available, photos of the sign, storefront, van or premises, and anything that shows how they present themselves.
 
-Read `references/direction.md` §3 to §6 and add a **Design direction** section to DESIGN.md before the build: sites studied, the section plan, type, colour tokens, shape and depth, interaction, and what you left out.
-
-### C. Treat the photos as one set
-
-Read `references/composition.md` §4. Run:
+### 2. Audit the current site
 
 ```bash
-python3 scripts/photo_set.py <photo-dir> <out-dir> --plan photos.json
+node scripts/audit_site.js <their-site-url> <scratch>/audit/current/
 ```
 
-`photos.json` names each photo's crop ratio, its focal point and its slot widths. The script corrects exposure and white balance gently, crops to the ratio around the focal point, never enlarges, and writes WebP at each width the file can honestly fill. It prints a sheet so you can check the set reads as one.
+Run it on the home page, and on the booking or contact page if it's separate. It measures on a throttled phone, lists findings, and saves the screenshots the pitch compares. Then look at the screenshots and add what the script can't judge (`references/pitch.md` §1). Read its "Blocked here" line: if this machine couldn't reach the hosts that serve their fonts or images, ask for them (gather.md, Network access) and run it again. No website at all: audit what a customer finds instead (`references/pitch.md` §1).
 
-- **Correction only.** Don't change the colour of the work itself (fabric, paint, a finished roof). If a correction shifts it visibly, turn the correction off for that photo.
-- **Small photos are a design problem, not a reason for blur.** Show them at their true size in a composition that makes small look deliberate (`references/composition.md` §4).
+### 3. Research, decide, map the ways to act
 
-### D. Plan the signature section
+Essential steps 1 to 3 as written: the inventory and contact sheet, the buying situation, the review tally, the decision table, the ranked contact paths, and whether customers come to the business (Directions and the map) or it comes to them.
 
-Every Standard page has one **signature section** that lets the visitor see the work and do something with it. For a trade that changes how things look, that is before and after with tabs and a compare slider (`references/composition.md` §5). For others, a filterable gallery, a tabbed menu or a tabbed price list.
+### 4. Art direction
 
-### E. Build
+Read `references/direction.md` and write the **Design direction** in DESIGN.md before any code: the identity material, the concept, up to three references, type, colour, photos, the signature interaction, ASCII sketches of the first phone and desktop screens, the home page's section shapes and one service page, and the template tells you kept and why.
+
+### 5. Plan the pages and local search
+
+Read `references/pages.md` and `references/local-search.md`. List the pages, each with its job, its title, its H1 and the "service + town" phrase it is written for. Match the service pages to the services customers search for and to the listing's category.
+
+### 6. Photos
+
+Read `references/composition.md` §12 and run `scripts/photo_set.py`. The hero form follows from what the best photo can honestly fill (`references/direction.md` §7).
+
+### 7. Build
 
 As Essential step 6, with these changes:
 
-- **Sections:** follow `references/composition.md` §1, in that order, dropping only what the business can't fill truthfully.
-- **Hero:** split layout as `references/composition.md` §2. Primary action and proof visible at 390×664.
-- **Icons:** a small inline SVG set in one stroke weight (about 1.8 on a 24 grid), rounded caps. No icon libraries.
-- **Interaction and motion:** `references/composition.md` §11 and `references/motion.md`. Add motion last, once layout, copy and photos are right. Content is visible without JavaScript or motion, and a reload halfway down shows everything.
-- **Budget:** the same first-load budget as Essential (about 500 KB and 10 requests). One variable font file is the norm.
+- **Shared files:** `assets/site.css` and `assets/site.js` shared by every page, one folder per page with its own `index.html`, relative links (`references/pages.md` §2).
+- **Components** from `references/composition.md`; behaviour code from `../essential-redesign/references/patterns.md`, restyled.
+- **Motion** last, from `references/motion.md`, once layout, copy and photos are right.
+- **Budget:** each page's first load within Essential's budget (about 500 KB and 10 requests).
+- **Copy:** the business's own words first, the customer's words for services, buttons that say what happens.
 
-- **Folder:** build in the folder you were given. If none was given and you're in this repository, use `standard-site-previews/<business-name>/` (lowercase, hyphens), as `standard-site-previews/imperial-upholstery/` is. Keep the brief and working files outside the repository.
-- **Pages:** build the full page set in `references/pages.md`: home, a page per main service, and the work, about, visit and estimate pages the business can fill, up to ten. Shared `assets/site.css` and `assets/site.js`, the same parts on every page, and a title and description per page written for local search. A client gets the whole site, never a single long page.
+### 8. Gates
 
-### F. Run the built-in checks
-
-As Essential step 7, using its scripts:
+Serve the parent folder (`python3 -m http.server <port>`) and run:
 
 ```bash
-node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/ <out-dir>
+node scripts/site_check.js http://localhost:<port>/<folder>/ <folder> <scratch>/checks/
+python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/<page>/index.html --also <facts>   # every page with quotes
 ```
 
-and a copy of `../essential-redesign/scripts/states_template.js` filled in for this page. If you can't run a local browser, use the browser tools you have to take phone (390×844) and desktop (1440×900) screenshots of every section and every state, and say which checks you could not run.
+and a copy of `../essential-redesign/scripts/states_template.js` filled in for the home page and the booking or estimate page. Its reduced-motion check expects every transition to be off; Standard keeps short opacity and colour fades under reduced motion (`references/motion.md` §5), so set `reducedMotionAllows` in its CONFIG to the list its comment gives for Standard. Anything it still lists as moving is a real failure. If the site books through an outside system, the booking page's copy has no form: set the form selectors to null and check the booking buttons, the phone menu and the bar instead. The site passes when:
 
-### G. Critique passes
+- `site_check.js` says PASS: no must-fix on any page (no sideways scroll at 360 or 390, no tap target under 24px, no photo shown above its size, no leaked "None" or "undefined", unique titles, one H1 per page, links that resolve, structured data that parses);
+- every quote passes `verify_quotes.py`;
+- every should-fix is fixed, or DESIGN.md says why it is right as it is.
 
-Standard gets three passes, not one:
+Don't go on to the pitch until the site passes.
 
-1. **Essential's critique list** (`../essential-redesign/references/craft.md` §12), fixed.
-2. **The Standard list** in `references/composition.md` §14, fixed.
-3. **The motion check** in `references/motion.md` §8, on desktop and phone, and once with reduced motion turned on.
+### 9. Critique passes
 
-### H. The tier test (testing the skill only)
+On screenshots, not code:
 
-Skip this on a client build: the business gets its site, not a comparison. Run it only when the skill itself is being changed or tested. Read `references/tier-test.md`. Put your screenshots beside an Essential build of the same business (build one with `essential-redesign` if none exists, and don't hold it back on purpose) and list the visible differences. If someone who knows nothing about the two would not say at a glance that yours looks more professional, it fails. Rework the weakest sections and look again. Sections 5 and 6 of `references/tier-test.md` list what the tier tests taught; build those in from the start.
+1. Essential's critique list (`../essential-redesign/references/craft.md` §12), for the home page and each page type.
+2. The Standard critique list (`references/composition.md` §13). Its first item is the **owner's-eyes test**: the new first screens beside their current site's. If the difference isn't obvious at a glance, rework the weakest part (usually the hero, the type scale or the photos), not the details.
+3. The motion check (`references/motion.md` §8), on desktop and phone, once with reduced motion on.
 
-### I. Hand off
+Fix, run the gates again.
 
-The folder holds one folder per page, `assets/` and `DESIGN.md` with its Design direction, the page list with the search phrase each page is written for, and Facts to confirm. The summary adds one line on the direction and lists the pages.
+### 10. The pitch
+
+Read `references/pitch.md`. Run `scripts/audit_site.js` on the new home page (served locally) for the same measurements and screenshots, then build `pitch/index.html`. Check it with `check.js` and `verify_quotes.py`, and read it once as the owner on a phone screenshot: find the sentence that delivers each of the four goals.
+
+### 11. Hand off
+
+The folder holds the pages, `assets/`, `pitch/` and `DESIGN.md` (Design direction, the page list with each page's search phrase, the decision table, Facts to confirm, and the gate results). Finish with a short summary: what the research found, the concept, the pages, the audit's main findings, the gate results, and what still needs the owner.
+
+### The tier test (testing the skill only)
+
+Skip on a client build. When the skill itself is being changed, read `references/tier-test.md`.
 
 ## Honesty, restated
 
-Everything in Essential's honesty rules holds. Three points matter more at this level, because design can imply things words don't:
+Everything in Essential's honesty rules holds. At this level, design and the pitch can imply things words don't:
 
-- **Photo correction is not retouching.** Fix exposure and white balance; never change the work, remove a flaw from the work, or add anything to a photo.
-- **Proof carries only facts.** A stat, pill, badge or check item never holds a word like "certified", "award", "guaranteed", a rating or a number unless the inputs say so. Don't draw anything that looks like a seal or accreditation the business doesn't have.
-- **Scale implies importance.** Don't set an unconfirmed fact (hours, a price, a staff name) large, in the proof strip or in the signature section. Large type is for what is true and confirmed.
+- **Photo correction is not retouching.** Exposure and white balance only; never change, remove or add anything in the work.
+- **Proof carries only facts.** A badge, stat or check never holds "certified", "award", "guaranteed", a rating or a number the inputs don't give. Nothing that looks like a seal they don't have.
+- **Scale implies importance.** Unconfirmed facts (hours, prices, staff) are never set large.
+- **The audit is measured, not judged.** Every finding about the current site is something the owner can see or check, with the number, the date and how it was measured. No mocking, no "outdated" or "ugly". Findings the script marks unverified stay out.
+- **No promises about Google.** Quote Google's own words, say what the site does, and never promise rankings, positions, traffic or a number of customers (`references/local-search.md` §6).
+- **The pitch speaks as Enhanced Site, the site speaks as the business.** How we researched stays in DESIGN.md and the pitch footnote, never on the site.

@@ -36,7 +36,7 @@ Studied in December 2026: Apple's Human Interface Guidelines on motion, the styl
 
 ## 2. The motion tokens
 
-Put these in `:root` and use nothing else:
+Put these in `:root`. Use these curves for everything; for durations use these tokens or the values the recipes in §4 give, and nothing else:
 
 ```css
 --ease-out:cubic-bezier(.23,1,.32,1);    /* things arriving or settling */
