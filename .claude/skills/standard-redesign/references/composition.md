@@ -120,7 +120,7 @@ Run `scripts/photo_set.py <photo-dir> <out-dir> --plan photos.json`. `photos.jso
 Run on screenshots at 390 and 1440, for the home page and each page type. Fix every "no".
 
 1. **Owner's eyes.** Put the new home page's first phone and desktop screens beside the current site's (from the audit). Is the difference obvious at a glance, and would the owner still recognise it as theirs?
-2. **Against Essential** (`direction.md` §1): count on the 1440 home screenshot. Photos edge to edge (no side margins) in at least two places? The rating as a large designed number in a section of its own, not only a hero badge? The story or people section led by its sharpest photo shown large? A reviewer who saw this page next to a one-page Essential site should say "obvious at a glance", not "noticeable when you look".
+2. **Against Essential** (`direction.md` §1): count on the 1440 home screenshot. Photos edge to edge (no side margins) in at least two places, where the files are wide enough (`direction.md` §7; with smaller files the scale comes from type and colour instead)? The rating as a large designed number in a section of its own, not only a hero badge? The story or people section led by its sharpest photo shown large? A reviewer who saw this page next to a one-page Essential site should say "obvious at a glance", not "noticeable when you look".
 3. **Swap test.** Would this fit a competitor with the name changed?
 4. **First-screen contract** (§1): every item on phone and desktop, on every page type?
 5. **Template tells** (`direction.md` §9): each one left carries information?
