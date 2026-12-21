@@ -130,14 +130,14 @@ Run on screenshots at 390 and 1440, for the home page and each page type. Fix ev
 5. **Template tells** (`direction.md` §9): each one left carries information?
 6. **Rhythm** (§11): no three sections alike in a row, one dominant section, a second photo moment?
 7. **Type:** H1 big and confident, at most three lines on desktop; body comfortable; nothing under 14px; a clear space between every word of a condensed heading?
-8. **Photos:** the best one leads, the set graded as one, none shown above its size? Each photo's edges line up with the text column or the screen edge at 390 and 1440, never a few pixels short of either.
+8. **Photos:** the best one leads, the set graded as one, none shown above its size? Each photo's edges line up with the text column or the screen edge at 390 and 1440, never a few pixels short of either. Archive and scanned photos are cropped inside the scan: no dark edge, white margin or tilted border. A gallery set in columns ends level, no column more than about one tile shorter than the others (or use rows).
 9. **Proof:** rating with count designed and linked; reviews verbatim with names and dates; none repeated?
 10. **Signature interaction:** works by touch, keyboard and without JavaScript?
 11. **Every service** reaches its page and the action, with the service chosen where the booking system allows it?
 12. **Local search** (`local-search.md` §3): titles, the same name, address and phone everywhere, review and listing links, Directions and map where they belong?
-13. **Phone layout** designed, not squeezed; nothing overflows at 360?
-14. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none.
-15. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere).
+13. **Phone layout** designed, not squeezed; nothing overflows at 360? No block has an empty gap inside it (a grid row stretched to match a tall neighbour, such as a big rating number sitting far above its stars).
+14. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none. The same holds for small thumbnails on phones: a service's thumbnail shows that service.
+15. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere). No photo appears twice on one page (the hero photo is not also the first gallery tile under it), and none is used more than twice across the site.
 16. **Read it as a skimming customer.** Could any line be taken as an offer, a guarantee or a promise the business never made? "Take the first one free" (meaning whichever staff member is free first) reads as a free service; reword it ("or whoever is free first"). No sentence explains what a button does ("Get an estimate opens our request form"): if it needs explaining, change the label.
 17. **Motion check** (`motion.md` §8)?
 18. **Gates:** `scripts/site_check.js` passes?
