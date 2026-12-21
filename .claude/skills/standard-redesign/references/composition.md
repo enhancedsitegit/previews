@@ -117,7 +117,7 @@ For businesses customers visit, follow Essential's rule (`../essential-redesign/
 
 ## 12. Photos
 
-Run `scripts/photo_set.py <photo-dir> <out-dir> --plan photos.json`. `photos.json` names each photo's ratio, focal point and the widths its slots need. The script corrects exposure and white balance gently, crops around the focal point, never enlarges, and writes WebP at each width the file can fill. Then check the sheet it prints: does the set read as one? Don't let a correction change the colour of the work itself; turn it off for that photo.
+Run `scripts/photo_set.py <photo-dir> <out-dir> --plan photos.json`. `photos.json` names each photo's ratio, focal point and the widths its slots need. The script corrects exposure and white balance gently, crops around the focal point, never enlarges, and writes WebP at each width the file can fill. Then check the sheet it prints: does the set read as one? Don't let a correction change the colour of the work itself; turn it off for that photo. Leave `decoding` at its default on `<img>`: with `decoding="async"`, full-page screenshots can show blank boxes where the photos are, which hides real problems from the critique.
 
 ## 13. Standard critique list
 

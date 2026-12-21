@@ -65,7 +65,7 @@ Match motion to how often something happens:
 
 ## 4. Component recipes
 
-These are the recipes used in the Imperial Upholstery build. Copy the approach, not the exact numbers, when a site needs something different.
+These recipes come from an earlier Standard build. Copy the approach, not the exact numbers, when a site needs something different.
 
 - **Header:** sticky, translucent with `backdrop-filter:saturate(1.8) blur(20px)`, a solid near-white fallback without blur support. A hairline fades in once the page scrolls (0.3s).
 - **Current-section indicator:** one pill behind the nav links that slides to the section in view (`--ease-move`, `--t-move`), rather than a background snapping from link to link. Position it with `transform` from the link's `offsetLeft` and width. Place it once without a transition, then turn the transition on, so it never slides in from the left edge on load. Recompute on resize and when fonts load.

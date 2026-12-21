@@ -160,7 +160,7 @@ async function extra(page) {
 
   // Form panel: opens, bar hidden while open, page-specific steps, Esc + focus return
   if (await exists(page, CONFIG.formOpener)) {
-    const opener = page.locator(CONFIG.formOpener + ':visible').first();
+    const opener = page.locator(CONFIG.formOpener + ' >> visible=true').first();
     await opener.click(); await settle(page);
     ok(await isOpen(page, CONFIG.form), 'form panel opens'); await shot(page, '03-form-open');
     if (await exists(page, CONFIG.bar)) ok(!(await page.evaluate(([s, c]) => document.querySelector(s).classList.contains(c), [CONFIG.bar, CONFIG.barOnClass])), 'bar hidden while the panel is open');
@@ -188,7 +188,7 @@ async function extra(page) {
       if (f.check) await f.check(page);
       await page.keyboard.press('Escape'); await settle(page);
       ok(!(await isOpen(page, f.panel)), `${f.name}: Esc closes it`);
-      const back = f.focusReturn ? page.locator(f.focusReturn + ':visible').first() : opener;
+      const back = f.focusReturn ? page.locator(f.focusReturn + ' >> visible=true').first() : opener;
       ok(await back.evaluate(el => el === document.activeElement), `${f.name}: focus returns to ${f.focusReturn || 'its opener'}`);
     } catch (e) { ok(false, `${f.name}: stopped: ` + String(e.message).split('\n')[0] + ' (check the selector, then the screenshot)'); }
   }

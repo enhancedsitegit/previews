@@ -51,7 +51,7 @@ Folders: build in the folder you were given. If none was given and you're in thi
 
 ### 1. Gather
 
-If you were given only a name and an identifier, follow `../essential-redesign/references/gather.md`: the same fixed sources, the same budget, the same rules. Two additions for Standard:
+If you were given only a name and an identifier, follow `../essential-redesign/references/gather.md`: the same fixed sources, the same budget, the same rules. Its budget covers gathering facts, reviews and photos; the audit (step 2), network requests and reading the booking or estimate system come on top. Two additions for Standard:
 
 - **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked. Some hosts only show up once the first ones work (a site's font or image servers, a booking system's own image host): ask again for those, in one request.
 - From the Google listing, also note the category it shows, whether hours and a website link appear, how many of the visible reviews have a reply from the owner, and roughly how many photos are the owner's. The pitch uses these (`references/local-search.md` §5).

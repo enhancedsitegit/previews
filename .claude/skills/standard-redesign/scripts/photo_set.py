@@ -7,7 +7,7 @@ Usage:
 
 photos.json maps each source file to its treatment:
   {
-    "caning.jpg":   {"name": "caning", "ratio": "4:5", "focus": [0.45, 0.5], "widths": [480, 720]},
+    "work-detail.jpg": {"name": "detail", "ratio": "4:5", "focus": [0.45, 0.5], "widths": [480, 720]},
     "showroom.jpg": {"name": "showroom", "ratio": "3:2", "correct": false},
     "old-shop.jpg": {"name": "old-shop", "ratio": "3:2", "mono": true},
     "shop-wide":    {"src": "shop.jpg", "name": "shop-wide", "ratio": "16:9"},
@@ -26,6 +26,7 @@ photos.json maps each source file to its treatment:
   mono     convert to a warm monochrome (archive photos only)
   quality  WebP quality (default 80)
 
+Every output is named <name>-<width>.webp, so adding a width later never renames a file.
 It prints each output with its size and the widest CSS slot it can fill
 (file width / 1.5), and with --sheet writes sheet.jpg showing the whole set at
 one height, so you can check it reads as one shoot.
@@ -87,6 +88,7 @@ def main():
     plan = json.load(open(a.plan))
     os.makedirs(a.out, exist_ok=True)
     made = []
+    last_of = {}
     print(f"{'output':34} {'size':>10} {'KB':>5} {'max CSS @1.5x':>14}")
     for key, p in plan.items():
         src = p.get("src", key)
@@ -109,10 +111,10 @@ def main():
         for w in usable:
             h = round(img.height * w / img.width)
             out = img if w == img.width else img.resize((w, h), Image.LANCZOS)
-            suffix = "" if len(usable) == 1 else f"-{w}"
-            fn = os.path.join(a.out, f"{name}{suffix}.webp")
+            fn = os.path.join(a.out, f"{name}-{w}.webp")
             out.save(fn, "WEBP", quality=p.get("quality", 80), method=6)
             made.append(fn)
+            last_of[name] = fn  # the widest file of this entry, for the sheet
             print(f"{os.path.basename(fn):34} {f'{w}x{h}':>10} {os.path.getsize(fn)//1024:>5} {int(w/1.5):>12}px")
         skipped = [w for w in widths if w > img.width]
         if skipped:
@@ -121,12 +123,7 @@ def main():
     if a.sheet and made:
         H = 260
         thumbs = []
-        seen = set()
-        for fn in made:
-            base = os.path.basename(fn).rsplit("-", 1)[0] if fn[-9:-5].isdigit() else fn
-            if base in seen:
-                continue
-            seen.add(base)
+        for fn in last_of.values():  # one thumbnail per entry, whatever its widths
             im = Image.open(fn)
             thumbs.append(im.resize((max(1, round(im.width * H / im.height)), H)))
         cols, rows, x, row = [], [], 0, []

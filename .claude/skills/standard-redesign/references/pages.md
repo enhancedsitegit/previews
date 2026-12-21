@@ -28,15 +28,15 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 | About | A history, named people or press | Answer "who are they, and do they do the work themselves?" |
 | Visit (showroom, office, shop) | Customers come to a place | Address, directions, the map, hours, parking, what to expect and photos of the place |
 | Reviews | Thirty or more readable reviews | All the reviews, filterable by theme, with the rating and links to the listing |
-| Free estimate, quote or booking | Always | How to get started: the booking link or the form, the other ways to get in touch, and what happens next |
+| Estimate, quote or booking (call it free only where the business says so) | Always | How to get started: the booking link or the form, the other ways to get in touch, and what happens next |
 
-- **Group thin services.** If a service has one photo and two facts, put it on a page with its neighbours ("Repairs, new foam and custom pieces"), so no page is padding.
+- **Group thin services.** If a service has one photo and two facts, put it on a page with its neighbours ("Repairs, regrouting and sealing"), so no page is padding.
 - **No FAQ page.** Each FAQ answer sits on the page whose question it answers. The estimate page carries the questions about estimates.
 - **No pages without content:** no blog, no reviews page without plenty of reviews, no careers page, no town pages unless the inputs list towns served (town pages are Premium).
 
 ## 2. URLs, files and shared parts
 
-- **Real URLs.** One folder per page with its own `index.html` (`/upholstery/`, `/free-estimate/`). Links are relative, so the site works in any folder.
+- **Real URLs.** One folder per page with its own `index.html` (`/drain-cleaning/`, `/estimate/`). Links are relative, so the site works in any folder.
 - **One stylesheet and one script.** `assets/site.css` and `assets/site.js`, shared and cached by every page. A tiny inline script in the head sets the `js` and `motion` classes before first paint, as on a one-page build.
 - **Same parts everywhere.** Header, footer, closing section, buttons, cards, tabs, the signature interaction, the rating badge and FAQ are written once in the build and reused. Two pages never style the same thing differently.
 - **Closing section** (`composition.md` §10) on every page except the estimate or booking page, which is itself the closing action.
@@ -66,7 +66,7 @@ The home page is built from `composition.md`, in the order of the decision table
 Each service page follows the same order, so the set reads as one system:
 
 1. **Breadcrumb:** Home / Services / [Service], small, above the hero.
-2. **Compact hero:** an H1 that names the service and the town ("Chair caning in West Hartford"), a lead with the two or three facts that matter most for this service, the main action for this service and the call button, the rating badge, and one photo of this work. It meets the first-screen contract (`composition.md` §1).
+2. **Compact hero:** an H1 that names the service and the town ("Drain cleaning in Oakdale"), a lead with the two or three facts that matter most for this service, the main action for this service and the call button, the rating badge, and one photo of this work. It meets the first-screen contract (`composition.md` §1).
 3. **What's included:** the things the business does for this service, from the inputs, as a list or a few short blocks (prices beside them if published). A price worked out from the business's own stated rule ("cash customers pay 5% less") can be shown, labelled as that rule, with the rule in Facts to confirm. A price their booking system holds but doesn't display stays off the site: they chose not to show it, so ask in Facts to confirm. A general explanation of a term ("horse hair, the traditional stuffing for period seats") is fine; a claim about the business must come from the inputs.
 4. **The work:** the signature interaction showing this service only, or its photos in a grid with captions.
 5. **Proof for this service:** reviews that mention it, word for word with name and source, or a press line with source and year. Leave it out if the inputs have none.
@@ -75,7 +75,7 @@ Each service page follows the same order, so the set reads as one system:
 8. **Other services:** up to three cards, the other service pages first; with fewer service pages, fill the row with the work page or the visit page.
 9. **Closing section.**
 
-The action buttons on a service page carry the service: the estimate page with it already chosen (`../free-estimate/?work=caning`, so the form opens on its second step), or the booking system's link for that service if it has one.
+The action buttons on a service page carry the service: the estimate page with it already chosen (`../estimate/?work=drains`, so the form opens on its second step), or the booking system's link for that service if it has one.
 
 ## 6. The work page
 
@@ -101,7 +101,7 @@ The action buttons on a service page carry the service: the estimate page with i
 
 ## 9. The estimate or booking page
 
-**If the business books through a working online system** (a booking app or scheduler with a stable link), this page doesn't rebuild it. Its first screen is a compact hero with no photo (the first-screen photo rule in `composition.md` §1 doesn't apply to this page): the heading, the big booking button and the phone. Below it, the page says how booking works (the business's own policies, such as deposits, cancellations and walk-ins, in their words), links to the system with a big button ("Book online, opens our booking page"), offers the phone as the other way, and lists the services with their prices if published, each linking to the system. A service the system lists without a description gets none on the site, or only what its name already says; don't write one. Every "Book" button on the site goes to the system, or to the service's own booking link if there is one. List the choice in Facts to confirm.
+**If the business books through a working online system** (a booking app or scheduler with a stable link), this page doesn't rebuild it. Its first screen is a compact hero with no photo (the first-screen photo rule in `composition.md` §1 doesn't apply to this page, or to the estimate form page below): the heading, the big booking button and the phone. Below it, the page says how booking works (the business's own policies, such as deposits, cancellations and walk-ins, in their words), links to the system with a big button whose label says where it goes ("Book on our booking page", or "Book online" with a small leaving-the-site icon and that destination in its accessible name; no extra sentence explaining the button), offers the phone as the other way, and lists the services with their prices if published, each linking to the system. A service the system lists without a description gets none on the site, or only what its name already says; don't write one. Every "Book" button on the site goes to the system, or to the service's own booking link if there is one. List the choice in Facts to confirm.
 
 **Otherwise, an estimate or request form:**
 
