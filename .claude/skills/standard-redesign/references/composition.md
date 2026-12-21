@@ -46,6 +46,10 @@ Choose by the photos you have and the concept. Sketch the choice in DESIGN.md.
 | **Mosaic** | Several good photos, and variety is the strength (a menu, a range of work) | Three photos in an asymmetric grid around the headline. Each shown within its file size. |
 | **Type-led** | Weak or few photos | The headline very large on the brand colour or the dark surface, the rating as a designed badge, the actions; a strip of the good photos below. |
 
+| **Colour field** | Any photo set; strongest when the brand colour is distinctive | The brand colour or the dark surface fills the first screen behind the header. The headline is set very large on it; one or two photos sit within the field, one running to the screen edge or breaking into the next section. Reads as a brand, not a page of text beside a picture. |
+
+A light page with one framed photo beside the text is the Essential page's form. A Standard first screen that could pass for it is not doing its job: try the forms side by side first (`direction.md` §11).
+
 All forms: the H1 is short and specific (what, where, what sets them apart), the lead is one or two sentences, and nothing overlaps the photo except one caption or the rating badge if the design calls for it.
 
 ## 3. Proof

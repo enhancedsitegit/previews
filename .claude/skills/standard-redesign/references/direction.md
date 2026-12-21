@@ -14,6 +14,7 @@ A Standard site has to make the owner say "this is levels ahead of what I have",
 8. Details that read as finished
 9. Template tells
 10. Write it down, with sketches
+11. Try three first screens, then choose
 
 ## 1. The bar
 
@@ -158,4 +159,16 @@ Before building, add a **Design direction** section to DESIGN.md:
 
 9. **Template tells checked** (§9): which ones you kept and the information each carries.
 
-Then build to the sketches. If the build drifts from them, update the sketch or fix the build, so DESIGN.md stays true.
+Then try three first screens (§11) and build to the sketch of the one you chose. If the build drifts from it, update the sketch or fix the build, so DESIGN.md stays true.
+
+## 11. Try three first screens, then choose
+
+Going straight from one sketch to the build gives the first form that fits, usually a big split: text on a light ground beside one photo. That is also the Essential page's form, done a little bigger. Three Standard builds of one business made that way all landed only "noticeable when you look" above its Essential page in blind tests, because they were the same kind of page done better. A designer explores before committing. Do it cheaply, after the Design direction and before any page is built:
+
+1. **Three first screens that differ in structure,** not only in colour. For example: a big split; a colour field (the brand colour or the dark surface fills the screen, the headline set very large on it, one or two photos placed within it, one of them running to the screen edge); and a mosaic or a full-width photo, if the files allow either. Put all three in one scratch HTML file outside the delivered folder. Each meets the first-screen contract (`composition.md` §1) with the real logo, H1, rating, actions and photos, in the chosen type and colours. No motion, no other sections.
+2. **A fourth, the baseline:** the same content as the one-page plan would set it: a light page, the photo framed in a column beside the text, a plain header. This is what the owner could get for less.
+3. **Screenshot** all four at 1440×900 and 390×664, and look at them side by side.
+4. **Keep the one that is a level above the baseline at a glance** and most clearly theirs. Taking the best parts of two is fine. If none is clearly above the baseline, the concept is too timid: push scale, colour or photography (§1, "Against Essential") and try again.
+5. **Record** in DESIGN.md one line per option (its form and the screenshot's file name), the choice and why. Then sketch the rest of the home page from the chosen screen.
+
+These are throwaway screens: give them about half an hour, not a finished build.

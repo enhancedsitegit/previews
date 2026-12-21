@@ -73,6 +73,8 @@ Essential steps 1 to 3 as written: the inventory and contact sheet, the buying s
 
 Read `references/direction.md` and write the **Design direction** in DESIGN.md before any code: the identity material, the concept, up to three references, type, colour, photos, the signature interaction, ASCII sketches of the first phone and desktop screens, the home page's section shapes and one service page, and the template tells you kept and why.
 
+Then try three structurally different first screens beside a plain baseline, and keep the one that is a level above it at a glance (`references/direction.md` §11). Build nothing else before this choice.
+
 ### 5. Plan the pages and local search
 
 Read `references/pages.md` and `references/local-search.md`. List the pages, each with its job, its title, its H1 and the "service + town" phrase it is written for. Match the service pages to the services customers search for and to the listing's category.
