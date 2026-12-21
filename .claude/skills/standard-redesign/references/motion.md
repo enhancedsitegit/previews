@@ -65,7 +65,7 @@ Match motion to how often something happens:
 
 ## 4. Component recipes
 
-These are the recipes used in the Imperial Upholstery build. Copy the approach, not the exact numbers, when a site needs something different.
+These recipes come from an earlier Standard build. Copy the approach, not the exact numbers, when a site needs something different.
 
 - **Header:** sticky, translucent with `backdrop-filter:saturate(1.8) blur(20px)`, a solid near-white fallback without blur support. A hairline fades in once the page scrolls (0.3s).
 - **Current-section indicator:** one pill behind the nav links that slides to the section in view (`--ease-move`, `--t-move`), rather than a background snapping from link to link. Position it with `transform` from the link's `offsetLeft` and width. Place it once without a transition, then turn the transition on, so it never slides in from the left edge on load. Recompute on resize and when fonts load.
@@ -83,7 +83,7 @@ These are the recipes used in the Imperial Upholstery build. Copy the approach, 
 ## 5. Reduced motion
 
 - Add `.motion` to `html` in a tiny script in the head, before the stylesheet, only if `prefers-reduced-motion: reduce` doesn't match. Every keyframe, nudge and image fade is written under `.motion`, so without it nothing moves.
-- Under `@media (prefers-reduced-motion:reduce)`, limit `transition-property` to opacity, colour, background, border, shadow and underline colour, shorten animations to nothing, turn off smooth scrolling and drop the press scales. Fades and colour changes stay, because they help without moving anything.
+- Under `@media (prefers-reduced-motion:reduce)`, limit `transition-property` to opacity, colour, background, border, shadow and underline colour, shorten animations to nothing, turn off smooth scrolling and drop the press scales. Fades and colour changes stay, because they help without moving anything, at 0.3s or less (the states script fails a longer one).
 - The script reads the same preference before any timed close or scroll.
 
 ## 6. Keeping it fast

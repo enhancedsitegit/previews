@@ -46,6 +46,8 @@ const CONFIG = {
   // ['opacity', 'color', 'background-color', 'border-color', 'outline-color',
   //  'text-decoration-color', 'box-shadow', 'fill', 'stroke'].
   reducedMotionAllows: [],
+  // An allowed fade longer than this (seconds) still fails: under reduced motion a change should land almost at once.
+  reducedMotionMaxFade: 0.3,
 };
 
 const url = process.argv[2], out = process.argv[3] || 'states-out';
@@ -158,7 +160,7 @@ async function extra(page) {
 
   // Form panel: opens, bar hidden while open, page-specific steps, Esc + focus return
   if (await exists(page, CONFIG.formOpener)) {
-    const opener = page.locator(CONFIG.formOpener + ':visible').first();
+    const opener = page.locator(CONFIG.formOpener + ' >> visible=true').first();
     await opener.click(); await settle(page);
     ok(await isOpen(page, CONFIG.form), 'form panel opens'); await shot(page, '03-form-open');
     if (await exists(page, CONFIG.bar)) ok(!(await page.evaluate(([s, c]) => document.querySelector(s).classList.contains(c), [CONFIG.bar, CONFIG.barOnClass])), 'bar hidden while the panel is open');
@@ -186,7 +188,7 @@ async function extra(page) {
       if (f.check) await f.check(page);
       await page.keyboard.press('Escape'); await settle(page);
       ok(!(await isOpen(page, f.panel)), `${f.name}: Esc closes it`);
-      const back = f.focusReturn ? page.locator(f.focusReturn + ':visible').first() : opener;
+      const back = f.focusReturn ? page.locator(f.focusReturn + ' >> visible=true').first() : opener;
       ok(await back.evaluate(el => el === document.activeElement), `${f.name}: focus returns to ${f.focusReturn || 'its opener'}`);
     } catch (e) { ok(false, `${f.name}: stopped: ` + String(e.message).split('\n')[0] + ' (check the selector, then the screenshot)'); }
   }
@@ -263,9 +265,10 @@ async function extra(page) {
     return found;
   });
   const allowed = new Set(CONFIG.reducedMotionAllows || []);
-  const bad = Object.entries(moving).filter(([k]) => !allowed.has(k));
+  const maxFade = CONFIG.reducedMotionMaxFade ?? 0.3;
+  const bad = Object.entries(moving).filter(([k, v]) => !allowed.has(k) || v.t > maxFade);
   const list = es => es.map(([k, v]) => `${k} ${v.t}s (${v.el})`).join('; ');
-  ok(bad.length === 0, 'reduced motion: ' + (bad.length ? 'still moving: ' + list(bad) : 'nothing moves')
+  ok(bad.length === 0, 'reduced motion: ' + (bad.length ? `still moving, or fading longer than ${maxFade}s: ` + list(bad) : 'nothing moves')
     + (bad.length < Object.keys(moving).length ? ' | allowed fades: ' + list(Object.entries(moving).filter(([k]) => allowed.has(k))) : ''));
   await rm.close();
 

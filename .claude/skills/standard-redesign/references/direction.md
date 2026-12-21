@@ -14,6 +14,7 @@ A Standard site has to make the owner say "this is levels ahead of what I have",
 8. Details that read as finished
 9. Template tells
 10. Write it down, with sketches
+11. Try three first screens, then choose
 
 ## 1. The bar
 
@@ -40,7 +41,7 @@ Essential already does the first and fifth lightly. Standard does all seven, at 
 
 ## 2. Two ways this went wrong before
 
-**The luxury mood.** An early Standard build used an italic serif, wine and brass colours, and a decorative "workroom tag" motif. The plan owner called it "going in the direction of a luxury feel": decoration standing in for structure. The lesson: character must come from the business's own identity, not from a borrowed idea of "premium". No ornaments, seals, gold, faux textures or script fonts that the business doesn't own.
+**The luxury mood.** An early Standard build used an italic serif, wine and brass colours, and a decorative "workroom tag" motif. The plan owner called it "going in the direction of a luxury feel": decoration standing in for structure. The lesson: character must come from the business's own identity, not from a borrowed idea of "premium". No ornaments, seals, gold, faux textures or script fonts that the business doesn't own. When the business does own them (a gold script logo, maroon signage), keep them as theirs, and confine them to the logo and at most one signature element so they read as the brand, not as decoration.
 
 **The SaaS kit.** The rebuild over-corrected into the look of a software landing page: one neutral sans everywhere, an eyebrow label and a grey second half on every heading, identical icon cards, 01/02/03 steps, a dark rounded closing panel, small grey text. It was tidy and had less personality than the business's Essential page. The owner's verdict would have been "better, marginally". The lesson: structure and polish don't replace identity.
 
@@ -65,7 +66,7 @@ Their competitors in town are research for the decision table (Essential step 2)
 
 ## 5. Type
 
-- **Two families at most:** a display face chosen from the concept, and a text face that is easy to read at 17 to 18px. One family is fine when it has the range (a grotesque with a condensed width, say). Variable fonts, self-hosted woff2, two files is the norm.
+- **Two families at most:** a display face chosen from the concept, and a text face that is easy to read at 17 to 18px. One family is fine when it has the range (a grotesque with a condensed width, say). A narrow width or heavy weight shrinks the word space too: at display sizes words can run together ("Getan estimate"). Add `word-spacing` (about 0.1em) to condensed headings and read them at 100% on the screenshot. Variable fonts, self-hosted woff2, two files is the norm.
 - **Choose by character,** not by habit. Some open-licence starting points (check the licence and keep its file next to the font):
   - sturdy, signage, workshop: Archivo (has a width axis), Barlow Condensed, Big Shoulders Display, Saira Condensed;
   - friendly, neighbourhood: Bricolage Grotesque, Figtree, Outfit, Rubik;
@@ -91,7 +92,7 @@ Their competitors in town are research for the decision table (Essential step 2)
 ## 7. Photography as layout
 
 - **The best photo leads**, big. Which photo is "best" is decided on the contact sheet: sharp, well lit, shows the place or the work, says something about this business only. Between an empty room and the same room with people at work, prefer the people when the photo is as good: customers choose people.
-- **Never show a photo larger than its file allows.** The file must be at least 1.5 times as wide as the photo is shown, in CSS pixels (Essential's rule): a 1500px file can fill 1000px of the layout and no more. `../essential-redesign/scripts/photo_sheet.py` prints each file's limit. This decides the hero form (`composition.md` §2): a full-width hero on a 1440px screen needs a file about 2200px wide; a 1200px file makes a strong split or a framed hero instead. `scripts/photo_set.py` won't enlarge, and `scripts/site_check.js` flags any photo shown above its size. A file can be wide enough and still soft (upscaled, a video still, a phone photo out of focus): look at each large photo at 100% on the screenshot, and show a soft one smaller.
+- **Never show a photo larger than its file allows.** The file must be at least 1.5 times as wide as the photo is shown, in CSS pixels (Essential's rule): a 1500px file can fill 1000px of the layout and no more. `../essential-redesign/scripts/photo_sheet.py` prints each file's limit. This decides the hero form (`composition.md` §2): a full-width hero on a 1440px screen needs a file about 2200px wide; a 1200px file makes a strong split or a framed hero instead. `scripts/photo_set.py` won't enlarge, and `scripts/site_check.js` flags any photo shown above its size. A file can be wide enough and still soft (upscaled, a video still, a phone photo out of focus): look at each large photo at 100% on the screenshot, and show a soft one smaller. Faces the business blurred for privacy read as damage at hero size: lead with another photo, or crop to the work and the room.
 - **Crop with intent.** Tight crops for craft and detail (hands, tools, a finish), wide ones for the place. Decide each photo's focal point and ratio in `photos.json`, so the set reads as one.
 - **Grade them as one set** (`scripts/photo_set.py`): exposure and white balance only, never the colour of the work.
 - **People:** if there are photos of the owner or staff, show them as portraits with names. People choose people.
@@ -104,7 +105,7 @@ Their competitors in town are research for the decision table (Essential step 2)
 - **Icons:** one hand-drawn inline SVG set, one stroke weight, drawn for this site (a few simple shapes). No icon fonts, no emoji, no mixed sets. Leave icons out where a word is clearer.
 - **Buttons:** at least 48px tall, the label says what happens ("Book a visit", "Call (555) 010-0199"), a designed hover, press and focus state.
 - **Borders and shadows:** hairlines where structure is needed, shadows only to lift what floats (menus, the phone bar, a badge over a photo).
-- **The header:** the logo at a size you can read, the nav, the phone number, the main action. On scroll it stays, compact. It never wraps.
+- **The header:** the logo at a size you can read and crisp at 200% (an SVG, or a file at least twice its shown size: a soft logo makes the whole site look second-hand), the nav, the phone number, the main action. On scroll it stays, compact. It never wraps.
 - **The footer:** a designed ending, not a link dump: the name, address and phone as on the listing, hours, the main action, the page links, their social links, the preview line.
 - **Optical alignment:** the text column's left edge, the logo and the photos line up on one grid. Check at 1440, 1024, 768, 390 and 360.
 
@@ -158,4 +159,16 @@ Before building, add a **Design direction** section to DESIGN.md:
 
 9. **Template tells checked** (§9): which ones you kept and the information each carries.
 
-Then build to the sketches. If the build drifts from them, update the sketch or fix the build, so DESIGN.md stays true.
+Then try three first screens (§11) and build to the sketch of the one you chose. If the build drifts from it, update the sketch or fix the build, so DESIGN.md stays true.
+
+## 11. Try three first screens, then choose
+
+Going straight from one sketch to the build gives the first form that fits, usually a big split: text on a light ground beside one photo. That is also the Essential page's form, done a little bigger. Three Standard builds of one business made that way all landed only "noticeable when you look" above its Essential page in blind tests, because they were the same kind of page done better. A designer explores before committing. Do it cheaply, after the Design direction and before any page is built:
+
+1. **Three first screens that differ in structure,** not only in colour. For example: a big split; a colour field (the brand colour or the dark surface fills the screen, the headline set very large on it, one or two photos placed within it, one of them running to the screen edge); and a mosaic or a full-width photo, if the files allow either. Put all three in one scratch HTML file outside the delivered folder. Each meets the first-screen contract (`composition.md` §1) with the real logo, H1, rating, actions and photos, in the chosen type and colours. No motion, no other sections.
+2. **A fourth, the baseline:** the same content as the one-page plan would set it: a light page, the photo framed in a column beside the text, a plain header. This is what the owner could get for less.
+3. **Screenshot** all four at 1440×900 and 390×664, and look at them side by side.
+4. **Keep the one that is a level above the baseline at a glance** and most clearly theirs. Taking the best parts of two is fine. If none is clearly above the baseline, the concept is too timid: push scale, colour or photography (§1, "Against Essential") and try again.
+5. **Record** in DESIGN.md one line per option (its form and the screenshot's file name), the choice and why. Then sketch the rest of the home page from the chosen screen.
+
+These are throwaway screens: give them about half an hour, not a finished build.

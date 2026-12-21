@@ -21,6 +21,7 @@ Read on Google's own help pages on 17 December 2026. Quote these, with the page,
   - **Relevance:** "how well a Business Profile matches what someone is searching for. To help Google better understand your business and match it to relevant searches, provide complete and detailed business info."
   - **Distance:** "how far each business is from the customer who's searching."
   - **Prominence:** "how well-known a business is… This factor's also based on info like how many websites link to your business and how many reviews you have. More reviews and positive ratings can help your business's local ranking."
+- Under "Verify your business": "This tells Google that you're authorized to represent the business, so it's more likely to show up in search results."
 - "Businesses with complete and accurate info are more likely to show up in local search results."
 - On reviews: "When you reply to customer reviews, it shows that you value their feedback. Positive reviews and helpful replies can help your business stand out."
 - "There's no way to request or pay for a better local ranking on Google."
@@ -73,7 +74,7 @@ The pitch gives the owner a short list, built from Google's tips and from what y
 
 | Google's tip | What to check on their listing | How to put it to the owner |
 |---|---|---|
-| Verify | You can't see verification from outside. Only mention it as "if you haven't already". | "If you haven't verified your listing, do that first: Google says verified businesses are more likely to show up." |
+| Verify | You can't see verification from outside. Only mention it as "if you haven't already". | "If you haven't verified your listing, do that first. Google says verifying "tells Google that you're authorized to represent the business, so it's more likely to show up in search results."" |
 | Complete, accurate info | Hours missing or different from the website; no description; the website link missing or pointing to an old page; the category | "Your listing shows no hours. Add them, and make sure they match the new site." |
 | Website link | Where the listing's website link goes | "Point your listing's website link at the new home page (or the booking page, if that's what people need most)." |
 | Respond to reviews | How many of the visible reviews have a reply from the owner | "You've replied to 3 of the 20 most recent reviews." BrightLocal 2026: 89% of consumers expect a response, and 42% are unlikely to use a business that never responds (`../essential-redesign/references/research.md`). |

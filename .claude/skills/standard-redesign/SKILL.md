@@ -51,7 +51,7 @@ Folders: build in the folder you were given. If none was given and you're in thi
 
 ### 1. Gather
 
-If you were given only a name and an identifier, follow `../essential-redesign/references/gather.md`: the same fixed sources, the same budget, the same rules. Two additions for Standard:
+If you were given only a name and an identifier, follow `../essential-redesign/references/gather.md`: the same fixed sources, the same budget, the same rules. Its budget covers gathering facts, reviews and photos; the audit (step 2), network requests and reading the booking or estimate system come on top. Two additions for Standard:
 
 - **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked. Some hosts only show up once the first ones work (a site's font or image servers, a booking system's own image host): ask again for those, in one request.
 - From the Google listing, also note the category it shows, whether hours and a website link appear, how many of the visible reviews have a reply from the owner, and roughly how many photos are the owner's. The pitch uses these (`references/local-search.md` §5).
@@ -72,6 +72,8 @@ Essential steps 1 to 3 as written: the inventory and contact sheet, the buying s
 ### 4. Art direction
 
 Read `references/direction.md` and write the **Design direction** in DESIGN.md before any code: the identity material, the concept, up to three references, type, colour, photos, the signature interaction, ASCII sketches of the first phone and desktop screens, the home page's section shapes and one service page, and the template tells you kept and why.
+
+Then try three structurally different first screens beside a plain baseline, and keep the one that is a level above it at a glance (`references/direction.md` §11). Build nothing else before this choice.
 
 ### 5. Plan the pages and local search
 
