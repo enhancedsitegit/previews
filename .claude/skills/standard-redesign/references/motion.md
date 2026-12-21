@@ -83,7 +83,7 @@ These are the recipes used in the Imperial Upholstery build. Copy the approach, 
 ## 5. Reduced motion
 
 - Add `.motion` to `html` in a tiny script in the head, before the stylesheet, only if `prefers-reduced-motion: reduce` doesn't match. Every keyframe, nudge and image fade is written under `.motion`, so without it nothing moves.
-- Under `@media (prefers-reduced-motion:reduce)`, limit `transition-property` to opacity, colour, background, border, shadow and underline colour, shorten animations to nothing, turn off smooth scrolling and drop the press scales. Fades and colour changes stay, because they help without moving anything.
+- Under `@media (prefers-reduced-motion:reduce)`, limit `transition-property` to opacity, colour, background, border, shadow and underline colour, shorten animations to nothing, turn off smooth scrolling and drop the press scales. Fades and colour changes stay, because they help without moving anything, at 0.3s or less (the states script fails a longer one).
 - The script reads the same preference before any timed close or scroll.
 
 ## 6. Keeping it fast

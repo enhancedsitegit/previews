@@ -4,7 +4,7 @@ The site is half of a Standard delivery. The other half is one page written to t
 
 1. **"This is levels ahead of my current website."** They see their site and the new one on the same phone screen.
 2. **"This fixes problems I never knew I had."** Each problem is something they can check on their own phone, with numbers.
-3. **"This will bring me more customers."** Every fix is tied to what their customers weigh, in their customers' own words and in published figures.
+3. **"This will bring me more customers."** Every fix is tied to what their customers weigh, in their customers' own words and in published figures. When no review text could be read, the rating and count stand in for their words: "150 people gave you 4.8" is evidence too.
 4. **"This helps me on Google Maps too."** Plain words about how Google decides, what the site does, and three or four things they can do on their listing.
 
 If a section doesn't serve one of these, cut it. Readable in four minutes.
@@ -50,7 +50,7 @@ A single page at `<site-folder>/pitch/index.html`. In order:
 
 **2. "What we found on your current site"** (goal 2). Four to seven findings, the costliest first. Each is a block:
 - A heading that states the problem in the owner's terms ("Your phone number is three screens down").
-- One or two sentences on why it costs customers, from the research (a published figure with its source, or a line from one of their own reviews).
+- One or two sentences on why it costs customers, from the research (a published figure with its source, or a line from one of their own reviews). A measured finding with no published figure behind it (speed, a covered first screen) needs none: say what it costs the customer in plain words, and never borrow a figure that isn't in research.md.
 - **Today:** the evidence, measured and specific ("2.8 phone screens down", "11 seconds on a phone connection", "the listing says closed Mondays, the site says open"). A small cropped screenshot helps where words don't (a covered first screen, a broken widget).
 - **New site:** what it does instead, in one sentence, with the same measure ("On the first screen, and in a bar that follows you down the page").
 
@@ -78,13 +78,13 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words. Aim for about fifteen phone screens in all; if it runs much longer, cut findings and gains before cutting the compares.
+- **Short.** Each block under about 60 words. Aim for about fifteen phone screens in all (about 10,000 px tall at 390 px wide; a screen either side is fine); if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 
 - One `index.html` in `pitch/`, inline CSS and JS, images in `pitch/img/` as WebP with width and height set. It can use the new site's fonts (`../assets/fonts/…`) and colours, so it reads as part of the same delivery, but it isn't part of the site: no site header or footer, not linked from any site page.
 - `<meta name="robots" content="noindex, nofollow">` and a title: "[Business]: your new website, and why".
-- The compares: copy `assets/pitch-compare.html` and restyle it with the site's tokens. Screenshots: the `phone-first.png` and `desktop-first.png` that `audit_site.js` saved for each site, converted to WebP (phones 780 × 1328, desktops 1440 × 900). If the audit said hosts were blocked that serve the current site's fonts or images, its screenshot isn't what customers see: get access and re-run, or leave that compare out and say why in DESIGN.md.
+- The compares: copy `assets/pitch-compare.html` and restyle it with the site's tokens. Screenshots: the `phone-first.png` and `desktop-first.png` that `audit_site.js` saved for each site, converted to WebP (phones 780 × 1328, desktops 1440 × 900). Show the desktop compare at most 960 px wide, so the 1440 capture stays sharp (check.js wants images at 1.5× their shown width). If the audit said hosts were blocked that serve the current site's fonts or images, its screenshot isn't what customers see: get access and re-run, or leave that compare out and say why in DESIGN.md.
 - Cropped evidence images (a covered first screen, a broken widget) come from the same screenshots, cropped, never edited.
 - Phone first: one column, the compare at full width, blocks stacked. Desktop: the opening in two columns, findings with Today and New site side by side.
 - Each Today and New site box is as tall as its own words (`align-items: start` on the row). A box stretched to match a screenshot beside it reads as an empty, unfinished panel; put the screenshot under the finding's text or inside the Today box instead.

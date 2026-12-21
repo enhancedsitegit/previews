@@ -67,12 +67,12 @@ Each service page follows the same order, so the set reads as one system:
 
 1. **Breadcrumb:** Home / Services / [Service], small, above the hero.
 2. **Compact hero:** an H1 that names the service and the town ("Chair caning in West Hartford"), a lead with the two or three facts that matter most for this service, the main action for this service and the call button, the rating badge, and one photo of this work. It meets the first-screen contract (`composition.md` §1).
-3. **What's included:** the things the business does for this service, from the inputs, as a list or a few short blocks (prices beside them if published). A general explanation of a term ("horse hair, the traditional stuffing for period seats") is fine; a claim about the business must come from the inputs.
+3. **What's included:** the things the business does for this service, from the inputs, as a list or a few short blocks (prices beside them if published). A price worked out from the business's own stated rule ("cash customers pay 5% less") can be shown, labelled as that rule, with the rule in Facts to confirm. A price their booking system holds but doesn't display stays off the site: they chose not to show it, so ask in Facts to confirm. A general explanation of a term ("horse hair, the traditional stuffing for period seats") is fine; a claim about the business must come from the inputs.
 4. **The work:** the signature interaction showing this service only, or its photos in a grid with captions.
 5. **Proof for this service:** reviews that mention it, word for word with name and source, or a press line with source and year. Leave it out if the inputs have none.
 6. **How it works,** only if the business has a real sequence (`composition.md` §7).
 7. **Service FAQ:** two to four questions specific to this service, every answer from the inputs.
-8. **Other services:** three cards linking to the other service pages.
+8. **Other services:** up to three cards, the other service pages first; with fewer service pages, fill the row with the work page or the visit page.
 9. **Closing section.**
 
 The action buttons on a service page carry the service: the estimate page with it already chosen (`../free-estimate/?work=caning`, so the form opens on its second step), or the booking system's link for that service if it has one.

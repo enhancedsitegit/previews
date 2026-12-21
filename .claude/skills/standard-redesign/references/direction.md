@@ -40,7 +40,7 @@ Essential already does the first and fifth lightly. Standard does all seven, at 
 
 ## 2. Two ways this went wrong before
 
-**The luxury mood.** An early Standard build used an italic serif, wine and brass colours, and a decorative "workroom tag" motif. The plan owner called it "going in the direction of a luxury feel": decoration standing in for structure. The lesson: character must come from the business's own identity, not from a borrowed idea of "premium". No ornaments, seals, gold, faux textures or script fonts that the business doesn't own.
+**The luxury mood.** An early Standard build used an italic serif, wine and brass colours, and a decorative "workroom tag" motif. The plan owner called it "going in the direction of a luxury feel": decoration standing in for structure. The lesson: character must come from the business's own identity, not from a borrowed idea of "premium". No ornaments, seals, gold, faux textures or script fonts that the business doesn't own. When the business does own them (a gold script logo, maroon signage), keep them as theirs, and confine them to the logo and at most one signature element so they read as the brand, not as decoration.
 
 **The SaaS kit.** The rebuild over-corrected into the look of a software landing page: one neutral sans everywhere, an eyebrow label and a grey second half on every heading, identical icon cards, 01/02/03 steps, a dark rounded closing panel, small grey text. It was tidy and had less personality than the business's Essential page. The owner's verdict would have been "better, marginally". The lesson: structure and polish don't replace identity.
 

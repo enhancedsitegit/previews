@@ -33,7 +33,7 @@ At 360×640 the primary action is still visible.
 
 **Desktop, 1440×900:** the same, with the photo at a size that carries the page, and the header showing the phone number and the main action.
 
-Each inner page meets the same contract, with its own subject in the H1 and the action that fits it.
+Each inner page meets the same contract, with its own subject in the H1 and the action that fits it. On an inner page the photo can be a short strip (2:1 or wider) and the lead can drop below the buttons on small phones: the H1, proof, actions and address come first.
 
 ## 2. Hero forms
 
@@ -134,5 +134,6 @@ Run on screenshots at 390 and 1440, for the home page and each page type. Fix ev
 13. **Phone layout** designed, not squeezed; nothing overflows at 360?
 14. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none.
 15. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere).
-16. **Motion check** (`motion.md` §8)?
-17. **Gates:** `scripts/site_check.js` passes?
+16. **Read it as a skimming customer.** Could any line be taken as an offer, a guarantee or a promise the business never made? "Take the first one free" (meaning the first barber or fitter who is free) reads as a free service; reword it ("or whoever is free first").
+17. **Motion check** (`motion.md` §8)?
+18. **Gates:** `scripts/site_check.js` passes?

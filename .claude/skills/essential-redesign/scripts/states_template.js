@@ -46,6 +46,8 @@ const CONFIG = {
   // ['opacity', 'color', 'background-color', 'border-color', 'outline-color',
   //  'text-decoration-color', 'box-shadow', 'fill', 'stroke'].
   reducedMotionAllows: [],
+  // An allowed fade longer than this (seconds) still fails: under reduced motion a change should land almost at once.
+  reducedMotionMaxFade: 0.3,
 };
 
 const url = process.argv[2], out = process.argv[3] || 'states-out';
@@ -263,9 +265,10 @@ async function extra(page) {
     return found;
   });
   const allowed = new Set(CONFIG.reducedMotionAllows || []);
-  const bad = Object.entries(moving).filter(([k]) => !allowed.has(k));
+  const maxFade = CONFIG.reducedMotionMaxFade ?? 0.3;
+  const bad = Object.entries(moving).filter(([k, v]) => !allowed.has(k) || v.t > maxFade);
   const list = es => es.map(([k, v]) => `${k} ${v.t}s (${v.el})`).join('; ');
-  ok(bad.length === 0, 'reduced motion: ' + (bad.length ? 'still moving: ' + list(bad) : 'nothing moves')
+  ok(bad.length === 0, 'reduced motion: ' + (bad.length ? `still moving, or fading longer than ${maxFade}s: ` + list(bad) : 'nothing moves')
     + (bad.length < Object.keys(moving).length ? ' | allowed fades: ' + list(Object.entries(moving).filter(([k]) => allowed.has(k))) : ''));
   await rm.close();
 
