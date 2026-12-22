@@ -4,7 +4,7 @@
 
 :root{
   --deep:#0E3B3F; --teal:#1A6B71; --logo:#6BB2B6; --sky:#BFE4F1; --tint:#E9F5F9;
-  --ink:#142628; --muted:#4B5F61; --line:#D3DEDF; --paper:#fff;
+  --ink:#142628; --muted:#3F5254; --line:#D3DEDF; --paper:#fff;
   --focus:#1A6B71; --error:#A3261B;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
@@ -93,7 +93,7 @@ section{position:relative}
 .hdr.is-stuck{border-bottom-color:var(--line)}
 .hdr-in{display:flex;align-items:center;gap:clamp(16px,2vw,32px);height:var(--hdr);max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .logo{display:block;flex:none;border-radius:6px}
-.logo{display:inline-flex !important;align-items:center;gap:10px;text-decoration:none;color:var(--deep)}
+.logo{display:inline-flex !important;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:var(--deep)}
 .logo .mark{width:45px;height:40px;background:none;flex:none}
 .logo .wm{font:600 17px/1.02 var(--serif);letter-spacing:-.01em;color:var(--deep);font-variation-settings:"opsz" 24}
 .nav{position:relative;display:flex;align-items:center;gap:4px;margin-left:auto}
@@ -273,7 +273,7 @@ html:not(.js) .q-big .panel-t{display:block;font-weight:700;margin-bottom:12px;c
 .hours th,.hours td{text-align:left;padding:10px 12px;border-bottom:1px solid #C3DCE2;font-weight:400}
 .hours th{width:44%}
 .hours tr.is-today th,.hours tr.is-today td{background:#fff;font-weight:700}
-.hours tr.is-today th::after{content:" · today";font-weight:600;color:var(--teal)}
+.hours tr.is-today th::after{content:" (today)";font-weight:600;color:var(--teal)}
 .hours-note{font-size:15px;color:var(--muted);margin-top:8px}
 .sec .hours th,.sec .hours td{border-color:#C3DCE2}
 .map{position:relative;background:#D6E8EC;border-radius:var(--r-l);aspect-ratio:4/3}

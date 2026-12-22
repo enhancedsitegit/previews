@@ -80,7 +80,7 @@ main > section:first-child{border-top:0}
 .p-says{background:var(--mist)}
 .p-says .says-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
 .mags{margin:0;position:sticky;top:calc(var(--hdr) + 32px)}
-.mags .arch{border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5;max-width:440px;background:var(--sky)}
+.mags .arch{border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5;max-width:400px;background:var(--sky)}
 .mags img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0}
 .mags figcaption{margin-top:16px;font-size:15px;color:var(--muted);max-width:34ch}
 .p-says .q-big{display:grid;gap:0}
@@ -111,10 +111,13 @@ main > section:first-child{border-top:0}
 .p-says .tab[aria-selected="true"]{color:var(--deep)}
 .p-says .tabs:not(.has-thumb) .tab[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--deep)}
 .p-says .tab-thumb{top:auto;bottom:-1px;height:2px;border-radius:0;background:var(--deep)}
+.p-says .t-s{display:none}
 @media (max-width:699px){
-  .p-says .tabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);gap:22px}
+  .p-says .tabs{flex-wrap:nowrap;justify-content:space-between;gap:12px}
   .p-says .tabs::-webkit-scrollbar{display:none}
-  .p-says .tab{flex:none;white-space:nowrap}
+  .p-says .tab{flex:none;white-space:nowrap;font-size:15px}
+  .p-says .t-l{display:none}
+  .p-says .t-s{display:inline}
 }
 
 /* ---------- Hours, directions and payment: hairline cells ---------- */
@@ -157,6 +160,7 @@ main > section:first-child{border-top:0}
 .t-quote blockquote p::after{content:"”"}
 .t-quote .cite,.t-quote .cite b{color:var(--deep)}
 .t-quote .cite{display:block;font-size:15px}
+.t-quote figcaption{margin-top:16px}
 @media (max-width:1099px){
   .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hours new" "map map" "pay quote"}
   .t-map{min-height:440px}
@@ -164,6 +168,8 @@ main > section:first-child{border-top:0}
 @media (max-width:699px){
   /* Phones get their own composition: the week in two lines, the map above its card, nothing only there to fill a grid. */
   .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"hours" "new" "map" "pay" "quote";margin:0 calc(var(--pad) * -1);border-left:0}
+  .p-glance{padding-bottom:0}
+  .t-quote{border-bottom:0}
   .tile{border-right:0;padding:28px var(--pad)}
   .t-hours .hours,.t-hours .hours-note{display:none}
   .hours-sum{display:block}
@@ -186,7 +192,7 @@ main > section:first-child{border-top:0}
 @media (max-width:899px){
   .team-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(var(--pad) * -1);padding:0 var(--pad) 4px;scrollbar-width:none;scroll-padding:0 var(--pad)}
   .team-row::-webkit-scrollbar{display:none}
-  .team-row .person{flex:0 0 74%;scroll-snap-align:start}
+  .team-row .person{flex:0 0 min(74%,380px);scroll-snap-align:start}
 }
 
 /* ---------- Services: the one deep band in the middle of the page ---------- */
@@ -198,7 +204,7 @@ main > section:first-child{border-top:0}
 /* ---------- Statement: a client's words on the clinic's blue, the one sky band ---------- */
 .p-stmt{background:var(--sky);padding:clamp(88px,11vw,160px) 0}
 .p-stmt figure{display:block}
-.p-stmt blockquote p{font:500 var(--t-q)/1.16 var(--serif);letter-spacing:-.02em;color:var(--deep);max-width:31ch;text-wrap:pretty}
+.p-stmt blockquote p{font:500 clamp(30px,3.7vw,56px)/1.14 var(--serif);letter-spacing:-.022em;color:var(--deep);max-width:42ch;text-wrap:pretty}
 .p-stmt blockquote p::before{content:"“";margin-left:-.42em}
 .p-stmt blockquote p::after{content:"”"}
 .p-stmt figcaption{margin-top:28px}
@@ -281,3 +287,7 @@ html.motion{scroll-behavior:smooth}
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.01s}
   .btn::before{transition:none}
 }
+
+/* tap targets: the logo link and the hero's directions link reach 44px */
+.logo{min-height:44px}
+.fact-addr a{display:inline-flex;align-items:center;min-height:44px;margin:-6px 0}
