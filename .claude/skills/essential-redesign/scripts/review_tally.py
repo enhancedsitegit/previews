@@ -117,7 +117,7 @@ def parse_block(lines):
 
 
 def sentences(t):
-    # don't split after titles, so "Dr. Mags" stays in one sentence
+    # don't split after titles, so "Dr. Lee" stays in one sentence
     return [s.strip() for s in re.split(r"(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bMrs\.)(?<!\bSt\.)(?<=[.!?])\s+|\n+", t)
             if len(s.strip()) > 12]
 
@@ -151,7 +151,7 @@ def main():
 
     if a.themes:
         print("\nTHEMES (share of reviews mentioning it)")
-        # "name:alt|alt;name:alt" — or a plain list ("price, cost, mags"), where each word is its own theme
+        # "name:alt|alt;name:alt" — or a plain list ("price, cost, lee"), where each word is its own theme
         parts = a.themes.split(";") if (";" in a.themes or ":" in a.themes) else a.themes.split(",")
         shown, dump = 0, []
         for part in [p for p in parts if p.strip()]:
@@ -201,7 +201,7 @@ def main():
                 if w in NOT_NAMES or lw in excl or lw in reviewer or lw in STOP:
                     continue
                 # an ordinary word that sometimes starts a sentence is written in lowercase more often
-                # than capitalised; a name typed lowercase now and then ("dr mags") still counts
+                # than capitalised; a name typed lowercase now and then ("dr lee") still counts
                 if lower_seen[lw] >= 2 and lower_seen[lw] >= cap_seen[lw]:
                     continue
                 found.add(w)

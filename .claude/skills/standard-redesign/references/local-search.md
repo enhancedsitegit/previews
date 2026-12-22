@@ -60,7 +60,7 @@ The last row is the part owners feel most. Ranking decides who sees the listing;
 
 On every page (it is small, and `check.js` looks for it on each), the same JSON-LD block for the business:
 
-- `@type`: the most specific schema.org type that fits (look it up on schema.org's LocalBusiness list; a close sibling counts, such as `HairSalon` for a barber shop; for a trade with nothing close, the nearest parent, or `LocalBusiness`).
+- `@type`: the most specific schema.org type that fits (look it up on schema.org's LocalBusiness list; a close sibling counts, such as `HairSalon` for a barber shop; for a trade with nothing close, the nearest parent, or `LocalBusiness`). A few fitting types sit outside LocalBusiness (`VeterinaryCare` is under MedicalOrganization): give both, `"@type": ["VeterinaryCare", "LocalBusiness"]`, so the address and hours properties still apply.
 - `name`, `url`, `telephone`, `address` (a `PostalAddress` with street, town, region, postcode, country), `image` (the hero photo's URL), and `sameAs` with the business's own social and Yelp pages.
 - `openingHoursSpecification` only when the hours come from the business's own website or listing and don't conflict.
 - `priceRange` only when the business publishes prices.

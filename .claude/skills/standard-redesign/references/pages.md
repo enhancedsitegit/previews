@@ -32,7 +32,7 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 
 - **Group thin services.** If a service has one photo and two facts, put it on a page with its neighbours ("Repairs, regrouting and sealing"), so no page is padding.
 - **No FAQ page.** Each FAQ answer sits on the page whose question it answers. The estimate page carries the questions about estimates.
-- **No pages without content:** no blog, no reviews page without plenty of reviews, no careers page, no town pages unless the inputs list towns served (town pages are Premium).
+- **No pages without content:** no blog, no reviews page without plenty of reviews (about 30 or more you can read, from the last two years; older ones stay as proof on the pages they fit, with their years), no careers page, no town pages unless the inputs list towns served (town pages are Premium).
 
 ## 2. URLs, files and shared parts
 
@@ -102,6 +102,8 @@ The action buttons on a service page carry the service: the estimate page with i
 ## 9. The estimate or booking page
 
 **If the business books through a working online system** (a booking app or scheduler with a stable link), this page doesn't rebuild it. Its first screen is a compact hero with no photo (the first-screen photo rule in `composition.md` §1 doesn't apply to this page, or to the estimate form page below): the heading, the big booking button and the phone. Below it, the page says how booking works (the business's own policies, such as deposits, cancellations and walk-ins, in their words), links to the system with a big button whose label says where it goes ("Book on our booking page", or "Book online" with a small leaving-the-site icon and that destination in its accessible name; no extra sentence explaining the button), offers the phone as the other way, and lists the services with their prices if published, each linking to the system. A service the system lists without a description gets none on the site, or only what its name already says; don't write one. Every "Book" button on the site goes to the system, or to the service's own booking link if there is one. List the choice in Facts to confirm.
+
+**If the system only serves existing clients** (a portal that opens on "Log in" or "Find your account"), the page does both: the portal button for existing clients, then the request form below for new ones, each with a one-line heading saying who it is for. Ask in Facts to confirm whether new clients can use the portal and where form requests should go.
 
 **Otherwise, an estimate or request form:**
 

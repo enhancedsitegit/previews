@@ -75,7 +75,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
           .filter((c, i, a) => !a.some((d, j) => j !== i && d.e.contains(c.e)));
         const links = [...document.querySelectorAll('a[href]')];
         const tel = links.filter(a => a.href.startsWith('tel:'));
-        const maps = links.filter(a => /google\.[a-z.]+\/maps|maps\.google|goo\.gl\/maps|maps\.app\.goo\.gl|maps\.apple\.com/.test(a.href));
+        const maps = links.filter(a => /google\.[a-z.]+\/maps|maps\.google|goo\.gl\/maps|maps\.app\.goo\.gl|\/\/g\.page\/|maps\.apple\.com/.test(a.href));
         const text = document.body.innerText || '';
         const ctaWords = /book|appointment|schedule|estimate|quote|call|contact|request|order|reserve/i;
         const firstCtas = [...document.querySelectorAll('a,button')].filter(e => inFirst(e) && ctaWords.test(e.innerText || e.getAttribute('aria-label') || '')).map(e => (e.innerText || e.getAttribute('aria-label')).trim().replace(/\s+/g, ' ').slice(0, 40));
@@ -102,7 +102,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
           mapsLinks: maps.length, mapsInFirstScreen: maps.some(inFirst), mapEmbed: !!document.querySelector('iframe[src*="google.com/maps"],iframe[src*="maps.google"]'),
           ctasInFirstScreen: firstCtas,
           mentionsReviews: /review|★|stars?\b|rated/i.test(text), mentionsRating: /\b[1-5]\.\d\s*(?:★|stars?|out of)/i.test(text) || /\b[1-5]\.\d\b[^.]{0,40}\breviews?\b/i.test(text) || [...document.querySelectorAll('[aria-label],[title]')].some(e => /\b[1-5]\.\d\b.{0,20}(?:out of|stars?)/i.test(e.getAttribute('aria-label') || e.title)),
-          localBusinessSchema: /LocalBusiness|"@type"\s*:\s*"(?:[A-Z][a-z]+)+(?:Store|Shop|Service|Business|Clinic|Contractor|Salon|Restaurant)"/.test(ld),
+          localBusinessSchema: /LocalBusiness|"@type"\s*:\s*\[?\s*"(?:[A-Z][a-z]+)+(?:Store|Shop|Service|Business|Clinic|Contractor|Salon|Restaurant|Care|Office|Practice)"/.test(ld),
           copyrightYear: years ? +years : null, internalPages: navLinks,
           textSamples: sizes.length, textUnder12px: small, tapTargetsUnder24px: taps,
           brokenImages: imgs.filter(i => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.getAttribute('src')) && i.getClientRects().length).length, images: imgs.length,
