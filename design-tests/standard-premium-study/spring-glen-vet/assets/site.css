@@ -1,12 +1,12 @@
 /* Spring Glen Veterinary Clinic: shared styles. Concept and tokens: DESIGN.md §3. */
-@font-face{font-family:"Literata";src:url(fonts/literata.woff2) format("woff2");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
 @font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
 
 :root{
   --deep:#0E3B3F; --teal:#1A6B71; --logo:#6BB2B6; --sky:#BFE4F1; --tint:#E9F5F9;
   --ink:#142628; --muted:#4B5F61; --line:#D3DEDF; --paper:#fff;
   --focus:#1A6B71; --error:#A3261B;
-  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --sans:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --pad:clamp(20px,4vw,56px); --max:1320px;
   --r-s:6px; --r-m:14px; --r-l:24px; --arch:999px 999px var(--r-m) var(--r-m);
@@ -93,7 +93,9 @@ section{position:relative}
 .hdr.is-stuck{border-bottom-color:var(--line)}
 .hdr-in{display:flex;align-items:center;gap:clamp(16px,2vw,32px);height:var(--hdr);max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .logo{display:block;flex:none;border-radius:6px}
-.logo img{width:188px;height:auto;background:none}
+.logo{display:inline-flex !important;align-items:center;gap:10px;text-decoration:none;color:var(--deep)}
+.logo .mark{width:45px;height:40px;background:none;flex:none}
+.logo .wm{font:600 17px/1.02 var(--serif);letter-spacing:-.01em;color:var(--deep);font-variation-settings:"opsz" 24}
 .nav{position:relative;display:flex;align-items:center;gap:4px;margin-left:auto}
 .nav>a,.nav>.nav-svc>button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;
   font:600 16px/1 var(--sans);color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;transition:color var(--t-hover) var(--ease),background-color var(--t-hover) var(--ease)}
@@ -126,7 +128,7 @@ html:not(.js) .nav-svc:focus-within .svc-menu{visibility:visible;opacity:1;trans
 .hdr-ph{display:none;gap:8px;margin-left:auto}
 .hdr-ph .btn{min-height:44px;padding:0 16px;font-size:15px}
 @media (max-width:1239px){.hdr-dir{display:none}}
-@media (max-width:899px){.nav,.hdr-tel,.hdr-book{display:none}.hdr-ph{display:flex}.logo img{width:150px}}
+@media (max-width:899px){.nav,.hdr-tel,.hdr-book{display:none}.hdr-ph{display:flex}.logo .mark{width:38px;height:34px}.logo .wm{font-size:15px}}
 
 /* slide-over menu */
 dialog.sheet{padding:0;border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;overflow:clip;color:var(--ink)}
@@ -318,7 +320,7 @@ html:not(.js) .q-big .panel-t{display:block;font-weight:700;margin-bottom:12px;c
 .ftr .nap{display:grid;gap:6px;font-style:normal}
 .ftr .nap b{font:560 22px/1.2 var(--serif)}
 .ftr .nap a{font-weight:700}
-.ftr .logo img{width:160px;margin-bottom:16px}
+.ftr .logo{margin-bottom:16px}
 .ftr-base{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;color:var(--muted);font-size:15px}
 @media (max-width:899px){.ftr-grid{grid-template-columns:1fr 1fr}.ftr-grid>:first-child{grid-column:1/-1}}
 
@@ -494,8 +496,7 @@ fieldset{border:0;margin:0;padding:0;min-width:0}
   .tab-thumb{height:48px;border-radius:18px}
 }
 /* gate fixes */
-.logo img{width:166px}
-.ftr .logo img{width:150px}
+.ftr .logo .mark{width:38px;height:34px}.logo .wm{font-size:15px}
 .ftr li a{min-height:44px}
 .ftr .nap a,.ftr .tlink{display:inline-flex;align-items:center;min-height:44px;width:fit-content}
 .svc-row h3 a,.other h3 a{display:inline-flex;align-items:center;min-height:44px}
