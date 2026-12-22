@@ -31,6 +31,8 @@ There is no fixed section order. The home page's order comes from the decision t
 
 At 360×640 the primary action is still visible.
 
+When the facts don't all fit, set them on phones as one-line rows, each the full width with a hairline between: the rating with stars and the count, the open-now status with the next change, the street with "Get directions". Three rows take about 150px, where three cells of two lines each take twice that. The photo above them can be a band of about 210px.
+
 **Desktop, 1440×900:** the same, with the photo at a size that carries the page, and the header showing the phone number and the main action.
 
 Each inner page meets the same contract, with its own subject in the H1 and the action that fits it. On an inner page the photo can be a short strip (2:1 or wider) and the lead can drop below the buttons on small phones: the H1, proof, actions and address come first.
@@ -42,14 +44,14 @@ Choose by the photos you have and the concept. Sketch the choice in DESIGN.md.
 | Form | When | Notes |
 |---|---|---|
 | **Full-width photo** | A strong photo about 2200px wide or more (1.5 × a 1440px screen) | Text on a scrim or a solid panel in one corner, never floating over busy detail. Check text contrast over the photo at every width. On phones the photo sits above the text, or the text sits on the scrim's darkest part. |
-| **Big split** | A strong photo about 1100 to 2200px wide | The photo runs to the page edge on one side (no frame on that side), 50 to 60% of the width; the text column on the other side. On phones, photo first at 4:3 or 1:1, then text. |
+| **Big split** | A strong photo about 1100 to 2200px wide | The photo runs to the page edge on one side (no frame on that side) and from the header down to the next section, 45 to 60% of the width; the text column on the other side, its left edge on the page grid. Below about 900px wide the split stacks: the photo becomes a band across the top (about 40% of the screen's width tall), then the text. A split photo narrower than about 40% of the screen is a strip that cuts its subject in half. Set `object-position` so the subject (a face, a pet's ears) stays whole at 390, 768, 1024 and 1440. |
 | **Mosaic** | Several good photos, and variety is the strength (a menu, a range of work) | Three photos in an asymmetric grid around the headline. Each shown within its file size. |
 | **Type-led** | Weak or few photos | The headline very large on the brand colour or the dark surface, the rating as a designed badge, the actions; a strip of the good photos below. |
 | **Colour field** | Any photo set; strongest when the brand colour is distinctive | The brand colour or the dark surface fills the first screen behind the header. The headline is set very large on it; one or two photos sit within the field, one running to the screen edge or breaking into the next section. Reads as a brand, not a page of text beside a picture. |
 
 A light page with one framed photo beside the text is the Essential page's form. A Standard first screen that could pass for it is not doing its job: try the forms side by side first (`direction.md` §11).
 
-All forms: the H1 is short and specific (what, where, what sets them apart), the lead is one or two sentences that only this business could say (who leads, what sets them apart, from the inputs); a general slogan, even one of their own, goes lower on the page or not at all, and nothing overlaps the photo except one caption or the rating badge if the design calls for it.
+All forms: the H1 is short and specific (what, where, what sets them apart). What sets them apart comes from the reviews: count the themes across the readable ones (how many mention explaining, patience, gentleness, speed, fair prices, a named person) and put the strongest in plain words with the town, such as "The [town] dentist nervous patients recommend" for a made-up practice whose reviews keep saying so. The lead is one or two sentences that only this business could say (who leads, what sets them apart, from the inputs); a general slogan, even one of their own, goes lower on the page or not at all, and nothing overlaps the photo except one caption or the rating badge if the design calls for it.
 
 ## 3. Proof
 
@@ -58,6 +60,7 @@ All forms: the H1 is short and specific (what, where, what sets them apart), the
 - **Reviews that name people** go next to those people (§6).
 - **Press, awards, credentials:** only what the inputs state, with source and year; logos only if the business has them. Never draw anything that looks like a seal they don't have.
 - Never repeat the same quote twice on one page.
+- **Recent and varied years:** use the most recent readable quotes that say the thing well, and spread their years. A page where every quote carries the same year from several years ago reads as dated to an owner ("every quote says [year]").
 - **Plenty of readable reviews, all older than two years:** the rating and count stay compact (beside the heading, not a band of their own), and four to six short quotes carry the proof, each with its year, placed beside the step, service or person they speak to.
 - **Few readable reviews** (a handful): the rating and count become the centrepiece instead, a band of its own with the number set large, the stars, the count, the source and the two links. Put at most one quote with its year in the band. Quotes that name a person or a service still go beside that person or service elsewhere on the page (§6), each used once. A small badge on the hero alone is not proof designed as a centrepiece.
 
@@ -96,7 +99,7 @@ Numbered steps only when there is a real sequence a customer goes through and kn
 
 ## 8. Location and hours
 
-For businesses customers visit, follow Essential's rule (`../essential-redesign/SKILL.md` step 3 and `../essential-redesign/references/craft.md` under "Location and hours"): the address, a Directions link, and a lazy-loaded map under them, plus parking and the entrance if known. Hours as a table with today highlighted, and "open now" computed from the real hours only when they are confirmed. On a page set, this section links to the visit page. For businesses that come to the customer: the towns served, in words, no map of the shop.
+For businesses customers visit, follow Essential's rule (`../essential-redesign/SKILL.md` step 3 and `../essential-redesign/references/craft.md` under "Location and hours"): the address, a Directions link, and a lazy-loaded map under them, plus parking and the entrance if known. Hours as a table with today highlighted, and "open now" computed from the real hours only when they are confirmed: `assets/open-now.js` does it in the business's own time zone, with lunch breaks, "Closing soon" and the next opening (its comment shows the markup). While the map loads, its frame is a plain tint with a pin, not a pattern. On a page set, this section links to the visit page. For businesses that come to the customer: the towns served, in words, no map of the shop.
 
 ## 9. FAQ
 

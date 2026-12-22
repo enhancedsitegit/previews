@@ -75,7 +75,7 @@ The plan owner liked the round 6 direction and asked for smoother, Apple-like mo
 - Smoothness comes from consistency more than from effects: one small set of curves and times across every component.
 - Moving indicators (nav pill, tab thumb) read as more finished than backgrounds that snap between items. Place them once without a transition, or they slide in from the left on load.
 - The plan owner then rejected scroll-triggered fade-ins outright as overused ("every time I see it I cringe"). They and the hero entrance came out. Smoothness lives in the interactions: the nav pill, tab thumb, slider, presses, FAQ and panels.
-- A lazy-image fade inside a compare slider shows both photos at once; leave those images out.
+- A lazy-image fade inside a compare slider shows both photos at once. (Image fades were later dropped altogether, §11.)
 - Hover movement belongs behind `(hover: hover) and (pointer: fine)`.
 
 ## 8. Round 8: identity, the pitch and the gates
@@ -114,3 +114,20 @@ A fresh builder got only the skill and the name, town and phone of a workshop wi
 
 
 **Round 16**, the vet clinic again with those changes: nine pages and a pitch, every gate passing, every quote verified. The logo was used whole and the hero led with the vet holding a patient. A new blind reviewer over four home pages ranked it first: "hard to tell" above round 15 (it won on the hero, the team shown at once and a service list made for the business; round 15 kept an FAQ and a closing band in view), round 15 "noticeable when you look" above the Essential page, and "levels ahead" of the current site. The marks against it were finishing: a second hero photo shown as a thin strip cut by the screen edge, a team photo cropped through the face on phones, a slogan of theirs as the hero lead and another over a payment table, a link left alone in an empty column, and review tabs wrapped into a block of buttons on phones. Now in `composition.md` §2 (the lead) and the critique list (items 8, 13 and 14). Like the barber shop, this business's photos are small and few, and it has landed one step above Essential twice; the business with a rich photo set cleared Essential by an obvious gap.
+
+## 11. Against the best-designed sites in the trade
+
+The plan owner then asked how Standard compares with the best-designed sites, not only with Essential, and to keep going until it is level. A study page for the vet clinic was rebuilt by hand five times and judged blind beside the home pages of two funded national vet chains and a dental chain known for its design, by two fresh reviewers each round: a design director (scores, tiers, the ten costliest differences from the best site, and photos scored apart from design) and an owner reading as a customer (ranking, three expensive and three cheap things per site, which they would call from on a phone). Map areas were excluded, since maps don't load in captures.
+
+How it went: the first round scored it 6 against 8, with the first comment about motion and stickers; by the last, the director scored its design 7.5, level with the best site's 7.5, and put the whole page second of four (7 against 8, the gap being photography: 4 against 9.5). The owner ranked it a close second, ahead of one national chain, said the gap to the first "is something you'd only notice by looking closely", and picked it as the site they would call from on a phone. The three changes they named to close the rest were a photo shoot, a proper logo and recent reviews: none of them design.
+
+What moved the score, and is now in the references:
+
+- **Taking things away.** Scroll-linked effects, fades, zooms, card lifts, cut-out people and a pattern behind the map all cost points; each removal gained them (`motion.md`, `direction.md` §7 to §9).
+- **The sharpest photo leads.** A playful selfie at hero size was called "the weakest single thing, seen at a glance"; the same photo at portrait size beside the reviews about that person read as warm (`direction.md` §7).
+- **One meaning per shape and one use of the tint.** Pills for what you press, arches for people, square for the rest; the light brand tint as one band, not behind every section (`direction.md` §8, §9).
+- **Hairline cells over cards.** Facts, steps and the visit details in edge-to-edge cells read as finished; floating cards of one height with empty bottoms read as a template.
+- **Phone detail.** The hero facts as one-line rows, so the address is on the first screen; short tab labels so the tabs fit one row; a big split that stacks below 900px instead of becoming a strip (`composition.md` §1, §2).
+- **Small slips cost more than their size:** a dark sliver of something at the photo's edge, an empty band between two hairlines, a quote band with an empty third, light grey body text.
+
+What design can't fix: phone snapshots set the photo score, and two reviewers in a row named them first. When the photos are the gap, say so in the pitch (`pitch.md`): the owner's next gain is a photo session, not more design.

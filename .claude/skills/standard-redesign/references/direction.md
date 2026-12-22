@@ -84,28 +84,28 @@ Their competitors in town are research for the decision table (Essential step 2)
 - **From their identity:** sign, logo, van, paint, uniform, the colour of the place in their photos. Refine it (a sign's pure red becomes a deeper, richer red that holds white text), don't replace it.
 - **Five to seven tokens:** a background and a second surface; ink and a muted ink; a line colour; the brand colour; an action colour (the brand colour itself if it gives 4.5:1 with its text, otherwise a deeper shade of it); a dark surface.
 - **Tune the neutrals to the photos.** Warm photos (wood, brick, tungsten light) want warm whites and greys; cool photos (tile, steel, daylight) want cooler ones. Sample them from the photos.
-- **Use colour for rhythm.** At least one section on the brand colour or the dark surface, so the page isn't white-and-off-white all the way down.
+- **Use colour for rhythm.** At least one section on the brand colour or the dark surface, so the page isn't white-and-off-white all the way down. A light brand tint is strong as one band and weak as a wash: behind the portraits, the reviews and every quote it blurs the sections into one note (a design director: "the same pale blue sits behind the photos, the review module and both quote bands, so sections blur together"). Use it in one or two places; warmth comes from the photos.
 - **One colour means "act":** the primary buttons and the phone bar. Don't use it for decoration.
 - Check contrast for every pair in use, including text over photos (with its scrim) at every width.
 - The stock palettes in `../essential-redesign/references/craft.md` §11 are out unless they really are this business's colours.
 
 ## 7. Photography as layout
 
-- **The best photo leads**, big. Which photo is "best" is decided on the contact sheet: sharp, well lit, shows the place or the work, says something about this business only. Between an empty room and the same room with people at work, prefer the people when the photo is as good: customers choose people. Where customers choose the people (clinics, salons, trainers, small trades), their best photo of a person with a customer, patient or piece of work leads, on phones as well as desktop. A photo that could belong to anyone in the trade (a pet at a window, a tool on a bench) supports; it doesn't lead.
+- **The best photo leads**, big. Which photo is "best" is decided on the contact sheet, at the size the hero will show it: sharp, well lit, natural, and about this business only. Between an empty room and the same room with people at work, prefer the people when the photo is as good: customers choose people. Where customers choose the people (clinics, salons, trainers, small trades), their best photo of a person with a customer, patient or piece of work leads, on phones as well as desktop, when it holds up at hero size. A phone snapshot of a person often doesn't: a selfie close-up distorts the face, a pulled face reads as a joke, and a mask or a cluttered corner shows more the bigger it gets. Two blind reviewers called exactly that hero "the weakest single thing, seen at a glance", while the same photo at portrait size, beside what clients say about that person, read as warm. So when the people's photos are snapshots, the business's sharpest photo leads (the premises, a window, a patient or a piece of work from their own listing) and the people stand at portrait size next to the words about them. Never stock in their place.
 - **Never show a photo larger than its file allows.** The file must be at least 1.5 times as wide as the photo is shown, in CSS pixels (Essential's rule): a 1500px file can fill 1000px of the layout and no more. `../essential-redesign/scripts/photo_sheet.py` prints each file's limit. This decides the hero form (`composition.md` §2): a full-width hero on a 1440px screen needs a file about 2200px wide; a 1200px file makes a strong split or a framed hero instead. `scripts/photo_set.py` won't enlarge, and `scripts/site_check.js` flags any photo shown above its size. A file can be wide enough and still soft (upscaled, a video still, a phone photo out of focus): look at each large photo at 100% on the screenshot, and show a soft one smaller. Faces the business blurred for privacy read as damage at hero size: lead with another photo, or crop to the work and the room.
 - **When every photo is small** (most under about 600px wide, as copies taken from listings often are), the design carries the size: a colour field or type-led hero, the photos at their own size in shapes, small grids or beside text, and on pages with no photo of their service, a photo of the place or the people at its size rather than a stretched one. Ask in Facts to confirm for the originals: the phone photos behind them are usually several times larger.
 - **Crop with intent.** Tight crops for craft and detail (hands, tools, a finish), wide ones for the place. Decide each photo's focal point and ratio in `photos.json`, so the set reads as one.
 - **Grade them as one set** (`scripts/photo_set.py`): exposure and white balance only, never the colour of the work.
-- **People:** if there are photos of the owner or staff, show them as portraits with names. People choose people.
+- **People:** if there are photos of the owner or staff, show them as portraits with names. People choose people. Show them whole, in the room they were photographed in, cropped to one shape (a 4:5 arch or rectangle) with the face whole and at about the same distance. Don't cut people out of their photos onto a flat colour to make snapshots match: blind reviewers read cut-outs as stickers, with halos at the edges, while the room behind a person is proof the place is real.
 - **Weak or few photos:** go type-led. Big type on the brand colour, the rating as a designed badge, and the few good photos shown smaller and framed. Never stock, never AI, never a photo of another business.
 - Every photo has alt text that says what it shows.
 
 ## 8. Details that read as finished
 
-- **Radii in a hierarchy,** not one value everywhere: small (4 to 6px) for inputs and chips, medium for cards, large or none for big photos, depending on the shape language. Square and solid suits a workshop; soft suits a clinic.
+- **Radii in a hierarchy,** not one value everywhere: small (4 to 6px) for inputs and chips, medium for cards, large or none for big photos, depending on the shape language. Square and solid suits a workshop; soft suits a clinic. Better still, give each shape one meaning across the site, for example pills for everything you press, arches for people, everything else square: then the shape itself tells the visitor what a thing is, and the page reads as designed rather than rounded by default.
 - **Icons:** one hand-drawn inline SVG set, one stroke weight, drawn for this site (a few simple shapes). No icon fonts, no emoji, no mixed sets. Leave icons out where a word is clearer.
 - **Buttons:** at least 48px tall, the label says what happens ("Book a visit", "Call (555) 010-0199"), a designed hover, press and focus state.
-- **Borders and shadows:** hairlines where structure is needed, shadows only to lift what floats (menus, the phone bar, a badge over a photo).
+- **Borders and shadows:** hairlines where structure is needed, shadows only to lift what floats (menus, the phone bar, a badge over a photo). A set of related facts (hours, map, new patients, payment) in cells that share hairline borders, edge to edge, reads more finished than the same facts in floating rounded cards with shadows, and no cell is padded out to match its neighbour's height. Cards of one fixed height with empty bottoms read as a template.
 - **The header:** the logo on every page and every screen, even when the hero also shows it large (once the hero scrolls away, the header is the only thing that says whose site this is), at a size you can read and as sharp as the file allows (an SVG or a file twice its shown size is best; a small file is still used whole, at a smaller size, never replaced by part of it, see §3 step 4), the nav, the phone number, the main action. On scroll it stays, compact. It never wraps.
 - **The footer:** a designed ending, not a link dump: the name, address and phone as on the listing, hours, the main action, the page links, their social links, the preview line.
 - **Optical alignment:** the text column's left edge, the logo and the photos line up on one grid. Check at 1440, 1024, 768, 390 and 360.
@@ -124,9 +124,12 @@ Each of these is fine when the content asks for it and a tell when it's there by
 - a dark rounded panel as the closing section;
 - white and off-white alternating as the only rhythm;
 - the same section width, padding and heading treatment for every section;
-- hover lift on every card;
+- hover lift on every card, or a photo that zooms on hover;
 - a rating card floating over the edge of the hero photo;
 - a quote dropped into a grid of photos as if it were one;
+- meta strings joined with middle dots ("Monday · today", "Name · source · year"): write them as words, with a comma or brackets;
+- people cut out of their photos onto a flat colour;
+- a decorative pattern (graph paper, dots) in a map's frame: while the map loads, the frame is a plain tint;
 - everything centred.
 
 Plus everything in `../essential-redesign/references/craft.md` §11 (stock palettes, label tells, number tells, motion tells, filler copy).
