@@ -1,7 +1,9 @@
 /* Premium layer: a study for the Standard plan. Loaded after site.css.
-   Look: the page is a set of rounded sheets on a tinted canvas; the hero is a deep, lit sheet with very large type.
-   Motion: one load sequence in the hero, scroll-linked moments (header glass, statement, step stack, photo depth),
-   rich hover and press, and page-to-page transitions. Everything that moves sits under .motion. */
+   Look: the page is a set of rounded sheets on a tinted canvas; the hero is a deep, lit sheet with very large type;
+   practical facts sit in a tile grid with a live open-now status.
+   Motion: nothing fades, rises or zooms into view: content is there from the first frame. Movement answers the
+   visitor (hover, press, tabs, menu, questions), follows their reading (the statement lights up, the step cards stack,
+   the header turns to glass) or shows something live (the open-now dot). Everything that moves sits under .motion. */
 
 :root{
   --canvas:#E2EBEC; --sheet:#fff; --gap:12px; --rp:32px;
@@ -75,6 +77,7 @@ main > .sec-deep,main > .p-close{background:var(--deep)}
 .p-says .q-big blockquote p{font-size:clamp(30px,3.8vw,56px);line-height:1.12;letter-spacing:-.025em}
 .p-says .record b{font-size:clamp(40px,4vw,56px);letter-spacing:-.03em}
 .p-says .tabs{background:var(--tint);border-color:transparent}
+.p-says .says-in > *,.p-says .q-big{min-width:0}
 @media (max-width:699px){.p-says .tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 85%,transparent)}
   .p-says .tabs::-webkit-scrollbar{display:none}.p-says .tab{flex:none;white-space:nowrap}}
 
@@ -93,20 +96,75 @@ main > .sec-deep,main > .p-close{background:var(--deep)}
   .team-row .person{flex:0 0 78%;scroll-snap-align:start}
 }
 
-/* ---------- Paying for care ---------- */
-.p-pay h2{margin-bottom:8px}
+/* ---------- Hours, directions and payment: a tile grid on the canvas ---------- */
+.p-glance{margin:0 var(--gap) var(--gap)}
+.p-glance > h2{font-size:clamp(36px,4.6vw,68px);letter-spacing:-.03em;line-height:1;color:var(--deep);
+  padding:clamp(56px,7vw,112px) clamp(20px,3.4vw,52px) clamp(24px,3vw,44px)}
+.bento{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) minmax(0,1fr);
+  grid-template-areas:"hours map new" "pay map photo";grid-template-rows:auto auto}
+.tile{position:relative;overflow:clip;border-radius:var(--rp);background:var(--sheet);padding:clamp(26px,2.6vw,40px);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(14,59,63,.05),0 18px 40px -28px rgba(14,59,63,.22)}
+.tile h3{font-size:clamp(24px,2vw,30px);letter-spacing:-.02em;margin-bottom:14px}
+.tile p{color:var(--muted)}
+.tile p + p{margin-top:12px}
+.t-hours{grid-area:hours}
+.t-hours .hours{width:100%;font-size:16px}
+.t-hours .hours th,.t-hours .hours td{padding:7px 0}
+.t-hours .hours-note{font-size:15px;margin-top:10px}
+.now-big{margin:-4px 0 26px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.now-state-l{display:flex;align-items:center;gap:12px;font:560 clamp(30px,2.6vw,40px)/1.05 var(--serif);letter-spacing:-.025em;color:var(--ink) !important}
+.now-big .now-next{margin-top:8px;font-size:18px}
+.now-dot{flex:none;width:12px;height:12px;border-radius:50%;background:#2F9E6B;box-shadow:0 0 0 0 rgba(47,158,107,.45)}
+.is-closed .now-dot{background:#B4BDBE}
+.is-soon .now-dot{background:#D9922B}
+.t-map{grid-area:map;padding:0;min-height:600px;background:var(--tint)}
+.t-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.map-card{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  padding:18px 18px 18px 24px;border-radius:calc(var(--rp) - 12px);background:rgba(255,255,255,.94);
+  -webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 18px 40px -18px rgba(14,59,63,.45)}
+.map-card h3{font-size:22px;margin:0 0 4px}
+.map-card p{font-size:15px;line-height:1.45}
+.map-card .btn{flex:none}
+.t-new{grid-area:new;background:var(--deep);color:#fff;display:flex;flex-direction:column}
+.t-new h3{font-size:clamp(30px,2.6vw,40px);line-height:1.02}
+.t-new p{color:#CFE6EA}
+.t-new .t-acts{margin-top:auto;padding-top:28px;display:grid;gap:16px;justify-items:start}
+.t-new .btn{--bg:var(--sky);--fg:var(--deep);--bd:var(--sky);--fill:#fff}
+.t-new .tlink{color:#fff}
+.t-pay{grid-area:pay}
+.mini-q{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.mini-q blockquote p{font:500 19px/1.4 var(--serif);color:var(--ink);letter-spacing:-.005em}
+.mini-q .cite{display:block;margin-top:10px;font-size:14px}
+.t-photo{grid-area:photo;padding:0;min-height:300px;background:var(--tint)}
+.t-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+@media (max-width:1099px){
+  .bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"hours new" "map map" "pay photo"}
+  .t-map{min-height:460px}
+}
+@media (max-width:699px){
+  .bento{grid-template-columns:minmax(0,1fr);grid-template-areas:"hours" "new" "map" "pay" "photo"}
+  .p-glance > h2{padding:48px 14px 20px;font-size:clamp(32px,9vw,40px)}
+  .t-map{min-height:440px}
+  .map-card{flex-direction:column;align-items:stretch;padding:18px}
+  .t-photo{min-height:0;aspect-ratio:4/3}
+  .t-photo img{object-position:50% 35%}
+}
+
+/* Live status in the hero */
+.now-chip{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:8px 16px 8px 14px;border-radius:999px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#E4F3F6;font-size:16px}
+.now-chip b{font-weight:650;color:#fff}
+.now-chip .now-dot{width:9px;height:9px}
+.now-chip.is-closed .now-dot{background:rgba(255,255,255,.45)}
 
 /* ---------- Services ---------- */
 .p-svc{background:
    radial-gradient(50% 60% at 100% 0%,rgba(107,178,182,.22),transparent 70%),var(--deep) !important}
 .p-svc::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.07;mix-blend-mode:overlay;pointer-events:none}
 .p-svc .wrap{position:relative;z-index:1}
-.p-svc::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx,70%) var(--my,-20%),rgba(191,228,241,.14),transparent 70%);opacity:0;transition:opacity .6s var(--ease);pointer-events:none}
-@media (hover:hover) and (pointer:fine){.p-svc:hover::before{opacity:1}}
 .p-svc .svc-row{position:relative;isolation:isolate}
 .p-svc .svc-row h3{font-size:clamp(26px,3vw,44px);letter-spacing:-.025em}
-.p-svc .svc-row::before{content:"";position:absolute;inset:0 calc(var(--pad) * -.5);border-radius:18px;background:rgba(255,255,255,.07);z-index:-1;
-  transform:scaleX(.96);opacity:0;transform-origin:left center}
+.p-svc .svc-row::before{content:"";position:absolute;inset:0 calc(var(--pad) * -.5);border-radius:18px;background:rgba(255,255,255,.07);z-index:-1;opacity:0}
 
 /* ---------- Statement ---------- */
 .p-stmt{padding:clamp(96px,14vw,200px) 0;margin:0 var(--gap) var(--gap)}
@@ -118,6 +176,8 @@ main > .sec-deep,main > .p-close{background:var(--deep)}
 /* ---------- First visit: a stack of cards ---------- */
 .first-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
 .first-side{position:sticky;top:calc(var(--hdr) + 40px);display:grid;gap:32px}
+.steps-rail{position:relative;height:3px;border-radius:3px;background:var(--line);overflow:hidden;max-width:300px}
+.steps-rail i{position:absolute;inset:0;background:var(--teal);transform-origin:left;transform:scaleX(var(--fill,1))}
 .ph-small{width:min(100%,300px);border-radius:24px;overflow:hidden;aspect-ratio:346/401}
 .ph-small img{width:100%;height:100%;object-fit:cover}
 .stack{display:grid;gap:20px;counter-reset:none}
@@ -149,105 +209,66 @@ main > .sec-deep,main > .p-close{background:var(--deep)}
 
 /* ======================================================================
    Motion. Nothing here runs without .motion (set in the head only when the
-   visitor hasn't asked for reduced motion).
+   visitor hasn't asked for reduced motion). Nothing animates into view.
    ====================================================================== */
+html.motion{scroll-behavior:smooth}
 
-/* Hero load: the words rise out of their lines, the photo opens, the rest follows. */
-.h-split .w{display:inline-block;overflow:clip;overflow-clip-margin:.12em;vertical-align:top;padding-bottom:.06em;margin-bottom:-.06em}
-.h-split .w > span{display:inline-block}
-.motion .h-split .w > span{animation:w-rise var(--t-in) var(--ease-out) both;animation-delay:calc(80ms + var(--i) * 45ms)}
-@keyframes w-rise{from{transform:translateY(108%) rotate(4deg)}to{transform:none}}
-.motion .p-hero .rise{animation:rise .9s var(--ease-out) both;animation-delay:calc(420ms + var(--d) * 80ms)}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.motion .hero-ph .arch{animation:open 1.4s var(--ease-out) both}
-@keyframes open{from{clip-path:inset(7% 7% 7% 7% round 999px 999px 28px 28px)}to{clip-path:inset(0 round 999px 999px 18px 18px)}}
-.motion .hero-ph img{animation:settle 1.8s var(--ease-out) both}
-@keyframes settle{from{transform:scale(1.14)}to{transform:scale(1)}}
-.motion .hero-ph::before{animation:ring 1.6s var(--ease-out) both .25s}
-@keyframes ring{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-.motion .p-hero .stars{animation:stars 1.2s var(--ease-out) both .7s}
-@keyframes stars{from{--p:0%}}
-@property --p{syntax:"<percentage>";inherits:true;initial-value:93.1%}
-.motion .hdr-in{animation:rise .8s var(--ease-out) both}
-@media (max-width:699px){.motion .hero-ph .arch{animation-name:open-s}
-  @keyframes open-s{from{clip-path:inset(6% 6% 6% 6% round 18px)}to{clip-path:inset(0 round 18px)}}}
-
-/* Buttons: the fill rises from below on hover; press gives way. */
+/* Buttons: the fill rises from below on hover; press gives way (site.css). */
 .btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--fill,rgba(255,255,255,.16));transform:translateY(101%);
-  transition:transform .55s var(--ease-out)}
+  transition:transform .42s var(--ease-out)}
 .btn-line{--fill:color-mix(in srgb,var(--bd) 14%,transparent)}
 .on-dark .btn-line{--fill:rgba(255,255,255,.12)}
 .btn-pri,.p-hero .btn-pri{--fill:#fff}
 @media (hover:hover) and (pointer:fine){
   .btn:hover::before{transform:none}
-  .btn{transition:transform var(--t-press) var(--ease),box-shadow .4s var(--ease)}
+  .btn{transition:transform var(--t-press) var(--ease),box-shadow .3s var(--ease)}
   .btn:hover{box-shadow:0 12px 30px -14px rgba(14,59,63,.45)}
-  /* Services: the row lights, the title moves in, the arrow fills. */
-  .p-svc .svc-row::before{transition:opacity .45s var(--ease),transform .6s var(--ease-out)}
-  .p-svc .svc-row:hover::before{opacity:1;transform:none}
-  .p-svc .svc-row h3{transition:transform .6s var(--ease-out)}
-  .p-svc .svc-row:hover h3{transform:translateX(12px)}
-  .p-svc .svc-row .go{transition:background-color .3s var(--ease),color .3s var(--ease),transform .6s var(--ease-out)}
-  .p-svc .svc-row:hover .go{background:var(--sky);color:var(--deep);border-color:var(--sky);transform:translateX(-6px)}
-  /* Team: the photo leans in. */
-  .person .ph img{transition:transform 1s var(--ease-out)}
-  .person:hover .ph img{transform:scale(1.04)}
+  /* Services: the row lights and the arrow fills. */
+  .p-svc .svc-row::before{transition:opacity .24s var(--ease)}
+  .p-svc .svc-row:hover::before{opacity:1}
+  .p-svc .svc-row .go{transition:background-color .24s var(--ease),color .24s var(--ease),border-color .24s var(--ease)}
+  .p-svc .svc-row:hover .go{background:var(--sky);color:var(--deep);border-color:var(--sky)}
+  .p-svc .svc-row:hover .go svg{stroke:var(--deep);transform:translateX(3px)}
   /* Text links: the underline draws across. */
   .tlink{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat,linear-gradient(color-mix(in srgb,currentColor 30%,transparent),color-mix(in srgb,currentColor 30%,transparent)) 0 100%/100% 1.5px no-repeat;
-    transition:background-size .5s var(--ease-out);padding-bottom:2px}
+    transition:background-size .4s var(--ease-out);padding-bottom:2px}
   .tlink:hover{background-size:100% 1.5px,100% 1.5px}
-  .stack .card{transition:box-shadow .4s var(--ease)}
 }
 
-/* Scroll-linked moments, where the browser supports them. Without support the page is simply still. */
+/* The open-now dot breathes while the clinic is open: it shows something live, so it may loop. */
+.motion .is-open .now-dot{animation:beat 2.4s var(--ease) infinite}
+@keyframes beat{0%{box-shadow:0 0 0 0 rgba(47,158,107,.5)}70%,100%{box-shadow:0 0 0 9px rgba(47,158,107,0)}}
+
+/* Following the reader, where the browser supports scroll-linked animation. Without support the page is simply still. */
 @supports (animation-timeline:view()){
   /* The header turns to glass over the first 120px of scroll. */
   .motion .hdr::before{transition:none;animation:glass linear both;animation-timeline:scroll(root);animation-range:0 120px}
   @keyframes glass{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 
-  /* As the hero leaves, its text drifts up a little and the photo settles deeper. */
-  .motion .p-hero .hero-txt{animation:drift linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-  @keyframes drift{to{transform:translateY(-70px);opacity:.35}}
-  .motion .p-hero .hero-ph{animation:sink linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
-  @keyframes sink{to{transform:translateY(40px) scale(.96)}}
-  .motion .p-hero .hero-txt,.motion .p-hero .hero-ph{view-timeline-name:none}
-
-  /* The statement lights up word by word as it crosses the screen. */
+  /* The statement lights up word by word as it is read. */
   .motion .lit span{color:var(--deep);opacity:.16;animation:lit linear both;animation-timeline:--stmt;
     animation-range:cover calc(18% + var(--i) / var(--n) * 30%) cover calc(22% + var(--i) / var(--n) * 30%)}
   .p-stmt{view-timeline:--stmt block}
   @keyframes lit{to{opacity:1}}
 
-  /* Photos move slightly inside their frames: depth, not a parallax ride. */
-  .motion .person .ph img,.motion .ph-small img{animation:depth linear both;animation-timeline:view();animation-range:cover}
-  @keyframes depth{from{transform:translateY(-4%) scale(1.09)}to{transform:translateY(4%) scale(1.09)}}
-
-  @media (min-width:900px){.motion .team-row .person:nth-child(2){animation:float linear both;animation-timeline:view();animation-range:cover}
-    @keyframes float{from{transform:translateY(36px)}to{transform:translateY(-36px)}}}
-  .motion .hero-dot{animation:pop 1s var(--ease-out) both .55s}
-
-  /* Each step card sinks back a touch as the next one covers it. */
+  /* First visit: each step card settles back as the next covers it, and the rail fills with the steps. */
   .motion .stack .card{animation:sinkback linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 60%}
-  @keyframes sinkback{to{transform:scale(.94);filter:brightness(.97)}}
-}
-@media (hover:hover) and (pointer:fine){
-  @supports (animation-timeline:view()){
-    .motion .person:hover .ph img{animation-play-state:paused}
-  }
+  @keyframes sinkback{to{transform:scale(.96);filter:brightness(.97)}}
+  .first-grid{timeline-scope:--steps}
+  .stack{view-timeline:--steps block}
+  .motion .steps-rail i{animation:rail linear both;animation-timeline:--steps;animation-range:contain 0% contain 100%}
+  @keyframes rail{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
 }
 
-/* Moving between pages: the header stays, the page underneath fades up. */
+/* Moving between pages: the header stays put, the page underneath changes quickly. */
 @view-transition{navigation:auto}
-::view-transition-old(root){animation:.22s cubic-bezier(.55,0,1,.45) both vt-out}
-::view-transition-new(root){animation:.6s var(--ease-out) both vt-in}
-@keyframes vt-out{to{opacity:0;transform:scale(.985)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(24px)}}
+::view-transition-old(root){animation:.16s cubic-bezier(.55,0,1,.45) both vt-out}
+::view-transition-new(root){animation:.28s var(--ease-out) both vt-in}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
 ::view-transition-group(hdr){animation:none}
 
 @media (prefers-reduced-motion:reduce){
   ::view-transition-old(root),::view-transition-new(root){animation-duration:.01s}
   .btn::before{transition:none}
 }
-
-@keyframes pop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:none}}
-.p-says .says-in > *,.p-says .q-big{min-width:0}
