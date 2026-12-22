@@ -48,7 +48,7 @@ Scripts need Playwright (`require('playwright')`; if it isn't found, set `NODE_P
 
 ## The process
 
-Folders: build in the folder you were given. If none was given and you're in this repository, use `standard-site-previews/<business-name>/` (lowercase, hyphens). The brief, the audit and working files go in a scratch folder outside the repository; the delivered folder holds the pages, `assets/`, `pitch/` and `DESIGN.md`. Other sites in the repository are not inputs or templates: don't open them.
+Folders: build in the folder you were given. If none was given and you're in this repository, use `standard-site-previews/<business-name>/` (lowercase, hyphens). The brief, the audit and working files go in a scratch folder outside the repository (where Essential's gather says "next to the page", read: in that scratch folder); the delivered folder holds the pages, `assets/`, `pitch/` and `DESIGN.md`. Other sites in the repository are not inputs or templates: don't open them.
 
 ### 1. Gather
 
