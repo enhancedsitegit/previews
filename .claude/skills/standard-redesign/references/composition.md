@@ -75,6 +75,8 @@ Every service links to its own page (on a page set) and has a direct action, wit
 
 One per site, built from the strongest visible proof. It is the section owners remember.
 
+Whatever it is, when customers judge the work by eye (haircuts, finishes, repairs, gardens, food), the home page also shows a set of it: at least six of the business's own photos with captions, as a gallery or a filterable grid. A price board or a switch doesn't replace seeing the work; a blind reviewer marked a build down for showing one photo of a haircut on a barber's home page.
+
 - **Before and after compare** (work that changes how things look): a drag-to-compare slider over a pair taken from the same angle. The after photo is clipped with `clip-path: inset(0 0 0 var(--p))`; a full-height line and a round handle mark the split; an invisible `input type=range` over the image drives `--p`, so drag, click and arrow keys all work and it is accessible. Segmented tabs choose the piece. Beside it, the piece's name and two facts. Without JavaScript the two photos sit side by side with Before and After labels. Never force both photos into a crop that enlarges either.
 - **Filterable gallery** (a range of work or styles): chips filter a grid; each photo opens larger in a dialog with its caption and a link to the service. Works without JavaScript as a plain grid.
 - **Tabbed menu or price list** (§4) when the offer itself is what people compare.
@@ -135,7 +137,7 @@ Run on screenshots at 390 and 1440, for the home page and each page type. Fix ev
 10. **Signature interaction:** works by touch, keyboard and without JavaScript?
 11. **Every service** reaches its page and the action, with the service chosen where the booking system allows it?
 12. **Local search** (`local-search.md` §3): titles, the same name, address and phone everywhere, review and listing links, Directions and map where they belong?
-13. **Phone layout** designed, not squeezed; nothing overflows at 360? No block has an empty gap inside it (a grid row stretched to match a tall neighbour, such as a big rating number sitting far above its stars).
+13. **Phone layout** designed, not squeezed; nothing overflows at 360? No block has an empty gap inside it (a grid row stretched to match a tall neighbour, such as a big rating number sitting far above its stars). No thin band of one section's colour is left between two others (a card that runs edge to edge on phones takes its section's padding with it).
 14. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none. The same holds for small thumbnails on phones: a service's thumbnail shows that service.
 15. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere). No photo appears twice on one page (the hero photo is not also the first gallery tile under it), and none is shown large more than twice across the site (small thumbnails on cards that link to a page don't count).
 16. **Read it as a skimming customer.** Could any line be taken as an offer, a guarantee or a promise the business never made? "Take the first one free" (meaning whichever staff member is free first) reads as a free service; reword it ("or whoever is free first"). No sentence explains what a button does ("Get an estimate opens our request form"): if it needs explaining, change the label.

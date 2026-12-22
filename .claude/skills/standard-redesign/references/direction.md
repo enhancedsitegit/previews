@@ -105,7 +105,7 @@ Their competitors in town are research for the decision table (Essential step 2)
 - **Icons:** one hand-drawn inline SVG set, one stroke weight, drawn for this site (a few simple shapes). No icon fonts, no emoji, no mixed sets. Leave icons out where a word is clearer.
 - **Buttons:** at least 48px tall, the label says what happens ("Book a visit", "Call (555) 010-0199"), a designed hover, press and focus state.
 - **Borders and shadows:** hairlines where structure is needed, shadows only to lift what floats (menus, the phone bar, a badge over a photo).
-- **The header:** the logo at a size you can read and crisp at 200% (an SVG, or a file at least twice its shown size: a soft logo makes the whole site look second-hand), the nav, the phone number, the main action. On scroll it stays, compact. It never wraps.
+- **The header:** the logo on every page and every screen, even when the hero also shows it large (once the hero scrolls away, the header is the only thing that says whose site this is), at a size you can read and crisp at 200% (an SVG, or a file at least twice its shown size: a soft logo makes the whole site look second-hand), the nav, the phone number, the main action. On scroll it stays, compact. It never wraps.
 - **The footer:** a designed ending, not a link dump: the name, address and phone as on the listing, hours, the main action, the page links, their social links, the preview line.
 - **Optical alignment:** the text column's left edge, the logo and the photos line up on one grid. Check at 1440, 1024, 768, 390 and 360.
 
