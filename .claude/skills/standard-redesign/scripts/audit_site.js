@@ -101,7 +101,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
           telLinkAtPx: (() => { const t = tel.filter(vis).map(a => Math.round(a.getBoundingClientRect().top + scrollY)); return t.length ? Math.min(...t) : null; })(), phoneTextInFirstScreen: /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test([...document.querySelectorAll('body *')].filter(e => inFirst(e) && e.children.length === 0).map(e => e.innerText).join(' ')),
           mapsLinks: maps.length, mapsInFirstScreen: maps.some(inFirst), mapEmbed: !!document.querySelector('iframe[src*="google.com/maps"],iframe[src*="maps.google"]'),
           ctasInFirstScreen: firstCtas,
-          mentionsReviews: /review|★|stars?\b|rated/i.test(text), mentionsRating: /\b[1-5]\.\d\s*(?:★|stars?|out of)/i.test(text),
+          mentionsReviews: /review|★|stars?\b|rated/i.test(text), mentionsRating: /\b[1-5]\.\d\s*(?:★|stars?|out of)/i.test(text) || /\b[1-5]\.\d\b[^.]{0,40}\breviews?\b/i.test(text) || [...document.querySelectorAll('[aria-label],[title]')].some(e => /\b[1-5]\.\d\b.{0,20}(?:out of|stars?)/i.test(e.getAttribute('aria-label') || e.title)),
           localBusinessSchema: /LocalBusiness|"@type"\s*:\s*"(?:[A-Z][a-z]+)+(?:Store|Shop|Service|Business|Clinic|Contractor|Salon|Restaurant)"/.test(ld),
           copyrightYear: years ? +years : null, internalPages: navLinks,
           textSamples: sizes.length, textUnder12px: small, tapTargetsUnder24px: taps,

@@ -138,7 +138,7 @@ Everything in Essential's honesty rules holds. At this level, design and the pit
 
 - **Photo correction is not retouching.** Exposure and white balance only; never change, remove or add anything in the work.
 - **Proof carries only facts.** A badge, stat or check never holds "certified", "award", "guaranteed", a rating or a number the inputs don't give. Nothing that looks like a seal they don't have.
-- **Scale implies importance.** Unconfirmed facts (hours, prices, staff) are never set large.
+- **Scale implies importance.** Unconfirmed facts (hours, prices, staff) are never set large. Prices their own booking system or price list shows count as published, and so does a price worked out from their own stated rule, labelled as that rule.
 - **The audit is measured, not judged.** Every finding about the current site is something the owner can see or check, with the number, the date and how it was measured. No mocking, no "outdated" or "ugly". Findings the script marks unverified stay out.
 - **No promises about Google.** Quote Google's own words, say what the site does, and never promise rankings, positions, traffic or a number of customers (`references/local-search.md` §6).
 - **The pitch speaks as Enhanced Site, the site speaks as the business.** How we researched stays in DESIGN.md and the pitch footnote, never on the site.
