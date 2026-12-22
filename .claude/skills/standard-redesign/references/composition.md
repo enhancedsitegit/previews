@@ -47,7 +47,7 @@ Choose by the photos you have and the concept. Sketch the choice in DESIGN.md.
 | **Big split** | A strong photo about 1100 to 2200px wide | The photo runs to the page edge on one side (no frame on that side) and from the header down to the next section, 45 to 60% of the width; the text column on the other side, its left edge on the page grid. Below about 900px wide the split stacks: the photo becomes a band across the top (about 40% of the screen's width tall), then the text. A split photo narrower than about 40% of the screen is a strip that cuts its subject in half. Set `object-position` so the subject (a face, a pet's ears) stays whole at 390, 768, 1024 and 1440. |
 | **Mosaic** | Several good photos, and variety is the strength (a menu, a range of work) | Three photos in an asymmetric grid around the headline. Each shown within its file size. |
 | **Type-led** | Weak or few photos | The headline very large on the brand colour or the dark surface, the rating as a designed badge, the actions; a strip of the good photos below. |
-| **Colour field** | Any photo set; strongest when the brand colour is distinctive | The brand colour or the dark surface fills the first screen behind the header. The headline is set very large on it; one or two photos sit within the field, one running to the screen edge or breaking into the next section. Reads as a brand, not a page of text beside a picture. |
+| **Colour field** | Any photo set; strongest when the brand colour is distinctive | The brand colour or the dark surface fills the first screen behind the header. The headline is set very large on it; one or two photos sit within the field, one running to the screen edge or breaking into the next section, each at least half the hero's height. Reads as a brand, not a page of text beside a picture. Small portraits staggered in a big field read as flat, with holes beside their captions (a director: "a flat teal slab with two small staggered arches"): with only small photos, let the type and the facts fill the field and show the people below. |
 
 A light page with one framed photo beside the text is the Essential page's form. A Standard first screen that could pass for it is not doing its job: try the forms side by side first (`direction.md` §11).
 
@@ -117,7 +117,8 @@ For businesses customers visit, follow Essential's rule (`../essential-redesign/
 - **Vary the density.** A dense section (prices, reviews) next to an open one (one big photo and a sentence).
 - **One dominant section** below the hero (usually the signature), clearly the biggest thing on the page after the hero.
 - **A second photo moment:** at least one full-width or large photo below the hero, when the photos allow.
-- **Spacing:** about 120 to 160px between major sections on desktop and 72 to 96px on phones; tighter inside a group. Content width about 1200 to 1320px, text columns narrower.
+- **Spacing:** about 120 to 160px between major sections on desktop and 72 to 96px on phones, the same value every time; tighter inside a group. A 180px gap before one section and 120px before the next reads as a mistake, and so does an empty area under a caption or a card because its neighbour is taller. Content width about 1200 to 1320px, text columns narrower.
+- **Each heading says something new.** The section after the hero doesn't restate the H1's claim in other words ("The vet who takes time to explain", then "Clients say he takes the time to explain"): let the quotes say it.
 - **Section headings** share one style, but not every section needs one: a full-width photo with a caption or a big pull quote can stand on its own.
 
 ## 12. Photos
