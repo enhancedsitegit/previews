@@ -118,7 +118,7 @@ For businesses customers visit, follow Essential's rule (`../essential-redesign/
 - **One dominant section** below the hero (usually the signature), clearly the biggest thing on the page after the hero.
 - **A second photo moment:** at least one full-width or large photo below the hero, when the photos allow.
 - **Spacing:** about 120 to 160px between major sections on desktop and 72 to 96px on phones, the same value every time; tighter inside a group. A 180px gap before one section and 120px before the next reads as a mistake, and so does an empty area under a caption or a card because its neighbour is taller. Content width about 1200 to 1320px, text columns narrower.
-- **Each heading says something new.** The section after the hero doesn't restate the H1's claim in other words ("The vet who takes time to explain", then "Clients say he takes the time to explain"): let the quotes say it.
+- **Each heading says something new.** The section after the hero doesn't restate the H1's claim in other words ("The plumber who turns up on time", then "Customers say he turns up on time"): let the quotes say it.
 - **Section headings** share one style, but not every section needs one: a full-width photo with a caption or a big pull quote can stand on its own.
 
 ## 12. Photos
