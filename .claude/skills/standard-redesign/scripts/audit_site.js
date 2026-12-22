@@ -32,9 +32,11 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
     let bytes = 0, requests = 0; const failed = [];
     cdp.on('Network.requestWillBeSent', () => requests++);
     cdp.on('Network.loadingFinished', e => { bytes += e.encodedDataLength || 0; });
-    const netFailed = new Set();
+    const netFailed = new Set(); const otherFailed = new Map();
+    // a refusal by this machine's network shows as a tunnel, proxy or connection error; anything else (an aborted request, a site's own block) is not ours to fix
+    const OURS = /TUNNEL|PROXY|CONNECTION_REFUSED|CONNECTION_RESET|CONNECTION_CLOSED|NAME_NOT_RESOLVED|ADDRESS_UNREACHABLE|INTERNET_DISCONNECTED/i;
     p.on('response', r => { if (r.status() >= 400) failed.push(r.status() + ' ' + r.url().slice(0, 120)); });
-    p.on('requestfailed', r => { try { const h = new URL(r.url()).host; if (h) netFailed.add(h); } catch (e) {} });
+    p.on('requestfailed', r => { try { const h = new URL(r.url()).host; const why = (r.failure() || {}).errorText || ''; if (!h) return; if (OURS.test(why)) netFailed.add(h); else otherFailed.set(h, why); } catch (e) {} });
     await p.addInitScript(() => {
       window.__lcp = 0;
       try { new PerformanceObserver(l => { for (const e of l.getEntries()) window.__lcp = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
@@ -53,6 +55,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
       const TRACK = /google-analytics|googletagmanager|doubleclick|googlesyndication|googleadservices|facebook\.net|connect\.facebook|pinterest|p\.typekit\.net|hotjar|clarity\.ms|segment|mixpanel|tiktok|bing\.com|ads\.|pixel|stats\.|analytics/i;
       R.hostsThatFailedHere = [...netFailed].filter(h => !TRACK.test(h));
       R.trackingHostsBlockedHere = [...netFailed].filter(h => TRACK.test(h));
+      R.otherFailedHosts = [...otherFailed].filter(([h]) => !TRACK.test(h)).map(([h, why]) => `${h} (${why})`);
       await p.screenshot({ path: path.join(out, 'phone-first.png') });
       Object.assign(R, await p.evaluate(() => {
         const W = innerWidth, H = innerHeight;
@@ -93,7 +96,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
           h1: [...document.querySelectorAll('h1')].map(h => h.innerText.trim().slice(0, 80)),
           h1Visible: [...document.querySelectorAll('h1')].filter(vis).length,
           telLinks: tel.length, telInFirstScreen: tel.some(inFirst),
-          // how far down a phone visitor scrolls before the number shows, as text and as a tap-to-call link
+          // how far down a phone visitor scrolls before the number shows, as text and as a tap-to-call link (an icon-only call button in the first screen counts as reachable)
           phoneTextAtPx: (() => { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const n = w.currentNode; if (!/\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(n.textContent)) continue; const el = n.parentElement; if (el && vis(el)) return Math.round(el.getBoundingClientRect().top + scrollY); } return null; })(),
           telLinkAtPx: (() => { const t = tel.filter(vis).map(a => Math.round(a.getBoundingClientRect().top + scrollY)); return t.length ? Math.min(...t) : null; })(), phoneTextInFirstScreen: /\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test([...document.querySelectorAll('body *')].filter(e => inFirst(e) && e.children.length === 0).map(e => e.innerText).join(' ')),
           mapsLinks: maps.length, mapsInFirstScreen: maps.some(inFirst), mapEmbed: !!document.querySelector('iframe[src*="google.com/maps"],iframe[src*="maps.google"]'),
@@ -128,12 +131,13 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
   if (R.error) add('critical', R.error, 'Anyone who clicks the website link on Google, a directory or a business card gets nothing.');
   else {
     if (R.status >= 400) add('critical', `The site answers with an error (${R.status}).`, 'Visitors and Google see a broken page.');
-    if (!R.https) add('high', 'The site is not served over a secure (https) address.', 'Browsers label it "Not secure" next to the address.');
+    const localPreview = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(R.finalUrl || url);
+    if (!R.https && !localPreview) add('high', 'The site is not served over a secure (https) address.', 'Browsers label it "Not secure" next to the address.');
     if (!R.viewportMeta || R.sidewaysScroll) add('high', `On a phone the page is not laid out for the screen${R.sidewaysScroll ? ` (it is ${R.pageWidth}px wide on a 390px phone, so it slides sideways)` : ' (no mobile viewport setting)'}.`, 'Most local searches happen on phones.');
     if (R.lcpSeconds >= 4) add('high', `On a phone connection the main content takes about ${R.lcpSeconds} seconds to appear.`, 'People leave slow pages before they see the phone number.');
     else if (R.lcpSeconds >= 2.5) add('medium', `On a phone connection the main content takes about ${R.lcpSeconds} seconds to appear.`, 'Google treats over 2.5 seconds as needing improvement.');
     const scr = px => (px / 664).toFixed(1);
-    if (R.phoneTextAtPx != null && R.phoneTextAtPx > 664) add('high', `On a phone the phone number first appears ${R.phoneTextAtPx}px down the page (${scr(R.phoneTextAtPx)} screens of 390×664)${R.telLinkAtPx == null ? ', and nowhere as a tap-to-call link' : R.telLinkAtPx > R.phoneTextAtPx ? `; the first tap-to-call link is ${R.telLinkAtPx}px down (${scr(R.telLinkAtPx)} screens)` : ''}.`, 'A visitor ready to call has to scroll that far to find the number.');
+    if (R.phoneTextAtPx != null && R.phoneTextAtPx > 664 && !(R.telLinkAtPx != null && R.telLinkAtPx <= 664)) add('high', `On a phone the phone number first appears ${R.phoneTextAtPx}px down the page (${scr(R.phoneTextAtPx)} screens of 390×664)${R.telLinkAtPx == null ? ', and nowhere as a tap-to-call link' : R.telLinkAtPx > R.phoneTextAtPx ? `; the first tap-to-call link is ${R.telLinkAtPx}px down (${scr(R.telLinkAtPx)} screens)` : ''}.`, 'A visitor ready to call has to scroll that far to find the number.');
     else if (R.phoneTextAtPx == null && R.telLinkAtPx == null) add('high', 'There is no phone number on the page.', 'Calling is the main way people contact a local business from a phone.');
     if (!R.telInFirstScreen) add('high', R.telLinks ? 'The phone number is not a tap-to-call button on the first phone screen.' : 'There is no tap-to-call link anywhere on the page.', 'Calling is the main way people contact a local business from a phone.');
     if (!R.mapsLinks && !R.mapEmbed) add('medium', 'There is no one-tap link to directions in Google Maps.', 'Someone ready to visit has to search the name again, and Maps may show a competitor or an ad first.');
@@ -155,6 +159,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
   fs.writeFileSync(path.join(out, 'audit.json'), JSON.stringify(R, null, 2));
   const md = [`# Current site audit`, ``, `${url}, measured ${R.measuredAt.slice(0, 10)}. ${R.network}.`, ``,
     R.hostsThatFailedHere && R.hostsThatFailedHere.length ? `**Blocked here:** this machine could not reach ${R.hostsThatFailedHere.join(', ')} (tracking and analytics hosts are left out of this list: they don't change what a visitor sees). If any of them serves the site's fonts, images or booking widget, the screenshots and timings differ from what customers get: ask for access to those hosts (gather.md, Network access) and run this again, or don't use the screenshots to show how the site looks. A review or social widget's host (Yelp, Instagram, Facebook) usually fails because that site refuses robots, not because of this network: don't ask for it, and don't call the widget broken in the pitch.\n` : '',
+    R.otherFailedHosts && R.otherFailedHosts.length ? `**Failed, not because of this network:** ${R.otherFailedHosts.join(', ')}. These were refused or cut off by the site or the browser itself (an aborted request, a bot block), so asking for network access won't change them.\n` : '',
     R.error ? `**${R.error}**` : `Load: ${R.loadSeconds}s to load, main content at ${R.lcpSeconds}s, ${R.transferKB} KB in ${R.requests} requests. Title: "${R.title}". H1: ${R.h1.length ? R.h1.map(h => '"' + h + '"').join(', ') : 'none'}.`, ``,
     `## Findings, most serious first`, ``,
     ...['critical', 'high', 'medium', 'low', 'info', 'unverified'].flatMap(s => F.filter(f => f.sev === s).map(f => `- **${s}**: ${f.what} ${f.why}`)),

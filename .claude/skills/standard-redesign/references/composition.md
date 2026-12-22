@@ -59,7 +59,7 @@ All forms: the H1 is short and specific (what, where, what sets them apart), the
 - **Reviews that name people** go next to those people (§6).
 - **Press, awards, credentials:** only what the inputs state, with source and year; logos only if the business has them. Never draw anything that looks like a seal they don't have.
 - Never repeat the same quote twice on one page.
-- **Few or old readable reviews** (a handful, or none from the last two years): the rating and count become the centrepiece instead, a band of its own with the number set large, the stars, the count, the source and the two links. Put at most one quote with its year beside it. A small badge on the hero alone is not proof designed as a centrepiece.
+- **Few or old readable reviews** (a handful, or none from the last two years): the rating and count become the centrepiece instead, a band of its own with the number set large, the stars, the count, the source and the two links. Put at most one quote with its year in the band. Quotes that name a person or a service still go beside that person or service elsewhere on the page (§6), each used once. A small badge on the hero alone is not proof designed as a centrepiece.
 
 ## 4. Services and prices
 
@@ -137,7 +137,7 @@ Run on screenshots at 390 and 1440, for the home page and each page type. Fix ev
 12. **Local search** (`local-search.md` §3): titles, the same name, address and phone everywhere, review and listing links, Directions and map where they belong?
 13. **Phone layout** designed, not squeezed; nothing overflows at 360? No block has an empty gap inside it (a grid row stretched to match a tall neighbour, such as a big rating number sitting far above its stars).
 14. **Every link and button leads to what its label promises.** A "See shaves" button opens something about shaves; a service shown with a photo has a photo of that service, or none. The same holds for small thumbnails on phones: a service's thumbnail shows that service.
-15. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere). No photo appears twice on one page (the hero photo is not also the first gallery tile under it), and none is used more than twice across the site.
+15. **Nothing repeats.** No sentence appears twice on one page, and the same fact isn't restated in three sections (state it once where it decides, link to it elsewhere). No photo appears twice on one page (the hero photo is not also the first gallery tile under it), and none is shown large more than twice across the site (small thumbnails on cards that link to a page don't count).
 16. **Read it as a skimming customer.** Could any line be taken as an offer, a guarantee or a promise the business never made? "Take the first one free" (meaning whichever staff member is free first) reads as a free service; reword it ("or whoever is free first"). No sentence explains what a button does ("Get an estimate opens our request form"): if it needs explaining, change the label.
 17. **Motion check** (`motion.md` §8)?
 18. **Gates:** `scripts/site_check.js` passes?

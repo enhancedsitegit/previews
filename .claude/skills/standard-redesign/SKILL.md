@@ -53,8 +53,8 @@ Folders: build in the folder you were given. If none was given and you're in thi
 
 If you were given only a name and an identifier, follow `../essential-redesign/references/gather.md`: the same fixed sources, the same budget, the same rules. Its budget covers gathering facts, reviews and photos; the audit (step 2), network requests and reading the booking or estimate system come on top. Two additions for Standard:
 
-- **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked. Some hosts only show up once the first ones work (a site's font or image servers, a booking system's own image host): ask again for those, in one request.
-- From the Google listing, also note the category it shows, whether hours and a website link appear, how many of the visible reviews have a reply from the owner, and roughly how many photos are the owner's. The pitch uses these (`references/local-search.md` §5).
+- **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked. Some hosts only show up once the first ones work (a site's font or image servers, a booking system's own image host): ask again for those, in one request. A request waits until someone answers, sometimes for hours, so ask only for what the work can't be judged without (their site, its fonts and images, the booking or estimate page itself). A host that only serves a booking page's decoration isn't worth the wait: note it and carry on.
+- From the Google listing, also note the category it shows, whether hours and a website link appear, how many of the visible reviews have a reply from the owner, and roughly how many photos are the owner's. Signed out, Google shows a limited view with no "By owner" tab: count the owner's photos from each photo's attribution line (the business's own name), and if no visible review has a reply, write that replies weren't visible rather than that there are none. The pitch uses these (`references/local-search.md` §5).
 - Save the identity material: the logo at the best size available, photos of the sign, storefront, van or premises, and anything that shows how they present themselves.
 
 ### 2. Audit the current site
@@ -95,7 +95,7 @@ As Essential step 6, with these changes:
 
 ### 8. Gates
 
-Serve the parent folder (`python3 -m http.server <port>`) and run:
+Serve the parent folder with `nohup python3 -m http.server <port> --bind 127.0.0.1 > server.log 2>&1 &` (a server started as a time-limited background task stops after about 30 minutes; check it still answers before each check) and run:
 
 ```bash
 node scripts/site_check.js http://localhost:<port>/<folder>/ <folder> <scratch>/checks/
