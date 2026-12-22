@@ -1,9 +1,10 @@
-/* Premium layer, version 4: a study for the Standard plan. Loaded after site.css.
+/* Premium layer, version 5: a study for the Standard plan. Loaded after site.css.
    Look: one white page cut by hairlines, edge to edge. No floating cards and no shadows standing in for structure.
-   One signature colour, the clinic's own sky blue, is the backdrop behind every portrait, so phone photos read as one sitting.
-   Radius has one meaning: pills are things you press, arches are people and pets. Everything else is square.
-   Motion: nothing fades, rises or zooms into view. Movement answers the visitor (hover, press, tabs, menu, questions),
-   follows their reading (the step cards stack, the rail fills) or shows something live (the open-now dot). */
+   Photos are shown whole, in the rooms they were taken in: the sharpest one runs to the screen edge in the hero,
+   the people stand in arches. Colour: deep teal and white carry the page; the clinic's sky blue is one band, not a wash.
+   Radius has one meaning: pills are things you press, arches are people. Everything else is square.
+   Motion: nothing fades, rises or zooms into view. Movement answers the visitor (hover, press, tabs, menu, questions)
+   or shows something live (the open-now dot). */
 
 :root{
   --hair:rgba(14,59,63,.14);
@@ -29,17 +30,15 @@ main > section:first-child{border-top:0}
 .hdr-dir{display:none}
 .nav{background:none;border:0}
 
-/* ---------- Hero: the promise on white, the vet on the clinic's blue ---------- */
+/* ---------- Hero: the promise on white, the sharpest photo running to the screen edge ---------- */
 .p-hero{position:relative}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center;gap:clamp(40px,5vw,96px);
-  max-width:var(--max);margin:0 auto;padding:0 var(--pad);min-height:min(calc(100svh - var(--hdr)),860px)}
-.hero-txt{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:clamp(48px,5vw,80px) 0 clamp(40px,4vw,64px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,min(46vw,760px));align-items:stretch;gap:clamp(40px,5vw,88px);
+  padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));min-height:min(calc(100svh - var(--hdr)),860px)}
+.hero-txt{display:flex;flex-direction:column;justify-content:center;gap:28px;padding:clamp(48px,5vw,80px) 0 clamp(40px,4vw,64px);max-width:640px}
 .p-hero h1{font-size:var(--t-h1);letter-spacing:-.035em;line-height:1;max-width:12ch;color:var(--deep)}
 .p-hero .lead{font-size:clamp(18px,1.3vw,20px);color:var(--muted);max-width:44ch}
-.hero-ph{justify-self:end;width:min(100%,470px);margin:0}
-.hero-ph .arch{position:relative;border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5;background:var(--sky)}
-.hero-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;background:none}
-.hero-ph figcaption{margin-top:16px;font-size:15px;color:var(--muted)}
+.hero-ph{position:relative;margin:0;min-height:100%;background:var(--mist);overflow:hidden}
+.hero-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:92% 0;border-radius:0}
 
 /* Three facts under the buttons, in hairline cells: rating, live status, where. */
 .hero-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hair);margin-top:8px}
@@ -54,26 +53,58 @@ main > section:first-child{border-top:0}
 .fact-addr a{display:inline-flex;align-items:center;min-height:32px}
 
 @media (max-width:899px){
-  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.7fr)}
+  .hero-grid{grid-template-columns:1fr;min-height:0;gap:0;padding:0}
+  .hero-ph{order:-1;height:clamp(236px,44vw,400px);min-height:0}
+  .hero-ph img{object-position:80% 8%}
+  .hero-txt{padding:36px var(--pad) 52px;max-width:none}
   .hero-facts{grid-template-columns:1fr 1fr}
   .fact-addr{grid-column:1/-1;border-left:0 !important;padding-left:0 !important;border-top:1px solid var(--hair);margin-top:16px}
 }
 @media (max-width:699px){
-  .hero-grid{grid-template-columns:1fr;min-height:0;gap:0;padding:0}
-  .hero-ph{order:-1;width:100%;height:216px;background:var(--sky);overflow:hidden}
-  .hero-ph .arch{border-radius:0;aspect-ratio:auto;width:172px;height:auto;margin:0 auto;background:none}
-  .hero-ph figcaption{display:none}
-  .hero-txt{padding:28px var(--pad) 40px;gap:22px}
+  .hero-ph{height:210px}
+  .hero-ph img{object-position:74% 6%}
+  .hero-txt{padding:26px var(--pad) 40px;gap:20px}
+  /* The three facts become three one-line rows, so the address is on the first screen too. */
+  .hero-facts{grid-template-columns:1fr;margin-top:0}
+  .hero-facts .fact,.hero-facts .fact + .fact,.fact-addr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:14px;row-gap:0;
+    min-height:48px;padding:6px 0;margin:0;border-left:0 !important;border-top:1px solid var(--hair)}
+  .hero-facts .fact:first-child{border-top:0}
+  .fact-t{min-height:0;font-size:16px}
+  .fact-rate .rating-n{font-size:28px}
+  .fact p:not(.fact-t){font-size:15px}
   .p-hero h1{font-size:clamp(38px,10.4vw,46px);max-width:none}
   .p-hero .lead{order:5;font-size:17px}
 }
 
-/* ---------- Clients' words ---------- */
-.p-says .q-big blockquote p{font-size:var(--t-q);line-height:1.14;letter-spacing:-.02em;color:var(--deep)}
-.p-says .record{border-top-color:var(--hair)}
-.p-says .record b{font-size:clamp(40px,3.6vw,52px);font-weight:500;letter-spacing:-.03em;color:var(--deep)}
-.p-says .says-foot{border-top-color:var(--hair)}
+/* ---------- Clients' words: Dr. Mags beside what his clients say ---------- */
+.p-says{background:var(--mist)}
+.p-says .says-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+.mags{margin:0;position:sticky;top:calc(var(--hdr) + 32px)}
+.mags .arch{border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5;max-width:440px;background:var(--sky)}
+.mags img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:0}
+.mags figcaption{margin-top:16px;font-size:15px;color:var(--muted);max-width:34ch}
+.p-says .q-big{display:grid;gap:0}
+.p-says .q-big .sec-head{margin-bottom:clamp(28px,3vw,44px)}
+.p-says .q-big .sec-head p{color:var(--muted)}
+.p-says .q-panels{padding:clamp(28px,3vw,44px) 0 0}
+.p-says .q-big blockquote p{font-size:var(--t-q);line-height:1.14;letter-spacing:-.02em;color:var(--deep);max-width:22ch}
+.p-says .q-big .cite{margin-top:18px}
+.p-says .says-foot{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:16px 40px;margin-top:clamp(36px,4vw,56px);padding-top:28px;border-top:1px solid var(--hair)}
+.p-says .record{padding:0;border:0;gap:6px}
+.p-says .record b{font-size:clamp(40px,3.6vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1;color:var(--deep)}
+.p-says .record span{max-width:30ch}
+.p-says .says-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 28px}
 .p-says .says-in > *,.p-says .q-big{min-width:0}
+@media (max-width:899px){
+  .p-says .says-in{grid-template-columns:1fr;gap:36px}
+  .mags{position:static;display:grid;grid-template-columns:minmax(0,200px) 1fr;align-items:end;gap:20px}
+  .mags figcaption{margin:0}
+  .p-says .says-foot{grid-template-columns:1fr}
+  .p-says .says-links{justify-content:flex-start}
+}
+@media (max-width:699px){
+  .mags{grid-template-columns:minmax(0,150px) 1fr}
+}
 /* Tabs are words with a rule under the chosen one; the rule slides to the next choice. */
 .p-says .tabs{display:flex;gap:28px;padding:0;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none}
 .p-says .tab{min-height:50px;padding:0;border-radius:0;background:none !important;color:var(--muted);font:600 16px/1 var(--sans)}
@@ -104,8 +135,7 @@ main > section:first-child{border-top:0}
 .is-closed .now-dot{background:#9AA8AA}
 .is-soon .now-dot{background:#D9922B}
 .hours-sum{display:none}
-.t-map{grid-area:map;padding:0;min-height:560px;overflow:hidden;
-  background:linear-gradient(var(--hair) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,var(--hair) 1px,transparent 1px) 0 0/56px 56px,var(--mist)}
+.t-map{grid-area:map;padding:0;min-height:560px;overflow:hidden;background:var(--mist)}
 .map-ph{position:absolute;inset:0;display:grid;place-items:center}
 .map-ph svg{width:40px;height:40px;fill:none;stroke:var(--teal);stroke-width:1.6}
 .t-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -121,8 +151,8 @@ main > section:first-child{border-top:0}
 .t-new .btn{--bg:var(--sky);--fg:var(--deep);--bd:var(--sky);--fill:#fff}
 .t-new .tlink{color:#fff}
 .t-pay{grid-area:pay}
-.t-quote{grid-area:quote;background:var(--sky);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
-.t-quote blockquote p{font:500 clamp(22px,1.8vw,27px)/1.3 var(--serif);color:var(--deep);letter-spacing:-.01em}
+.t-quote{grid-area:quote;background:var(--paper);display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
+.t-quote blockquote p{font:500 clamp(24px,2vw,30px)/1.24 var(--serif);color:var(--deep);letter-spacing:-.015em}
 .t-quote blockquote p::before{content:"“";margin-left:-.4em}
 .t-quote blockquote p::after{content:"”"}
 .t-quote .cite,.t-quote .cite b{color:var(--deep)}
@@ -143,13 +173,12 @@ main > section:first-child{border-top:0}
   .map-ph{bottom:auto;height:260px}
   .map-card{position:static;width:auto;flex-direction:column;align-items:stretch;gap:14px;padding:24px var(--pad);border:0;box-shadow:none}
   .t-new .t-acts{padding-top:24px}
-  .steps-rail{display:none}
 }
 
-/* ---------- Team: one backdrop for everyone ---------- */
+/* ---------- Team: each person in the room they work in ---------- */
 .team-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
-.person .ph{border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5;background:var(--sky)}
-.person .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 100%;border-radius:0;aspect-ratio:auto;background:none}
+.person .ph{border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5;background:var(--mist)}
+.person .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:0;aspect-ratio:auto;background:none}
 .person h3{margin-top:20px;font-size:var(--t-h3);color:var(--deep)}
 .team-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-top:clamp(48px,6vw,72px);padding-top:32px;border-top:1px solid var(--hair)}
 .team-foot blockquote p{font:500 clamp(22px,2vw,28px)/1.3 var(--serif);max-width:42ch;letter-spacing:-.01em;color:var(--deep)}
@@ -166,50 +195,35 @@ main > section:first-child{border-top:0}
 .p-svc .svc-row h3{font-size:clamp(26px,2.8vw,40px);letter-spacing:-.02em}
 .p-svc .svc-row::before{content:"";position:absolute;inset:0 calc(var(--pad) * -.5);background:rgba(255,255,255,.06);z-index:-1;opacity:0}
 
-/* ---------- Statement: a client's words on the clinic's blue, set on the same 4/8 grid as the reviews ---------- */
+/* ---------- Statement: a client's words on the clinic's blue, the one sky band ---------- */
 .p-stmt{background:var(--sky);padding:clamp(88px,11vw,160px) 0}
-.p-stmt figure{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,6vw,96px);align-items:start}
-.p-stmt blockquote{grid-column:2;grid-row:1}
-.p-stmt blockquote p{font:500 var(--t-q)/1.16 var(--serif);letter-spacing:-.02em;color:var(--deep);max-width:28ch;text-wrap:pretty}
+.p-stmt figure{display:block}
+.p-stmt blockquote p{font:500 var(--t-q)/1.16 var(--serif);letter-spacing:-.02em;color:var(--deep);max-width:31ch;text-wrap:pretty}
 .p-stmt blockquote p::before{content:"“";margin-left:-.42em}
 .p-stmt blockquote p::after{content:"”"}
-.p-stmt figcaption{grid-column:1;grid-row:1;display:grid;gap:18px;padding-top:14px;border-top:1px solid rgba(14,59,63,.25)}
-.p-stmt .stmt-mark{width:52px;height:auto;background:none}
+.p-stmt figcaption{margin-top:28px}
 .p-stmt .cite,.p-stmt .cite b{color:var(--deep)}
 .p-stmt .cite{display:block;margin:0;font-size:16px}
-@media (max-width:899px){
-  .p-stmt figure{grid-template-columns:1fr;gap:28px}
-  .p-stmt blockquote,.p-stmt figcaption{grid-column:1}
-  .p-stmt figcaption{grid-row:2}
-}
 
-/* ---------- First visit: a stack of cards beside a photo ---------- */
-.first-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:start}
-.first-side{position:sticky;top:calc(var(--hdr) + 32px);display:grid;gap:28px}
-.first-ph{border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5;max-width:340px;background:var(--sky)}
-.first-ph img{width:100%;height:100%;object-fit:cover;object-position:62% 92%;border-radius:0}
-.first-side .sec-head{margin-bottom:12px}
-.steps-rail{position:relative;height:2px;background:var(--hair);overflow:hidden;max-width:340px}
-.steps-rail i{position:absolute;inset:0;background:var(--deep);transform-origin:left;transform:scaleX(var(--fill,1))}
-.stack{display:grid;gap:16px}
-.stack .card{position:sticky;top:calc(var(--hdr) + 32px + var(--i) * 14px);display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start;
-  min-height:216px;padding:clamp(28px,3vw,40px);border-radius:0;background:var(--paper);border:1px solid var(--hair);box-shadow:0 24px 44px -36px rgba(14,59,63,.4)}
-.stack .card:nth-child(2){background:#F7FBFB}
-.stack .card:nth-child(3){background:var(--mist)}
-.stack .card:nth-child(4){background:var(--deep);color:#fff;border-color:var(--deep)}
-.stack .card:nth-child(4) h3{color:#fff}
-.stack .card:nth-child(4) p{color:#CFE6EA}
-.stack .num{font:500 clamp(52px,5vw,76px)/.8 var(--serif);letter-spacing:-.04em;color:var(--teal)}
-.stack .card:nth-child(4) .num{color:var(--sky)}
-.stack h3{font-size:var(--t-h3);letter-spacing:-.015em;margin-bottom:10px;color:var(--deep)}
-.stack p{color:var(--muted);max-width:40ch}
-.stack a{font-weight:600;color:var(--teal)}
-.stack .card:nth-child(4) a{color:var(--sky)}
-@media (max-width:899px){
-  .first-grid{grid-template-columns:1fr}
-  .first-side{position:static}
-  .first-ph{display:none}
-  .stack .card{top:calc(var(--hdr) + 16px + var(--i) * 12px);min-height:180px;gap:18px}
+/* ---------- First visit: four steps in one row of hairline cells ---------- */
+.p-first .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(36px,4vw,56px);border-top:1px solid var(--hair)}
+.p-first .steps li{display:grid;grid-template-columns:1fr;align-content:start;gap:12px;padding:clamp(24px,2.4vw,36px) clamp(20px,2vw,32px) 8px 0;border-bottom:0}
+.p-first .steps li::before{content:none}
+.p-first .steps li + li{padding-left:clamp(20px,2vw,32px);border-left:1px solid var(--hair)}
+.steps .num{font:500 clamp(52px,5vw,76px)/.9 var(--serif);letter-spacing:-.04em;color:var(--teal);margin-bottom:12px}
+.steps h3{font-size:var(--t-h3);letter-spacing:-.015em;color:var(--deep)}
+.steps p{color:var(--muted)}
+.steps a{font-weight:600;color:var(--teal)}
+@media (max-width:1099px){
+  .p-first .steps{grid-template-columns:1fr 1fr}
+  .p-first .steps li:nth-child(3){padding-left:0;border-left:0}
+  .p-first .steps li:nth-child(n+3){border-top:1px solid var(--hair);margin-top:24px}
+}
+@media (max-width:599px){
+  .p-first .steps{grid-template-columns:1fr}
+  .p-first .steps li,.p-first .steps li + li{grid-template-columns:44px 1fr;column-gap:16px;row-gap:6px;padding:22px 0;border-left:0;margin:0}
+  .p-first .steps li + li{border-top:1px solid var(--hair)}
+  .p-first .steps .num{grid-row:span 2;font-size:44px;margin:0}
 }
 
 /* ---------- Questions, closing, footer ---------- */
@@ -223,6 +237,8 @@ main > section:first-child{border-top:0}
 .p-close .bigtel{font-size:clamp(48px,7.6vw,120px);letter-spacing:-.04em}
 .ftr{background:var(--paper);border-top:1px solid var(--hair)}
 .ftr-base{border-top-color:var(--hair);font-size:14px}
+.ftr li a{line-height:1.3;padding:7px 0}
+.now-dot{margin-left:6px}
 
 /* ======================================================================
    Motion. Nothing here runs without .motion (set in the head only when the
@@ -253,17 +269,6 @@ html.motion{scroll-behavior:smooth}
 /* The open-now dot breathes while the clinic is open: it shows something live, so it may loop. */
 .motion .is-open .now-dot{animation:beat 2.4s var(--ease) infinite}
 @keyframes beat{0%{box-shadow:0 0 0 0 rgba(47,158,107,.5)}70%,100%{box-shadow:0 0 0 9px rgba(47,158,107,0)}}
-
-/* Following the reader, where the browser supports scroll-linked animation. Without support the page is simply still. */
-@supports (animation-timeline:view()){
-  /* First visit: each step card settles back as the next covers it, and the rail fills with the steps. */
-  .motion .stack .card{animation:sinkback linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 60%}
-  @keyframes sinkback{to{transform:scale(.96);filter:brightness(.97)}}
-  .first-grid{timeline-scope:--steps}
-  .stack{view-timeline:--steps block}
-  .motion .steps-rail i{animation:rail linear both;animation-timeline:--steps;animation-range:contain 0% contain 100%}
-  @keyframes rail{from{transform:scaleX(.25)}to{transform:scaleX(1)}}
-}
 
 /* Moving between pages: the page underneath changes quickly. */
 @view-transition{navigation:auto}
