@@ -53,8 +53,9 @@ Folders: build in the folder you were given. If none was given and you're in thi
 
 If you were given only a name and an identifier, follow `../essential-redesign/references/gather.md`: the same fixed sources, the same budget, the same rules. Its budget covers gathering facts, reviews and photos; the audit (step 2), network requests and reading the booking or estimate system come on top. Two additions for Standard:
 
-- **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked. Some hosts only show up once the first ones work (a site's font or image servers, a booking system's own image host): ask again for those, in one request.
-- From the Google listing, also note the category it shows, whether hours and a website link appear, how many of the visible reviews have a reply from the owner, and roughly how many photos are the owner's. The pitch uses these (`references/local-search.md` §5).
+- **Asking for network access is not a question to a person.** If a host you need is blocked, request it with the environment tool as gather.md says, even when you were told nobody will answer questions. If the request isn't granted, carry on and note what was blocked. Some hosts only show up once the first ones work (a site's font or image servers, a booking system's own image host): ask again for those, in one request. A request waits until someone answers, sometimes for hours, so ask only for what the work can't be judged without (their site, its fonts and images, the booking or estimate page itself). A host that only serves a booking page's decoration isn't worth the wait: note it and carry on.
+- From the Google listing, also note the category it shows, whether hours and a website link appear, how many of the visible reviews have a reply from the owner, and roughly how many photos are the owner's. Signed out, Google shows a limited view with no "By owner" tab: count the owner's photos from each photo's attribution line (the business's own name), and if no visible review has a reply, write that replies weren't visible rather than that there are none. The pitch uses these (`references/local-search.md` §5).
+- **Reading their own site** takes one read per menu page and isn't held to gather.md's count of about 20, which is for finding things. A long list of reviews on their own site (testimonials, survey comments) is read newest first until you have about 40 readable ones or it runs out; don't page through the rest.
 - Save the identity material: the logo at the best size available, photos of the sign, storefront, van or premises, and anything that shows how they present themselves.
 
 ### 2. Audit the current site
@@ -95,14 +96,14 @@ As Essential step 6, with these changes:
 
 ### 8. Gates
 
-Serve the parent folder (`python3 -m http.server <port>`) and run:
+Serve the parent folder with `nohup python3 -m http.server <port> --bind 127.0.0.1 > server.log 2>&1 &` (a server started as a time-limited background task stops after about 30 minutes; check it still answers before each check) and run:
 
 ```bash
 node scripts/site_check.js http://localhost:<port>/<folder>/ <folder> <scratch>/checks/
 python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/<page>/index.html --also <facts>   # every page with quotes
 ```
 
-and a copy of `../essential-redesign/scripts/states_template.js` filled in for the home page and the booking or estimate page. Its reduced-motion check expects every transition to be off; Standard keeps short opacity and colour fades under reduced motion (`references/motion.md` §5), so set `reducedMotionAllows` in its CONFIG to the list its comment gives for Standard. Anything it still lists as moving is a real failure. If the site books through an outside system, the booking page's copy has no form: set the form selectors to null and check the booking buttons, the phone menu and the bar instead. The site passes when:
+and a copy of `../essential-redesign/scripts/states_template.js` filled in for the home page and the booking or estimate page. Its reduced-motion check expects every transition to be off; Standard keeps short opacity and colour fades under reduced motion (`references/motion.md` §5), so set `reducedMotionAllows` in its CONFIG to the list its comment gives for Standard. Anything it still lists as moving is a real failure. If the site books through an outside system, the booking page's copy has no form: set the form selectors to null and check the booking buttons, the phone menu and the bar instead. The template opens its form in a slide-over; for a form set inline on the page, keep its checks but replace the open step with a scroll to the form. Radio buttons hidden behind styled labels are clicked through their label, not the input. The site passes when:
 
 - `site_check.js` says PASS: no must-fix on any page (no sideways scroll at 360 or 390, no tap target under 24px, no photo shown above its size, no leaked "None" or "undefined", unique titles, one H1 per page, links that resolve, structured data that parses);
 - every quote passes `verify_quotes.py`;
@@ -137,8 +138,8 @@ Skip on a client build. When the skill itself is being changed, read `references
 Everything in Essential's honesty rules holds. At this level, design and the pitch can imply things words don't:
 
 - **Photo correction is not retouching.** Exposure and white balance only; never change, remove or add anything in the work.
-- **Proof carries only facts.** A badge, stat or check never holds "certified", "award", "guaranteed", a rating or a number the inputs don't give. Nothing that looks like a seal they don't have.
-- **Scale implies importance.** Unconfirmed facts (hours, prices, staff) are never set large.
+- **Proof carries only facts.** A badge, stat or check never holds "certified", "award", "guaranteed", a rating or a number the inputs don't give. Nothing that looks like a seal they don't have. A count you made from the gathered reviews ("412 of 430 survey ratings were five stars") counts as given when you checked it by reading, the page names its source and period beside it, and DESIGN.md says how it was counted.
+- **Scale implies importance.** Unconfirmed facts (hours, prices, staff) are never set large. Prices their own booking system or price list shows count as published, and so does a price worked out from their own stated rule, labelled as that rule.
 - **The audit is measured, not judged.** Every finding about the current site is something the owner can see or check, with the number, the date and how it was measured. No mocking, no "outdated" or "ugly". Findings the script marks unverified stay out.
 - **No promises about Google.** Quote Google's own words, say what the site does, and never promise rankings, positions, traffic or a number of customers (`references/local-search.md` §6).
 - **The pitch speaks as Enhanced Site, the site speaks as the business.** How we researched stays in DESIGN.md and the pitch footnote, never on the site.

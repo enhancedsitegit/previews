@@ -35,13 +35,14 @@ Every top-level folder and file, what it holds, and when you'd open it.
 | `standard-site-previews/` | Standard-plan multi-page sites, one folder per business, each served at `/previews/standard-site-previews/<business>/` |
 | [`standard-site-previews/imperial-upholstery/`](https://enhancedsitegit.github.io/previews/standard-site-previews/imperial-upholstery/) | Imperial Decorating & Upholstering, West Hartford, CT, 10 pages plus [`pitch/`](https://enhancedsitegit.github.io/previews/standard-site-previews/imperial-upholstery/pitch/) (the owner pitch). Built by the Standard skill from the name alone |
 | [`standard-site-previews/rockys-barber/`](https://enhancedsitegit.github.io/previews/standard-site-previews/rockys-barber/) | Rocky's Barber Shop, Milford, CT, 7 pages plus [`pitch/`](https://enhancedsitegit.github.io/previews/standard-site-previews/rockys-barber/pitch/) (the owner pitch). Built by the Standard skill from the name alone |
+| [`standard-site-previews/spring-glen-vet/`](https://enhancedsitegit.github.io/previews/standard-site-previews/spring-glen-vet/) | Spring Glen Veterinary Clinic, Hamden, CT, 9 pages plus [`pitch/`](https://enhancedsitegit.github.io/previews/standard-site-previews/spring-glen-vet/pitch/) (the owner pitch). Built by the Standard skill from the name alone |
 | [`standard-site-previews/jt-burke-roofing/`](https://enhancedsitegit.github.io/previews/standard-site-previews/jt-burke-roofing/) | J.T. Burke & Sons (roofing, siding, windows), West Hartford, CT |
 | [`standard-site-previews/elite-heating-air/`](https://enhancedsitegit.github.io/previews/standard-site-previews/elite-heating-air/) | Elite Heating & Air Conditioning, Elk Grove, CA |
 | [`standard-site-previews/first-choice-lawn-tree/`](https://enhancedsitegit.github.io/previews/standard-site-previews/first-choice-lawn-tree/) | First Choice Lawn & Tree Service, Knoxville, TN |
 
 Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the reasoning and the **Facts to confirm** for the owner. That list is the reviewer's checklist before anything goes to a client.
 
-`standard-site-previews/jt-burke-roofing/`, `standard-site-previews/elite-heating-air/` and `standard-site-previews/first-choice-lawn-tree/` are generated: edit their source in `standard-site-build/source/` and run `python3 standard-site-build/build.py`, never the built pages. Each has a `DESIGN.md` and a `LAUNCH.md` (what to change before a site goes live). `standard-site-previews/imperial-upholstery/` and `standard-site-previews/rockys-barber/` are edited directly, like the Essential folders.
+`standard-site-previews/jt-burke-roofing/`, `standard-site-previews/elite-heating-air/` and `standard-site-previews/first-choice-lawn-tree/` are generated: edit their source in `standard-site-build/source/` and run `python3 standard-site-build/build.py`, never the built pages. Each has a `DESIGN.md` and a `LAUNCH.md` (what to change before a site goes live). `standard-site-previews/imperial-upholstery/`, `standard-site-previews/rockys-barber/` and `standard-site-previews/spring-glen-vet/` are edited directly, like the Essential folders.
 
 ## The Essential skill
 

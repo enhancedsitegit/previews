@@ -28,7 +28,7 @@ const CONFIG = {
   bar: '#bar',                              // phone action bar (null if none)
   barOnClass: 'on',                         // class the bar gets when shown
   heroCta: '#hero-cta',                     // the hero's own buttons
-  closing: '#closing',                      // YOUR closing call-to-action band's selector (the bar hides over it)
+  closing: '#closing',                      // YOUR closing call-to-action band's selector (the bar hides over it); null on a page without one
   // Every other way into a panel. Each flow starts from a fresh page load:
   //   name, opener (selector), panel (the dialog it opens),
   //   before(page)  optional steps first, e.g. open the menu,

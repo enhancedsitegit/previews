@@ -23,7 +23,7 @@ Seven qualities. Each has a check you can run on your own screenshots.
 | Quality | What it means | Check |
 |---|---|---|
 | **It looks like them, only better** | Built from their own identity: sign, logo, colours, premises, era, town, trade. A regular customer knows it's theirs at once; a competitor couldn't wear it. | Swap the name for a competitor's down the street. If it still fits, push the concept further. |
-| **Photography leads** | Their best photo is shown big. Photos are part of the layout all the way down (a full-width band, a portrait of the people, a mosaic of the work), not thumbnails in boxes. | At 1440, does the first screen give a real photo at least half its area? Is there a second big photo moment below? |
+| **Photography leads** | Their best photo is shown big. Photos are part of the layout all the way down (a full-width band, a portrait of the people, a mosaic of the work), not thumbnails in boxes. | At 1440, does the first screen give a real photo at least half its area (about 40% in a colour field, where the colour and the headline carry the rest)? Is there a second big photo moment below? |
 | **Type with a voice, at real scale** | A display face that fits their identity, set big against a quiet, very readable text face. The hierarchy is obvious from across the room. | Desktop H1 at least 4× the body size. Squint at the screenshot: can you still see the order of things? |
 | **Composition with rhythm** | Sections differ in shape and density: a full-width moment, an asymmetric split, a tight list, a quiet text band, one dominant section. | Write down each home section's shape. No three in a row the same. |
 | **Proof up front, designed** | The rating and their best reviews are designed objects (a rating badge, a review wall with names), placed where the decision happens, not a line of grey text. | Rating with count visible on the first phone screen, linked to the listing. |
@@ -36,7 +36,7 @@ Essential already does the first and fifth lightly. Standard does all seven, at 
 
 - **Scale:** photos run edge to edge in at least two places, and the headline is bigger; Essential frames its photos in a column.
 - **Depth:** more real content per screen: the work in a filterable set, the people, prices, an hours table with today marked, the policies in plain words.
-- **Proof as a centrepiece:** the rating as a large designed number with its count and source, near reviews with names and dates.
+- **Proof as a centrepiece:** the rating as a large designed number with its count and source, near reviews with names and dates. When every readable review is over two years old, `composition.md` §3 decides instead: the rating stays compact and dated quotes carry the proof.
 - **Finish:** no empty boxes, no half-filled cards, no repeated sentences, nothing that looks like a placeholder.
 
 ## 2. Two ways this went wrong before
@@ -55,7 +55,7 @@ Between the two is the answer: **their identity, art-directed.** Take what is al
    - A family dental practice in a converted house: "Calm and domestic: soft daylight photos of the rooms, a friendly rounded sans, the practice's sage door colour, lots of air."
    - A mobile mechanic with a liveried van: "The van's livery: high-contrast orange and charcoal, a sturdy industrial sans, photos of engines close up and the van on the job."
 3. **Let the concept decide** the display face, the palette, the photo treatment (warm or neutral, tight crops or wide), the shape language (square and solid, or soft and round), and at most **one graphic device taken from their material** (the stripe of their awning, the shape of their sign's border, the rule under their name on the menu board). Use the device in one or two places as a frame or divider, never as wallpaper, never as content.
-4. **Keep their brand equity.** If their logo file is good, use it as it is, big enough to read. If it's only available small or blurry, set the name in the chosen display face, and put "send us your logo file" in Facts to confirm. Never redraw their logo.
+4. **Keep their brand equity.** Use their logo whole, as they use it. If the file is small, show it no wider than the file allows (half its width stays sharp on phones; its full width is acceptable) and put "send us your logo file" in Facts to confirm. Never redraw it, crop it, swap in part of it (the favicon mark) or retype the name beside a piece of it: owners notice their logo changed before anything else. Only when no usable file exists at all, set the name in the chosen display face.
 5. **Test it.** The swap test (§1). The regular-customer test: would someone who has been going there for ten years recognise it as theirs?
 
 ## 4. Look at the best in the trade
@@ -91,8 +91,9 @@ Their competitors in town are research for the decision table (Essential step 2)
 
 ## 7. Photography as layout
 
-- **The best photo leads**, big. Which photo is "best" is decided on the contact sheet: sharp, well lit, shows the place or the work, says something about this business only. Between an empty room and the same room with people at work, prefer the people when the photo is as good: customers choose people.
+- **The best photo leads**, big. Which photo is "best" is decided on the contact sheet: sharp, well lit, shows the place or the work, says something about this business only. Between an empty room and the same room with people at work, prefer the people when the photo is as good: customers choose people. Where customers choose the people (clinics, salons, trainers, small trades), their best photo of a person with a customer, patient or piece of work leads, on phones as well as desktop. A photo that could belong to anyone in the trade (a pet at a window, a tool on a bench) supports; it doesn't lead.
 - **Never show a photo larger than its file allows.** The file must be at least 1.5 times as wide as the photo is shown, in CSS pixels (Essential's rule): a 1500px file can fill 1000px of the layout and no more. `../essential-redesign/scripts/photo_sheet.py` prints each file's limit. This decides the hero form (`composition.md` §2): a full-width hero on a 1440px screen needs a file about 2200px wide; a 1200px file makes a strong split or a framed hero instead. `scripts/photo_set.py` won't enlarge, and `scripts/site_check.js` flags any photo shown above its size. A file can be wide enough and still soft (upscaled, a video still, a phone photo out of focus): look at each large photo at 100% on the screenshot, and show a soft one smaller. Faces the business blurred for privacy read as damage at hero size: lead with another photo, or crop to the work and the room.
+- **When every photo is small** (most under about 600px wide, as copies taken from listings often are), the design carries the size: a colour field or type-led hero, the photos at their own size in shapes, small grids or beside text, and on pages with no photo of their service, a photo of the place or the people at its size rather than a stretched one. Ask in Facts to confirm for the originals: the phone photos behind them are usually several times larger.
 - **Crop with intent.** Tight crops for craft and detail (hands, tools, a finish), wide ones for the place. Decide each photo's focal point and ratio in `photos.json`, so the set reads as one.
 - **Grade them as one set** (`scripts/photo_set.py`): exposure and white balance only, never the colour of the work.
 - **People:** if there are photos of the owner or staff, show them as portraits with names. People choose people.
@@ -105,7 +106,7 @@ Their competitors in town are research for the decision table (Essential step 2)
 - **Icons:** one hand-drawn inline SVG set, one stroke weight, drawn for this site (a few simple shapes). No icon fonts, no emoji, no mixed sets. Leave icons out where a word is clearer.
 - **Buttons:** at least 48px tall, the label says what happens ("Book a visit", "Call (555) 010-0199"), a designed hover, press and focus state.
 - **Borders and shadows:** hairlines where structure is needed, shadows only to lift what floats (menus, the phone bar, a badge over a photo).
-- **The header:** the logo at a size you can read and crisp at 200% (an SVG, or a file at least twice its shown size: a soft logo makes the whole site look second-hand), the nav, the phone number, the main action. On scroll it stays, compact. It never wraps.
+- **The header:** the logo on every page and every screen, even when the hero also shows it large (once the hero scrolls away, the header is the only thing that says whose site this is), at a size you can read and as sharp as the file allows (an SVG or a file twice its shown size is best; a small file is still used whole, at a smaller size, never replaced by part of it, see §3 step 4), the nav, the phone number, the main action. On scroll it stays, compact. It never wraps.
 - **The footer:** a designed ending, not a link dump: the name, address and phone as on the listing, hours, the main action, the page links, their social links, the preview line.
 - **Optical alignment:** the text column's left edge, the logo and the photos line up on one grid. Check at 1440, 1024, 768, 390 and 360.
 

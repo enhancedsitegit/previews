@@ -78,7 +78,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words. Aim for about fifteen phone screens in all (about 10,000 px tall at 390 px wide; a screen either side is fine); if it runs much longer, cut findings and gains before cutting the compares.
+- **Short.** Each block under about 60 words. Aim for about fifteen phone screens in all (about 10,000 px tall at 390 px wide; up to seventeen is fine when every block earns its place); if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 
@@ -92,6 +92,6 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 ## 5. Checking it
 
 - `node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
-- `python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/pitch/index.html --also <facts> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`.
+- `python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/pitch/index.html --also <facts> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence goes in a `<span data-quote>` with its own curly quote marks typed outside the span; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
 - Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
 - Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

@@ -135,7 +135,7 @@ Build only the components your decision table calls for. When you build one, bui
     - Check that the logo and both buttons fit at 360px.
 - **Review cards:**
   - **Structure:** name, then the job or service if you know it, then stars with source and date on their own line, then the review with its strongest sentence in bold, then "Read on Google" (or the source) linking to the original.
-  - **The name is shown as the source shows it.** That might be a full name, a first name and initial, or a survey handle like "MaryD". If the source has none, write what it writes ("Anonymous").
+  - **The name is shown as the source shows it.** That might be a full name, a first name and initial, or a survey handle like "JaneK". If the source has none, write what it writes ("Anonymous").
   - **No page for each review** (surveys, a printed list)? Leave out the per-card link. The source and date line is enough, and one "More reviews" link to the source's page goes after the cards.
   - **Same structure and equal height** in every card. Clip long reviews.
   - **On phones,** a horizontal snap row with the next card peeking in.

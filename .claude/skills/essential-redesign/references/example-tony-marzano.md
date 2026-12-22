@@ -93,6 +93,6 @@ The proof here was a number, the rating, so it went *above* the headline. A busi
 - **A 24/7 line or a call-first layout.** These apply only if your business is urgent and really answers 24/7.
 - **Coupons.** Only if they publish offers.
 - **The three-step booking panel.** A walk-in shop may need directions and hours instead. A studio may need an enquiry with a photo upload.
-- **The headline wording.** It said "Hartford's family plumber, since 1978". Don't write "<Town>'s family <trade>, since <year>" for someone else.
+- **The headline wording.** It said "Hartford's family plumber, since 1978". Don't reuse that line for someone else. The shape (what, where, since when) is fine when the words are theirs.
 - **The small line above the headline.** It held the rating because the rating was the top answer. Don't add a small proof line above your headline by default. Put your top answer where it reads best for your evidence: as a photo, inside the headline itself, or as a verifiable credential.
 - **"Call first, then a pair of secondary buttons, then a photo".** That order fit an emergency. A considered or visual purchase may want the work first.

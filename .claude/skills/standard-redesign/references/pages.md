@@ -32,7 +32,7 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 
 - **Group thin services.** If a service has one photo and two facts, put it on a page with its neighbours ("Repairs, regrouting and sealing"), so no page is padding.
 - **No FAQ page.** Each FAQ answer sits on the page whose question it answers. The estimate page carries the questions about estimates.
-- **No pages without content:** no blog, no reviews page without plenty of reviews, no careers page, no town pages unless the inputs list towns served (town pages are Premium).
+- **No pages without content:** no blog, no reviews page without plenty of reviews (about 30 or more you can read, from the last two years; older ones stay as proof on the pages they fit, with their years), no careers page, no town pages unless the inputs list towns served (town pages are Premium).
 
 ## 2. URLs, files and shared parts
 
@@ -66,7 +66,7 @@ The home page is built from `composition.md`, in the order of the decision table
 Each service page follows the same order, so the set reads as one system:
 
 1. **Breadcrumb:** Home / Services / [Service], small, above the hero.
-2. **Compact hero:** an H1 that names the service and the town ("Drain cleaning in Oakdale"), a lead with the two or three facts that matter most for this service, the main action for this service and the call button, the rating badge, and one photo of this work. It meets the first-screen contract (`composition.md` §1).
+2. **Compact hero:** an H1 that names the service and the town ("Drain cleaning in Oakdale"), a lead with the two or three facts that matter most for this service, the main action for this service and the call button, the rating badge, and one photo of this work. With no photo of this service, the hero is type-led (the headline large on the brand colour or a tint), never a photo of something else (`composition.md` critique item 14). It meets the first-screen contract (`composition.md` §1).
 3. **What's included:** the things the business does for this service, from the inputs, as a list or a few short blocks (prices beside them if published). A price worked out from the business's own stated rule ("cash customers pay 5% less") can be shown, labelled as that rule, with the rule in Facts to confirm. A price their booking system holds but doesn't display stays off the site: they chose not to show it, so ask in Facts to confirm. A general explanation of a term ("horse hair, the traditional stuffing for period seats") is fine; a claim about the business must come from the inputs.
 4. **The work:** the signature interaction showing this service only, or its photos in a grid with captions.
 5. **Proof for this service:** reviews that mention it, word for word with name and source, or a press line with source and year. Leave it out if the inputs have none.
@@ -86,7 +86,7 @@ The action buttons on a service page carry the service: the estimate page with i
 ## 7. The about page
 
 - A compact hero with the history in one sentence and a photo of the place or the people.
-- The story in dated steps (founded, handed on, today), each from the inputs. The year in each step is part of the story; don't print sources or "as of" dates under the steps or the people. Where a source is old or unsure, put it in Facts to confirm instead (Essential's honesty rules).
+- The story in dated steps (founded, handed on, today), each from the inputs. With no dates or history in the inputs, leave the steps out: the page is built around the people and how they work (in their own words and their clients'), and the missing history goes in Facts to confirm. The year in each step is part of the story; don't print sources or "as of" dates under the steps or the people. Where a source is old or unsure, put it in Facts to confirm instead (Essential's honesty rules).
 - The people as cards (name, role, one line), all with photos or none (composition.md §6).
 - Press or customer quotes as cards, each with a source and year, none repeated from the home page.
 - A split on how the work is done (in-house, by whom), with the photo that shows it.
@@ -102,6 +102,8 @@ The action buttons on a service page carry the service: the estimate page with i
 ## 9. The estimate or booking page
 
 **If the business books through a working online system** (a booking app or scheduler with a stable link), this page doesn't rebuild it. Its first screen is a compact hero with no photo (the first-screen photo rule in `composition.md` §1 doesn't apply to this page, or to the estimate form page below): the heading, the big booking button and the phone. Below it, the page says how booking works (the business's own policies, such as deposits, cancellations and walk-ins, in their words), links to the system with a big button whose label says where it goes ("Book on our booking page", or "Book online" with a small leaving-the-site icon and that destination in its accessible name; no extra sentence explaining the button), offers the phone as the other way, and lists the services with their prices if published, each linking to the system. A service the system lists without a description gets none on the site, or only what its name already says; don't write one. Every "Book" button on the site goes to the system, or to the service's own booking link if there is one. List the choice in Facts to confirm.
+
+**If the system only serves existing clients** (a portal that opens on "Log in" or "Find your account"), the page does both: the portal button for existing clients, then the request form below for new ones, each with a one-line heading saying who it is for. Ask in Facts to confirm whether new clients can use the portal and where form requests should go.
 
 **Otherwise, an estimate or request form:**
 

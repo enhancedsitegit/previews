@@ -55,6 +55,7 @@ The business's own reviews are the best evidence you have. They are its real cus
    - **Output:** the date range, the rating spread, each theme's count and share with sample sentences, the names that recur across reviews (likely staff; check each one), and the most repeated phrases. The phrases help you find themes you missed.
    - Theme words match at the start of a word, so `car` also counts "care" and `fee` counts "feel". End a word with `\b` to match it whole (`car\b|curbside`).
    - Read `--help` for options.
+   - It counts words, so it misses reviews that say the thing in other words. Before you print a count, read the reviews for that theme yourself, and write "at least" or the count you checked, not the script's.
 3. **Pick quotes.** For each strong review, mark its single strongest sentence; you'll bold it on the card. Prefer quotes that answer a question in your table, and keep a spread across jobs and dates.
 4. **Look at the lower ratings, if any.** They show what customers fear. Can the page answer that fear honestly (for example how pricing works, or what happens after you call)?
 5. **Note comparisons and backstories**, such as "called five places", "after the dealer quoted double" or "our old dentist retired". They tell you who arrives at the site and what they're comparing against.
@@ -69,7 +70,7 @@ Record the counts with the date range, for example "Maria named in 14 of 100 rev
 
 Some businesses have their reviews somewhere else: post-visit surveys from their booking system, Yelp, Facebook, a trade directory.
 - **Name the source plainly** wherever reviews appear ("post-visit surveys", "on Yelp"), with the count and the date range. Link to the source page if there is one. Leave out "Read on Google" if the reviews aren't from Google.
-- **State a figure you can check from the data** ("903 of 959 gave five stars"), not a score the source computes in a way you can't see. Never turn it into a Google-style star average.
+- **State a figure you can check from the data** ("412 of 430 gave five stars"), not a score the source computes in a way you can't see. Never turn it into a Google-style star average.
 - **If the newest review is years old,** show the dates anyway and never call the reviews recent. The proof line carries the date range ("2017–2021"). Put "collect current Google reviews" first in Facts to confirm.
 - Old reviews can name people who have since left. Before quoting one that names a person, check whether that person is on the business's own current pages (see the honesty rules in SKILL.md).
 
