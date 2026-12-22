@@ -87,6 +87,7 @@ const LEAK = [
         tels: [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href').replace(/[^\d+]/g, '')),
         hrefs: [...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith(location.origin)),
         ids: [...document.querySelectorAll('[id]')].map(e => e.id),
+        tabsCut: [...document.querySelectorAll('[role=tablist]')].filter(l => l.getClientRects().length).filter(l => l.scrollWidth > l.clientWidth + 1 || [...l.querySelectorAll('[role=tab]')].some(t => { const r = t.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); })).map(l => l.getAttribute('aria-label') || l.id || 'tabs'),
         ld,
       };
     });
@@ -103,6 +104,7 @@ const LEAK = [
     if (d.h1.length !== 1) must.push(`/${pg}: ${d.h1.length} H1 headings (one expected)${d.h1.length ? ': ' + d.h1.join(' | ') : ''}`);
     d.ld.forEach(l => { if (!l.ok) must.push(`/${pg}: structured data does not parse (${l.err})`); else if (/AggregateRating|Review/.test(l.type)) should.push(`/${pg}: structured data has ${l.type}; leave ratings and reviews out (local-search.md §4)`); });
     per[pg].ld = d.ld.filter(l => l.ok).map(l => l.type).join('; ');
+    d.tabsCut.forEach(t => should.push(`/${pg}: tabs "${t}" don't fit one row at 390px (some run off the edge or scroll); give them short labels on phones (motion.md, segmented tabs)`));
     d.tels.forEach(t => (phones[t] = phones[t] || new Set()).add(pg));
     d.hrefs.forEach(h => links.add(h + '\u0000' + pg));
     // same-page anchors
