@@ -67,7 +67,7 @@ Match motion to how often something happens:
 
 These recipes come from an earlier Standard build. Copy the approach, not the exact numbers, when a site needs something different. Code taken from `../essential-redesign/references/patterns.md` or `assets/pitch-compare.html` keeps its behaviour but not its timings: retime it to this file's curves and durations.
 
-- **Header:** sticky, translucent with `backdrop-filter:saturate(1.8) blur(20px)`, a solid near-white fallback without blur support. Over a dark or colour-field hero, the header takes the hero's own colour while it sits over the hero (or the hero runs up under it), so there is no seam; the light glass starts once the page scrolls past. A hairline fades in once the page scrolls (0.3s).
+- **Header:** sticky, translucent with `backdrop-filter:saturate(1.8) blur(20px)`, a solid near-white fallback without blur support. Over a dark or colour-field hero, the header takes the hero's own colour while it sits over the hero (or the hero runs up under it), so there is no seam; the light glass starts once the page scrolls past. Only when the logo still reads on that colour (a light version of it exists, or its colours are clear on the dark): a full-colour logo that fades into the hero keeps a light header, and the hero meets it as a clearly different colour (`composition.md` critique item 13). A hairline fades in once the page scrolls (0.3s).
 - **Current-section indicator:** one pill behind the nav links that slides to the section in view (`--ease-move`, `--t-move`), rather than a background snapping from link to link. Position it with `transform` from the link's `offsetLeft` and width. Place it once without a transition, then turn the transition on, so it never slides in from the left edge on load. Recompute on resize and when fonts load.
 - **Hero and sections:** no entrance at all. They are on the page, fully visible, from the first paint.
 - **Images:** lazy images get a class that sets `opacity:0`, then fade in over 0.6s on `load` (and on `error`, so a broken image never stays invisible). Images already loaded when the script runs show at once. Every image sits on a tinted placeholder background, has width and height set, and never shifts the layout. Leave out images that overlap another image, like the two halves of a compare slider: a fade there shows both photos at once for half a second.
@@ -109,7 +109,7 @@ Run after the critique list, on a desktop and a phone-sized window:
 
 1. Does every animation have a job, and is nothing looping, bouncing or counting?
 2. Is every section, card and heading simply there when you scroll to it, with nothing fading or sliding in?
-3. Are only the tokens in §2 used for curves and times?
+3. Are only the curves in §2 used, and only the §2 durations or the values the §4 recipes give?
 4. Does anything make the visitor wait before they can click or scroll?
 5. Do leaving animations run faster than arriving ones?
 6. On a phone, does a tap ever leave a card in its hover state?

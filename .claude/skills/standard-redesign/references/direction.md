@@ -36,7 +36,7 @@ Essential already does the first and fifth lightly. Standard does all seven, at 
 
 - **Scale:** photos run edge to edge in at least two places, and the headline is bigger; Essential frames its photos in a column.
 - **Depth:** more real content per screen: the work in a filterable set, the people, prices, an hours table with today marked, the policies in plain words.
-- **Proof as a centrepiece:** the rating as a large designed number with its count and source, near reviews with names and dates.
+- **Proof as a centrepiece:** the rating as a large designed number with its count and source, near reviews with names and dates. When every readable review is over two years old, `composition.md` §3 decides instead: the rating stays compact and dated quotes carry the proof.
 - **Finish:** no empty boxes, no half-filled cards, no repeated sentences, nothing that looks like a placeholder.
 
 ## 2. Two ways this went wrong before

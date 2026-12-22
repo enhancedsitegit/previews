@@ -66,7 +66,7 @@ The home page is built from `composition.md`, in the order of the decision table
 Each service page follows the same order, so the set reads as one system:
 
 1. **Breadcrumb:** Home / Services / [Service], small, above the hero.
-2. **Compact hero:** an H1 that names the service and the town ("Drain cleaning in Oakdale"), a lead with the two or three facts that matter most for this service, the main action for this service and the call button, the rating badge, and one photo of this work. It meets the first-screen contract (`composition.md` §1).
+2. **Compact hero:** an H1 that names the service and the town ("Drain cleaning in Oakdale"), a lead with the two or three facts that matter most for this service, the main action for this service and the call button, the rating badge, and one photo of this work. With no photo of this service, the hero is type-led (the headline large on the brand colour or a tint), never a photo of something else (`composition.md` critique item 14). It meets the first-screen contract (`composition.md` §1).
 3. **What's included:** the things the business does for this service, from the inputs, as a list or a few short blocks (prices beside them if published). A price worked out from the business's own stated rule ("cash customers pay 5% less") can be shown, labelled as that rule, with the rule in Facts to confirm. A price their booking system holds but doesn't display stays off the site: they chose not to show it, so ask in Facts to confirm. A general explanation of a term ("horse hair, the traditional stuffing for period seats") is fine; a claim about the business must come from the inputs.
 4. **The work:** the signature interaction showing this service only, or its photos in a grid with captions.
 5. **Proof for this service:** reviews that mention it, word for word with name and source, or a press line with source and year. Leave it out if the inputs have none.
@@ -86,7 +86,7 @@ The action buttons on a service page carry the service: the estimate page with i
 ## 7. The about page
 
 - A compact hero with the history in one sentence and a photo of the place or the people.
-- The story in dated steps (founded, handed on, today), each from the inputs. The year in each step is part of the story; don't print sources or "as of" dates under the steps or the people. Where a source is old or unsure, put it in Facts to confirm instead (Essential's honesty rules).
+- The story in dated steps (founded, handed on, today), each from the inputs. With no dates or history in the inputs, leave the steps out: the page is built around the people and how they work (in their own words and their clients'), and the missing history goes in Facts to confirm. The year in each step is part of the story; don't print sources or "as of" dates under the steps or the people. Where a source is old or unsure, put it in Facts to confirm instead (Essential's honesty rules).
 - The people as cards (name, role, one line), all with photos or none (composition.md §6).
 - Press or customer quotes as cards, each with a source and year, none repeated from the home page.
 - A split on how the work is done (in-house, by whom), with the photo that shows it.
