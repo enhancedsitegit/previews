@@ -118,6 +118,8 @@ For businesses customers visit, follow Essential's rule (`../essential-redesign/
 - **One dominant section** below the hero (usually the signature), clearly the biggest thing on the page after the hero.
 - **A second photo moment:** at least one full-width or large photo below the hero, when the photos allow.
 - **Spacing:** about 120 to 160px between major sections on desktop and 72 to 96px on phones, the same value every time; tighter inside a group. A 180px gap before one section and 120px before the next reads as a mistake, and so does an empty area under a caption or a card because its neighbour is taller. Content width about 1200 to 1320px, text columns narrower.
+- **Columns end together.** In a split section on desktop, the two columns end within about 120px of each other, or the short one is sticky (it follows the long one as the page scrolls). A heading alone in a left column beside a long list, or a small photo and quote floating beside a tall grid, leaves an empty column that two directors marked as unfinished: stack them, or balance them.
+- **One alignment per block.** A centred heading has centred text and centred buttons under it; a left-aligned one has them on the left. On phones, the main buttons are full width in every section or content width in every section, not one and then the other.
 - **Each heading says something new.** The section after the hero doesn't restate the H1's claim in other words ("The plumber who turns up on time", then "Customers say he turns up on time"): let the quotes say it.
 - **Section headings** share one style, but not every section needs one: a full-width photo with a caption or a big pull quote can stand on its own.
 
