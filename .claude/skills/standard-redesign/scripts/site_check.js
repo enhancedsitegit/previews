@@ -69,7 +69,15 @@ const desktopLayout = () => {
   });
   const sizes = Object.keys(frames).map(Number).sort((a, b) => b - a);
   const roundFrames = sizes.length > 2 ? [`${sizes.length} sizes (${sizes.map(s => s + 'px').join(', ')})`] : [];
-  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames };
+  const rgb = c => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+  const lum = c => { const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const bgOf = e => { for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+  const bands = [...document.querySelectorAll('main > *, main > * > section, body > section')].filter(e => e.getBoundingClientRect().height > 120);
+  const pale = [...new Set(bands.map(bgOf))].filter(c => lum(c) > 0.85);
+  const tints = pale.length > 2 ? [`${pale.length} pale backgrounds (${pale.join(', ')})`] : [];
+  const ruled = [...document.querySelectorAll('main blockquote, main figure')].filter(q => vis(q) && (q.tagName === 'BLOCKQUOTE' || q.querySelector('blockquote, q'))).filter(q => parseFloat(getComputedStyle(q).borderLeftWidth) >= 2 || parseFloat(getComputedStyle(q).borderInlineStartWidth) >= 2);
+  const ruledQuotes = ruled.length > 2 ? [`${ruled.length} quotes with a rule down the left`] : [];
+  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes };
 };
 
 const phoneAlign = () => {
@@ -181,10 +189,12 @@ const LEAK = [
     per[pg].ld = d.ld.filter(l => l.ok).map(l => l.type).join('; ');
     const al = await p.evaluate(phoneAlign).catch(() => ({ alignMix: [], credit: [] }));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
-    const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [] }));
+    const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [] }));
     await p.setViewportSize({ width: 390, height: 844 });
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (composition.md §11)`));
     dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (direction.md §7)`));
+    (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; white plus one pale tint, and a strong colour for contrast; near-identical tints blur into each other (direction.md §6)`));
+    (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (direction.md §9)`));
     dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (direction.md §7)`));
     (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (direction.md §8)`));
     al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (composition.md §11)`));

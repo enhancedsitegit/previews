@@ -26,7 +26,7 @@ There is no fixed section order. The home page's order comes from the decision t
 - what the business does and where (in the H1 or right under it);
 - the proof: the Google rating with stars and the count, linked to the listing, when it is 4.0 or higher (gather.md); otherwise the strongest visible proof (real work, a credential with its number);
 - the primary action, full width or nearly, and at most one secondary;
-- for businesses customers visit, the street and town with a Directions link;
+- for businesses customers visit, the street and town with a Directions link, and the hours: the open-now status when the hours are confirmed (§8), otherwise today's hours or a one-line summary as the site's hours table states them ("Monday to Friday, 9am to 5pm, closed 1 to 2pm"); two reviewers in a row called hours in the first screen the thing that wins a phone customer, and the build without them lost the point;
 - a real photo clearly in view, unless the design is type-led (`direction.md` §7).
 
 At 360×640 the primary action is still visible.
