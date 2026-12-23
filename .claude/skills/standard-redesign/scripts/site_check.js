@@ -94,9 +94,10 @@ const phoneAlign = () => {
     const hr = h.getBoundingClientRect(), br = box.getBoundingClientRect();
     if (r - l < 0.9 * br.width && Math.abs((l + r) / 2 - (hr.left + hr.right) / 2) > 24) out.push(`"${h.textContent.trim().replace(/\s+/g, ' ').slice(0, 50)}" is centred, its buttons are not`);
   });
+  const statusN = [...document.querySelectorAll('body *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && /^\s*(open now|closed now|closing soon|closed today)/i.test(n.textContent)) && vis(e)).length;
   const ft = [...document.querySelectorAll('footer')].map(f => f.innerText).join(' ');
   const credit = ft.match(/[^.\n]*(\bfonts?\b[^.\n]*licen[cs]e|open font licen[cs]e|\b(designed|built|made|website|site) by\b|powered by)[^.\n]*/i);
-  return { alignMix: out, credit: credit ? [credit[0].trim().slice(0, 90)] : [] };
+  return { alignMix: out, credit: credit ? [credit[0].trim().slice(0, 90)] : [], statusN };
 };
 
 
@@ -188,6 +189,18 @@ const LEAK = [
     d.ld.forEach(l => { if (!l.ok) must.push(`/${pg}: structured data does not parse (${l.err})`); else if (/AggregateRating|Review/.test(l.type)) should.push(`/${pg}: structured data has ${l.type}; leave ratings and reviews out (local-search.md §4)`); });
     per[pg].ld = d.ld.filter(l => l.ok).map(l => l.type).join('; ');
     const al = await p.evaluate(phoneAlign).catch(() => ({ alignMix: [], credit: [] }));
+    await p.setViewportSize({ width: 360, height: 640 }); await p.evaluate(() => scrollTo(0, 1400)); await p.waitForTimeout(700);
+    const bar = await p.evaluate(() => {
+      const out = [];
+      document.querySelectorAll('body *').forEach(e => {
+        const s = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (s.position !== 'fixed' || r.height < 30 || r.height > 160 || r.bottom < innerHeight - 4 || r.width < innerWidth * 0.8 || s.visibility === 'hidden' || +s.opacity < 0.5) return;
+        e.querySelectorAll('a, button').forEach(b => { const q = b.getBoundingClientRect(); if (q.width && (b.scrollWidth > b.clientWidth + 1 || q.right > innerWidth + 1 || q.left < -1)) out.push((b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30)); });
+      });
+      return [...new Set(out)];
+    }).catch(() => []);
+    bar.forEach(x => should.push(`/${pg}: at 360, the phone bar's "${x}" is cut off or runs off the screen; shorten its label or drop to icons with labels under them`));
+    await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
     const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [] }));
     await p.setViewportSize({ width: 390, height: 844 });
@@ -196,6 +209,7 @@ const LEAK = [
     (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; white plus one pale tint, and a strong colour for contrast; near-identical tints blur into each other (direction.md §6)`));
     (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (direction.md §9)`));
     dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (direction.md §7)`));
+    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the first screen and beside the hours (composition.md §8)`);
     (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (direction.md §8)`));
     al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (composition.md §11)`));
     d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (direction.md §3, step 4)`));
