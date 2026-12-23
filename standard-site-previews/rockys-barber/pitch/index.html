@@ -1,304 +1,295 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rocky's Barber Shop: your new website, and why</title>
-<meta name="description" content="For Rocky’s Barber Shop: what today’s website does on a phone, what the new site does instead, and how it helps on Google Maps.">
+<meta name="description" content="What we found on the Rocky's Barber Shop website, what the new site does about it, and how it helps on Google Maps. Prepared by Enhanced Site.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%226%22%20fill%3D%22%233A1D19%22%2F%3E%3C%2Fsvg%3E">
-<link rel="preload" href="../assets/fonts/barlow-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#2b1614">
+<script>document.documentElement.className='js'+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':' motion')</script>
+<link rel="preload" href="../assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/source-sans-3-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../assets/img/favicon.png" type="image/png">
 <style>
-@font-face{font-family:"Barlow Condensed";src:url(../assets/fonts/barlow-condensed-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Source Sans 3";src:url(../assets/fonts/source-sans-3-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
-:root{--chalk:#F7F2E8;--cream:#EFE7D7;--ink:#1E1815;--muted:#5C534C;--line:#DDD3C3;--red:#A3242B;--red-dark:#861C22;--mahogany:#3A1D19;--on-dark-muted:#C9B8A6;
-  --display:"Barlow Condensed","Arial Narrow",sans-serif;--text:"Source Sans 3",system-ui,sans-serif;--focus:var(--ink);
-  --cmp-today:#7A6F67;--cmp-new:#A3242B;--cmp-tint:#EFE7D7;--cmp-line:#DDD3C3;--cmp-ink:#1E1815;--cmp-muted:#5C534C;
-  --ease:cubic-bezier(.25,.1,.25,1);--ease-out:cubic-bezier(.23,1,.32,1)}
+@font-face{font-family:"Barlow Condensed";src:url(../assets/fonts/barlow-condensed-600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Source Sans 3";src:url(../assets/fonts/source-sans-3-wght.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{--paper:#fdfbf7;--cream:#f3ebde;--ink:#21150f;--muted:#5f514a;--line:#d9ccb9;--wood:#2b1614;--wood-text:#efe6d6;--wood-muted:#cdbfae;--red:#8c2328;--red-press:#74191d;
+  --ease-out:cubic-bezier(.23,1,.32,1);--ease-move:cubic-bezier(.32,.08,.24,1);--ease:cubic-bezier(.25,.1,.25,1);--t-press:.16s;--t-hover:.24s;--t-move:.42s;
+  --cmp-today:#9a2b2b;--cmp-new:#2e6b4f;--cmp-tint:#f3ebde;--cmp-line:#d9ccb9;--cmp-ink:#21150f;--cmp-muted:#5f514a;--gut:clamp(20px,4vw,48px)}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--chalk);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
-@media (min-width:760px){body{font-size:18px}}
-img{display:block;max-width:100%;height:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 "Source Sans 3",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+@media (max-width:759px){body{font-size:17px}}
+::selection{background:#f0d3d4}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;line-height:1.05;word-spacing:.08em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,72px)}
+h2{font-size:clamp(34px,4vw,52px);margin-bottom:clamp(20px,2.4vw,32px)}
+h3{font-size:clamp(25px,2.2vw,30px);margin-bottom:8px}
 p{margin:0 0 1em;text-wrap:pretty}
-h1,h2,h3{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;line-height:1.05}
-h1{font-size:40px;line-height:1}
-h2{font-size:34px}
-h3{font-size:24px;line-height:1.15}
-@media (min-width:760px){h1{font-size:56px}h2{font-size:46px}h3{font-size:27px}}
-@media (min-width:1100px){h1{font-size:66px}}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:2px}
-.dark{--focus:#fff}
 .nw{white-space:nowrap}
-.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
-.sec{padding:56px 0}
-@media (min-width:1000px){.sec{padding:112px 0}}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:calc(1200px + 2*var(--gut));margin:0 auto;padding:0 var(--gut)}
+.sec{padding:clamp(64px,8vw,112px) 0}
+.tint{background:var(--cream)}
 .muted{color:var(--muted)}
-.small{font-size:15px;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:6px;background:var(--red);color:#fff;font:650 17px/1 var(--text);text-decoration:none;white-space:nowrap;transition:background-color .24s var(--ease),transform .16s var(--ease-out);user-select:none}
-@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--red-dark)}}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--red);color:#fff;font:650 18px/1 "Source Sans 3",sans-serif;text-decoration:none;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;transition:transform var(--t-press) var(--ease-out)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red-press);transform:translateY(101%);transition:transform var(--t-move) var(--ease-out)}
 .btn:active{transform:scale(.97)}
-.tlink{font-weight:650;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:rgb(30 24 21/.35)}
-q{quotes:"“" "”"}
+@media (hover:hover) and (pointer:fine){.btn:hover::before{transform:none}}
 
-/* Opening */
-.top{background:var(--mahogany);color:var(--chalk);--focus:#fff}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
-.top img{width:110px}
-.top p{margin:0;font-size:15px;color:var(--on-dark-muted);text-align:right}
-.open{display:grid;gap:40px;padding-top:44px}
-@media (min-width:1000px){.open{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;align-items:start;padding-top:72px}}
-.open .lead{font-size:19px;color:var(--muted);margin:22px 0 26px;max-width:34em}
-@media (min-width:1000px){.open .lead{font-size:21px}}
-.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 32px;margin:0 0 28px;padding:0}
-.facts div{display:flex;flex-direction:column}
-.facts dt{order:2;font-size:15px;color:var(--muted)}
-.facts dd{order:1;margin:0;font:600 40px/1 var(--display)}
+/* opening */
+.op{background:var(--wood);color:var(--wood-text);padding:clamp(36px,6vw,88px) 0 clamp(56px,7vw,96px);--focus:#fff}
+.op :focus-visible{outline-color:#fff}
+.op-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(32px,6vw,96px);align-items:center}
+.prep{font-size:16px;color:var(--wood-muted);margin-bottom:22px}
+.op h1{color:#fff;max-width:14ch}
+.op .lead{font-size:clamp(18px,1.5vw,21px);margin:22px 0 30px;max-width:44ch}
+.checker{height:14px;background:conic-gradient(var(--ink) 25%,var(--paper) 0 50%,var(--ink) 0 75%,var(--paper) 0) 0 0/14px 14px}
+@media (max-width:899px){.op-grid{grid-template-columns:1fr}.op .cmpx{max-width:400px}}
 
-/* Findings */
-.finds{display:grid;gap:0;margin-top:36px;border-top:2px solid var(--ink)}
-.find{display:grid;gap:12px 48px;padding:24px 0;border-bottom:1px solid var(--line)}
-@media (min-width:900px){.find{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.find .why{color:var(--muted);margin:10px 0 0;font-size:16.5px}
-.tn{display:grid;gap:12px}
-@media (min-width:600px){.tn{grid-template-columns:1fr 1fr}}
-.tn div{padding:14px 16px;border-radius:10px;font-size:16px;line-height:1.5}
-.tn b{display:block;font:600 19px/1.1 var(--display);margin-bottom:6px}
-.tn .today{background:#fff;box-shadow:0 0 0 1px var(--line)}
-.tn .new{background:var(--mahogany);color:var(--chalk)}
-.tn .new b{color:#fff}
-.ev{margin:12px 0 0;max-width:390px}
-.ev img{border:1px solid var(--line);border-radius:8px}
-.ev figcaption{font-size:14.5px;color:var(--muted);margin-top:6px}
-.ev-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
-
-/* Gains */
-.gains{display:grid;gap:26px;margin:36px 0 0;padding:0;list-style:none;counter-reset:g}
-@media (min-width:760px){.gains{grid-template-columns:1fr 1fr;gap:30px 48px}}
-.gains li{border-top:2px solid var(--ink);padding-top:16px}
-.gains p{margin:8px 0 0;color:var(--muted);font-size:16.5px}
-.voice{margin:30px 0 0;padding:4px 0 4px 22px;border-left:3px solid var(--mahogany);max-width:40em}
-.voice blockquote{margin:0 0 8px;font:600 26px/1.18 var(--display)}
-.voice figcaption{font-size:15px;color:var(--muted)}
-
-/* Maps */
-.bg-cream{background:var(--cream)}
-.gq{font:600 30px/1.15 var(--display);margin:18px 0 6px;max-width:28em}
-.factors{display:grid;gap:22px;margin:30px 0 0}
-@media (min-width:900px){.factors{grid-template-columns:repeat(3,1fr);gap:28px}}
-.factor{background:#fff;border-radius:10px;padding:22px;box-shadow:0 0 0 1px var(--line)}
-.factor .g{font-size:16px;color:var(--muted);margin:8px 0 12px}
-.factor p:last-child{margin:0}
-.todo{margin:34px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:46em}
-.todo li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
-.todo li::before{content:"";width:18px;height:18px;margin-top:5px;border:2px solid var(--ink);border-radius:4px}
-.nopay{margin:34px 0 0;padding:20px 22px;border-left:3px solid var(--ink);background:#fff;font:600 23px/1.25 var(--display);max-width:40em}
-.nopay cite{display:block;font:400 15px/1.5 var(--text);color:var(--muted);font-style:normal;margin-top:6px}
-
-/* Kept, needs, close */
-.two{display:grid;gap:40px}
-@media (min-width:900px){.two{grid-template-columns:1fr 1fr;gap:64px}}
-.two ul,.two ol{margin:18px 0 0;padding-left:22px}
-.two li{margin-bottom:10px}
-.close{background:var(--mahogany);color:var(--chalk);--focus:#fff}
-.close .muted,.close .small{color:var(--on-dark-muted)}
-.foot{font-size:14.5px;line-height:1.55;color:var(--on-dark-muted);border-top:1px solid rgb(247 242 232/.16);margin-top:48px;padding-top:22px}
-.foot p{margin:0 0 8px}
-
-/* Compare (assets/pitch-compare.html, restyled) */
+/* compare (from assets/pitch-compare.html, restyled and retimed) */
 @property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cmpx{--p:50%;margin:0;max-width:400px}
 .cmpx.wide{max-width:960px;margin-top:40px}
-.cmpx.anim{transition:--p 300ms cubic-bezier(.16,1,.3,1)}
+.cmpx.anim{transition:--p .5s var(--ease-move)}
 .cmpx-legend{display:flex;justify-content:space-between;margin:0 -8px 8px}
-.cmpx-legend button{appearance:none;border:0;background:none;font:650 15px/1 var(--text);color:var(--cmp-muted);min-height:44px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:background-color 150ms cubic-bezier(.16,1,.3,1),color 150ms cubic-bezier(.16,1,.3,1)}
+.cmpx-legend button{appearance:none;border:0;background:none;font:650 15px/1 "Source Sans 3",sans-serif;color:var(--cmp-muted);min-height:44px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:background-color var(--t-hover) var(--ease),color var(--t-hover) var(--ease)}
 .cmpx-legend button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cmp-today)}
 .cmpx-legend [data-show=after]::before{background:var(--cmp-new)}
-.cmpx-legend button:hover,.cmpx-legend button[aria-pressed=true]{background:var(--cmp-tint);color:var(--cmp-ink)}
+.cmpx-legend button[aria-pressed=true]{background:var(--cmp-tint);color:var(--cmp-ink)}
+@media (hover:hover) and (pointer:fine){.cmpx-legend button:hover{background:var(--cmp-tint);color:var(--cmp-ink)}}
+.op .cmpx-legend button{color:var(--wood-text)}
+.op .cmpx-legend button::before{background:#e07b72}
+.op .cmpx-legend [data-show=after]::before{background:#7fc29c}
+.op .cmpx-legend button[aria-pressed=true]{background:rgb(255 255 255/.14);color:#fff}
+@media (hover:hover) and (pointer:fine){.op .cmpx-legend button:hover{background:rgb(255 255 255/.14);color:#fff}}
 .cmpx-frame{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--cmp-line);background:var(--cmp-tint);box-shadow:0 24px 50px -28px rgb(0 0 0/.45);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.op .cmpx-frame{border-color:#5b3b34}
 .wide .cmpx-frame{border-radius:14px}
 .cmpx-frame img{width:100%;pointer-events:none;-webkit-user-drag:none}
 .cmpx-after{position:absolute;inset:0;overflow:hidden;transform:translateX(var(--p))}
 .cmpx-after img{position:absolute;inset:0;height:100%;transform:translateX(calc(var(--p) * -1))}
 .cmpx-rule{position:absolute;inset:0;transform:translateX(var(--p));pointer-events:none}
 .cmpx-rule::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.2)}
-.cmpx-knob{position:absolute;top:50%;left:clamp(calc(26px - var(--p)),0px,calc(100% - 26px - var(--p)));width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--cmp-ink);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgb(0 0 0/.55),0 0 0 1px rgb(0 0 0/.14);pointer-events:auto;touch-action:none;cursor:ew-resize}
-.cmpx-knob:focus-visible{outline:3px solid var(--cmp-ink);outline-offset:3px;border-radius:50%}
+.cmpx-knob{position:absolute;top:50%;left:clamp(calc(26px - var(--p)),0px,calc(100% - 26px - var(--p)));width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--cmp-ink);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgb(0 0 0/.55),0 0 0 1px rgb(0 0 0/.14);pointer-events:auto;touch-action:none;cursor:ew-resize;transition:transform var(--t-hover) var(--ease-out),box-shadow var(--t-hover) var(--ease)}
+@media (hover:hover) and (pointer:fine){.cmpx-knob:hover{transform:scale(1.06)}}
+.cmpx-knob:active{transform:scale(1.12);box-shadow:0 12px 26px -8px rgb(0 0 0/.6),0 0 0 1px rgb(0 0 0/.14)}
+.cmpx-knob:focus-visible{outline:3px solid var(--cmp-new);outline-offset:3px;border-radius:50%}
+.op .cmpx-knob:focus-visible{outline-color:#fff}
 .cmpx figcaption{margin-top:16px}
-.cmpx-hint{font-size:15px;color:var(--cmp-muted)}
-.cmpx-key{margin:14px 0 0;display:grid;gap:12px}
+.cmpx-hint{font-size:15px;color:var(--cmp-muted);margin:0}
+.op .cmpx-hint,.op .note{color:var(--wood-muted)}
+.cmpx-key{margin:14px 0 0;display:grid;gap:10px}
 .wide .cmpx-key{gap:12px 40px}
 @media (min-width:760px){.wide .cmpx-key{grid-template-columns:1fr 1fr}}
-.cmpx-key div{font-size:15.5px;line-height:1.5;color:var(--cmp-muted)}
+.cmpx-key div{font-size:16px;line-height:1.5;color:var(--cmp-muted)}
+.op .cmpx-key div{color:var(--wood-text)}
 .cmpx-key dt{display:inline;font-weight:700;color:var(--cmp-ink)}
+.op .cmpx-key dt{color:#fff}
 .cmpx-key dt::after{content:": "}
 .cmpx-key dd{display:inline;margin:0}
-.note{font-size:14.5px;color:var(--cmp-muted);margin-top:8px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-property:opacity,color,background-color!important}.btn:active{transform:none}}
+.note{font-size:15px;color:var(--muted);margin:10px 0 0}
+
+/* findings */
+.find{list-style:none;margin:0;padding:0;counter-reset:f}
+.find > li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(28px,4vw,56px);padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--line);align-items:start}
+.find > li:last-child{border-bottom:1px solid var(--line)}
+.find p{margin:0}
+.tn{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.box{border-radius:8px;padding:16px 18px;font-size:16.5px;line-height:1.5}
+.box b{display:block;font-size:14px;letter-spacing:.02em;margin-bottom:4px}
+.box.today{background:#f7e9e7;border:1px solid #e6c9c4}
+.box.today b{color:#8a2a26}
+.box.new{background:#e9f1ec;border:1px solid #c6dccf}
+.box.new b{color:#235a40}
+.ev{margin:16px 0 0;max-width:240px}
+.ev img{border:1px solid var(--line);border-radius:6px}
+.ev figcaption{font-size:15px;color:var(--muted);margin-top:6px}
+@media (max-width:899px){.find > li{grid-template-columns:1fr}}
+@media (max-width:519px){.tn{grid-template-columns:1fr}}
+
+/* gains */
+.gains{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,48px) clamp(28px,5vw,72px);list-style:none;margin:0;padding:0}
+.gains p{margin:0}
+.gains blockquote{margin:12px 0 0;font-size:17px;line-height:1.5}
+.gains blockquote p{margin:0}
+.by{font-size:15px;color:var(--muted);margin-top:4px}
+@media (max-width:759px){.gains{grid-template-columns:1fr}}
+
+/* google */
+.gq{margin:0 0 32px;max-width:52ch;font-size:clamp(19px,1.6vw,22px);line-height:1.5}
+.gq blockquote{margin:0}
+.gq blockquote p{margin:0}
+.factors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0 0 36px;padding:0}
+.factors li{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px}
+.factors .g{font-size:16px;color:var(--muted);margin:0 0 10px}
+.factors p{margin:0}
+@media (max-width:899px){.factors{grid-template-columns:1fr}}
+.after{max-width:62ch}
+.acts-list{list-style:none;margin:16px 0 28px;padding:0;border-top:1px solid var(--line)}
+.acts-list li{padding:18px 0;border-bottom:1px solid var(--line)}
+.acts-list b{display:block;font:600 24px/1.15 "Barlow Condensed",sans-serif;word-spacing:.08em;margin-bottom:4px}
+.acts-list p{margin:0}
+.nopay{font-weight:650;max-width:60ch}
+
+.kept{max-width:64ch}
+.need{margin:0;padding:0 0 0 1.4em;max-width:66ch}
+.need li{padding:8px 0}
+.need li::marker{font:600 22px "Barlow Condensed",sans-serif;color:var(--red)}
+
+.close{background:var(--wood);color:var(--wood-text);padding:clamp(64px,8vw,112px) 0}
+.close h2{color:#fff}
+.close p{max-width:56ch}
+.close :focus-visible{outline-color:#fff}
+.foot{padding:40px 0 56px;font-size:15px;color:var(--muted)}
+.foot p{max-width:80ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important}.btn:active,.cmpx-knob:active,.cmpx-knob:hover{transform:none}.btn::before{display:none}}
 </style>
 </head>
 <body>
-<header class="top dark">
-  <div class="wrap"><img src="../assets/img/logo.png" width="250" height="123" alt="Rocky’s Barber Shop, Milford, CT"><p>Prepared for Rocky’s Barber Shop by Enhanced Site, December 2026</p></div>
-</header>
 <main>
-
-<section class="wrap open" aria-labelledby="h1">
+<header class="op">
+ <div class="wrap op-grid">
   <div>
-    <h1 id="h1">Your customers give you 4.7 stars. Your new website puts that on the first screen.</h1>
-    <p class="lead">Rocky’s has 4.7 stars from 229 Google reviews and has been cutting hair in Milford since 1969. Today, on a phone, your website takes about 12 seconds to show, opens with two notices, and your Google rating appears nowhere on it.</p>
-    <a class="btn" href="../">Open the new site</a>
+   <p class="prep">Prepared for Rocky's Barber Shop by Enhanced Site, December 2026</p>
+   <h1>Customers rate you 4.7. Now your website says so on the first screen.</h1>
+   <p class="lead">229 people have given Rocky’s 4.7 stars on Google, and you have cut hair in Milford since 1969. Today a phone visitor to your website first sees two notices covering most of the screen, after about 12 seconds of waiting. The new site opens on your shop, your rating and a Book button.</p>
+   <a class="btn" href="../">Open the new site</a>
   </div>
   <figure class="cmpx" aria-label="Your home page on a phone, today and on the new site">
-    <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>New site</button></div>
-    <div class="cmpx-frame">
-      <img src="img/today-phone.webp" width="780" height="1328" alt="Today, on a phone: the no-show notice fills the top, the cookie notice covers the bottom, the shop name sits between them; no rating, no phone number, no Book button in view" draggable="false">
-      <div class="cmpx-after"><img src="img/new-phone.webp" width="780" height="1328" alt="The new site, on a phone: the red chair, the headline, 4.7 stars from 229 Google reviews, Book online, Call and Directions, all on the first screen" draggable="false"></div>
-      <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the new site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-    </div>
-    <figcaption>
-      <p class="cmpx-hint">Drag the line to compare, or tap Today or New site.</p>
-      <dl class="cmpx-key"><div><dt>Today</dt><dd>two notices cover two-thirds of the screen; no rating, phone or Book button in view.</dd></div><div><dt>New site</dt><dd>what you do, 4.7 stars, Book online, Call and Directions, before any scrolling.</dd></div></dl>
-      <p class="note">Both taken at the same phone screen size on 18 December 2026.</p>
-    </figcaption>
+   <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>New site</button></div>
+   <div class="cmpx-frame">
+    <img src="img/today-phone.webp" width="780" height="1328" alt="Today, on a phone: a blue no-show notice across the top and a cookie notice across the bottom cover most of the screen; no rating, no phone number and no Book button can be seen" draggable="false">
+    <div class="cmpx-after"><img src="img/new-phone.webp" width="780" height="1328" alt="The new site, on a phone: the shop floor photo, the heading Milford’s barber shop since 1969, a Book online button, 4.7 stars from 229 Google reviews, open now, and the address with Directions" draggable="false"></div>
+    <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the new site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+   </div>
+   <figcaption>
+    <p class="cmpx-hint">Drag the line to compare, or tap Today or New site.</p>
+    <dl class="cmpx-key"><div><dt>Today</dt><dd>two notices cover the screen; no rating, number or Book button in sight.</dd></div><div><dt>New site</dt><dd>your shop, Book online, 4.7 stars, open now and Directions, before any scrolling.</dd></div></dl>
+    <p class="note">Both taken at the same phone screen size on 23 December 2026.</p>
+   </figcaption>
   </figure>
-</section>
+ </div>
+</header>
+<div class="checker" aria-hidden="true"></div>
 
 <section class="sec" aria-labelledby="found-h">
-  <div class="wrap">
-    <h2 id="found-h">What we found on your current site</h2>
-    <p class="muted" style="max-width:40em;margin-top:12px">Measured on 18 December 2026, on a simulated phone connection. You can check each one on your own phone.</p>
-    <div class="finds">
-
-      <article class="find">
-        <div><h3>On a phone, two notices cover your first screen</h3>
-          <p class="why">BrightLocal (2026): after reading positive reviews, 54% of people go on to the business’s website. This is the screen they land on.</p></div>
-        <div class="tn"><div class="today"><b>Today</b>The no-show notice covers 40% of the first phone screen and the cookie notice 26%. The cookie notice also sits over the Call button.</div>
-          <div class="new"><b>New site</b>No notices on top. The card rule is explained on the booking page, before anyone books.</div></div>
-      </article>
-
-      <article class="find">
-        <div><h3>Your 4.7 stars aren’t on your website</h3>
-          <p class="why">BrightLocal (2026): 92% of people care about star ratings, and 68% only use businesses rated 4 stars or higher.</p></div>
-        <div class="tn"><div class="today"><b>Today</b>No Google rating anywhere. The only reviews are two Yelp reviews from 2016, 7.6 phone screens down.</div>
-          <div class="new"><b>New site</b>4.7 stars and 229 Google reviews on the first screen, linked to your listing.</div></div>
-      </article>
-
-      <article class="find">
-        <div><h3>It takes about 12 seconds to show on a phone</h3>
-          <p class="why">Everyone who taps your website on Google Maps waits through this before they see your name, your number or a Book button.</p></div>
-        <div class="tn"><div class="today"><b>Today</b>The main content appears after 12.3 seconds; the page downloads 4,655&nbsp;KB in 127 pieces.</div>
-          <div class="new"><b>New site</b>1.4 seconds; 193&nbsp;KB in 7 pieces, measured the same way.</div></div>
-      </article>
-
-      <article class="find">
-        <div><h3>Your site tells search engines you open on Sundays</h3>
-          <p class="why">Google: <q>Businesses with complete and accurate info are more likely to show up in local search results.</q> Google also builds your profile partly from your own website.</p></div>
-        <div class="tn"><div class="today"><b>Today</b>The page says Monday to Friday 9–6, Saturday 9–4, closed Sunday. The business hours saved in your site’s settings, which search engines read, say 8–6, 8–4 and Sunday 9–3.</div>
-          <div class="new"><b>New site</b>One set of hours, the ones you confirm, the same on every page.</div></div>
-      </article>
-
-      <article class="find">
-        <div><h3>Prices and directions are far down the page</h3>
-          <p class="why">In NN/g’s studies, one person ruled out a company in 35 seconds because it didn’t state its rate.</p></div>
-        <div class="tn"><div class="today"><b>Today</b>No prices on the home page; on the booking page they’re inside the Square box, 2.8 phone screens down. Directions are 9.5 screens down.</div>
-          <div class="new"><b>New site</b>Prices 1.9 screens down the home page. Directions and Call on the first screen, and in a bar that stays at the bottom as people scroll.</div></div>
-      </article>
-
-      <article class="find">
-        <div><h3>Two things that look left behind</h3>
-          <p class="why">Small things like these make visitors wonder whether the rest is current.</p>
-          <figure class="ev" style="max-width:150px"><img src="img/ev-cover.webp" width="780" height="1010" alt="The page your footer’s New cover page link opens: Carrot &amp; Kale, Coming soon, Freshly pressed juices" loading="lazy"><figcaption>Where your footer’s “New cover page” link goes.</figcaption></figure></div>
-        <div class="tn"><div class="today"><b>Today</b>In December the home page says <q>Eddie will be away from August 4th until September 4th</q>, and a footer link opens a juice bar’s “coming soon” page.</div>
-          <div class="new"><b>New site</b>No dated notices and no leftover pages. We’ve listed the December one for you to confirm.</div></div>
-      </article>
-    </div>
-  </div>
+ <div class="wrap">
+  <h2 id="found-h">What we found on your current site</h2>
+  <ol class="find">
+   <li>
+    <div><h3>Two notices cover your first phone screen</h3><p class="muted">Whatever covers the first screen is what a visitor reads first, before your name, your work or a way to book.</p></div>
+    <div class="tn"><div class="box today"><b>Today</b>A blue no-show notice covers about 40% of the first phone screen and the cookie notice about 26%. Your Call button sits underneath the cookie notice.</div><div class="box new"><b>New site</b>Nothing covers the screen. The card rule is explained on the booking page, where it matters.</div></div>
+   </li>
+   <li>
+    <div><h3>It takes about 12 seconds to show up</h3><p class="muted">On a phone with an ordinary signal, that is 12 seconds of a blank or half-drawn page before anyone sees what you do. Not everyone waits.</p></div>
+    <div class="tn"><div class="box today"><b>Today</b>The main content appears after 12.2 seconds; the page finishes after 24.1 seconds. It downloads 4,657 KB in 127 pieces.</div><div class="box new"><b>New site</b>The main content appears after 1.5 seconds, measured the same way. 618 KB in 16 pieces.</div></div>
+   </li>
+   <li>
+    <div><h3>Your phone number is nine screens down</h3><p class="muted">Calling is one of the three ways your customers reach you, with booking online and walking in. A number nine screens down is easy to miss.</p></div>
+    <div class="tn"><div class="box today"><b>Today</b>The number first appears as text 6,195px down the page, 9.3 phone screens. The Call button at the bottom is under the cookie notice.</div><div class="box new"><b>New site</b>A Call button at the top of every page, and a bar with Book, Call and Directions that follows you down.</div></div>
+   </li>
+   <li>
+    <div><h3>Your 4.7 stars aren’t on your website</h3><p class="muted">BrightLocal’s 2026 survey of 1,002 US adults: 92% of people care about star ratings, and 68% only use businesses rated 4 stars or higher. You clear that easily, but your site never says so.</p></div>
+    <div class="tn"><div class="box today"><b>Today</b>No rating anywhere on the home page. The review section is a Yelp box.</div><div class="box new"><b>New site</b>4.7 stars and 229 Google reviews on the first screen, linked to your listing, and again in its own band.</div></div>
+   </li>
+   <li>
+    <div><h3>The booking calendar didn’t appear</h3><p class="muted">Your booking page says “<span data-quote>Easily book an appointment online.</span>” When we opened it in Chrome, at computer and phone sizes, the page showed your rules and then the footer, with no way to pick a time. Please check it on your own phone.</p>
+     <figure class="ev"><img src="img/today-booking.webp" width="780" height="940" alt="The bottom of today’s booking page on a phone: the walk-in price note in large capitals, then the footer, with no booking calendar between them" loading="lazy"><figcaption>Today’s booking page on a phone, 23 December 2026: the rules end, then the footer.</figcaption></figure></div>
+    <div class="tn"><div class="box today"><b>Today</b>Chrome refused the script that draws the calendar (it comes from square.site), so nothing appeared.</div><div class="box new"><b>New site</b>The Book buttons open your Square booking page directly. Nothing has to load in between.</div></div>
+   </li>
+   <li>
+    <div><h3>An old notice and a sample page</h3><p class="muted">Nielsen Norman Group lists current content among the four things that make a service website trustworthy. An old notice makes visitors wonder what else is out of date, like the hours.</p></div>
+    <div class="tn"><div class="box today"><b>Today</b>In December the home page still says “<span data-quote>Eddie will be away from August 4th until September 4th thank you for understanding</span>”. The footer link “New Cover Page” opens a builder sample: “<span data-quote>Carrot &amp; Kale</span>”, “<span data-quote>Coming soon.</span>”</div><div class="box new"><b>New site</b>No dated notices, and only your real pages in the menu and footer.</div></div>
+   </li>
+  </ol>
+ </div>
 </section>
 
-<section class="sec bg-cream" aria-labelledby="gain-h">
-  <div class="wrap">
-    <h2 id="gain-h">Why the new site brings in more customers</h2>
-    <figure class="voice"><blockquote>“I came across rocky's, i noticed they had very good reviews and decided to give em a try.”</blockquote>
-      <figcaption>Calvin F., on Yelp, 2016. That’s how new customers choose; the new site is built around it.</figcaption></figure>
-    <ul class="gains">
-      <li><h3>Your rating, first</h3><p>4.7 stars from 229 reviews is the first thing a phone shows, linked to Google so people can read them.</p></li>
-      <li><h3>Every price, and what’s in each cut</h3><p>A price board, and a table showing which cut includes the neck shave, the beard trim or the razor.</p></li>
-      <li><h3>Your cuts, by style</h3><p>Eleven of your own photos, filtered by Fades, Beards, Classic and Kids. NN/g’s eye-tracking: people study real photos of real work and ignore stock.</p></li>
-    </ul>
-    <figure class="cmpx wide" aria-label="Your home page on a computer, today and on the new site">
-      <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>New site</button></div>
-      <div class="cmpx-frame">
-        <img src="img/today-desktop.webp" width="1440" height="900" alt="Today, on a computer: the red chair photo behind the shop name, the no-show notice across the top and the cookie notice in the corner; no rating, phone or prices" draggable="false" loading="lazy">
-        <div class="cmpx-after"><img src="img/new-desktop.webp" width="1440" height="900" alt="The new site, on a computer: the headline beside the red chair, the rating badge, Book online, Call, the address and Directions, with the phone number in the header" draggable="false" loading="lazy"></div>
-        <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the new site, on a computer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
-      </div>
-      <figcaption>
-        <p class="cmpx-hint">Drag the line to compare, or tap Today or New site.</p>
-        <dl class="cmpx-key"><div><dt>Today</dt><dd>your chair photo and name, under the no-show notice; the next step is a scroll away.</dd></div><div><dt>New site</dt><dd>the same chair, with your rating, Book online, Call, the address and the phone number in view.</dd></div></dl>
-        <p class="note">Both taken at the same screen size on 18 December 2026.</p>
-      </figcaption>
-    </figure>
-  </div>
+<section class="sec tint" aria-labelledby="why-h">
+ <div class="wrap">
+  <h2 id="why-h">Why the new site brings in more customers</h2>
+  <ul class="gains">
+   <li><h3>Your rating comes first</h3><p>4.7 stars from 229 Google reviews, right under your heading, with one tap to read them all. After reading good reviews, 54% of people go on to visit the business’s website (BrightLocal 2026). The site now confirms what the reviews told them.</p></li>
+   <li><h3>Walk in or book, decided at a glance</h3><p>The first screen says if you’re open now, where you are and that walk-ins are welcome, with Book online one tap away.</p>
+    <figure><blockquote><p>“I came in as a walk-in, without an appointment and the wait was a reasonable length.”</p></blockquote><figcaption class="by">David Levine, Google review, December 2026</figcaption></figure></li>
+   <li><h3>Every price, online and walking in</h3><p>Your price board shows every service from your booking page, and one switch shows the walk-in price, $5 less, by your own rule. Today your website shows no service prices. Nielsen Norman Group found that stating prices up front builds trust; in one study a participant ruled out a cleaning company in 35 seconds because it didn’t state its rate.</p></li>
+   <li><h3>Your barbers and your own work</h3><p>Rocky and Eddie in their own photos, Dragan by name, and your own photos of cuts from your chairs, on every service page. Eye-tracking studies by Nielsen Norman Group show people study real photos of real people and real work, and skip stock pictures.</p>
+    <figure><blockquote><p>“Dragan is one of best barbers I ever had.”</p></blockquote><figcaption class="by">Xavier, Google review, July 2026</figcaption></figure></li>
+  </ul>
+  <figure class="cmpx wide" aria-label="Your home page on a computer, today and on the new site">
+   <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>New site</button></div>
+   <div class="cmpx-frame">
+    <img src="img/today-desktop.webp" width="1440" height="900" alt="Today, on a computer: the red chair photo with Rocky’s Barber Shop in white capitals, the blue no-show notice across the top and a cookie notice at the bottom right; no rating and no phone number" draggable="false" loading="lazy">
+    <div class="cmpx-after"><img src="img/new-desktop.webp" width="1440" height="900" alt="The new site, on a computer: the shop floor photo, Milford’s barber shop since 1969 with Book online and Call buttons, 4.7 stars from 229 Google reviews, open now, the address and the phone number in the header" draggable="false" loading="lazy"></div>
+    <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the new site, on a computer" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+   </div>
+   <figcaption>
+    <p class="cmpx-hint">Drag the line to compare, or tap Today or New site.</p>
+    <dl class="cmpx-key"><div><dt>Today</dt><dd>a handsome chair photo, but no rating, no phone number and a notice over the top.</dd></div><div><dt>New site</dt><dd>your shop at work, the rating, Book and Call, open now and the address, in one screen.</dd></div></dl>
+    <p class="note">Both taken at the same computer screen size on 23 December 2026.</p>
+   </figcaption>
+  </figure>
+ </div>
 </section>
 
 <section class="sec" aria-labelledby="maps-h">
-  <div class="wrap">
-    <h2 id="maps-h">How it helps you on Google Maps</h2>
-    <p class="gq">Google says: <q>Local results are mainly based on relevance, distance, and popularity.</q></p>
-    <p class="small">Google Business Profile Help: <cite>Tips to improve your local ranking on Google</cite>.</p>
-    <div class="factors">
-      <div class="factor"><h3>Relevance</h3><p class="g">Google: <q>how well a Business Profile matches what someone is searching for.</q></p>
-        <p>Every service in plain words, with a page each: <b>Haircuts and fades in Milford</b> and <b>Hot-lather shaves and beard trims in Milford</b>. The same name, address and phone as your listing.</p></div>
-      <div class="factor"><h3>Distance</h3><p class="g">Google: <q>how far each business is from the customer who's searching.</q></p>
-        <p>Your full address written the same way on every page, with Directions and a map.</p></div>
-      <div class="factor"><h3>Prominence: how well known you are</h3><p class="g">Google: <q>More reviews and positive ratings can help your business's local ranking.</q></p>
-        <p>Your 4.7 and 229 reviews where people decide, and a “Leave us a review” link on every page that you can send to customers.</p></div>
-    </div>
-    <p style="margin-top:30px;max-width:44em"><b>After the tap.</b> Your listing already sends people to rockysmilford.com, and its Book online button to your Square page. The new site keeps your <span class="nw">/book</span> address, so the listing’s booking link keeps working, and it turns those visitors into bookings, calls and visits.</p>
-    <h3 style="margin-top:40px">On your Google listing</h3>
-    <p class="small" style="margin-top:6px">What we saw on 18 December 2026.</p>
-    <ul class="todo">
-      <li><span>If you haven’t verified your listing yet, do that first.</span></li>
-      <li><span>Make your hours match everywhere. The listing shows Friday 9 AM–6 PM, like your site’s page, but your site’s settings say otherwise.</span></li>
-      <li><span>Ask happy customers for reviews with your own review link. BrightLocal (2026): 44% care that reviews were posted in the last month, and the newest reviews on your site today are from 2016.</span></li>
-    </ul>
-    <p class="nopay"><q>There's no way to request or pay for a better local ranking on Google.</q><cite>Google, in the same help page. We don’t promise a position; we make sure Google, and your customers, get the full and accurate picture.</cite></p>
-  </div>
+ <div class="wrap">
+  <h2 id="maps-h">How it helps you on Google Maps</h2>
+  <figure class="gq"><blockquote><p>“Local results are mainly based on relevance, distance, and popularity.”</p></blockquote><figcaption class="by">Google, “<span data-quote>Tips to improve your local ranking on Google</span>”</figcaption></figure>
+  <ul class="factors">
+   <li><h3>Relevance</h3><p class="g">Google means “<span data-quote>how well a Business Profile matches what someone is searching for.</span>”</p><p>The new site has a page for haircuts and one for shaves and beards, in the words people search, says “barber shop” plainly, and repeats your name, address and phone the same way on every page.</p></li>
+   <li><h3>Distance</h3><p class="g">Google means “<span data-quote>how far each business is from the customer who's searching.</span>”</p><p>Your address, character for character as on your listing, on every page, with a map and Directions on the home page and the Visit page.</p></li>
+   <li><h3>Prominence</h3><p class="g">Google says “<span data-quote>More reviews and positive ratings can help your business's local ranking.</span>”</p><p>A “Leave us a review” link on the home page and in every footer, so happy customers can review you in one tap.</p></li>
+  </ul>
+  <p class="after"><b>After the tap.</b> Maps sends people to the website link on your listing. The new site turns them into bookings, calls and visits: your rating first, Book and Call one tap away, and the page matching what your listing said.</p>
+  <h3>On your Google listing</h3>
+  <ul class="acts-list">
+   <li><b>Reply to your reviews</b><p>None of the five reviews Google showed us had a reply from you. Google says “<span data-quote>Positive reviews and helpful replies can help your business stand out.</span>” BrightLocal 2026: 89% of people expect a business to respond to reviews.</p></li>
+   <li><b>Set your holiday hours</b><p>For Christmas Eve and Christmas Day your listing shows “<span data-quote>Hours might differ</span>”. Setting holiday hours tells people for sure.</p></li>
+   <li><b>Add new photos</b><p>Of the photos we opened on your listing, yours are all from November 2020. Add the shop today, the barbers and recent cuts.</p></li>
+  </ul>
+  <p class="nopay">Google’s own words: “<span data-quote>There's no way to request or pay for a better local ranking on Google.</span>” So we don’t promise a position; we make sure the people Google sends you can book.</p>
+ </div>
 </section>
 
-<section class="sec bg-cream" aria-labelledby="kept-h">
-  <div class="wrap two">
-    <div><h2 id="kept-h">What we kept</h2>
-      <p style="margin-top:16px">Your logo as it is, the red chair photo customers already know from your Google listing, your own photos of cuts, “Established 1969”, Eddie’s own words and Rocky’s story. Your Square booking page and its prices stay exactly as they are.</p></div>
-    <div><h2 id="need-h">What we need from you</h2>
-      <ol>
-        <li>Are you open Monday to Friday 9–6, Saturday 9–4 and closed Sunday? Your site’s settings say 8 AM, and Sunday 9–3.</li>
-        <li>Is Eddie away December 28 to January 20 this winter? We left that notice off until you tell us.</li>
-        <li>What does a skin fade cost? Your booking page says it’s charged separately.</li>
-        <li>Does a regular haircut finish with a neck shave? Your site says every haircut does; your booking page says the regular haircut doesn’t include it.</li>
-        <li>Your logo file at full size, a photo of Dragan, and your Google review link.</li>
-      </ol></div>
-  </div>
+<section class="sec tint" aria-labelledby="kept-h">
+ <div class="wrap">
+  <h2 id="kept-h">What we kept</h2>
+  <p class="kept">Your logo, exactly as it is. The red of your chairs and the dark wood of your stations as the site’s colours, and the black-and-white floor by the door. Your own photos: the shop floor, the red chair, Rocky and Eddie, and the cuts from your gallery. Your words: “Established 1969”, the Regular, the Works and the Legendary, and your booking rules.</p>
+ </div>
 </section>
 
-<section class="sec close" aria-labelledby="close-h">
-  <div class="wrap">
-    <h2 id="close-h">Have a look on your phone</h2>
-    <p class="muted" style="max-width:38em;margin:14px 0 26px">The menu, the price board, the cut gallery and its filters all work in the preview. The Book buttons open your real Square booking page. Nothing goes live until you say so.</p>
-    <a class="btn" href="../">Open the new site</a>
-    <div class="foot">
-      <p>Ratings: Google 4.7 from 229 reviews, read from your Google listing on 18 December 2026. Review quotes: Yelp, as shown in the Yelp review boxes on your current site. Figures: BrightLocal Local Consumer Review Survey 2026; Nielsen Norman Group, “Trustworthy Design” and “Photos as Web Content”. Google quotes: Google Business Profile Help, read 17 December 2026.</p>
-      <p>Measurements: both home pages on a simulated slow 4G phone connection (1.6 Mbps, 150 ms delay, processor slowed 4×) at a 390 × 664 phone screen, 18 December 2026; the new site was served from our preview machine. “Phone screens down” is the distance from the top divided by one screen’s height.</p>
-      <p>The new site is a preview. Enhanced Site.</p>
-    </div>
-  </div>
+<section class="sec" aria-labelledby="need-h">
+ <div class="wrap">
+  <h2 id="need-h">What we need from you</h2>
+  <ol class="need">
+   <li><b>What do you charge for a skin fade?</b> Your booking page doesn’t show its price, so the site says “charged separately” for now.</li>
+   <li><b>Is the neck shave on every haircut?</b> Your site says every haircut is finished with a straight-razor neck shave; your booking page says the regular haircut doesn’t include it. We left the claim off until you tell us.</li>
+   <li><b>Is the $5 walk-in discount on every service, packages too?</b> And is a child’s haircut priced differently?</li>
+   <li><b>Do you open at 9 or at 8?</b> Your site and Google say 9am; your booking system lists 8am. And are your Christmas hours different?</li>
+   <li><b>New photos.</b> The design is ready for better pictures. New photos of Eddie and Dragan at work, the shop front and recent cuts are the biggest gain left: customers choose the barber they can see. Dragan has no photo on the site yet.</li>
+  </ol>
+ </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+ <div class="wrap">
+  <h2 id="close-h">Have a look on your phone</h2>
+  <p>Open the new site and try it: the price board switch, the menu, the Visit page with today’s hours, and the Book buttons, which open your real Square booking page. Nothing goes live until you say so.</p>
+  <a class="btn" href="../">Open the new site</a>
+ </div>
 </section>
 </main>
-
+<footer class="foot">
+ <div class="wrap">
+  <p>Rating, review count and reviews read on your Google listing on 23 December 2026 (signed out, so Google showed five of the 229 reviews). Prices and services from your Square booking page, read the same day. Both sites were measured by the same script on 23 December 2026, on a simulated slow phone connection (1.6 Mbps down, 150 ms delay, processor slowed four times); the new site was served from a local test server, so a live host may add a little time. BrightLocal, Local Consumer Review Survey 2026 (1,002 US adults, published 21 October 2026); Nielsen Norman Group, “Trustworthy Design” and “Photos as Web Content”. The new site is a preview, not yet live. Enhanced Site.</p>
+ </div>
+</footer>
 <script>
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;

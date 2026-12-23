@@ -1,0 +1,69 @@
+/* Live open-now status, computed in the business's own time zone from its confirmed hours.
+   Use it only when the hours are confirmed (composition.md §8). The page is whole without it: every
+   [data-now] element starts with the hidden attribute and this script shows it.
+
+   In the page, once, before this script:
+     <script type="application/json" id="hours-data">
+       {"tz":"America/New_York","days":{"1":[[540,780],[840,1020]],"2":[[540,1020]],"6":[[600,840]]}}
+     </script>
+   Days: 0 is Sunday … 6 is Saturday; a missing day is closed. Each slot is [open, close] in minutes after
+   midnight (9am = 540, 1pm = 780, 5:30pm = 1050). A lunch break is two slots.
+
+   Where it shows, as many places as the design needs:
+     <div data-now hidden><span class="now-dot" aria-hidden="true"></span><b class="now-state"></b> <span class="now-next"></span></div>
+   Full form (default):  "Open now" + "Until 1pm, then 2pm to 5pm" / "Closing soon" + "Closes at 5pm" /
+                         "Closed now" + "Back at 2pm", "Opens at 9am", "Opens tomorrow at 9am", "Opens Monday at 9am".
+   Short form (data-now="short", for one line): "Open now until 5pm", "Closing soon, at 5pm", "Closed now, opens at 9am".
+   The element gets is-open, is-soon (30 minutes or less to closing) or is-closed for styling, and updates every minute. */
+(function () {
+  var d = document, data = d.getElementById('hours-data'), spots = d.querySelectorAll('[data-now]');
+  if (!data || !spots.length || !window.Intl) return;
+  var H; try { H = JSON.parse(data.textContent); } catch (e) { return; }
+  var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  var fmt = function (m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 && h < 24 ? 'pm' : 'am'; h = h % 12 || 12; return h + (mm ? ':' + String(mm).padStart(2, '0') : '') + ap; };
+  var now = function () {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', { timeZone: H.tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: (+p.hour % 24) * 60 + (+p.minute) };
+  };
+  var slots = function (day) { return (H.days && H.days[String(day)]) || []; };
+  var status = function () {
+    var n = now(), today = slots(n.day), i, s;
+    for (i = 0; i < today.length; i++) {
+      s = today[i];
+      if (n.min >= s[0] && n.min < s[1]) {
+        var later = today[i + 1], soon = s[1] - n.min <= 30;
+        return { k: soon ? 'is-open is-soon' : 'is-open', state: soon ? 'Closing soon' : 'Open now',
+          next: soon ? 'Closes at ' + fmt(s[1]) : 'Until ' + fmt(s[1]) + (later ? ', then ' + fmt(later[0]) + ' to ' + fmt(later[1]) : ''),
+          short: soon ? 'at ' + fmt(s[1]) : 'until ' + fmt(s[1]) };
+      }
+    }
+    for (i = 0; i < today.length; i++) {
+      if (n.min < today[i][0]) {
+        var back = i > 0;
+        return { k: 'is-closed', state: 'Closed now', next: (back ? 'Back at ' : 'Opens at ') + fmt(today[i][0]), short: (back ? 'back at ' : 'opens at ') + fmt(today[i][0]) };
+      }
+    }
+    for (var k = 1; k <= 7; k++) {
+      var dd = (n.day + k) % 7, sl = slots(dd);
+      if (sl.length) {
+        var when = k === 1 ? 'tomorrow' : names[dd];
+        return { k: 'is-closed', state: 'Closed now', next: 'Opens ' + when + ' at ' + fmt(sl[0][0]), short: 'opens ' + when + ' at ' + fmt(sl[0][0]) };
+      }
+    }
+    return null;
+  };
+  var paint = function () {
+    var st = status(); if (!st) return;
+    spots.forEach(function (el) {
+      var short = el.getAttribute('data-now') === 'short', a = el.querySelector('.now-state'), b = el.querySelector('.now-next');
+      el.classList.remove('is-open', 'is-soon', 'is-closed');
+      st.k.split(' ').forEach(function (c) { el.classList.add(c); });
+      if (a) a.textContent = st.state + (short && st.k !== 'is-open' ? ',' : '');
+      if (b) b.textContent = short ? st.short : st.next;
+      el.hidden = false;
+    });
+  };
+  paint(); setInterval(paint, 60000);
+})();

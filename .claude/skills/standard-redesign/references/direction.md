@@ -138,7 +138,8 @@ Each of these is fine when the content asks for it and a tell when it's there by
 - meta strings joined with middle dots ("Monday · today", "Name · source · year"): write them as words, with a comma or brackets;
 - people cut out of their photos onto a flat colour;
 - a decorative pattern (graph paper, dots) in a map's frame: while the map loads, the frame is a plain tint;
-- everything centred.
+- everything centred;
+- the house default first screen (`composition.md` §2): headline, paragraph, ruled fact rows and a pill-button pair on the left, one photo to the right edge; five builds for two different trades came out as this one layout.
 
 Plus everything in `../essential-redesign/references/craft.md` §11 (stock palettes, label tells, number tells, motion tells, filler copy).
 
@@ -177,7 +178,8 @@ Then try three first screens (§11) and build to the sketch of the one you chose
 
 Going straight from one sketch to the build gives the first form that fits, usually a big split: text on a light ground beside one photo. That is also the Essential page's form, done a little bigger. Three Standard builds of one business made that way all landed only "noticeable when you look" above its Essential page in blind tests, because they were the same kind of page done better. A designer explores before committing. Do it cheaply, after the Design direction and before any page is built:
 
-1. **Three first screens that differ in structure,** not only in colour. For example: a big split; a colour field (the brand colour or the dark surface fills the screen, the headline set very large on it, one or two photos placed within it, one of them running to the screen edge); and a mosaic or a full-width photo, if the files allow either. Put all three in one scratch HTML file outside the delivered folder. Each meets the first-screen contract (`composition.md` §1) with the real logo, H1, rating, actions and photos, in the chosen type and colours. No motion, no other sections.
+1. **Three first screens that differ in structure,** not only in colour, built around the concept's one thing (`composition.md` §2, "Start from what only this business has"). At most one of the three may be a split or a colour field with a photo at the screen edge; the others come from different forms: the signature element as the hero, a full-width photo with the type set over it, type-led, a mosaic, a portrait-led screen. Cover the logo and the words on each: if it could be any other local business's site, it is the house default (`composition.md` §2). Put all three in one scratch HTML file outside the delivered folder. Each meets the first-screen contract (`composition.md` §1) with the real logo, H1, rating, actions and photos, in the chosen type and colours. No motion, no other sections.
+   Look at the phone captures too: at most one of the three may open with the photo strip, headline, fact rows and button pair (`composition.md` §1, "The phone screen has its own form too").
 2. **A fourth, the baseline:** the same content as the one-page plan would set it: a light page, the photo framed in a column beside the text, a plain header. This is what the owner could get for less.
 3. **Screenshot** all four at 1440×900 and 390×664, and look at them side by side.
 4. **Keep the one that is a level above the baseline at a glance** and most clearly theirs. Taking the best parts of two is fine. If none is clearly above the baseline, the concept is too timid: push scale, colour or photography (§1, "Against Essential") and try again.
