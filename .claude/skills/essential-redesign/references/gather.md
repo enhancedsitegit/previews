@@ -43,7 +43,7 @@ Then go on to step 1 of SKILL.md with the brief as your inputs.
 - **Only numbers you saw.** Rating and count exactly as shown, with the date. Never estimate, round up or take them from a snippet you didn't open.
 - **The rating always goes in when it's good.** Even with no review text, show "4.8 stars from 212 Google reviews" with a link to the listing, in the first phone screen. Under about 4.0, leave it off and say why in DESIGN.md. If you found none, say where you looked.
 - **Photos:** only the business's own. No stock photos (generic models, staged scenes, watermarks, images that don't show this business), no customer photos.
-- **Blocked is blocked.** If a site refuses automated access (403, 429, a captcha), note it and move on. No workarounds, no logins, no paid services. Don't contact the business.
+- **Blocked is blocked.** If a site refuses automated access (403, 429, a captcha) or gives an automated browser a limited view (Google's signed-out listing with few or no reviews), note it and move on. No workarounds: no logins, no paid services, and no disguising the browser as a person's (a borrowed user-agent string, stealth plugins). The rating and count are enough to build on. Don't contact the business.
 
 ## Network access
 

@@ -14,7 +14,16 @@
    Full form (default):  "Open now" + "Until 1pm, then 2pm to 5pm" / "Closing soon" + "Closes at 5pm" /
                          "Closed now" + "Back at 2pm", "Opens at 9am", "Opens tomorrow at 9am", "Opens Monday at 9am".
    Short form (data-now="short", for one line): "Open now until 5pm", "Closing soon, at 5pm", "Closed now, opens at 9am".
-   The element gets is-open, is-soon (30 minutes or less to closing) or is-closed for styling, and updates every minute. */
+   The element gets is-open, is-soon (30 minutes or less to closing) or is-closed for styling, and updates every minute.
+
+   In the business's own words (optional): add "say" to the hours data, one sentence per state, and the
+   whole sentence goes in .now-state (.now-next is emptied). Placeholders: {close} the closing time, {open}
+   the next opening time, {when} "today", "tomorrow" or a day name, {then} ", then 2pm to 5pm" when the
+   day has a second slot.
+     "say": {"open": "The chairs are open until {close}", "soon": "Last cuts before {close}",
+             "closed": "Back {when} at {open}"}
+   The default wording is the same on every site this studio builds, so a second site in the portfolio
+   gives it away; write the business's own. */
 (function () {
   var d = document, data = d.getElementById('hours-data'), spots = d.querySelectorAll('[data-now]');
   if (!data || !spots.length || !window.Intl) return;
@@ -34,7 +43,8 @@
       s = today[i];
       if (n.min >= s[0] && n.min < s[1]) {
         var later = today[i + 1], soon = s[1] - n.min <= 30;
-        return { k: soon ? 'is-open is-soon' : 'is-open', state: soon ? 'Closing soon' : 'Open now',
+        return { tpl: soon ? 'soon' : 'open', v: { close: fmt(s[1]), then: later ? ', then ' + fmt(later[0]) + ' to ' + fmt(later[1]) : '' },
+          k: soon ? 'is-open is-soon' : 'is-open', state: soon ? 'Closing soon' : 'Open now',
           next: soon ? 'Closes at ' + fmt(s[1]) : 'Until ' + fmt(s[1]) + (later ? ', then ' + fmt(later[0]) + ' to ' + fmt(later[1]) : ''),
           short: soon ? 'at ' + fmt(s[1]) : 'until ' + fmt(s[1]) };
       }
@@ -42,14 +52,14 @@
     for (i = 0; i < today.length; i++) {
       if (n.min < today[i][0]) {
         var back = i > 0;
-        return { k: 'is-closed', state: 'Closed now', next: (back ? 'Back at ' : 'Opens at ') + fmt(today[i][0]), short: (back ? 'back at ' : 'opens at ') + fmt(today[i][0]) };
+        return { tpl: 'closed', v: { open: fmt(today[i][0]), when: 'today' }, k: 'is-closed', state: 'Closed now', next: (back ? 'Back at ' : 'Opens at ') + fmt(today[i][0]), short: (back ? 'back at ' : 'opens at ') + fmt(today[i][0]) };
       }
     }
     for (var k = 1; k <= 7; k++) {
       var dd = (n.day + k) % 7, sl = slots(dd);
       if (sl.length) {
         var when = k === 1 ? 'tomorrow' : names[dd];
-        return { k: 'is-closed', state: 'Closed now', next: 'Opens ' + when + ' at ' + fmt(sl[0][0]), short: 'opens ' + when + ' at ' + fmt(sl[0][0]) };
+        return { tpl: 'closed', v: { open: fmt(sl[0][0]), when: when }, k: 'is-closed', state: 'Closed now', next: 'Opens ' + when + ' at ' + fmt(sl[0][0]), short: 'opens ' + when + ' at ' + fmt(sl[0][0]) };
       }
     }
     return null;
@@ -60,8 +70,14 @@
       var short = el.getAttribute('data-now') === 'short', a = el.querySelector('.now-state'), b = el.querySelector('.now-next');
       el.classList.remove('is-open', 'is-soon', 'is-closed');
       st.k.split(' ').forEach(function (c) { el.classList.add(c); });
-      if (a) a.textContent = st.state + (short && b && st.k !== 'is-open' ? ',' : '');
-      if (b) b.textContent = short ? st.short : st.next;
+      var own = H.say && H.say[st.tpl];
+      if (own) {
+        if (a) a.textContent = own.replace(/\{(\w+)\}/g, function (m, k) { return st.v[k] != null ? st.v[k] : ''; });
+        if (b) b.textContent = '';
+      } else {
+        if (a) a.textContent = st.state + (short && b && st.k !== 'is-open' ? ',' : '');
+        if (b) b.textContent = short ? st.short : st.next;
+      }
       el.hidden = false;
     });
   };

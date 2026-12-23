@@ -55,7 +55,7 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 
 The home page is built from `composition.md`, in the order of the decision table, and sends people on:
 
-- Service cards link to their service pages, not to the form. Their link text says "See [service]".
+- Service cards link to their service pages, not to the form. The whole card is the link, its title naming the service; no "See [service]" line under each one (`direction.md` §9).
 - The signature section ends with a link to the work page, if there is one.
 - The people section keeps the photo and the strongest quote, and links to About. The full generations, team or history live on About.
 - The visit section keeps the card and links to the visit page.
@@ -80,7 +80,7 @@ The action buttons on a service page carry the service: the estimate page with i
 ## 6. The work page
 
 - The full before-and-after tabs and compare slider, with every pair.
-- Then a grid of single photos, each with a caption that says what it shows and a link to its service page.
+- Then a grid of single photos, each with a caption that says what it shows. Where the work spans several services, the caption names the service and links to it; with one service, one link for the whole grid.
 - A short line under the heading on where the photos were taken and that they are the business's own.
 
 ## 7. The about page
