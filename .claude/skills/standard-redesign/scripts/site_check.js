@@ -77,7 +77,10 @@ const desktopLayout = () => {
   const tints = pale.length > 2 ? [`${pale.length} pale backgrounds (${pale.join(', ')})`] : [];
   const ruled = [...document.querySelectorAll('main blockquote, main figure')].filter(q => vis(q) && (q.tagName === 'BLOCKQUOTE' || q.querySelector('blockquote, q'))).filter(q => parseFloat(getComputedStyle(q).borderLeftWidth) >= 2 || parseFloat(getComputedStyle(q).borderInlineStartWidth) >= 2);
   const ruledQuotes = ruled.length > 2 ? [`${ruled.length} quotes with a rule down the left`] : [];
-  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes };
+  const h1 = document.querySelector('h1'), hb = h1 && h1.getBoundingClientRect();
+  const heroImg = hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight && r.right >= innerWidth - 2 && r.left > innerWidth * 0.3 && r.left < innerWidth * 0.7 && r.height > innerHeight * 0.45 && hb.right <= r.left + 8 && hb.top < r.bottom);
+  const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`] : [];
+  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero };
 };
 
 const phoneAlign = () => {
@@ -202,10 +205,11 @@ const LEAK = [
     bar.forEach(x => should.push(`/${pg}: at 360, the phone bar's "${x}" is cut off or runs off the screen; shorten its label or drop to icons with labels under them`));
     await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
-    const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [] }));
+    const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [], houseHero: [] }));
     await p.setViewportSize({ width: 390, height: 844 });
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (composition.md §11)`));
     dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (direction.md §7)`));
+    if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); build it around what only this business has, or say in DESIGN.md why this split is the concept (composition.md §2)`));
     (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; white plus one pale tint, and a strong colour for contrast; near-identical tints blur into each other (direction.md §6)`));
     (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (direction.md §9)`));
     dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (direction.md §7)`));
