@@ -22,7 +22,7 @@ There is no fixed section order. The home page's order comes from the decision t
 
 **Phone, 390×664, before any scrolling:**
 
-- the logo or the name, readable;
+- the logo or the name, readable, and in the header beside it a labelled Call button ("Call", with the phone icon) for any business people phone to book or ask, plus the menu; an icon alone or Book alone there sent two reviewers looking for the phone;
 - what the business does and where (in the H1 or right under it);
 - the proof: the Google rating with stars and the count, linked to the listing, when it is 4.0 or higher (gather.md); otherwise the strongest visible proof (real work, a credential with its number);
 - the primary action, full width or nearly, and at most one secondary;
