@@ -154,7 +154,10 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
       for (const el of document.images) {
         const r = el.getBoundingClientRect(); if (!vis(el) || !r.width) continue;
         let best = el.currentSrc || el.src, bestW = 0;
-        const ss = el.getAttribute('srcset') || (el.parentElement && el.parentElement.tagName === 'PICTURE' && (el.parentElement.querySelector('source[srcset]') || {}).getAttribute && el.parentElement.querySelector('source[srcset]').getAttribute('srcset')) || '';
+        // in a <picture>, the browser uses the first <source> whose media matches; only then the img's own srcset
+        const pic = el.parentElement && el.parentElement.tagName === 'PICTURE' ? el.parentElement : null;
+        const act = pic && [...pic.querySelectorAll('source[srcset]')].find(so => !so.media || matchMedia(so.media).matches);
+        const ss = (act && act.getAttribute('srcset')) || el.getAttribute('srcset') || '';
         ss.split(',').forEach(c => { const m = c.trim().match(/^(\S+)\s+(\d+)w$/); if (m && +m[2] > bestW) { bestW = +m[2]; best = new URL(m[1], location.href).href; } });
         const w = await realW(best);
         if (w && r.width * dpr > w * 1.02) soft.push(`${best.split('/').pop().slice(0, 50)} shown ${Math.round(r.width)}px, best file ${w}px (needs ≥ ${Math.round(r.width * dpr)})`);
