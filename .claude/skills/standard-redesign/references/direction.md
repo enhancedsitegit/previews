@@ -134,6 +134,7 @@ Each of these is fine when the content asks for it and a tell when it's there by
 - a rule down the left of every quote (the blog blockquote): one large quote set as type, the rest as plain quoted lines with the name and year under them; two directors named the left-ruled quote repeated five or six times as a default;
 - a "See [service] →" link under every item of a list: make the whole row the link (the title underlined on hover or focus), and keep one text link per section;
 - a white card floating inside a coloured band, the band's colour showing all round it: use the band itself, or hairline cells;
+- a colon gloss in sentence after sentence ("Same-day visits are possible: call before noon." "The deposit isn't a fee: it holds your slot."): one now and then is fine, a habit reads machine-written; write two sentences, or use a comma or a dash;
 - meta strings joined with middle dots ("Monday · today", "Name · source · year"): write them as words, with a comma or brackets;
 - people cut out of their photos onto a flat colour;
 - a decorative pattern (graph paper, dots) in a map's frame: while the map loads, the frame is a plain tint;
