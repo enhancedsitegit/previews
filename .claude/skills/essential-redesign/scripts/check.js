@@ -172,7 +172,9 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
         if (el.tagName === 'INPUT' && (el.type === 'radio' || el.type === 'checkbox')) return; // judged by their label
         const inline = el.tagName === 'A' && s.display === 'inline' && el.closest('p,li,dd,blockquote,figcaption');
         if (inline) return; // links inside running text are exempt
-        if (r.height < 44 || r.width < 44) small.push({ tiny: r.height < 24 || r.width < 24, t: `${sel(el)} "${(el.innerText || el.value || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 30)}" ${Math.round(r.width)}x${Math.round(r.height)}` });
+        // a word link is as wide as its word: judge it by height; icon-only controls need 44 both ways
+        const worded = (el.innerText || el.value || '').trim().length > 1;
+        if (r.height < 44 || (!worded && r.width < 44)) small.push({ tiny: r.height < 24 || r.width < 24, t: `${sel(el)} "${(el.innerText || el.value || el.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 30)}" ${Math.round(r.width)}x${Math.round(r.height)}` });
       });
 
       // headings
@@ -279,7 +281,7 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
     if (!R.map.loaded) should.push(`The embedded map did not load here (${R.map.why}). If this machine's network blocks the map's host, that is the network: check the live page on a phone. Otherwise check the embed address`);
   }
   if (w390.tiny && w390.tiny.length) must.push(`Tap targets under 24px at 390px (fails WCAG 2.2 target size): ${w390.tiny.join('; ')}`);
-  if (w390.smallCount) should.push(`${w390.smallCount} tap targets between 24 and 44px at 390px (aim for 44; text links inside paragraphs are already exempt): ${w390.small.join('; ')}`);
+  if (w390.smallCount) should.push(`${w390.smallCount} tap targets between 24 and 44px at 390px (aim for 44px tall, and 44px wide for icon-only controls; text links inside paragraphs are already exempt): ${w390.small.join('; ')}`);
   if (w390.jumps && w390.jumps.length) should.push(`Heading levels skip: ${w390.jumps.join(', ')}`);
   merged(should, 'Low-contrast text (approximate; check by eye)', v => v.lowC);
   merged(should, 'Text wider than its box (overflows or gets cut off; allow it to wrap, e.g. overflow-wrap:anywhere, or give the column more room)', v => v.docW > v.vw + 1 && !v.over.length ? [] : v.wide);

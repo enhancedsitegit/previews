@@ -60,7 +60,7 @@
       var short = el.getAttribute('data-now') === 'short', a = el.querySelector('.now-state'), b = el.querySelector('.now-next');
       el.classList.remove('is-open', 'is-soon', 'is-closed');
       st.k.split(' ').forEach(function (c) { el.classList.add(c); });
-      if (a) a.textContent = st.state + (short && st.k !== 'is-open' ? ',' : '');
+      if (a) a.textContent = st.state + (short && b && st.k !== 'is-open' ? ',' : '');
       if (b) b.textContent = short ? st.short : st.next;
       el.hidden = false;
     });

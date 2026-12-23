@@ -3,7 +3,7 @@
 Treat a business's photos as one set: crop, correct and export them the same way.
 
 Usage:
-  python3 photo_set.py <photo-dir> <out-dir> --plan photos.json [--sheet]
+  python3 photo_set.py <photo-dir> <out-dir> --plan photos.json [--sheet [PATH]]
 
 photos.json maps each source file to its treatment:
   {
@@ -28,8 +28,10 @@ photos.json maps each source file to its treatment:
 
 Every output is named <name>-<width>.webp, so adding a width later never renames a file.
 It prints each output with its size and the widest CSS slot it can fill
-(file width / 1.5), and with --sheet writes sheet.jpg showing the whole set at
-one height, so you can check it reads as one shoot.
+(file width / 1.5), and with --sheet writes a contact sheet showing the whole
+set at one height, so you can check it reads as one shoot. The sheet goes to
+PATH, or to sheet.jpg in the current folder (your working folder), never into
+the delivered images.
 
 Correction is not retouching: exposure and white balance only. Nothing is
 added, removed or recoloured.
@@ -82,7 +84,7 @@ def main():
     ap.add_argument("src")
     ap.add_argument("out")
     ap.add_argument("--plan", required=True)
-    ap.add_argument("--sheet", action="store_true")
+    ap.add_argument("--sheet", nargs="?", const="sheet.jpg", default=None)
     a = ap.parse_args()
 
     plan = json.load(open(a.plan))
@@ -142,8 +144,11 @@ def main():
                 sheet.paste(t, (x, y))
                 x += t.width + 10
             y += H + 10
-        sheet.save(os.path.join(a.out, "sheet.jpg"), quality=85)
-        print("wrote", os.path.join(a.out, "sheet.jpg"))
+        dest = a.sheet
+        if os.path.abspath(os.path.dirname(os.path.abspath(dest))) == os.path.abspath(a.out):
+            dest = "sheet.jpg"  # never inside the delivered images
+        sheet.save(dest, quality=85)
+        print("wrote", os.path.abspath(dest))
 
 
 if __name__ == "__main__":
