@@ -155,7 +155,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
     if (R.internalPages <= 2) add('medium', 'There is no separate page for each service.', 'Someone searching for one service in town finds nothing that answers exactly that.');
     if (R.copyrightYear && R.copyrightYear < new Date().getFullYear() - 2) add('low', `The footer says © ${R.copyrightYear}.`, 'It tells visitors the site hasn\'t been looked after.');
     if (R.brokenImages) add(R.hostsThatFailedHere.length ? 'unverified' : 'medium', `${R.brokenImages} images failed to load${R.hostsThatFailedHere.length ? ` here, but this machine could not reach ${R.hostsThatFailedHere.join(', ')}, so it may be our network, not the site. Check on a real phone before you mention it` : ''}.`, 'Broken images make a business look closed or careless.');
-    if (R.h1.length !== 1) add('low', R.h1.length ? `The page has ${R.h1.length} main headings (H1)${R.h1.some(h => !h) ? ', one of them empty' : ''}, where one is expected.` : 'The page has no main heading (H1).', 'The main heading tells Google and screen readers what the page is about.');
+    if (R.h1Visible !== 1) add('low', R.h1Visible ? `The page shows ${R.h1Visible} main headings (H1)${R.h1.length > R.h1Visible ? ` (plus ${R.h1.length - R.h1Visible} hidden ones, not counted)` : ''}, where one is expected.` : `The page shows no main heading (H1)${R.h1.length ? ` (it has ${R.h1.length} hidden ones)` : ''}.`, 'The main heading tells Google and screen readers what the page is about.');
     if (R.iframes.length) add('info', `Content loaded from other sites: ${[...new Set(R.iframes)].join(', ')}.`, 'Embedded widgets are often slow, blank or broken on phones; check them in the screenshots.');
   }
   R.findings = F;

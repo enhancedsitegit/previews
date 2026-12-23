@@ -87,10 +87,12 @@ const phoneAlign = () => {
   const vis = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
   const out = [];
   document.querySelectorAll('main h2, main h3').forEach(h => {
-    if (!vis(h) || h.closest('header, footer, nav, dialog, details, [role=tabpanel]') || getComputedStyle(h).textAlign !== 'center') return;
+    const hb = h.getBoundingClientRect();
+    if (!vis(h) || hb.width < 3 || hb.height < 3 || h.closest('header, footer, nav, dialog, details, [role=tabpanel]') || getComputedStyle(h).textAlign !== 'center') return; // visually hidden headings don't count
+    const sec = h.closest('section, article') || h.parentElement;
     let box = h.parentElement;
-    for (let n = 0; box && n < 3 && !box.querySelector('a[class*=btn], a[class*=button], button:not([aria-expanded]):not([role=tab])'); n++) box = box.parentElement;
-    if (!box) return;
+    for (let n = 0; box && n < 3 && sec.contains(box) && !box.querySelector('a[class*=btn], a[class*=button], button:not([aria-expanded]):not([role=tab])'); n++) box = box.parentElement;
+    if (!box || !sec.contains(box)) return; // only buttons in the heading's own section
     const btns = [...box.querySelectorAll('a[class*=btn], a[class*=button], button:not([aria-expanded]):not([role=tab])')].filter(b => vis(b) && (h.compareDocumentPosition(b) & 4));
     if (!btns.length) return;
     const rs = btns.map(b => b.getBoundingClientRect()), l = Math.min(...rs.map(r => r.left)), r = Math.max(...rs.map(r => r.right));
