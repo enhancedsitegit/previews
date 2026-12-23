@@ -188,6 +188,18 @@ const LEAK = [
     d.ld.forEach(l => { if (!l.ok) must.push(`/${pg}: structured data does not parse (${l.err})`); else if (/AggregateRating|Review/.test(l.type)) should.push(`/${pg}: structured data has ${l.type}; leave ratings and reviews out (local-search.md §4)`); });
     per[pg].ld = d.ld.filter(l => l.ok).map(l => l.type).join('; ');
     const al = await p.evaluate(phoneAlign).catch(() => ({ alignMix: [], credit: [] }));
+    await p.setViewportSize({ width: 360, height: 640 }); await p.evaluate(() => scrollTo(0, 1400)); await p.waitForTimeout(700);
+    const bar = await p.evaluate(() => {
+      const out = [];
+      document.querySelectorAll('body *').forEach(e => {
+        const s = getComputedStyle(e), r = e.getBoundingClientRect();
+        if (s.position !== 'fixed' || r.height < 30 || r.height > 160 || r.bottom < innerHeight - 4 || r.width < innerWidth * 0.8 || s.visibility === 'hidden' || +s.opacity < 0.5) return;
+        e.querySelectorAll('a, button').forEach(b => { const q = b.getBoundingClientRect(); if (q.width && (b.scrollWidth > b.clientWidth + 1 || q.right > innerWidth + 1 || q.left < -1)) out.push((b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30)); });
+      });
+      return [...new Set(out)];
+    }).catch(() => []);
+    bar.forEach(x => should.push(`/${pg}: at 360, the phone bar's "${x}" is cut off or runs off the screen; shorten its label or drop to icons with labels under them`));
+    await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
     const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [] }));
     await p.setViewportSize({ width: 390, height: 844 });
