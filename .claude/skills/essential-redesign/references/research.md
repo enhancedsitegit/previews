@@ -60,7 +60,7 @@ The business's own reviews are the best evidence you have. They are its real cus
 4. **Look at the lower ratings, if any.** They show what customers fear. Can the page answer that fear honestly (for example how pricing works, or what happens after you call)?
 5. **Note comparisons and backstories**, such as "called five places", "after the dealer quoted double" or "our old dentist retired". They tell you who arrives at the site and what they're comparing against.
 
-Customers misspell staff names ("Sarah" for the team page's "Sara"). Count the spellings together. Putting such a review under that person is your inference, so do it only when the review fits their role, and note it in DESIGN.md.
+Customers misspell staff names ("Katie" for the team page's "Katy"). Count the spellings together. Putting such a review under that person is your inference, so do it only when the review fits their role, and note it in DESIGN.md.
 
 Record the counts with the date range, for example "Maria named in 14 of 100 reviews, Mar–Dec 2026". Counts shown on the page must be true and dated.
 
