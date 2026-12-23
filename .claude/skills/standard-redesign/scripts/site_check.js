@@ -86,7 +86,9 @@ const phoneAlign = () => {
     const hr = h.getBoundingClientRect(), br = box.getBoundingClientRect();
     if (r - l < 0.9 * br.width && Math.abs((l + r) / 2 - (hr.left + hr.right) / 2) > 24) out.push(`"${h.textContent.trim().replace(/\s+/g, ' ').slice(0, 50)}" is centred, its buttons are not`);
   });
-  return { alignMix: out };
+  const ft = [...document.querySelectorAll('footer')].map(f => f.innerText).join(' ');
+  const credit = ft.match(/[^.\n]*(\bfonts?\b[^.\n]*licen[cs]e|open font licen[cs]e|\b(designed|built|made|website|site) by\b|powered by)[^.\n]*/i);
+  return { alignMix: out, credit: credit ? [credit[0].trim().slice(0, 90)] : [] };
 };
 
 
@@ -177,13 +179,14 @@ const LEAK = [
     if (d.h1.length !== 1) must.push(`/${pg}: ${d.h1.length} H1 headings (one expected)${d.h1.length ? ': ' + d.h1.join(' | ') : ''}`);
     d.ld.forEach(l => { if (!l.ok) must.push(`/${pg}: structured data does not parse (${l.err})`); else if (/AggregateRating|Review/.test(l.type)) should.push(`/${pg}: structured data has ${l.type}; leave ratings and reviews out (local-search.md §4)`); });
     per[pg].ld = d.ld.filter(l => l.ok).map(l => l.type).join('; ');
-    const al = await p.evaluate(phoneAlign).catch(() => ({ alignMix: [] }));
+    const al = await p.evaluate(phoneAlign).catch(() => ({ alignMix: [], credit: [] }));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
     const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [] }));
     await p.setViewportSize({ width: 390, height: 844 });
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (composition.md §11)`));
-    dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at 240px or more, or leave it out (direction.md §7)`));
+    dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (direction.md §7)`));
     dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (direction.md §7)`));
+    (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (direction.md §8)`));
     al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (composition.md §11)`));
     d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (direction.md §3, step 4)`));
     d.tabsCut.forEach(t => should.push(`/${pg}: tabs "${t}" don't fit one row at 390px (some run off the edge or scroll); give them short labels on phones (motion.md, segmented tabs)`));
