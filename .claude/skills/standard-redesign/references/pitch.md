@@ -67,7 +67,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 
 **5. "What we kept"** — one short paragraph or list: their logo, colours, photos, words. Optional, but owners care.
 
-**6. "What we need from you"** — the five most important items from Facts to confirm, in the owner's words ("Are you still open Sundays?"). Not the whole list.
+**6. "What we need from you"** — the five most important items from Facts to confirm, in the owner's words ("Are you still open Sundays?"). Not the whole list. When their photos are phone snapshots, one of the five is photos: say plainly that the design is ready for better pictures and that new photos of the people, the rooms and the work are the biggest gain left, and why (customers choose the people they can see). Don't blame the photos they have; they are what made the site theirs.
 
 **7. Closing.** "Have a look on your phone", the button again, one line on what works in the preview (the booking flow, the menu, the gallery) and that nothing goes live until they say so. A footnote: where the reviews and ratings come from and the date read, how the measurements were taken ("on a simulated phone connection, [date]"), and that the site is a preview.
 

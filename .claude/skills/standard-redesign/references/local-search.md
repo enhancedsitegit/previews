@@ -45,7 +45,7 @@ The last row is the part owners feel most. Ranking decides who sees the listing;
 
 ## 3. Build checklist, every page
 
-- **Title:** "[Service] in [Town], [State abbreviation] | [Business]". The home page: "[Business]: [what they do] in [Town], [State abbreviation]". Each title unique, under about 60 characters where possible.
+- **Title:** "[Service] in [Town], [State abbreviation] | [Business]". The home page: "[Business]: [what they do] in [Town], [State abbreviation]". Each title unique, under about 60 characters where possible; when a long business name makes that impossible, keep the order (service and town first) and let it run.
 - **Meta description:** one sentence with the service, the town and the strongest fact, under about 155 characters, unique per page.
 - **One H1** that names the service, and the town where it reads naturally.
 - **Name, address and phone** in the footer of every page, character for character the same as the Google listing (the same street abbreviation, the same phone format). If the listing and the current website disagree, use the listing's version, list the difference in Facts to confirm, and put it in the pitch as a found issue: a mismatch is a real problem the owner may not know about.

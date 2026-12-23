@@ -42,12 +42,13 @@ What Standard adds:
 - `scripts/photo_set.py`: crops, grades and exports the photos as one set.
 - `scripts/site_check.js`: the gate. Runs Essential's `check.js` on every page plus site-wide checks.
 - `assets/pitch-compare.html`: the Today and New site compare for the pitch.
+- `assets/open-now.js`: the live open-now status, from the confirmed hours, in the business's time zone.
 
 Scripts need Playwright (`require('playwright')`; if it isn't found, set `NODE_PATH=$(npm root -g)`) and Python 3 with Pillow.
 
 ## The process
 
-Folders: build in the folder you were given. If none was given and you're in this repository, use `standard-site-previews/<business-name>/` (lowercase, hyphens). The brief, the audit and working files go in a scratch folder outside the repository; the delivered folder holds the pages, `assets/`, `pitch/` and `DESIGN.md`. Other sites in the repository are not inputs or templates: don't open them.
+Folders: build in the folder you were given. If none was given and you're in this repository, use `standard-site-previews/<business-name>/` (lowercase, hyphens). The brief, the audit and working files go in a scratch folder outside the repository (where Essential's gather says "next to the page", read: in that scratch folder); the delivered folder holds the pages, `assets/`, `pitch/` and `DESIGN.md`. Other sites in the repository are not inputs or templates: don't open them.
 
 ### 1. Gather
 

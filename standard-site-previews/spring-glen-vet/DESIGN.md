@@ -1,305 +1,225 @@
 # Spring Glen Veterinary Clinic: Standard site
 
-Preview of a proposed new website for Spring Glen Veterinary Clinic, 1632 Whitney Ave, Hamden, CT 06517, (203) 248-2104. Built 22 December 2026 from the business's own website, its Google listing and its post-visit survey pages. The brief, the audit, the checks and working files are kept outside this folder.
+Preview of a proposed new website for Spring Glen Veterinary Clinic, 1632 Whitney Ave, Hamden, CT 06517, (203) 248-2104. Ten pages plus the owner pitch (`pitch/`). Research, audit and checks were done on 23 Dec 2026 (UTC); working files live outside this folder.
 
 ## 1. The job, the reader, the situation
 
-- **Job of the site:** let a Hamden-area pet owner see in seconds that this is a personal, unhurried practice whose vet people know by name, then book (existing clients in the Pet Portal, new clients by phone or a request), call, or get directions.
-- **Who is reading:** owners of a dog or cat. Two groups show up in the surveys: long-time clients (one has come "since 1981", another "for 30 years") and people who just moved to the area or are leaving another vet (at least 29 comments are about a first visit, 2017–2020).
-- **Buying situation:**
-  - Urgency: mostly planned (wellness, vaccines, dental), sometimes "my pet is sick today" → phone first for urgent, book for planned.
-  - Where: at the clinic, so the address, directions, hours, parking and accessibility matter.
-  - Ongoing: a relationship over years. The people matter more than anything.
-  - Prices: not published. Customers fear being pushed into the most expensive option; two comments wished for a price up front.
-  - Risk: the health of a family member; licensed (DVM).
-  - Feeling: worried, protective; pets that hate the vet ("turns into a growling meanie"), owners who call themselves a "nervous Nellie".
-  - Comparison: reviews; "nearby clinics that I had researched"; leaving a previous vet.
+- **Job of the site:** let a dog or cat owner in and around Hamden see, in seconds, that this is a small clinic where the vet knows their pet and explains things, then book, call or get directions in one tap.
+- **Who reads it:** (1) people new to the area or looking for a new vet (at least 8 of the 50 newest post-visit surveys were first visits; several say they had just moved); (2) existing clients who want to book, reorder food or medication, or check hours; (3) an owner facing a sick pet or a pet's last days.
+- **Buying situation:** mostly planned and ongoing (wellness, vaccines, dental), sometimes "today" (a sick pet). Service happens at the clinic, so location, hours, parking and Directions matter. Regulated health care: a DVM, a licensed technician, a board-certified radiologist reading X-rays. Prices are not published (normal for vets); how payment works is. Feelings: worry for the pet, nerves about a new vet, grief at the end.
+- **Google category:** Veterinarian. The home page says "vet", "veterinary clinic" and "animal hospital" in words.
 
-## 2. Research
+## 2. What the research found
 
-**Ratings (read 22 Dec 2026):** Google 4.6 from 340 reviews (map card; the signed-out panel is a limited view with no review text). Post-visit surveys (Covetrus Rapport, the clinic's reminder vendor): 903 of 959 gave five stars, 9 Nov 2017 – 19 Apr 2021, 406 with written comments. Yelp, Facebook and Instagram refused automated access.
+- **Rating:** Google 4.6 from 340 reviews (embed card, 23 Dec 2026). Shown in the first screen of every page, linked to the listing. Google review text was not readable (signed-out limited view: no reviews tab).
+- **Reviews we could read:** the clinic's own post-visit surveys (Rapport/AppointMaster page linked from the current site's "Our Reviews" badge, "959 Reviews and Surveys"). Read newest first: 50 surveys, 5 Nov 2020 to 19 Apr 2021; 49 five-star, 1 four-star. **Every readable review is over five years old**, so (composition.md §3) the rating stays compact and six short dated quotes carry the proof on the home page, each beside the person, step or service it speaks to. No reviews page (needs 30+ from the last two years). Quotes show the handle as the survey shows it ("BriaD"), "Post-visit survey" and the year, with one link to the survey page.
+- **Themes (counted by tally, then checked by reading):** Dr. Mags named in 11 of 50; explaining or answering questions in at least 7 (Dr. Mags 5, Dr. Cosgrove 1, "the doctor" 1); first visits or new to the area in at least 8; long drives or long loyalty in 4 ("live an hour away", "almost an hour", "from Torrington", "30 years"); got in quickly in at least 3. Curbside and "drive up" visits appear only Nov 2020 to Apr 2021 (pandemic) and are not presented as a current feature.
+- **Names:** Dr. Mags (11), Kayla (1), "Sarah" (1, fits Sara the head technician; used nowhere because the review is about the client's private situation). Dr. Cosgrove (2) and Deena and Sophia "at the desk" (1) are not on the clinic's team page: not shown as staff; question in Facts to confirm.
+- **Lower ratings:** one 4-star ("very happy"). One five-star review mentions a quote of $140 and a charge of $220: the fear is surprise cost. The site answers with how payment works (paid at the visit, cards, cash, CareCredit) and "ask us for an estimate" only where the clinic's own words support it (they don't publish estimates, so the FAQ says to call with questions about cost).
+- **Published evidence used:** BrightLocal Local Consumer Review Survey 2026 (92% care about ratings; 68% only use 4★+; 54% visit the website after positive reviews); NN/g "Trustworthy Design" (up-front disclosure, current content) and "Photos as Web Content" (real people are studied, stock ignored).
 
-**Review tally** (406 written survey comments, Nov 2017 – Apr 2021; counts checked by reading the hits, `--dump`):
-
-| Theme | Count | Notes |
-|---|---|---|
-| Names Dr. Mags (Mags / Magliula / "Dr. Mag") | 95 (23%) | Across the whole date range |
-| Explains, takes the time, listens, answers all questions | at least 50 | e.g. "Dr. Mags always explains everything thoroughly and answers all questions." |
-| Staff / team / front desk as a whole | 157 | Kayla named 13 times |
-| Caring, compassion | 72 | |
-| First visit, new to the area, switched vets | at least 29 | |
-| Gentle, calm, comfortable, nervous pets | 29 | |
-| Options explained, honest about cost, "necessary vs elective" | at least 15 | the distinctive answer to the cost fear |
-| Long-time clients / worth the drive | "since 1981", "30 years", "the drive is 100% worth it", "an hour away" | |
-| Wait times | 17 (mostly mild) | the main lower-rated topic, with survey glitches |
-
-People named only by customers (Dr. Cosgrove 2019–20, Dr. Kennedy 2017–18, Sophia/Sophie and Deena/Dina at the desk, Dr. Cohen, a previous vet) are not on the business's team page: quoted only where the quote is about someone on the team page, never presented as staff. The apostrophes the survey system dropped ("didn t") were avoided: every quote on the site needs no repair.
-
-**Published evidence used:** BrightLocal Local Consumer Review Survey 2026 (68% only use businesses rated 4 stars or higher; 54% visit the website after reading positive reviews; 89% expect businesses to respond to reviews); Nielsen Norman Group "Trustworthy Design" (up-front disclosure, who will see you) and "Photos as Web Content" (real people get studied, stock ignored).
-
-### Decision table, ranked
+## 3. Decision table (ranked)
 
 | # | Customer question | Evidence | The site's answer | Where |
 |---|---|---|---|---|
-| 1 | Are they any good? | Google 4.6 from 340; 903 of 959 surveys five stars (2017–21); BrightLocal 68% use only 4★+ | Rating badge, linked to the listing, in the first screen of every page; the survey record beside the quotes | Hero; signature section |
-| 2 | Will the vet take time with my pet and explain? | "Explains / takes the time" in at least 50 comments; their own "“Cookie cutter” care isn’t something you’ll find here" | H1 "Personal veterinary care…"; the signature: clients' words about Dr. Mags, by theme | Hero; section 2 |
-| 3 | Who will see my pet? | Dr. Mags named in 95; Kayla 13; team page with four portraits; NN/g "who will come" | Dr. Mags with a kitten leads the first screen; the team as portraits with names and roles | Hero; section 3; About |
-| 4 | Will they push the expensive option? What will it cost? | At least 15 comments on options and honesty about cost; 2 wished for a price up front; payment policy | "Options, explained": two quotes, how payment works, CareCredit; prices asked for in Facts to confirm | Section 4; Book page |
-| 5 | Do they do my pet's problem? | Their service pages | One page per main service, named the way people search | Section 5; service pages |
-| 6 | I'm new: can I come, what happens? | At least 29 first-visit comments; New Client page; the portal only serves existing clients | "Your first visit" in four real steps; a request form for new clients | Section 6; Book page |
-| 7 | Where are they, when are they open? | Customers come to them; Whitney Ave; Mon–Fri 9–5 with lunch 1–2 (site; Google agrees for Tuesday) | Address and Directions in the first screen, header and phone bar; hours table with today marked; map | Section 7; Visit page |
-| 8 | What if it can't wait? | Old emergency link is dead; surveys praise an urgent visit (2018) and a first-time emergency call (2019) | "Worried it can't wait? Call" in the FAQ and on the Book page; no after-hours claims | FAQ; Book page |
+| 1 | Will this vet know my pet and explain things? | Dr. Mags named in 11/50 surveys; explaining in 7+; their own words "“Cookie cutter” care isn’t something you’ll find here." | H1 "The Hamden vet who takes the time to explain."; Dr. Mags section with two quotes about him explaining; About page | Hero; section 2; /about/ |
+| 2 | Are they any good? | Google 4.6 from 340; BrightLocal 68% only use 4★+ | Rating row with stars, count and link in every first screen; dated quotes beside what they praise | Hero; beside people and steps |
+| 3 | Can I get in, and how do I book as a new client? | Online booking is the Pet Portal (log in / find your account: existing clients only); 8+ first-visit surveys; "getting us in on a cancellation appointment" | "Book a visit" goes to /book/, which has the portal for existing clients and a short request form for new ones, plus the phone. Signature: First visit / Been here before switch | Hero button; signature section; /book/ |
+| 4 | Where are you, when are you open, can I park? | Visit business on Whitney Ave; hours Mon–Fri 9–5, closed 1–2 for lunch; Google: wheelchair-accessible parking lot and restroom | Street + Directions in first screen; Directions in the phone bar and menu; hours table with today marked and the lunch hour spelled out; lazy map | Hero; visit section; /visit/ |
+| 5 | Do they do what my pet needs? | Their service pages | Six services, each with its own page in the customer's words | Services band; six pages |
+| 6 | What happens at a first visit? | Their new-client page (arrive 10 min early, bring records, leash or carrier, wellness exam in a treatment room) | Steps in the "First visit" tab, each beside a first-visit quote | Signature; /book/ |
+| 7 | How do I pay, what will it cost? | Payment policy; one survey about a quote vs the charge | Payment methods and CareCredit stated plainly; FAQ | Visit section; FAQ; /visit/ |
+| 8 | Refills and food? | Pharmacy page, order forms, online pharmacy, price match | Pharmacy page; "Been here before" tab | /pharmacy/; signature |
+| 9 | Saying goodbye | End-of-life page: in an exam room, family may stay, comfort area, cremation options | A quiet page of its own; listed with the services | /end-of-life-care/ |
 
-### Ways to act, ranked
+## 4. Ways to act (ranked)
 
-1. **Call (203) 248-2104**: works for everyone, the fastest for anything urgent, and the business's own pages ask for it on every page.
-2. **Book a visit** → the Book page: existing clients go to the Pet Portal (the listing's stable link `olsr1.covetrus.com/?AID=…`; it opens on "Find your account / Log in", so it serves existing clients only), new clients use the request form below it (preview: sends nothing).
-3. **Directions** (Google Maps URL with the name and full address) in the first screen, the desktop header, the phone bar and the Visit page; the lazy map on Home and Visit.
+1. **Book a visit** → `/book/` (portal for existing clients, request form for new). Primary, sky-blue on dark and deep teal on light.
+2. **Call (203) 248-2104**: labelled Call button in the phone header on every page; secondary in each hero; sick or hurt pets are steered here.
+3. **Get directions** (Google Maps, name + address): first screen, phone bar, phone menu, visit section.
+- Phone bar (phones, every page but /book/): Book a visit + Directions (Call stays in the sticky header). Appears once the hero's buttons scroll away; hides over the closing band, the footer and open panels.
 
-The phone bar carries Book a visit, Call and Directions. The current site's booking buttons use session-coded links (`(S(…))`) that opened a server error page in our browser: not used.
+## 5. Design direction
 
-## 3. Design direction
+### 5.1 Identity material found
+- Logo [site, 251×80]: a grey paw print holding a teal dog silhouette and a sky-blue cat silhouette; wordmark "Spring Glen / Veterinary Clinic" in a light-teal bookish serif. Paw mark alone [booking portal, 133×112].
+- Colours in use [site]: button teal #62AEAF, logo teal #6BB2B6, logo sky #ACDBEE, paw grey #D2D4D7.
+- Their words: "the Spring Glen Difference", "“Cookie cutter” care isn’t something you’ll find here", "compassion and professionalism with love and even some fun!", "Dr. Mags".
+- Photos: the Google cover photo they posted (a grey-and-white cat in a sunny window, Aug 2024); three 2022 team portraits (Dr. Mags with a kitten, Kayla with a dog, Sara with a puppy at the front desk, her hoodie carrying the clinic's logo); small 2016–2022 snapshots (exam room, puppy, kittens, three staff outside).
+- Place: Spring Glen, a neighbourhood of Hamden on Whitney Ave, "a couple miles from Lake Whitney".
 
-**Identity material found**
-- Logo (site header, 251×80 only): a grey paw print with a teal dog head and a light-blue cat in silhouette, the name in a teal book serif on two lines.
-- The team page's own phone portraits (600×800): Dr. Mags pulling a wide-eyed face with a kitten; Kayla in a paw-print mask with a dog; Sara with a puppy at the counter; Abby with a fluffy dog on the exam table.
-- The Google listing's one owner photo (Aug 2024): a grey-and-white cat on a sunny sill under a rainbow flag. The listing also marks the clinic "LGBTQ+ friendly".
-- Their words: "better known as Dr. Mags", "“Cookie cutter” care isn’t something you’ll find here", "compassion and professionalism with love and even some fun!", "Come experience the Spring Glen Difference".
-- Place: Whitney Avenue in the Spring Glen part of Hamden, "a couple miles from Lake Whitney".
-- No storefront, sign, waiting-room or exam-room photos exist in the sources.
+### 5.2 Concept
+**"Their paw-print logo, opened up: the dog's deep teal as a field you step into, the cat's sky blue as the colour that says ‘book’, the wordmark's bookish serif set large, and their own animals and people shown close and warm — never cookie-cutter."**
+It decides: Literata (a warm book serif, like the wordmark, with more weight); a deep teal from the dog and the sky blue from the cat; cool whites and greys from the paw; a soft, rounded shape language (the logo is all ovals): pills for everything you press, one rounded "pad" frame (a large curve on one corner) for the hero photo and Dr. Mags's portrait only, everything else a rectangle with an 8px radius. One device from the logo: the sky-blue/deep-teal overlap, used as the hero field meeting the photo and in the closing band. No paw-print wallpaper, no icons standing in for services.
 
-**Concept:** *The neighbourhood vet everyone calls by his nickname: the logo's teal deepened into a full field, its bookish serif set big and warm, and the team's own candid portraits (pets in arms, faces pulled) carrying the page.* It decides:
-- **Type:** a warm book serif for display (echoing the wordmark), a friendly clear sans for text.
-- **Colour:** the logo's teal deepened for the dominant field and the action colour; the logo cat's sky blue as the light accent and the action colour on dark bands.
-- **Photo treatment:** people first, shown at their own size, never stretched; the cat photo as the one wide image.
-- **Shape language:** soft. One device from the logo: the **paw's toe-pad oval**, used only as the arched top of portrait frames (the hero portrait and the team portraits). No other ornament.
+### 5.3 References
+Skipped: browsing design galleries would have needed new network access, which isn't worth a request (direction.md §4).
 
-**References (§4):** skipped: the web beyond the listed sources wasn't needed and the brief says not to browse further.
+### 5.4 Type
+- **Display: Literata** (variable, opsz + wght, OFL), weight 500, line-height 1.02–1.08, tracking −0.02em. A book serif like their wordmark but sturdier and warmer, readable at 90px; its figures are plain.
+- **Text: Figtree** (variable, OFL), 18px/1.6 desktop, 17px phone; buttons and labels 600–650. Plain zero and one, so the phone number reads as a phone number.
+- Scale (desktop / phone): H1 home 80 / 37 (nine words, so below the 44px phone guide: at 44px it ran to five lines and pushed the buttons off the first screen); inner H1 62 / 36; H2 52 / 34; H3 26 / 22; lead 21 / 18; body 18 / 17; small 15 / 15 (nothing under 14).
 
-**Type**
-- Display: **Literata** (variable, optical size axis; OFL). A book serif with bracketed serifs, the nearest open face to their wordmark's teal serif, warm rather than "luxury". Weight 560 for headings, 500 for quotes.
-- Text: **Figtree** (variable; OFL). Friendly, open, plain digits (no slashed zero, flat 1), so the phone number reads as a phone number.
-- Scale (desktop / phone): H1 84 / 40 (home), 64 / 38 (inner); H2 52 / 34; H3 26 / 22; pull quote 40 / 26; body 18 / 17, line-height 1.6; small 15 (never under 14). Body lines under 68ch.
-
-**Colour tokens**
-
-| Token | Hex | From | Text pairs (contrast) |
+### 5.5 Colour tokens (contrast measured)
+| Token | Hex | From | Use / contrast |
 |---|---|---|---|
-| `--deep` | #0E3B3F | logo dog teal, deepened | white 12.2:1; sky 9.1:1 |
-| `--teal` | #1A6B71 | logo teal, deepened to hold white | white on it 6.2:1; as text on white 6.2:1, on tint 5.6:1 |
-| `--logo` | #6BB2B6 | the logo dog head | decoration only (2.4:1 on white: never text) |
-| `--sky` | #BFE4F1 | the logo cat | deep text on it 9.1:1; ink 11.7:1 |
-| `--tint` | #E9F5F9 | sky, lightened | muted 6.1:1 |
-| `--ink` | #142628 | — | 15.7:1 on white |
-| `--muted` | #4B5F61 | — | 6.8:1 on white |
-| `--line` | #D3DEDF | the logo's grey paw | hairlines |
+| `--deep` | #0E3E42 | dog teal, deepened | hero field, services band, footer; white on it 11.8:1 |
+| `--teal` | #1C6A70 | dog teal, deepened to hold white | action on light grounds, links; white on it 6.3:1; on paper 6.1:1 |
+| `--sky` | #ACDBEE | cat blue (logo) | action on dark grounds (deep text on it 7.9:1); closing band |
+| `--tint` | #EAF5F9 | cat blue, lightened | one band (signature) and form cards; ink 12.7:1, muted 5.7:1 |
+| `--paper` | #FAFCFC | paw grey, cooled | page ground; ink 13.7:1, muted 6.2:1 |
+| `--ink` / `--muted` | #12302F / #4A6466 | — | text |
+| `--line` | #D3DFE0 | paw grey | hairlines |
+| `--star` | #B7791F | — | star fill on light (non-text); on deep the stars are #F2C46D |
+"Act" colour: the primary button is sky on dark grounds and teal on light grounds (craft.md §2, pale action colour); nothing else uses those fills.
 
-Action colour: `--teal` buttons on light bands; `--sky` buttons with `--deep` text on dark bands (the pale-brand rule). Nothing else uses either.
+### 5.6 Photos (all their own; stock on their current site left out)
+- **Hero:** the cat in the window, cropped close above the ears (4:5 on desktop in a 600px column from a 1168px file; a 16:10 band on phones from a 1170px file). At 1440 the photo takes about 39% of the first screen, the colour-field figure in direction.md §1. The flag across the top of that window is cropped out except a thin stripe at the top-left edge, which can't go without cutting the ears (direction.md §7: "a rectangle cropped close above the subject").
+- **Dr. Mags** (600×750, shown at 400px, running to the left screen edge on desktop): beside the words about him in section 2, never in any first screen (the photo is a playful snapshot; on About he is the first of three cards, far below the first screen).
+- **Kayla, Sara** (600×750, shown at 260–300px): team cards on home and About.
+- **Small snapshots left out:** the exam-room, kitten, puppy and three-staff photos are 272 to 346px wide, so they could only be shown at 181 to 230px (the 1.5× rule), under the 240px minimum (direction.md §7). Better photos are in Facts to confirm.
+- No service photos exist, so service-page heroes are type-led on the tint. The visit page has no photo of the building for the same reason.
+- Where each photo appears large: cat (home hero only), Dr. Mags (home people section, About cards), Kayla and Sara (home team row, About cards). None more than twice; none twice on one page.
 
-**Photos and where they go**
+### 5.7 Signature interaction
+**"First visit / Been here before"**: a two-tab switch in the booking section (segmented tabs with a sliding thumb; arrow keys move between tabs). *First visit* shows the real first-visit sequence from their new-client page (book or call; arrive 10 minutes early with records; leash or carrier; wellness exam in a treatment room), each step beside a first-visit survey line. *Been here before* shows the Pet Portal, refills and food orders, and X-rays by email, with a long-time client's line. Built from the two groups the surveys show (new to the area, and clients of 30 years or an hour away). Without JavaScript both panels show, one after the other. Tabs fit one row at 360px.
 
-| Photo | Where | Crop and why |
-|---|---|---|
-| Dr. Mags with kitten (600×800) | Home hero (≤ 340px desktop; a full-width 10:7 strip on phones, cut from the same file) and About hero | He leads: customers name him in 95 comments, and the photo is the business's "fun" in one frame |
-| Cat on the sill (1234×2048) | Home hero, running to the right edge (≤ 822px); Visit page strip | The one wide file; supports, doesn't lead |
-| Kayla, Sara, Abby (600×800 each) | Home team row, About team | Arched-top portraits at ≤ 360px |
-| Puppy kisses (346×401) | Home first-visit steps | ≤ 230px |
-| Two kittens (272×306) | Wellness and vaccines page | ≤ 181px |
-| Vet with stethoscope and cat (272×225) | Diagnostics page | ≤ 181px |
-| (none) | Dental, Surgery and End-of-life heroes | Type-led: there is no photo of this work, and a photo of something else would stand in for it |
-
-No photo appears twice on one page; none is shown large more than twice across the site.
-
-**Signature interaction: "In clients' words: Dr. Mags".** Built from the strongest evidence, the 95 comments that name him and the 50+ that praise how he explains. Segmented tabs choose a theme (Explains everything / Takes his time / With nervous pets / Honest about options); a sliding thumb marks the tab; the panel holds one survey comment set large with the client's name, year and source. Works by touch, mouse and keyboard (arrow keys between tabs); without JavaScript all four quotes show as a list.
-
-**Hero form chosen:** colour field (see §5 for the trial).
-
-### Sketches
-
-Phone first screen (390×664):
-
+### 5.8 Sketches
+Phone, home first screen (390×664), as built (a 64px header with logo, Call and Menu; the photo band; then the field):
 ```
 +------------------------------+
-| [logo 150px]    [Call][Menu] |  white header
+| [logo 125]      [Call] [Menu]|  white header 64
 |##############################|
-|## Dr. Mags + kitten, 10:7 ###|  full width, 390x273
+|## cat in window, 16:10 band ##|  200px, edge to edge
 |##############################|
 |  deep teal field             |
-| Personal vet care            |
-| for dogs and cats            |  H1 Literata 40
-| in Hamden                    |
-| 4.6 ★★★★½ 340 Google reviews |  compact, linked
-| [  Book a visit  ][  Call   ]|
-| 1632 Whitney Ave…  Directions|
+|  The Hamden vet who takes    |  H1 Literata 40
+|  the time to explain.        |
+|  4.6 ★★★★★ 340 Google reviews>| one-line rows, hairlines
+|  1632 Whitney Ave  Directions>|
+|  [ Book a visit ][  Call   ] |  sky + outline
 +------------------------------+
 ```
-
-Desktop first screen (1440×900):
-
+Desktop, home first screen (1440×900):
 ```
-+------------------------------------------------------------------------------------+
-| [logo]   Services v  About  Visit      1632 Whitney Ave  (203) 248-2104 [Book a visit]|
-|####################################################################################|
-|## deep teal                                    .------.    ########################|
-|## Personal vet care                          /        \   ## cat on the sill    ##|
-|## for dogs and cats                           | Dr Mags |  ## runs to the edge   ##|
-|## in Hamden                       (H1 84)     | kitten  |  ##                    ##|
-|## lead: no two pets are the same…             |_________|  ##                    ##|
-|## [4.6 ★★★★½ 340 Google reviews]               caption     ##                    ##|
-|## [Book a visit] [Call (203) 248-2104]                     ##                    ##|
-|## 1632 Whitney Ave, Hamden, CT 06517 · Directions          ##                    ##|
-+------------------------------------------------------------------------------------+
++------------------------------------------------------------------+
+| [logo]        Services v  About  Visit   (203) 248-2104 [Book]   |
+|##################################################################|
+|## deep teal field                              /‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾|
+|##  The Hamden vet                             /  cat in window   |
+|##  who takes the                             |   600 wide,       |
+|##  time to explain.       (H1 80px)          |   runs to the     |
+|##  lead (their words)                        |   right edge      |
+|##  ★ 4.6 from 340 Google reviews  >          |                   |
+|##  1632 Whitney Ave, Hamden  Get directions  |                   |
+|##  [Book a visit] [Call (203) 248-2104]      |                   |
++------------------------------------------------------------------+
 ```
+Home, section shapes in order (the decision table's order):
+1. Colour field hero (deep teal; photo to the right edge). Rating and address as one-line rows.
+2. People: asymmetric split, Dr. Mags's portrait (pad frame, running to the left screen edge) beside his intro, one quote and the Google links; then a row of Kayla and Sara cards with JoeS's quote naming Kayla and the line about Abby; link to About. (paper)
+3. Signature: the First visit / Been here before switch, steps left with dated quotes beside the steps they speak to; the dominant section. (tint)
+4. Visit: hairline cells (address + Directions + EverW's line, hours table with today marked, payment) beside the lazy map; link to the visit page. (paper)
+5. Services: dark band, six services as a two-column list of rows, each linking to its page with "See [service]". (deep)
+6. FAQ: five general questions beside a sticky heading. (white)
+7. Closing: sky band, centred headline, Book + Call, the address. (sky)
+8. Footer (deep).
+Dark bands: hero, services, footer (three).
 
-Home page, section by section (shape · evidence):
-
-1. **Hero** · colour field, three columns · rows 1–3 and 7.
-2. **In clients' words: Dr. Mags** · tint band, tabs + one giant quote, the dominant section · row 2 (95 + 50 comments).
-3. **The team with Dr. Mags** · white, heading left, three arched portraits (Kayla, Sara, Abby) · row 3.
-4. **Options, explained** · white split: their statement and payment facts left, two client quotes right · row 4.
-5. **Services** · deep band, a typographic list of six services with one-line descriptions, each to its page · row 5.
-6. **Your first visit** · white, four numbered steps beside a small photo and a first-visit quote · row 6.
-7. **Visit us** · tint, address card + hours table (today marked) + lazy map · row 7.
-8. **Questions** · white, five `details` · rows 4, 6, 8.
-9. **Closing** · deep band: the phone number set large, Book and Directions · actions.
-10. **Footer**.
-
-One service page (Dental care):
-
+Service page (e.g. Dental care):
 ```
-Home / Services / Dental care
-+--------------------------------------------------------------+
-| tint: H1 "Dog and cat teeth cleaning in Hamden"  (type-led)  |
-| lead · [Book a dental visit] [Call] · rating (compact)       |
-+--------------------------------------------------------------+
-| Signs to watch for (card beside the hero text)               |
-| What dental care includes (list, 2 columns)                  |
-| Flip the lip at home                                         |
-| Questions (details)                                          |
-| Other care at Spring Glen (3 cards)                          |
-| Closing band                                                 |
+Home / Services / Dental care             (breadcrumb)
+TINT FIELD: H1 "Dog and cat teeth cleaning in Hamden" (64px)
+lead: 2–3 facts | rating row | [Book a dental visit] [Call]
+---
+What's included (list with notes)  |  Signs to watch for (list)
+How it works (only where a real sequence exists)
+FAQ (2–4, from their page)
+Other services (3 cards)
+Closing (sky)
 ```
 
-### Template tells checked (§9)
+### 5.9 Template tells checked
+- Pill above the hero headline: none. Eyebrow labels: none. Two-tone headlines: none.
+- Icon cards: none; services are rows with words.
+- 01/02/03: only on the first-visit steps and the surgery-day steps, which are real sequences.
+- Dark rounded closing panel: no; the closing is a full-width sky band.
+- Big numbers strip: none; the one number shown large is nothing (the rating stays compact because the readable reviews are old).
+- Hover lift / photo zoom: none.
+- Decorative quote marks: none; quotes carry their own marks.
+- Middle-dot meta strings: none; meta is written as words on its own line.
 
-- Pill above the hero headline: none. The rating sits under the H1 as a designed badge.
-- Eyebrow labels: none; headings stand alone.
-- 01/02/03: only on "Your first visit", which is a real sequence a new client goes through.
-- Identical icon cards: none; services are a typographic list.
-- Dark bands: three (hero, services, closing) of ten sections.
-- Closing section: a full-bleed band with the phone number as the type, not a rounded panel.
-- Big-number strip: none; the only big number is the rating, the strongest proof.
-- Hover lift: only on the "other services" cards, which are links.
-- Everything centred: no; left-aligned except the closing phone number.
+## 6. First-screen options tried (direction.md §11)
+Screenshots in the work folder (`explore/desk-*.png`, `explore/phone-*.png`):
+- A, big split: text on paper, photo right half. Reads as Essential done bigger.
+- **B, colour field: chosen.** Deep teal fills the first screen, the headline at 88–92px, the cat photo in a pad-shaped frame running to the right edge. A level above the baseline at a glance and it reads as their logo's colours, not a template.
+- C, mosaic: cat, Sara and the exam photo around the headline; the small files look soft in tiles and the people shots compete with the cat.
+- D, baseline (what Essential would set): light page, framed square photo, plain header.
+Taken from A into B: the photo runs to the screen edge. On phones B is reordered: photo band first, then the field.
 
-## 4. First-screen trial
+## 7. Pages and search phrases
 
-Four first screens, same content, real logo, H1, rating, actions and photos (`work/explore/`, screenshots `explore/shots/{A,B,C,D}-{d,p}.png`):
+| Page | Job | Title | H1 | Written for |
+|---|---|---|---|---|
+| `/` | Who, where, proof, send people on | Spring Glen Veterinary Clinic: veterinarian in Hamden, CT | The Hamden vet who takes the time to explain. | veterinarian Hamden CT |
+| `/wellness-vaccines/` | Exams, vaccines, parasites, counseling | Wellness exams and vaccines in Hamden, CT \| Spring Glen Veterinary Clinic | Wellness exams and vaccines for dogs and cats in Hamden | dog and cat vaccinations Hamden |
+| `/dental-care/` | Teeth cleaning under anesthesia | Dog and cat teeth cleaning in Hamden, CT \| Spring Glen Veterinary Clinic | Dog and cat teeth cleaning in Hamden | dog teeth cleaning Hamden |
+| `/surgery-spay-neuter/` | Surgery day, spay and neuter | Pet surgery, spay and neuter in Hamden, CT \| Spring Glen Veterinary Clinic | Surgery, spay and neuter for dogs and cats in Hamden | spay and neuter Hamden CT |
+| `/diagnostics/` | X-rays, skin, heart, referrals | Pet X-rays and diagnostics in Hamden, CT \| Spring Glen Veterinary Clinic | X-rays, skin and heart care for pets in Hamden | pet x-ray Hamden |
+| `/end-of-life-care/` | Euthanasia and aftercare | Pet euthanasia and end-of-life care in Hamden, CT \| Spring Glen Veterinary Clinic | End-of-life care for dogs and cats in Hamden | pet euthanasia Hamden CT |
+| `/pharmacy/` | Refills, prescription food, online pharmacy | Pet pharmacy and prescription food in Hamden, CT \| Spring Glen Veterinary Clinic | Pet pharmacy, prescription food and refills in Hamden | pet pharmacy Hamden |
+| `/about/` | The people and how they work | About Dr. Mags and the team \| Spring Glen Veterinary Clinic, Hamden | Dr. Mags and the Spring Glen team | Hamden veterinarian Dr. Magliula |
+| `/visit/` | Address, map, hours, parking, policies | Visit our animal hospital on Whitney Ave, Hamden, CT \| Spring Glen Veterinary Clinic | Visit us at 1632 Whitney Ave, Hamden | animal hospital Whitney Ave Hamden |
+| `/book/` | Portal for existing clients, form for new | Book a vet appointment in Hamden, CT \| Spring Glen Veterinary Clinic | Book a visit | vet appointment Hamden |
 
-- **A, big split:** tint page, text left, the cat photo filling the right half. Clean, but the cat leads, and a photo "that could belong to anyone in the trade" should support. (A-d.png, A-p.png)
-- **B, colour field:** deep teal field, H1 at 84px, Dr. Mags in an arched frame, the cat running to the right edge. Reads as a brand at a glance and is unmistakably theirs. (B-d.png, B-p.png)
-- **C, team mosaic:** white, H1 left, the four portraits in a staggered 2×2 grid. Warm, but on phones the four portraits shrink to a quarter of the screen each. (C-d.png, C-p.png)
-- **D, baseline:** light page, Dr. Mags framed in a column beside a 52px sans headline. What a one-page plan would do. (D-d.png, D-p.png)
+Thin services grouped: counseling into wellness; spay/neuter with surgery; vaccinations with wellness. No reviews page (readable reviews are all 2020–21), no work page (no photos of the work), no FAQ page.
 
-**Chosen: B**, with C's idea moved down the page (the team row in section 3). B is the only one that reads a level above D before a word is read: scale (the 84px serif), colour (a full teal field from their logo) and a person leading. On phones, B's portrait becomes a 10:7 strip so the H1, rating, both actions and the address fit in 664px.
+## 8. Decisions worth knowing
 
-## 5. Pages and local search
+- **No live open-now status.** The site's hours block (Mon–Fri 9am–5pm, closed 1–2pm for lunch) and Google agree for the one day Google's signed-out view showed (Tuesday), but the other days couldn't be compared, the home copy says "open six days a week", and the survey system lists Mon–Fri 9–7 and Sat 9–2. So the hours table marks today's row (by the date in Hamden) and says nothing about open or closed. `assets/open-now.js` is not used. For the same reason `openingHoursSpecification` is left out of the structured data.
+- **Structured data:** `["VeterinaryCare","LocalBusiness"]` on every page, with name, launch URL (springglenvetclinic.com), phone, email, address, image, logo, areaServed (the four towns their home page names) and sameAs (Facebook, Instagram, Yelp). A `Service` block on each service page. No rating or reviews.
+- **Booking:** every "Book a visit" goes to `/book/`. Its first screen has "Request a first visit" and Call; below, the Pet Portal button for clients already seen (the portal opens on "Find your account" / "Log in"), then the three-step request form for new clients (reads `?work=`, starts on step 2 with a removable "For:" chip, a "sick or hurt" answer shows a call-us callout and stops the form, the last step shows the answers and says nothing was sent). The form's fallback without JavaScript is a mailto to the clinic's address. Service pages send `?work=wellness|dental|surgery|diagnostics|end-of-life`. The pharmacy page's actions go to their existing JotForm order forms instead (refills and food don't need a visit).
+- **End-of-life page:** Call is the primary action and the request form secondary; no FAQ (every question would repeat the page).
+- **Emergencies:** their emergency page is gone and no after-hours guidance exists in the inputs, so the site only says to call during opening hours and links the ASPCA Animal Poison Control Center, which their client-education page lists as open 24 hours.
+- **Header logo** at 125×40 from a 251×80 file (half its width, so it stays sharp). It reads small at 1440; a vector or larger logo file is in Facts to confirm.
+- **The flag in the hero photo:** a striped flag hangs across the top of the cover photo's window. It runs right up to the cat's ear tips, so it can't be cropped away without cutting the ears; a thin band of it stays at the top edge (direction.md §7 asks for a crop close above the subject, never through it).
+- **Quotes:** 6 on the home page (BriaD 2020, JoeS 2021, AmanM 2021, DianS 2020, MariM 2020, EverW 2021), 3 on About (JohnW 2020, JuliL 2020, WendM 2021, none repeated from home), 1 each on Wellness (KathS 2021), Diagnostics (KentG 2021) and Book (ElizP 2021). All verbatim, none needing an apostrophe repaired, each with handle, "post-visit survey" and year. No survey mentioned dental care, surgery, the pharmacy or end-of-life care, so those pages carry none. Dr. Cosgrove, Deena and Sophia (named only by 2020 clients, not on the team page) appear nowhere.
+- **External links not opened here:** the Vetsource online pharmacy, ASPCA and Purina hosts were refused by this machine's network, and Yelp answered with a captcha. They are the links the clinic's own site uses.
 
-Google listing category: **Veterinarian**. The home page says "veterinary care" and "small animal hospital" in words. Name, address and phone as on the listing everywhere: *Spring Glen Veterinary Clinic, 1632 Whitney Ave, Hamden, CT 06517, (203) 248-2104*.
+## 9. Facts to confirm (for the owner)
 
-| Page | URL | Job | Title | H1 | Written for |
-|---|---|---|---|---|---|
-| Home | `/` | Who, where, proof, send each visitor on | Spring Glen Veterinary Clinic: vet for dogs and cats in Hamden, CT | Personal vet care for dogs and cats in Hamden | vet Hamden CT / veterinarian Hamden |
-| Wellness and vaccines | `/wellness-vaccines/` | Check-ups, vaccines, parasites, counseling | Wellness exams and vaccines in Hamden, CT \| Spring Glen Veterinary Clinic | Wellness exams and vaccines for dogs and cats in Hamden | pet vaccinations Hamden / wellness exam |
-| Dental care | `/dental-care/` | Teeth cleaning, X-rays, extractions | Dog and cat teeth cleaning in Hamden, CT \| Spring Glen Veterinary Clinic | Dog and cat teeth cleaning in Hamden | dog teeth cleaning Hamden |
-| Surgery, spay and neuter | `/surgery-spay-neuter/` | Surgery day, recovery, spay/neuter | Spay, neuter and pet surgery in Hamden, CT \| Spring Glen Veterinary Clinic | Spay, neuter and surgery for dogs and cats in Hamden | spay neuter Hamden |
-| X-rays and diagnostics | `/diagnostics/` | Screenings, X-rays, skin, heart | Pet X-rays and diagnostics in Hamden, CT \| Spring Glen Veterinary Clinic | X-rays and diagnostics for pets in Hamden | pet X-ray Hamden |
-| End-of-life care | `/end-of-life-care/` | Euthanasia and aftercare, gently | End-of-life care for pets in Hamden, CT \| Spring Glen Veterinary Clinic | End-of-life care for dogs and cats in Hamden | pet euthanasia Hamden |
-| About | `/about/` | Dr. Mags, the team, how they work | About Dr. Mags and the team \| Spring Glen Veterinary Clinic, Hamden | Dr. Mags and the Spring Glen team | Spring Glen vet Dr. Magliula |
-| Visit | `/visit/` | Address, map, hours, accessibility, what to bring | Directions and hours in Hamden, CT \| Spring Glen Veterinary Clinic | Visit us at 1632 Whitney Ave in Hamden | animal hospital Whitney Ave Hamden |
-| Book | `/book/` | Portal for existing clients, request form for new clients, policies, refills | Book a vet appointment in Hamden, CT \| Spring Glen Veterinary Clinic | Book a visit | vet appointment Hamden |
+1. **Collect current Google reviews.** The newest readable client words are post-visit surveys from 19 Apr 2021 (Google's review text isn't visible signed out). Send your Google review link (better than the Maps search link used now) and ask recent clients.
+2. **Hours.** The home page says "open six days a week"; the survey system says Mon–Fri 9–7 and Sat 9–2; the site footer and Google say Mon–Fri 9–5 with lunch 1–2. Which is right? How should holiday closures be shown (the pop-up still announces 2021–22 holidays)? Once confirmed, live "Open now" and hours in the structured data can be switched on.
+3. **Booking.** Can new clients use the Pet Portal? Which email should form requests go to, and do you call people back (the booking page says "We call you to find a time")? Connect the form to a form-to-email service at launch.
+4. **After-hours and emergencies.** What should a client do when you're closed? The current emergency page returns "Oops, this page no longer exists!".
+5. **Photos.** New photos of Dr. Mags, the team at work, the exam rooms and the building front. Is the cat in the window the clinic's cat (the caption only says what is visible)?
+6. **Logo file.** Only a 251×80 image was found; a vector or larger file would let the header logo show bigger.
+7. **Bios** for Dr. Mags and Kayla (both say "Bio coming soon"). Is Abby still on the team?
+8. **Diagnostics wording.** Your page says "EKG (echocardiogram)"; these are different tests. The site says "specialist heart tests" until you say which you refer for.
+9. **Spay and neuter age.** Your page's "as young as 8 weeks and as old as 6 months" isn't used; the site says the age is discussed at the first wellness visit.
+10. **Offers.** "NEW Reduced Prices for annual visits" (no amount or terms) and a senior discount mentioned in a 2021 survey: still offered? Left off the site.
+11. **Order forms.** Are the two JotForm order forms (refills, prescription food) and the Vetsource pharmacy link still the ones to use?
+12. **Email.** info@springglenvetclinic.com appears on your careers page. Is it the right public address?
+13. **Google Maps embed and review link** from your Business Profile, to replace the generic ones.
 
-Not built: a reviews page (no readable reviews from the last two years: the survey comments end in April 2021 and Google's text isn't readable signed out), a work page (not a visual trade), town pages (Premium), a pharmacy page (folded into Book: too thin alone), counseling (folded into Wellness). Search volumes were not measured. Every page links to the Google listing ("See all 340 reviews on Google", "Leave us a review") and carries Directions; the home and visit pages have a lazy map that loads on tap or when scrolled near.
+## 10. Critique passes (step 9)
 
-Structured data: the same `["VeterinaryCare","LocalBusiness"]` block on every page (name, url, telephone, fax, address, image, logo, hasMap, sameAs Facebook, Instagram and Yelp; X/Twitter left out until the owner says it is still used). No `openingHoursSpecification`: the business's own site contradicts its hours block ("open six days a week") and the survey profile lists other hours, so hours stay in Facts to confirm. No `aggregateRating` or `review`. Service pages add a `Service` block.
+Run on screenshots at 390 and 1440 for the home page and each page type (work folder `shots/` and `checks/`).
 
-## 6. Build notes, and where the build departs from a rule
+**Pass 1, Essential craft list:** first phone screen shows the H1, the rating with stars and count, Book and Call, the street with Directions and the photo at 390×664, and Book still shows at 360×640. Call is in the sticky header and Book + Directions in the bar at every scroll position. No sideways scroll at 360–1440. Fixed in this pass: the services rows overflowed to 507px on phones (the "See" link was nowrap in a second column; now stacked under the line), the hero H1 ran to five lines on phones (12.6ch max-width; removed on phones), the rating row wrapped (now "4.6 ★★★★★ 340 Google reviews"), the hero Call button overflowed (short "Call us" label on phones, full number in its accessible name), the header "Book a visit" lost its fill (a nav rule overrode it), the nav pill sat behind the phone number on service pages (it measured a link inside the hidden services panel), and the Back button showed on step 1 (`[hidden]` was overridden by `.btn`).
 
-- **Stack:** static HTML generated by a script in the working folder, one stylesheet (`assets/site.css`), one script (`assets/site.js`), Literata and Figtree self-hosted as WebFonts (OFL licences in `assets/fonts/`). Photos are WebP, resized and cropped only. `robots.txt` blocks all crawling while this is a preview.
-- **Booking:** existing clients go to the Pet Portal link from the Google listing. New clients get a two-step request form on `/book/#new`; service pages open it with their visit type already chosen (`?visit=dental`). In the preview the form sends nothing and its success screen says so. Before launch it needs a form-to-email service and someone to answer it (Facts to confirm 3).
-- **Rating kept compact, with no band of its own.** composition §3 says that when every readable review is more than two years old, the rating stays compact; §13.2 and direction §1 ask for the rating set large in its own section. The newest readable comments are from April 2021, so the rating sits under the H1 with a 46px number with the count linked to Google, and the survey record ("903 of 959 post-visit surveys gave five stars, November 2017 to April 2021") is a dated line, not a band.
-- **White header over the deep hero.** motion.md suggests the header take the hero's colour. The logo is a raster file with a transparent background whose grey paws and teal lettering fail on deep teal, so the header stays white. The white and the deep teal are clearly different colours, which §13.13 allows.
-- **Type-led heroes on Dental, Surgery and End-of-life.** pages.md asks for a hero photo on service pages; composition §13.14 says a photo of that service or none. There are no photos of this work, so these heroes are type with a card beside the H1.
-- **Team cards carry no quotes.** Only Kayla is named in comments often enough to quote, and "every card complete" means the same parts on every card, so the cards have photo, name and role, and one client quote (BeveS 2019) sits beside the row.
-- **Hours shown as published, with today marked; no "open now".** The site's own pages disagree about the hours (Facts to confirm 2), so the page never makes a live claim. No `openingHoursSpecification` either.
-- **Book page has no closing band and no phone bar:** the page is the action, and the bar would cover the form.
-- **The arrow circles on the service rows** are part of each link, not separate buttons.
-- **Motion:** header hairline (0.3s), services menu (in 0.24s, out 0.16s), phone menu sheet (in 0.5s on `--ease-sheet`, out 0.22s on `--ease-in`), phone action bar (up 0.5s, away 0.24s), tab thumb and FAQ open on `--ease-move` 0.42s, lazy images fade 0.6s, buttons press to 0.97 over 0.16s. No scroll reveals. Under reduced motion only 0.2s opacity and colour fades remain.
+**Pass 2, Standard composition list:** owner's eyes against the audit screenshots: today's first screen is a grey overlay with a 2021 notice; the new one is their logo, their colours and their cat, obviously different and still theirs. Against Essential: photos run to the screen edge in two places on desktop (hero right, Dr. Mags left), the rating stays compact with six dated quotes (all readable reviews are over two years old), the people section is led by its photo at 400px. Rhythm: no three sections alike; the signature is the dominant section. Fixed in this pass: repeated facts on one page (the late policy was in the switch and the FAQ; "arrive 10 minutes early" was in the switch and the FAQ; wheelchair parking was twice on the visit page; hours twice on the booking page), "a quiet exam room" (not their words), "every service is for both" (unsupported), "the Spring Glen stretch of Whitney Ave" (not in the inputs), the closing link at 4.2:1 on sky (now deep teal), tap targets in the footer and breadcrumbs under 44px, the "See all" text overflowing the inner-page fact rows at 1024px, two white bands in a row on service pages (the "Other care" band now alternates), the booking page's thin paper strip between two tints (portal card and form now share one section).
 
-## 7. Critique passes
+**Pass 3, motion:** nothing fades or slides in on scroll; photos are simply there. Moving things: the slide-over menu (0.5s in on `--ease-sheet`, 0.22s out, links rising 14px 30ms apart), the phone bar (0.5s up, 0.24s away), the tab thumb and the nav pill (`--t-move`, `--ease-move`; both placed without motion on load), the tab panel (fades and rises 6px over 0.5s), form steps (12px over 0.5s), the services panel (0.3s in, 0.2s out, 6px), the FAQ (height and fade on `--ease-move` where `::details-content` is supported), press scales 0.97–0.985, view-transition crossfade between pages. Fixed: card hover backgrounds now apply only on hover-capable pointers, so a tap can't leave a card highlighted. Reduced motion: only opacity and colour fades of 0.2s remain, press scales off, smooth scroll off (states checks pass on both pages).
 
-Done on screenshots at 360, 390, 768, 1024 and 1440 (`work/shots/`, `work/checks/<page>/`).
+## 11. Gate results (23 Dec 2026, served on port 8859)
 
-**Owner's-eyes test** (composition §13.1; `work/shots/owners-eyes.png`): today's first screens are a grey page under a 2021 holiday pop-up; the new ones are a deep teal field with Dr. Mags and a kitten. The difference is obvious at a glance on both, and the logo, the teal and the "better known as Dr. Mags" line keep it theirs.
+- `scripts/site_check.js`: **PASS**, 10 pages, 0 must-fix, 0 should-fix (`work/checks/gate.md`). Every page 0/0 in check.js; structured data parses on all pages. Critical first load at 390px: 209–249 KB in 6–7 requests.
+- `verify_quotes.py`: home 6/6, About 3/3, Wellness 1/1, Diagnostics 1/1, Book 1/1 OK; the other five pages have no quotes; pitch 15/15 OK (2 reviews, 6 of Google's sentences from local-search.md, 7 of the current site's words from facts.md). No apostrophes restored.
+- States (copies of `states_template.js`, reduced motion allowing only fades): home 22 pass; the one remaining fail is "no console/page errors", from two Google map tiles answering 403 inside the embedded map (this machine's network; nothing on the page). Booking page 31/31 pass, including the step form, errors, the sick-pet callout, `?work=` prefill and chip, success saying nothing was sent, focus rings and reduced motion. The skip-link focus-ring fail from the first run is fixed.
+- Pitch `check.js`: 0 must-fix; the one should-fix is the expected missing LocalBusiness data (the pitch isn't part of the site). 11,352px tall at 390px, about 17 phone screens.
+- New home page audit (`audit_site.js`, same throttling as the current site): main content 1.2s, loaded 1.7s, 302 KB in 8 requests, tap-to-call and rating in the first screen, nothing covering it. Current site: 3.6s, 5.1s, 818 KB in 69 requests, a 2021 holiday notice covering 100% of the first phone screen and the call link.
 
-What the passes changed:
-- Desktop hero crop showed the flag behind the cat; moved to the cat.
-- Phone first screen: Directions wrapped off the screen; the ZIP is now hidden on phones in that line only.
-- The signature section didn't collapse on phones; now one column with a 2×2 tab grid.
-- Selected tab read as transparent over white; it now takes a background once the thumb arrives.
-- Nav pill picked up a hidden menu link on service pages; fixed.
-- About photo was shown above its file size at 768px; it now uses the strip crop below 900px.
-- Copy cut for honesty: "quiet", "arranged", a claim about checking teeth at every exam, a dermatology answer the source doesn't give, and leash wording that didn't match the policy. Facts repeated within a service page (anesthesia, fasting, stitches, cremation) now appear once.
-- Services menu moved onto the motion tokens, and its hover rules now apply only on devices that hover.
+## 12. The pitch
 
-**Rhythm and swap check:** no two neighbouring sections share a shape (hero field, tabs, portrait row, split, deep list, steps, address and map, FAQ, closing band). Swapping in another vet's name breaks the page: the H1 photo, the Dr. Mags tabs, the team and the "Cookie cutter" line are all theirs.
-
-**Template tells:** as listed in §3; none came back during the build.
-
-**Motion check (motion.md §8), desktop and phone** (`work/checks/motion.txt`): every curve is a token; durations are tokens or recipe values; nothing loops; nothing is faded or hidden after scrolling or after a reload halfway down (except the book page's radio inputs, which are invisible by design: the chips around them show the choice); the nav pill and tab thumb start in place; leaving is faster than arriving everywhere; hover effects only apply on devices that hover (the one rule outside that query turns the card lift off under reduced motion). With reduced motion on, the states checks found nothing moving and the allowed fades at 0.2s. The pitch's compare slider uses `touch-action: pan-y`, so the page still scrolls under a finger.
-
-## 8. Gate results (22 December 2026)
-
-- **site_check.js: PASS.** Must fix 0, should fix 0, on all 9 pages. Critical first load at 390px: home 344 KB in 8 requests; About 227 KB / 6; Visit 213 KB / 6; Diagnostics 205 KB / 6; Book 197 KB / 5; Wellness 194 KB / 5; Dental 193 KB / 5; Surgery 193 KB / 5; End-of-life 192 KB / 5 (served uncompressed by the local server). Structured data parses on every page; the map loads lazily; the first phone screen has a call link, Directions and the rating.
-- **verify_quotes.py:** every quote passes (home 8, Wellness 3, Diagnostics 2, End-of-life 1, About 4, Book 1, pitch 13; 0 failed, 0 warnings).
-- **States, home** (copy of `states_template.js`, Standard reduced-motion list): 19 passed, 0 failed. **States, book** (form flow, errors, success, `?visit=` prefill): 21 passed, 0 failed. No console errors; focus rings visible on phone and desktop.
-- **check.js on the pitch:** must fix 0; one should-fix, "No LocalBusiness JSON-LD", expected (the pitch is not part of the site and is noindex).
-- Primary action visible at 360×640 on home, Dental, About, Visit and Book.
-
-## 9. The pitch
-
-`pitch/index.html`, written to the owner and signed Enhanced Site. Both home pages were measured with `audit_site.js` on 22 December 2026 on a throttled phone connection (1.6 Mbps, 150 ms, CPU slowed 4×):
-
-| | Today | New site |
-|---|---|---|
-| Main content shows | 4.2 s | 1.7 s |
-| Finished loading | 5.4 s | 2 s |
-| Downloads | 67 requests, 772 KB | 10 requests, 351 KB |
-| First phone screen | covered about 100% by a 2021 holiday pop-up; no tap-to-call, no clear action | call, Book a visit, Directions, rating |
-| Rating on the page | none | 4.6 from 340, at the top of every page |
-
-Other findings in the pitch, each checked by hand: the header "emergency ?" button and the "online form" / "schedule a cleaning" links open "Oops, this page no longer exists!" (HTTP 404); "book an appointment today!" opened a server error in Chromium (curl was redirected to the portal instead, so the pitch asks the owner to try it); the header ZIP reads "0651"; the home page says "open six days a week" against Monday-to-Friday hours; the only map link is the footer address, 3,518px down on a phone (about 5.3 screens, measured with a separate script the same day). Left out of the pitch: the 2018 "NEW Reduced Prices" banner (the owner may still offer it: Facts to confirm 8) and the missing ZIP digit's effect on Google (not measurable).
-
-Read as the owner on a phone (`work/checks/pitch/390-full.png`, 11,718px, about 17.6 phone screens with two compares and the evidence image):
-1. Levels ahead: the phone compare beside the H1, "Your clients ask for Dr. Mags by name. The new site puts him and your 4.6 rating first."
-2. Problems they never knew: "Your Book and Emergency buttons lead to error pages", with the three screenshots.
-3. More clients: "BrightLocal’s 2026 survey: 68% of people only use businesses rated 4 stars or higher, and 54% visit the website after reading positive reviews. Your site is where they check." and the four gains, each with a client's words or a published source.
-4. Google Maps: Google's sentence on relevance, distance and popularity, a block per factor naming their pages, "After the tap", four listing actions, and "There's no way to request or pay for a better local ranking on Google."
-
-## 10. Facts to confirm
-
-1. **Hours.** The site lists Mon–Fri 9–5, closed 1–2, weekends closed; the home page says "open six days a week"; the survey profile lists Mon–Fri 9–7 and Saturday 9–2. Which is right? (Then add opening hours to the structured data.)
-2. **Reviews.** The newest readable comments are from April 2021. Collect current Google reviews (or a survey export) so the site can show recent, dated words.
-3. **Booking for new clients.** Can new clients use the Pet Portal? Where should the request form send (a form-to-email service), and who answers it?
-4. **After hours and emergencies.** What should clients do? The old emergency page is gone, so the site only says to call.
-5. **The team.** Is Dr. Cosgrove (named in 17 comments, 2019–2020) still with the practice? A bio for Kayla?
-6. **Logo and photos.** A vector or larger logo file; original team photos; photos of the building, waiting room, exam rooms and dental or surgery work.
-7. **Parking and entrance.** A survey says parking is in back and the entrance is on Whitney Ave. Confirm before putting it on the Visit page.
-8. **Offers.** The 2018 "Reduced Prices for annual visits" and any senior discount: terms, or remove.
-9. **Google links.** The review short link (for "Leave us a review") and the Maps embed code.
-10. **Refills.** How refill requests should reach the pharmacy.
-11. **Price match.** Which products, and how.
-12. **Current site.** Remove the holiday pop-up and fix the header ZIP ("0651") now, whatever happens with the new site.
-13. **Cat on the sill.** Confirm the photo was taken at the clinic.
-14. **X/Twitter.** Still used? It is left out of the site.
-15. **Royal Canin.** Happy to name the brand on the Wellness page?
+`pitch/index.html`, inline CSS and JS, its four screenshots in `pitch/img/` (from both audits, WebP). Findings used, costliest first: the covering holiday notice, the dead emergency page (and dead "Request an Appointment"), no online path for new clients, no rating on the site, "open six days a week" against Mon–Fri hours, 3.6s to show. Left out as minor: the clipped "CT 0651" in the phone header (visible in the compare anyway). Listing actions only from what was seen signed out: the booking link pointing at the existing-clients portal, keeping the website link, and verification "if you haven't already". Reply counts and photo counts weren't visible, so they are not stated.

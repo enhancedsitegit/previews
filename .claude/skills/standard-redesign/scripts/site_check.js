@@ -9,7 +9,9 @@
 // For every page it runs ../../essential-redesign/scripts/check.js (screens at phone, tablet and desktop widths,
 // sideways scroll, tap targets, contrast, photos shown above their size, first-load weight…) and then adds the
 // site-wide checks: leaked template text, unique titles and descriptions, one H1, internal links, structured data,
-// the same phone number everywhere, noindex on every page.
+// the same phone number everywhere, noindex on every page, and layout faults blind reviewers marked: a column that
+// ends far above its neighbour, photos shown as small stickers, round frames at many sizes, a centred heading over
+// buttons that aren't.
 // Exit code 0 = PASS (no must-fix anywhere), 1 = FAIL.
 
 const { chromium } = require('playwright');
@@ -17,6 +19,86 @@ const { execFile } = require('child_process');
 const run = (cmd, a) => new Promise(res => execFile(cmd, a, { timeout: 400000, env: process.env, maxBuffer: 1 << 24 }, () => res()));
 const fs = require('fs');
 const path = require('path');
+
+// Layout checks: run in the page. desktopLayout at 1440 wide, phoneAlign at 390.
+const desktopLayout = () => {
+  const vis = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.01; };
+  const skip = el => el.closest('header, footer, nav, dialog, [aria-hidden=true], [hidden]');
+  const label = el => { const sec = el.closest('section, [id], main > *'); const h = sec && sec.querySelector('h1, h2, h3'); return (h ? h.textContent : (sec && sec.id) || el.className || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 50); };
+  const filled = el => { const s = getComputedStyle(el); return (s.backgroundColor && !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor)) || s.backgroundImage !== 'none' || parseFloat(s.borderBottomWidth) > 0; };
+  const contentBottom = col => {
+    let b = filled(col) ? col.getBoundingClientRect().bottom : -Infinity;
+    col.querySelectorAll('*').forEach(e => {
+      if (!vis(e)) return;
+      const leaf = /^(IMG|SVG|VIDEO|IFRAME|PICTURE|CANVAS|INPUT|SELECT|TEXTAREA|BUTTON)$/i.test(e.tagName) || [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) || filled(e);
+      if (leaf) b = Math.max(b, e.getBoundingClientRect().bottom);
+    });
+    return b === -Infinity ? col.getBoundingClientRect().top : b;
+  };
+  const sticky = el => getComputedStyle(el).position === 'sticky' || [...el.children].some(c => getComputedStyle(c).position === 'sticky');
+  const head = el => { for (let e = el; e && e !== document.body; e = e.parentElement) { const h = e.querySelector('h1, h2, h3'); if (h) return h.textContent.trim().replace(/\s+/g, ' ').slice(0, 50); } return el.className || el.tagName; };
+  const emptyCol = [];
+  document.querySelectorAll('main *').forEach(c => {
+    if (skip(c) || !vis(c)) return;
+    const s = getComputedStyle(c);
+    if (!(s.display.includes('grid') || (s.display.includes('flex') && !s.flexDirection.startsWith('column')))) return;
+    if (c.getBoundingClientRect().width < 640) return;
+    const cols = [];
+    [...c.children].filter(vis).forEach(k => {
+      const r = k.getBoundingClientRect();
+      const col = cols.find(o => Math.min(o.r, r.right) - Math.max(o.l, r.left) > 0.5 * Math.min(o.r - o.l, r.width));
+      col ? (col.k.push(k), col.l = Math.min(col.l, r.left), col.r = Math.max(col.r, r.right), col.t = Math.min(col.t, r.top)) : cols.push({ l: r.left, r: r.right, t: r.top, k: [k] });
+    });
+    const side = cols.filter(o => o.r - o.l > 160 && !o.k.some(sticky));
+    if (side.length < 2 || !side.some(o => o.k.length === 1)) return;
+    const t0 = Math.min(...side.map(o => o.t)), band = side.filter(o => o.t - t0 < 120);
+    if (band.length < 2) return;
+    const bs = band.map(o => Math.max(...o.k.map(contentBottom))), gap = Math.max(...bs) - Math.min(...bs);
+    if (gap > 280) emptyCol.push(`"${head(c)}": one column ends ${Math.round(gap)}px above the other`);
+  });
+  const smallPhoto = [], frames = {};
+  document.querySelectorAll('img').forEach(i => {
+    if (skip(i) || !vis(i) || /\.svg(\?|$)/i.test(i.currentSrc || i.src)) return;
+    const w = i.getBoundingClientRect().width;
+    if (w >= 72 && w < 200) smallPhoto.push(`${(i.currentSrc || i.src).split('/').pop().split('?')[0]} at ${Math.round(w)}px in "${head(i)}"`);
+    for (let e = i, n = 0; e && n < 4; e = e.parentElement, n++) {
+      const s = getComputedStyle(e), r = e.getBoundingClientRect(), tl = s.borderTopLeftRadius;
+      const px = tl.endsWith('%') ? parseFloat(tl) / 100 * r.width : parseFloat(tl);
+      if (px >= 0.3 * r.width && r.width >= 72) { const k = Math.round(r.width / 24) * 24; (frames[k] = frames[k] || []).push((i.currentSrc || i.src).split('/').pop().split('?')[0]); break; }
+    }
+  });
+  const sizes = Object.keys(frames).map(Number).sort((a, b) => b - a);
+  const roundFrames = sizes.length > 2 ? [`${sizes.length} sizes (${sizes.map(s => s + 'px').join(', ')})`] : [];
+  const rgb = c => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
+  const lum = c => { const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+  const bgOf = e => { for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
+  const bands = [...document.querySelectorAll('main > *, main > * > section, body > section')].filter(e => e.getBoundingClientRect().height > 120);
+  const pale = [...new Set(bands.map(bgOf))].filter(c => lum(c) > 0.85);
+  const tints = pale.length > 2 ? [`${pale.length} pale backgrounds (${pale.join(', ')})`] : [];
+  const ruled = [...document.querySelectorAll('main blockquote, main figure')].filter(q => vis(q) && (q.tagName === 'BLOCKQUOTE' || q.querySelector('blockquote, q'))).filter(q => parseFloat(getComputedStyle(q).borderLeftWidth) >= 2 || parseFloat(getComputedStyle(q).borderInlineStartWidth) >= 2);
+  const ruledQuotes = ruled.length > 2 ? [`${ruled.length} quotes with a rule down the left`] : [];
+  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes };
+};
+
+const phoneAlign = () => {
+  const vis = el => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+  const out = [];
+  document.querySelectorAll('main h2, main h3').forEach(h => {
+    if (!vis(h) || h.closest('header, footer, nav, dialog, details, [role=tabpanel]') || getComputedStyle(h).textAlign !== 'center') return;
+    let box = h.parentElement;
+    for (let n = 0; box && n < 3 && !box.querySelector('a[class*=btn], a[class*=button], button:not([aria-expanded]):not([role=tab])'); n++) box = box.parentElement;
+    if (!box) return;
+    const btns = [...box.querySelectorAll('a[class*=btn], a[class*=button], button:not([aria-expanded]):not([role=tab])')].filter(b => vis(b) && (h.compareDocumentPosition(b) & 4));
+    if (!btns.length) return;
+    const rs = btns.map(b => b.getBoundingClientRect()), l = Math.min(...rs.map(r => r.left)), r = Math.max(...rs.map(r => r.right));
+    const hr = h.getBoundingClientRect(), br = box.getBoundingClientRect();
+    if (r - l < 0.9 * br.width && Math.abs((l + r) / 2 - (hr.left + hr.right) / 2) > 24) out.push(`"${h.textContent.trim().replace(/\s+/g, ' ').slice(0, 50)}" is centred, its buttons are not`);
+  });
+  const ft = [...document.querySelectorAll('footer')].map(f => f.innerText).join(' ');
+  const credit = ft.match(/[^.\n]*(\bfonts?\b[^.\n]*licen[cs]e|open font licen[cs]e|\b(designed|built|made|website|site) by\b|powered by)[^.\n]*/i);
+  return { alignMix: out, credit: credit ? [credit[0].trim().slice(0, 90)] : [] };
+};
+
 
 const args = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const skipPage = process.argv.includes('--skip-page-checks');
@@ -87,6 +169,8 @@ const LEAK = [
         tels: [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href').replace(/[^\d+]/g, '')),
         hrefs: [...document.querySelectorAll('a[href]')].map(a => a.href).filter(h => h.startsWith(location.origin)),
         ids: [...document.querySelectorAll('[id]')].map(e => e.id),
+        logoSoft: [...document.querySelectorAll('header img')].slice(0, 1).filter(i => !/\.svg(\?|$)/i.test(i.currentSrc || i.src) && i.naturalWidth && i.getBoundingClientRect().width * 2 > i.naturalWidth + 1).map(i => `${(i.currentSrc || i.src).split('/').pop()} is ${i.naturalWidth}px wide, shown at ${Math.round(i.getBoundingClientRect().width)}px`),
+        tabsCut: [...document.querySelectorAll('[role=tablist]')].filter(l => l.getClientRects().length).filter(l => l.scrollWidth > l.clientWidth + 1 || [...l.querySelectorAll('[role=tab]')].some(t => { const r = t.getBoundingClientRect(); return r.width && (r.right > innerWidth + 1 || r.left < -1); })).map(l => l.getAttribute('aria-label') || l.id || 'tabs'),
         ld,
       };
     });
@@ -103,6 +187,19 @@ const LEAK = [
     if (d.h1.length !== 1) must.push(`/${pg}: ${d.h1.length} H1 headings (one expected)${d.h1.length ? ': ' + d.h1.join(' | ') : ''}`);
     d.ld.forEach(l => { if (!l.ok) must.push(`/${pg}: structured data does not parse (${l.err})`); else if (/AggregateRating|Review/.test(l.type)) should.push(`/${pg}: structured data has ${l.type}; leave ratings and reviews out (local-search.md §4)`); });
     per[pg].ld = d.ld.filter(l => l.ok).map(l => l.type).join('; ');
+    const al = await p.evaluate(phoneAlign).catch(() => ({ alignMix: [], credit: [] }));
+    await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
+    const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [] }));
+    await p.setViewportSize({ width: 390, height: 844 });
+    dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (composition.md §11)`));
+    dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (direction.md §7)`));
+    (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; white plus one pale tint, and a strong colour for contrast; near-identical tints blur into each other (direction.md §6)`));
+    (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (direction.md §9)`));
+    dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (direction.md §7)`));
+    (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (direction.md §8)`));
+    al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (composition.md §11)`));
+    d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (direction.md §3, step 4)`));
+    d.tabsCut.forEach(t => should.push(`/${pg}: tabs "${t}" don't fit one row at 390px (some run off the edge or scroll); give them short labels on phones (motion.md, segmented tabs)`));
     d.tels.forEach(t => (phones[t] = phones[t] || new Set()).add(pg));
     d.hrefs.forEach(h => links.add(h + '\u0000' + pg));
     // same-page anchors
