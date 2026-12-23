@@ -23,7 +23,7 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 | Page | When to build it | Its job |
 |---|---|---|
 | Home | Always | Say what the business does and where, show the best proof, and send each visitor on to the right page |
-| One page per main service | Each service with its own photos and at least three facts that are specific to it | Answer "do they do my job, and how well?" for people who search for that service |
+| One page per main service | Each service with at least three facts that are specific to it (its own photos if they have any; without them the page's hero is type-led) | Answer "do they do my job, and how well?" for people who search for that service |
 | Our work | Six or more photos of finished work, or before-and-after pairs | Let people see all the work in one place, each piece linked to its service |
 | About | A history, named people or press | Answer "who are they, and do they do the work themselves?" |
 | Visit (showroom, office, shop) | Customers come to a place | Address, directions, the map, hours, parking, what to expect and photos of the place |
@@ -49,7 +49,7 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 - **Current page:** the nav item for the current page gets `aria-current="page"` and the sliding pill sits behind it. On a service page the Services button carries the pill. The pill is placed without moving on load; it only slides when the page width changes it.
 - **Services menu:** the Services item is a button that opens a small panel listing each service page with a one-line description (no icons: stock-style line icons for services read as a template (`direction.md` §9, identical icon cards); a small photo of that service is fine where every item has one), plus "All services" (the services section on the home page). It opens on click or Enter, and also on mouse hover after a short delay; it closes on Escape, on a click outside and when focus leaves it. It fades and drops 6px over 0.3s and leaves in 0.2s. Without JavaScript it opens on keyboard focus.
 - **Phone menu:** the slide-over lists the service pages as a group under "Services", then the other pages, then the estimate and call buttons and the address. The current page is marked.
-- **Footer:** a "Services" column and a "Company" column (Our work, About, Visit, Free estimate) beside the visit and contact columns.
+- **Footer:** a "Services" column and a "Company" column (Our work, About, Visit, and the main action: Free estimate, Book a visit or whatever this business offers) beside the visit and contact columns.
 
 ## 4. The home page in a set
 
@@ -71,7 +71,7 @@ Each service page follows the same order, so the set reads as one system:
 4. **The work:** the signature interaction showing this service only, or its photos in a grid with captions.
 5. **Proof for this service:** reviews that mention it, word for word with name and source, or a press line with source and year. Leave it out if the inputs have none.
 6. **How it works,** only if the business has a real sequence (`composition.md` §7).
-7. **Service FAQ:** two to four questions specific to this service, every answer from the inputs.
+7. **Service FAQ:** two to four questions specific to this service, every answer from the inputs. With fewer than two that don't repeat the page, leave the FAQ off.
 8. **Other services:** up to three cards, the other service pages first; with fewer service pages, fill the row with the work page or the visit page.
 9. **Closing section.**
 
