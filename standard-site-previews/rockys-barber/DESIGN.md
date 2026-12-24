@@ -2,6 +2,8 @@
 
 Preview of a proposed new website (seven pages) and an owner pitch (`pitch/`). Research read 23 December 2026. The brief, audit, checks and working files are kept outside this folder.
 
+**Update, 24 December 2026:** the customer review quotes were removed from every page and from the pitch. They had been read through a browser made to look like a person's, which our rules don't allow, so the site keeps only the rating and count (4.7 from 229 Google reviews, linked to the listing) and the shop's own words. The pitch no longer counts owner replies, which came from the same view.
+
 ## The job
 
 A walk-in and appointment barber shop on Boston Post Road, open since 1969. Visitors are men (and parents, and grown children bringing a father) who want to know three things fast: is it good, can I walk in now or should I book, and what does it cost. The site answers those on the first screen and the next two sections, then shows the people, the shop and the policies.
@@ -109,8 +111,8 @@ Home page as section shapes:
 1. Hero: full-width photo, wood panel breaking into the cream band, rating and facts beside it.
 2. Cuts from the chairs: an even 4×2 grid of 8 cuts, captioned, link to Our work. (light)
 3. **The price board** (dominant, signature): full-width wood band, board centred-left, walk-in policy and Book beside it. (dark)
-4. Rating band: 4.7 set very large, stars, count, two links, one quote. (cream tint)
-5. The barbers: Rocky and Eddie as two equal portraits, their words, Dragan and a customer's line about him, link to About. (light)
+4. Rating band: 4.7 set very large, stars, count, two links. (cream tint)
+5. The barbers: Rocky and Eddie as two equal portraits, their words, Dragan by name, link to About. (light)
 6. Visit: hours table with today marked, open now, address, Directions, map; accessibility. (light, split)
 7. FAQ: five questions, narrow column beside a small photo. (cream tint)
 8. Closing: the red chair full width with Book and Call over a dark scrim. (photo)
@@ -160,13 +162,13 @@ Not built: a Reviews page (pages.md wants 30 or more readable reviews; Google sh
 
 | Customer question | Evidence | The page's answer | Where |
 |---|---|---|---|
-| 1. Are they good? | 4.7 from 229 Google reviews (read 23 Dec 2026); all five reviews Google showed give 5 stars | Rating and count on the first screen, linked; rating band with a dated review; cut photos as section 2 | Home hero, home sections 2 and 4, every inner hero |
-| 2. Can I just walk in, and are they open now? | David Levine: walked in, "reasonable" wait; their own rule: walk-ins welcome, appointments go first | Open-now line from the real hours, "Walk-ins welcome. Appointments go first." | Home hero facts, Visit, Book |
+| 1. Are they good? | 4.7 from 229 Google reviews (read 23 Dec 2026) | Rating and count on the first screen, linked; rating band; cut photos as section 2 | Home hero, home sections 2 and 4, every inner hero |
+| 2. Can I just walk in, and are they open now? | Their own rule: walk-ins welcome, appointments go first | Open-now line from the real hours, "Walk-ins welcome. Appointments go first." | Home hero facts, Visit, Book |
 | 3. What will it cost? | The current site shows no service prices; Square shows them; their walk-in rule | The price board with the Online / Walking in switch | Home section 3, Haircuts, Shaves, Book |
-| 4. Who will cut my hair? | Reviews name Eddie, Dragan (Xavier, July 2026) | Rocky and Eddie with photos, Dragan by name with a customer's line; Book page "Choose your barber" | Home barbers, About, Book |
-| 5. Can I bring my son? | Alexander Hatzikostas (Nov 2026) and Steven Z (2024) on their sons; Father & Son package on Square | Kids and fathers section with both lines and the package price | Haircuts |
+| 4. Who will cut my hair? | Their own site names Rocky, Eddie and Dragan | Rocky and Eddie with photos, Dragan by name; Book page "Choose your barber" | Home barbers, About, Book |
+| 5. Can I bring my son? | Father & Son package on Square | Kids and fathers section with the package price | Haircuts |
 | 6. Where is it, can I park? | Listing: wheelchair-accessible entrance and parking lot | Address with Directions on every first screen, map, parking line | Home visit section, Visit |
-| 7. Is it a real old-school shop? | Since 1969, Rocky's portrait, hot-lather shaves, Joi Theise's review on the shave | "Since 1969" H1, About timeline, Shaves page | Home H1, About, Shaves |
+| 7. Is it a real old-school shop? | Since 1969, Rocky's portrait, hot-lather shaves | "Since 1969" H1, About timeline, Shaves page | Home H1, About, Shaves |
 | 8. What are the booking rules? | Their /book notice: card required for no-shows, $35 fee, be on time | The rules in plain sentences, once, on the Book page; no pop-up | Book |
 
 ## Contact paths
@@ -182,7 +184,7 @@ Not built: a Reviews page (pages.md wants 30 or more readable reviews; Google sh
 ## Gate results (23 Dec 2026)
 - `site_check.js`, all 7 pages: **PASS**. Must-fix 0, should-fix 0 on every page (work/checks/gate.md).
 - `states.js`: home 23 passed, 0 failed; book 13 passed, 0 failed (menu, services menu, bar, board switch, hours today, every Book link, reduced motion, no console errors).
-- `verify_quotes.py`: every quote on every page found word for word (home 4, Haircuts 2, Shaves 1, About 3).
+- `verify_quotes.py`: every quote on every page found word for word (home 4, Haircuts 2, Shaves 1, About 3), before the customer quotes were removed (see the note at the top).
 - Pitch `check.js`: must-fix 0; the one should-fix is "No LocalBusiness JSON-LD", expected (the pitch is not part of the site and is noindex). Pitch `verify_quotes.py` (with local-search.md): 14 checked, 0 failed.
 - `audit_site.js` on the new home page, same method and day as the current site: main content 1.5 s (today 12.2 s), 618 KB in 16 requests (today 4,657 KB in 127), phone number at 30px (today 6,195px), nothing covering the first screen (today 26% and 40%), rating on the page (today none), one H1 (today 10). work/audit/new/.
 
@@ -196,7 +198,7 @@ Not built: a Reviews page (pages.md wants 30 or more readable reviews; Google sh
 5. Does the $5 walk-in discount apply to every service, packages included? Is there a children's price?
 6. Eddie's absence "December 28-January 20" (their /book page, no year): kept off the site; add it back if current.
 7. What the Father & Son package includes (Square only says the name, price and time).
-8. Sergio is named only in one customer review (about 2024); not on the site as staff.
+8. Anyone else cutting besides Eddie and Dragan? (Only those two are on the site.)
 9. A photo of Dragan; newer photos of the shop and cuts (the owner's listing photos are from November 2020).
 10. The 2018 "Best of Milford" plaque: keep it on About?
 11. Which Square link to use: the site uses the services list (book.squareup.com/appointments/dtiielsxs8j8v5/location/HD4ZC12QX21TD/services). Their current /book page's calendar widget did not load in Chrome; check it on a phone.

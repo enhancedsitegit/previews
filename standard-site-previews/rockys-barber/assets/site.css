@@ -278,19 +278,16 @@ dialog.sheet::backdrop{background:transparent}
 
 /* ---------- rating band ---------- */
 .rating-band{background:var(--cream);padding:var(--sec) 0}
-.rb-grid{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4.5vw,80px);align-items:center}
+.rb-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,4.5vw,80px);align-items:center}
 .rb-text{display:contents}
 .rb-head h2{max-width:14ch}
 .rb-head .rb-links{margin-top:24px;flex-direction:column;align-items:flex-start}
 .rb-num{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0}
 .rb-num .big{font:600 clamp(120px,15vw,220px)/.8 var(--display);letter-spacing:-.02em}
 .rb-num .stars{font-size:clamp(26px,2.6vw,36px);gap:4px}
-.rb-quote blockquote{margin:0;font-size:clamp(19px,1.6vw,23px);line-height:1.5;max-width:40ch}
-.rb-quote blockquote p{margin:0}
-.rb-quote .q-by{margin-top:12px}
 .rb-text .q-by{color:var(--muted)}
 .rb-links{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:22px}
-@media (max-width:1023px){.rb-grid{grid-template-columns:auto minmax(0,1fr)}.rb-quote{grid-column:1/-1}}
+@media (min-width:1024px){.rb-head{display:flex;align-items:flex-end;justify-content:space-between;gap:clamp(28px,4vw,64px)}.rb-head .rb-links{margin-top:0}}
 @media (max-width:759px){.rb-grid{grid-template-columns:1fr;gap:16px}.rb-head .rb-links{flex-direction:row}.rb-num{flex-direction:row;align-items:center;gap:16px}.rb-num .big{font-size:96px}}
 
 /* ---------- barbers ---------- */
@@ -302,7 +299,7 @@ dialog.sheet::backdrop{background:transparent}
 .person blockquote{margin:0;font-size:17px;line-height:1.55}
 .person .q-by{color:var(--muted)}
 .people-1 .person{grid-template-columns:1fr}
-.also{margin-top:clamp(28px,3vw,44px);padding-top:24px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;align-items:start}
+.also{margin-top:clamp(28px,3vw,44px);padding-top:24px;border-top:1px solid var(--line)}
 .also p{margin:0}
 .also blockquote{margin:0;font-size:17px}
 .also .q-by{color:var(--muted)}
