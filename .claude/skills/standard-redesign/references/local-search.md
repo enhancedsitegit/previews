@@ -51,14 +51,14 @@ The last row is the part owners feel most. Ranking decides who sees the listing;
 - **Name, address and phone** in the footer of every page, character for character the same as the Google listing (the same street abbreviation, the same phone format). If the listing and the current website disagree, use the listing's version, list the difference in Facts to confirm, and put it in the pitch as a found issue: a mismatch is a real problem the owner may not know about.
 - **Service pages** use the customer's words for the service ("Teeth whitening", not "Aesthetic solutions"). Record the primary category the Google listing shows (for example "Dentist" or "Auto repair shop") in DESIGN.md, and make sure the home page says it in words.
 - **Links to the listing:** "See all [count] reviews on Google" next to the rating, and a "Leave us a review" link in the reviews section and the footer. Use the listing's Maps link (`https://www.google.com/maps/search/?api=1&query=` + name and full address, URL-encoded). Add "send us your Google review link" to Facts to confirm: the owner's own short review link (from their Business Profile) is better.
-- **Directions and the map** for businesses customers visit: Essential's rule, in `../essential-redesign/references/craft.md` under "Location and hours". The Directions link on every page (header or phone bar), the lazy map on the home page's location section and the visit page.
+- **Directions and the map** for businesses customers visit (`design.md` §11): the Directions link on every page (header, menu or phone bar), the lazy map in the home page's location section and on the visit page.
 - **Internal links:** every service page links to the others and to the booking or estimate page; the home page links to every service page with the service's name as the link text.
 - **The business's own profiles:** link their Facebook, Instagram and Yelp pages in the footer if gather found them.
-- **Fast and phone-first.** The same budget as Essential. A slow page loses the people the listing sent.
+- **Fast and phone-first:** within the speed budget (`design.md` §13). A slow page loses the people the listing sent.
 
 ## 4. Structured data
 
-On every page (it is small, and `check.js` looks for it on each), the same JSON-LD block for the business:
+On every page (it is small, and `check.js` looks for it on each),, the same JSON-LD block for the business:
 
 - `@type`: the most specific schema.org type that fits (look it up on schema.org's LocalBusiness list; a close sibling counts, such as `HairSalon` for a barber shop; for a trade with nothing close, the nearest parent, or `LocalBusiness`). A few fitting types sit outside LocalBusiness (`VeterinaryCare` is under MedicalOrganization): give both, `"@type": ["VeterinaryCare", "LocalBusiness"]`, so the address and hours properties still apply.
 - `name`, `url`, `telephone`, `address` (a `PostalAddress` with street, town, region, postcode, country), `image` (the hero photo's URL), and `sameAs` with the business's own social and Yelp pages.
@@ -77,7 +77,7 @@ The pitch gives the owner a short list, built from Google's tips and from what y
 | Verify | You can't see verification from outside. Only mention it as "if you haven't already". | "If you haven't verified your listing, do that first. Google says verifying "tells Google that you're authorized to represent the business, so it's more likely to show up in search results."" |
 | Complete, accurate info | Hours missing or different from the website; no description; the website link missing or pointing to an old page; the category | "Your listing shows no hours. Add them, and make sure they match the new site." |
 | Website link | Where the listing's website link goes | "Point your listing's website link at the new home page (or the booking page, if that's what people need most)." |
-| Respond to reviews | How many of the visible reviews have a reply from the owner | "You've replied to 3 of the 20 most recent reviews." BrightLocal 2026: 89% of consumers expect a response, and 42% are unlikely to use a business that never responds (`../essential-redesign/references/research.md`). |
+| Respond to reviews | How many of the visible reviews have a reply from the owner | "You've replied to 3 of the 20 most recent reviews." BrightLocal 2026: 89% of consumers expect a response, and 42% are unlikely to use a business that never responds (`research.md` §4). |
 | Photos | How many photos are by the owner, and how recent | "Customers have added 60 photos; you've added 4. Add your own: the work, the shop front, the team." |
 | Services and categories | The services the listing shows, if any | "Add the same services as the new site's pages, in the same words." |
 

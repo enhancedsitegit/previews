@@ -50,13 +50,13 @@ A single page at `<site-folder>/pitch/index.html`. In order:
 
 **2. "What we found on your current site"** (goal 2). Four to seven findings, the costliest first. Each is a block:
 - A heading that states the problem in the owner's terms ("Your phone number is three screens down").
-- One or two sentences on why it costs customers, from the research (a published figure with its source, or a line from one of their own reviews). A measured finding with no published figure behind it (speed, a covered first screen) needs none: say what it costs the customer in plain words, and never borrow a figure that isn't in research.md.
+- One or two sentences on why it costs customers, from the research (a published figure with its source, or a line from one of their own reviews). A measured finding with no published figure behind it (speed, a covered first screen) needs none: say what it costs the customer in plain words, and never borrow a figure that isn't in `research.md` §4.
 - **Today:** the evidence, measured and specific ("2.8 phone screens down", "11 seconds on a phone connection", "the listing says closed Mondays, the site says open"). A small cropped screenshot helps where words don't (a covered first screen, a broken widget).
 - **New site:** what it does instead, in one sentence, with the same measure ("On the first screen, and in a bar that follows you down the page").
 
 Only findings you can show. Leave out anything the owner can't see or check, and anything the script marked unverified.
 
-**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `../essential-redesign/references/research.md` with its source. Then the **desktop compare** (the same component, class `wide`).
+**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
 
 **4. "How it helps you on Google Maps"** (goal 4). From `local-search.md`:
 - One sentence on what Google says decides local results, quoted, with the source: relevance, distance and prominence.
@@ -91,7 +91,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 
 ## 5. Checking it
 
-- `node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
-- `python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/pitch/index.html --also <facts> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence goes in a `<span data-quote>` with its own curly quote marks typed outside the span; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
+- `node scripts/check.js http://127.0.0.1:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
+- `python3 scripts/verify_quotes.py <reviews.json> <folder>/pitch/index.html --also <facts.md> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence goes in a `<span data-quote>` with its own curly quote marks typed outside the span; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
 - Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
 - Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

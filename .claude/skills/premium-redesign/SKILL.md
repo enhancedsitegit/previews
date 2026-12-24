@@ -71,7 +71,7 @@ Run essential's checks (`../essential-redesign/scripts/`) on every page. If no l
 
 ### 7. Tier test against Standard
 
-Run the tier test in `../standard-redesign/references/tier-test.md` with all three builds. Premium passes only when a fresh reviewer, shown unlabelled screenshots, ranks it first and calls the gap to Standard obvious at a glance. If the gap is "nicer but similar", the Premium build is not done: go back to step 1 and push the idea further, don't add more decoration. Section 5 of `../standard-redesign/references/tier-test.md` lists what the first full tier test taught about the Premium gap.
+Run the tier test in `design-notes/standard-skill-tier-test.md` (at the repository root) with all three builds. Premium passes only when a fresh reviewer, shown unlabelled screenshots, ranks it first and calls the gap to Standard obvious at a glance. If the gap is "nicer but similar", the Premium build is not done: go back to step 1 and push the idea further, don't add more decoration. Section 5 of `design-notes/standard-skill-tier-test.md` (at the repository root) lists what the first full tier test taught about the Premium gap.
 
 ### 8. Hand off
 
