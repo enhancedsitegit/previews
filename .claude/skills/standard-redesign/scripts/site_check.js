@@ -228,7 +228,7 @@ const LEAK = [
   }
   Object.entries(titles).filter(([t, ps]) => ps.length > 1).forEach(([t, ps]) => must.push(`Same title on ${ps.map(x => '/' + x).join(', ')}: "${t}"`));
   Object.entries(descs).filter(([t, ps]) => t && ps.length > 1).forEach(([t, ps]) => must.push(`Same description on ${ps.map(x => '/' + x).join(', ')}`));
-  if (Object.keys(phones).length > 1) should.push(`More than one phone number is linked: ${Object.entries(phones).map(([t, s]) => `${t} on ${[...s].length} page(s)`).join('; ')}. Fine if the business really has two lines; otherwise use the one on the Google listing everywhere.`);
+  if (Object.keys(phones).length > 1) should.push(`More than one phone number is linked: ${Object.entries(phones).map(([t, s]) => `${t} on ${[...s].length} page(s)`).join('; ')}. Fine if the business really has two lines; otherwise use the one on the Google listing everywhere (unless the listing's appears nowhere else the business publishes, which usually means a call-tracking line: local-search.md §3).`);
   if (!Object.keys(phones).length) must.push('No tap-to-call link on any page');
 
   // internal links resolve
