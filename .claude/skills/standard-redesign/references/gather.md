@@ -2,7 +2,7 @@
 
 Use this when you're given only a business and something that identifies it (a town, an address, a phone number). It is a fixed checklist, not open research: four kinds of source, in order, and nothing else. Nobody will answer questions or send more information. What these sources don't give you goes in Facts to confirm.
 
-**Budget:** about 20 page reads to find things, and under 15 minutes. Reading the business's own site (one read per menu page) and the audit come on top. If a source isn't working after two tries, note it and move on. Don't browse beyond the list: every extra site is a chance to pick up something out of date or about another business.
+**Budget:** about 20 page reads to find things (each page you load counts, a blocked one too), and under 15 minutes. Reading the business's own site (one read per menu page) and the audit come on top. If a source isn't working after two tries, note it and move on. Don't browse beyond the list: every extra site is a chance to pick up something out of date or about another business.
 
 ## The only sources
 

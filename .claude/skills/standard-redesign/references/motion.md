@@ -64,7 +64,7 @@ Put these in `:root` and use only these curves. For durations, use these tokens 
 
 ## 4. Press, hover and focus
 
-- Colour, border and shadow change over 0.24s on `--ease`. Text-link underlines fade in (`text-decoration-color` from transparent) rather than snap.
+- Colour, border and shadow change over 0.24s on `--ease`. Text links keep their underline at rest, so they read as links; on hover its colour changes over 0.24s on `--ease` (`text-decoration-color`) rather than snapping.
 - Everything pressable scales on press over 0.16s: buttons to 0.97, cards and options to 0.985, icon buttons to 0.94.
 - Cards don't lift and their photos don't zoom: a row or card shows it can be pressed with a tint behind it and its arrow moving 3px. A button's fill can rise from the bottom edge on hover (a pseudo-element moving with `transform`, 0.42s on `--ease-out`).
 - All hover movement sits inside `@media (hover:hover) and (pointer:fine)`, so a tap on a phone never leaves something stuck in its hover state.

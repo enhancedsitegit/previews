@@ -290,7 +290,7 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
   if (!w390.robots || !/noindex/.test(w390.robots)) should.push('No noindex robots meta (this is a preview)');
   if (!w390.desc) should.push('No meta description');
   if (!w390.favicon) should.push('No favicon');
-  if (!w390.ld) should.push('No LocalBusiness JSON-LD');
+  if (!w390.ld && !/\/pitch\//.test(url)) should.push('No LocalBusiness JSON-LD'); // the owner pitch is noindex and for the owner, so it needs none
   if (!w390.lang) should.push('No lang attribute on <html>');
 
   L.push(`# Check report`, ``, `${url}  ·  ${R.when}`, ``);

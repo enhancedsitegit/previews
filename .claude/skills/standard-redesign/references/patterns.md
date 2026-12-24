@@ -148,7 +148,7 @@ If one panel opens another (for example a menu item that opens the booking panel
 
 ## 4. Phone action bar
 
-On phones only, a bar fixed to the bottom shows the one or two main actions. It appears **only after the hero's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise. It hides:
+On phones only, a bar fixed to the bottom shows the one or two main actions. It appears **only after the hero's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise. When the sticky header already carries Call, the bar needn't repeat it: give it the other actions (book, directions). It hides:
 
 - over the closing call-to-action band, which already shows the same actions;
 - over the footer;

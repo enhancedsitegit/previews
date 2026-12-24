@@ -208,6 +208,13 @@ const LEAK = [
     await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
     const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [], houseHero: [] }));
+    await p.setViewportSize({ width: 390, height: 664 }); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+    const callBtn = await p.evaluate(() => [...document.querySelectorAll('a[href^="tel:"]')].some(a => {
+      const r = a.getBoundingClientRect(), s = getComputedStyle(a);
+      const looksBtn = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || ['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(s['border' + k + 'Width']) >= 1);
+      return looksBtn && r.top >= 0 && r.bottom <= innerHeight && r.height >= 44 && r.width >= 160 && s.visibility !== 'hidden' && (a.innerText.match(/\d/g) || []).length >= 7;
+    })).catch(() => true);
+    if (!callBtn && (pg === pages[0] || pg === '')) should.push(`/${pg}: at 390×664, no button in the first screen shows the phone number ("Call (555) 010-0199", full width or as big as the main button); a header "Call" or a "Tap to call" link isn't enough (design.md §6). If customers here really don't phone, say so in DESIGN.md`);
     await p.setViewportSize({ width: 390, height: 844 });
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §12)`));
     dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (design.md §5)`));
