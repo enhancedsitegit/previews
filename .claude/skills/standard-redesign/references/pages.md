@@ -37,7 +37,7 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 ## 2. URLs, files and shared parts
 
 - **Real URLs:** one folder per page with its own `index.html` (`/drain-cleaning/`, `/estimate/`). Links are relative, so the site works in any folder.
-- **One stylesheet and one script:** `assets/site.css` and `assets/site.js`, shared by every page. A tiny inline script in the head sets the `js` and `motion` classes before first paint (`motion.md` §5).
+- **One stylesheet and one script:** `assets/site.css` and `assets/site.js`, shared by every page (`open-now.js` goes inside `site.js`). A tiny inline script in the head sets the `js` and `motion` classes before first paint (`motion.md` §5).
 - **Same parts everywhere:** header, footer, closing section, buttons, cards, tabs, the signature, the rating badge and the FAQ are written once and reused. Two pages never style the same thing differently.
 - **Closing section and phone action bar** on every page except the booking or estimate page, which is itself the closing action.
 - **Preview builds:** every page has `<meta name="robots" content="noindex, nofollow">`, the site root's `robots.txt` disallows crawling, and the footer says the site is a preview and the form sends nothing.
