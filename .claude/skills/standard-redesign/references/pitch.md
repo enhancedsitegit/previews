@@ -91,7 +91,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 
 ## 5. Checking it
 
-- `node scripts/check.js http://127.0.0.1:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
+- `node scripts/check.js http://127.0.0.1:<port>/<folder>/pitch/ <out>`: no must-fix. A should-fix for missing structured data, if it raises one, is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
 - `python3 scripts/verify_quotes.py <reviews.json> <folder>/pitch/index.html --also <facts.md> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence goes in a `<span data-quote>` with its own curly quote marks typed outside the span; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
 - Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
 - Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

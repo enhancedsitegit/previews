@@ -11,6 +11,10 @@
    Holiday hours the listing shows (optional): "dates": {"2026-12-24":[[480,780]],"2026-12-25":[]} replaces the
    week's hours on those dates; [] is closed. Add only dates the listing or the business states.
 
+   Hours table (optional): give each day's row data-day="0" … "6" and its hours cell data-hours, with the
+   week's hours written in the HTML as usual. Today's row gets is-today and aria-current="date"; a row whose
+   coming date has holiday hours shows them ("Closed on Dec 25 (holiday)") and goes back after that date.
+
    Where it shows, as many places as the design needs:
      <div data-now hidden><span class="now-dot" aria-hidden="true"></span><b class="now-state"></b> <span class="now-next"></span></div>
    Full form (default):  "Open now" + "Until 1pm, then 2pm to 5pm" / "Closing soon" + "Closes at 5pm" /
@@ -27,8 +31,8 @@
    The default wording is the same on every site this studio builds, so a second site in the portfolio
    gives it away; write the business's own. */
 (function () {
-  var d = document, data = d.getElementById('hours-data'), spots = d.querySelectorAll('[data-now]');
-  if (!data || !spots.length || !window.Intl) return;
+  var d = document, data = d.getElementById('hours-data'), spots = d.querySelectorAll('[data-now]'), rows = d.querySelectorAll('[data-day]');
+  if (!data || !(spots.length || rows.length) || !window.Intl) return;
   var H; try { H = JSON.parse(data.textContent); } catch (e) { return; }
   var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var fmt = function (m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 && h < 24 ? 'pm' : 'am'; h = h % 12 || 12; return h + (mm ? ':' + String(mm).padStart(2, '0') : '') + ap; };
@@ -71,7 +75,21 @@
     }
     return null;
   };
+  var mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var table = function (n) {
+    rows.forEach(function (r) {
+      var k = (+r.getAttribute('data-day') - n.day + 7) % 7, dt = new Date(n.ymd + k * 864e5);
+      var h = H.dates && H.dates[dt.toISOString().slice(0, 10)], cell = r.querySelector('[data-hours]');
+      r.classList.toggle('is-today', k === 0);
+      if (k === 0) r.setAttribute('aria-current', 'date'); else r.removeAttribute('aria-current');
+      if (!cell) return;
+      if (cell.getAttribute('data-week') == null) cell.setAttribute('data-week', cell.textContent);
+      cell.textContent = h ? (h.length ? h.map(function (s) { return fmt(s[0]) + ' to ' + fmt(s[1]); }).join(', ') : 'Closed') +
+        ' on ' + mon[dt.getUTCMonth()] + ' ' + dt.getUTCDate() + ' (holiday)' : cell.getAttribute('data-week');
+    });
+  };
   var paint = function () {
+    if (rows.length) table(now());
     var st = status(); if (!st) return;
     spots.forEach(function (el) {
       var short = el.getAttribute('data-now') === 'short', a = el.querySelector('.now-state'), b = el.querySelector('.now-next');

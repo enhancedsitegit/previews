@@ -2,7 +2,7 @@
 
 Use this when you're given only a business and something that identifies it (a town, an address, a phone number). It is a fixed checklist, not open research: four kinds of source, in order, and nothing else. Nobody will answer questions or send more information. What these sources don't give you goes in Facts to confirm.
 
-**Budget:** about 20 page reads to find things (each page you load counts, a blocked one too), and under 15 minutes. Reading the business's own site (one read per menu page), opening photos inside the Google listing, and the audit come on top. If a source isn't working after two tries, the second a few minutes later, note it and move on. Don't browse beyond the list: every extra site is a chance to pick up something out of date or about another business.
+**Budget:** about 20 page reads to find things (each page you load counts, a blocked one or a search too), and under 15 minutes. Reading the business's own site (one read per menu page), opening photos inside the Google listing, and the audit come on top. If a source isn't working after two tries, the second a few minutes later, note it and move on. Don't browse beyond the list: every extra site is a chance to pick up something out of date or about another business.
 
 ## The only sources
 
@@ -31,7 +31,7 @@ Use web search only to find these pages. A search result is a pointer, not a sou
 5. **Save the identity material:** the logo at the best size available (an SVG or the largest file; note its pixel size), photos of the sign, storefront, van or premises, and anything that shows how they present themselves (colours, a menu board, uniforms).
 6. **Write the brief** in a `brief/` folder in your scratch folder:
    - `facts.md`: each fact with its source; a ratings block (source, rating, count, link, date read); dated or conflicting items marked;
-   - `reviews.json`: a list of `{text, name, rating, date, source}`, the format `scripts/review_tally.py` and `scripts/verify_quotes.py` read. An owner's reply goes on its review as `reply` (word for word), `reply_name` (the name it's signed with; empty if unsigned) and `reply_date`; `verify_quotes.py` checks quoted replies too. Testimonials from their own site go in the same file with `source` saying so;
+   - `reviews.json`: a list of `{text, name, rating, date, source}`, the format `scripts/review_tally.py` and `scripts/verify_quotes.py` read. An owner's reply goes on its review as `reply` (word for word), `reply_name` (the name it's signed with; empty if unsigned) and `reply_date`; `verify_quotes.py` checks quoted replies too. Testimonials from their own site go in the same file with `source` saying so (`date` null when the page gives none);
    - `photos/` and `photos.md` (one line each: where it came from, what it visibly shows); `brand/` for the logo and identity material;
    - `sources.md`: each page used, what it matched on, and each that blocked you.
 
