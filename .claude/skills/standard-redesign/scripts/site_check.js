@@ -4,9 +4,9 @@
 // Usage: node site_check.js <site-url> <site-dir> <out-dir> [--skip-page-checks]
 //   <site-url>  the site's home page as served locally, e.g. http://localhost:8820/standard-site-previews/acme/
 //   <site-dir>  the same folder on disk (to find every page: each folder with an index.html; assets/ and pitch/ are skipped)
-//   <out-dir>   where reports go: one folder per page from Essential's check.js, plus gate.md
+//   <out-dir>   where reports go: one folder per page from check.js, plus gate.md
 //
-// For every page it runs ../../essential-redesign/scripts/check.js (screens at phone, tablet and desktop widths,
+// For every page it runs ./check.js (screens at phone, tablet and desktop widths,
 // sideways scroll, tap targets, contrast, photos shown above their size, first-load weight…) and then adds the
 // site-wide checks: leaked template text, unique titles and descriptions, one H1, internal links, structured data,
 // the same phone number everywhere, noindex on every page, and layout faults blind reviewers marked: a column that
@@ -80,7 +80,8 @@ const desktopLayout = () => {
   const h1 = document.querySelector('h1'), hb = h1 && h1.getBoundingClientRect();
   const heroImg = hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight && r.right >= innerWidth - 2 && r.left > innerWidth * 0.3 && r.left < innerWidth * 0.7 && r.height > innerHeight * 0.45 && hb.right <= r.left + 8 && hb.top < r.bottom);
   const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`] : [];
-  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero };
+  const h1px = h1 ? Math.max(...[h1, ...h1.querySelectorAll('*')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize))) : 0;
+  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero, h1px };
 };
 
 const phoneAlign = () => {
@@ -112,7 +113,7 @@ const [siteUrl, siteDir, out] = args;
 if (!siteUrl || !siteDir || !out) { console.error('Usage: node site_check.js <site-url> <site-dir> <out-dir> [--skip-page-checks]'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const base = siteUrl.endsWith('/') ? siteUrl : siteUrl + '/';
-const CHECK = path.join(__dirname, '..', '..', 'essential-redesign', 'scripts', 'check.js');
+const CHECK = path.join(__dirname, 'check.js');
 
 // Find pages
 const pages = [];
@@ -135,7 +136,7 @@ const LEAK = [
 
 (async () => {
   const must = [], should = [], per = {};
-  // 1. Essential's check.js on every page, three at a time (each takes a minute or two)
+  // 1. check.js on every page, three at a time (each takes a minute or two)
   pages.forEach(pg => { per[pg] = { slug: pg ? pg.replace(/\/$/, '').replace(/\//g, '_') : 'home' }; });
   if (!skipPage) {
     const queue = [...pages];
@@ -208,18 +209,26 @@ const LEAK = [
     await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
     const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [], houseHero: [] }));
+    await p.setViewportSize({ width: 390, height: 664 }); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
+    const callBtn = await p.evaluate(() => [...document.querySelectorAll('a[href^="tel:"]')].some(a => {
+      const r = a.getBoundingClientRect(), s = getComputedStyle(a);
+      const looksBtn = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || ['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(s['border' + k + 'Width']) >= 1);
+      return looksBtn && r.top >= 0 && r.bottom <= innerHeight && r.height >= 44 && r.width >= 160 && s.visibility !== 'hidden' && (a.innerText.match(/\d/g) || []).length >= 7;
+    })).catch(() => true);
+    if (!callBtn && (pg === pages[0] || pg === '')) should.push(`/${pg}: at 390×664, no button in the first screen shows the phone number ("Call (555) 010-0199", full width or as big as the main button); a header "Call" or a "Tap to call" link isn't enough (design.md §6). If customers here really don't phone, say so in DESIGN.md`);
     await p.setViewportSize({ width: 390, height: 844 });
-    dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (composition.md §11)`));
-    dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (direction.md §7)`));
-    if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); build it around what only this business has, or say in DESIGN.md why this split is the concept (composition.md §2)`));
-    (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; white plus one pale tint, and a strong colour for contrast; near-identical tints blur into each other (direction.md §6)`));
-    (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (direction.md §9)`));
-    dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (direction.md §7)`));
-    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the first screen and beside the hours (composition.md §8)`);
-    (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (direction.md §8)`));
-    al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (composition.md §11)`));
-    d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (direction.md §3, step 4)`));
-    d.tabsCut.forEach(t => should.push(`/${pg}: tabs "${t}" don't fit one row at 390px (some run off the edge or scroll); give them short labels on phones (motion.md, segmented tabs)`));
+    dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §12)`));
+    dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (design.md §5)`));
+    if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); build it around what only this business has, or say in DESIGN.md why this split is the concept (design.md §6)`));
+    if ((pg === pages[0] || pg === '') && dl.h1px && dl.h1px < 80) should.push(`/${pg}: at 1440, the H1's largest type is ${Math.round(dl.h1px)}px; set the claim at 88px or more, with the trade and town as a smaller first line, and shorten the claim if it won't fit (design.md §3, §6)`);
+    (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; the ground plus one second tint, and the brand's colours as bands; near-identical tints blur into each other (design.md §4)`));
+    (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (design.md §14)`));
+    dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (design.md §5)`));
+    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the first screen and beside the hours (design.md §11)`);
+    (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (design.md §10)`));
+    al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (design.md §12)`));
+    d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (design.md §2, step 4)`));
+    d.tabsCut.forEach(t => should.push(`/${pg}: tabs "${t}" don't fit one row at 390px (some run off the edge or scroll); give them short labels on phones (motion.md §3, segmented tabs)`));
     d.tels.forEach(t => (phones[t] = phones[t] || new Set()).add(pg));
     d.hrefs.forEach(h => links.add(h + '\u0000' + pg));
     // same-page anchors
@@ -228,7 +237,7 @@ const LEAK = [
   }
   Object.entries(titles).filter(([t, ps]) => ps.length > 1).forEach(([t, ps]) => must.push(`Same title on ${ps.map(x => '/' + x).join(', ')}: "${t}"`));
   Object.entries(descs).filter(([t, ps]) => t && ps.length > 1).forEach(([t, ps]) => must.push(`Same description on ${ps.map(x => '/' + x).join(', ')}`));
-  if (Object.keys(phones).length > 1) should.push(`More than one phone number is linked: ${Object.entries(phones).map(([t, s]) => `${t} on ${[...s].length} page(s)`).join('; ')}. Fine if the business really has two lines; otherwise use the one on the Google listing everywhere.`);
+  if (Object.keys(phones).length > 1) should.push(`More than one phone number is linked: ${Object.entries(phones).map(([t, s]) => `${t} on ${[...s].length} page(s)`).join('; ')}. Fine if the business really has two lines; otherwise use the one on the Google listing everywhere (unless the listing's appears nowhere else the business publishes, which usually means a call-tracking line: local-search.md §3).`);
   if (!Object.keys(phones).length) must.push('No tap-to-call link on any page');
 
   // internal links resolve

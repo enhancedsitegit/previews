@@ -7,6 +7,8 @@
 //   phone-first.png (390x664 at 2x, what a phone shows before scrolling), phone-full.png (first 9000px), desktop-first.png (1440x900).
 // Run it on the new site too (served locally): the pitch compares the two with the same measurements and the same screenshots.
 // Needs Playwright (require('playwright')). If the page needs JavaScript to render, it gets it, like a real browser.
+// The browser keeps its own identity on a phone-sized screen. Never give it a borrowed user-agent string or a stealth plugin.
+// If the site answers it with a human check or a refusal, the script says so and measures nothing: don't measure a copy fetched another way.
 
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -16,14 +18,12 @@ const [, , url, out] = process.argv;
 if (!url || !out) { console.error('Usage: node audit_site.js <url> <out-dir>'); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 
-const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
-
 (async () => {
   const R = { url, measuredAt: new Date().toISOString(), network: 'Throttled like a slow 4G phone connection (1.6 Mbps down, 150 ms latency, CPU slowed 4x)' };
   const b = await chromium.launch();
   try {
     // ---- Phone, throttled ----
-    const ctx = await b.newContext({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, userAgent: PHONE_UA });
+    const ctx = await b.newContext({ viewport: { width: 390, height: 664 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     const p = await ctx.newPage();
     const cdp = await ctx.newCDPSession(p);
     await cdp.send('Network.enable');
@@ -49,6 +49,12 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
     if (resp) { R.status = resp.status(); R.finalUrl = p.url(); R.https = p.url().startsWith('https:'); }
     await p.waitForTimeout(2500);
     if (!R.error) {
+      // a human check or a refusal: the site doesn't want automated visitors, so stop here
+      const gate = await p.evaluate(() => { const t = (document.body && document.body.innerText || '').trim(); return { words: t.split(/\s+/).length, hit: /confirm (that )?you('| a)re (a )?human|verify (that )?you('| a)re (a )?human|are you a robot|checking your browser|just a moment|captcha|access denied|request blocked|unusual traffic/i.test(t + ' ' + document.title) }; });
+      if ([401, 403, 429, 503].includes(R.status) || (gate.hit && gate.words < 400)) R.refused = `The site answered this browser with ${gate.hit ? 'a human check' : 'an error ' + R.status} instead of its page.`;
+    }
+    if (R.refused) await p.screenshot({ path: path.join(out, 'phone-first.png') });
+    if (!R.error && !R.refused) {
       R.lcpSeconds = +((await p.evaluate(() => window.__lcp)) / 1000).toFixed(1);
       R.transferKB = Math.round(bytes / 1024); R.requests = requests; R.failedRequests = failed.slice(0, 10);
       // often this machine's network, not the site: never report these as the site's fault. Tracking and analytics hosts don't change what a visitor sees.
@@ -87,7 +93,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
         const taps = [...document.querySelectorAll('a,button,input,select')].filter(vis).filter(e => !(e.tagName === 'A' && e.closest('p,li'))).map(e => e.getBoundingClientRect()).filter(r => r.height < 24 || r.width < 24).length;
         const ld = [...document.querySelectorAll('script[type="application/ld+json"]')].map(s => s.textContent).join(' ');
         const years = (text.match(/(?:©|copyright)\s*(?:\d{4}\s*[-–]\s*)?(\d{4})/i) || [])[1];
-        const navLinks = new Set(links.filter(a => a.host === location.host && !a.hash).map(a => a.pathname)).size;
+        const bare = h => h.replace(/^www\./, ''); const navLinks = new Set(links.filter(a => bare(a.host) === bare(location.host) && !a.hash).map(a => a.pathname)).size;
         const imgs = [...document.images];
         return {
           title: document.title, metaDescription: (document.querySelector('meta[name=description]') || {}).content || '',
@@ -104,7 +110,8 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
           mapsLinks: maps.length, mapsInFirstScreen: maps.some(inFirst), mapEmbed: !!document.querySelector('iframe[src*="google.com/maps"],iframe[src*="maps.google"]'),
           ctasInFirstScreen: firstCtas,
           mentionsReviews: /review|★|stars?\b|rated/i.test(text), mentionsRating: /\b[1-5]\.\d\s*(?:★|stars?|out of)/i.test(text) || /\b[1-5]\.\d\b[^.]{0,40}\breviews?\b/i.test(text) || [...document.querySelectorAll('[aria-label],[title]')].some(e => /\b[1-5]\.\d\b.{0,20}(?:out of|stars?)/i.test(e.getAttribute('aria-label') || e.title)),
-          localBusinessSchema: /LocalBusiness|"@type"\s*:\s*\[?\s*"(?:[A-Z][a-z]+)+(?:Store|Shop|Service|Business|Clinic|Contractor|Salon|Restaurant|Care|Office|Practice)"/.test(ld),
+          // any business type (AutoRepair, Dentist, Plumber...) counts when it gives an address
+          localBusinessSchema: /"@type"/.test(ld) && /"address"/.test(ld),
           copyrightYear: years ? +years : null, internalPages: navLinks,
           textSamples: sizes.length, textUnder12px: small, tapTargetsUnder24px: taps,
           brokenImages: imgs.filter(i => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.getAttribute('src')) && i.getClientRects().length).length, images: imgs.length,
@@ -118,7 +125,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
     }
     await ctx.close();
     // ---- Desktop, unthrottled ----
-    if (!R.error) {
+    if (!R.error && !R.refused) {
       const d = await b.newPage({ viewport: { width: 1440, height: 900 } });
       await d.goto(url, { waitUntil: 'load', timeout: 60000 }).catch(() => {});
       await d.waitForTimeout(2000);
@@ -130,7 +137,8 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
   // ---- Findings in plain words ----
   const F = [];
   const add = (sev, what, why) => F.push({ sev, what, why });
-  if (R.error) add('critical', R.error, 'Anyone who clicks the website link on Google, a directory or a business card gets nothing.');
+  if (R.refused) { /* nothing measured */ }
+  else if (R.error) add('critical', R.error, 'Anyone who clicks the website link on Google, a directory or a business card gets nothing.');
   else {
     if (R.status >= 400) add('critical', `The site answers with an error (${R.status}).`, 'Visitors and Google see a broken page.');
     const localPreview = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])[:/]/.test(R.finalUrl || url);
@@ -163,7 +171,7 @@ const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWe
   const md = [`# Current site audit`, ``, `${url}, measured ${R.measuredAt.slice(0, 10)}. ${R.network}.`, ``,
     R.hostsThatFailedHere && R.hostsThatFailedHere.length ? `**Blocked here:** this machine could not reach ${R.hostsThatFailedHere.join(', ')} (tracking and analytics hosts are left out of this list: they don't change what a visitor sees). If any of them serves the site's fonts, images or booking widget, the screenshots and timings differ from what customers get: ask for access to those hosts (gather.md, Network access) and run this again, or don't use the screenshots to show how the site looks. A review or social widget's host (Yelp, Instagram, Facebook) usually fails because that site refuses robots, not because of this network: don't ask for it, and don't call the widget broken in the pitch.\n` : '',
     R.otherFailedHosts && R.otherFailedHosts.length ? `**Failed, not because of this network:** ${R.otherFailedHosts.join(', ')}. These were refused or cut off by the site or the browser itself (an aborted request, a bot block), so asking for network access won't change them.\n` : '',
-    R.error ? `**${R.error}**` : `Load: ${R.loadSeconds}s to load, main content at ${R.lcpSeconds}s, ${R.transferKB} KB in ${R.requests} requests. Title: "${R.title}". H1: ${R.h1.length ? R.h1.map(h => '"' + h + '"').join(', ') : 'none'}.`, ``,
+    R.refused ? `**${R.refused}** Nothing was measured. This is the site refusing automated visitors, not this network: don't work around it (no copy fetched another way, no borrowed identity). Leave the measured comparisons and the current-site compares out of the pitch, say why in DESIGN.md, and build the pitch on what you could see (the listing, the pages gather read). phone-first.png shows what the browser got.` : R.error ? `**${R.error}**` : `Load: ${R.loadSeconds}s to load, main content at ${R.lcpSeconds}s, ${R.transferKB} KB in ${R.requests} requests. Title: "${R.title}". H1: ${R.h1.length ? R.h1.map(h => '"' + h + '"').join(', ') : 'none'}.`, ``,
     `## Findings, most serious first`, ``,
     ...['critical', 'high', 'medium', 'low', 'info', 'unverified'].flatMap(s => F.filter(f => f.sev === s).map(f => `- **${s}**: ${f.what} ${f.why}`)),
     ``, `Screenshots: phone-first.png, phone-full.png, desktop-first.png. Check every finding against them before using it; a script can misread a page.`].join('\n');

@@ -33,9 +33,9 @@ You need three sets of facts before you write a word.
 
 If they have no website, the "current site" is what a customer sees when they search for them: the Google listing with no website link, or one pointing nowhere. Audit that instead, and make the pitch about what they miss.
 
-**The new site:** run `scripts/audit_site.js` on the new home page too, served locally, so both are measured the same way on the same day. The script uses a phone browser's identity for both; some site builders (Squarespace, Wix) serve phones a different page than desktops, so never compare a phone measure of one with a desktop measure of the other. The new site should clear every finding the old one had. If it doesn't, fix the site first.
+**The new site:** run `scripts/audit_site.js` on the new home page too, served locally, so both are measured the same way on the same day. The preview is served from this machine and the current site from its host, so the footnote says so; the script also blocks known tracking hosts on both, which makes today's numbers a little kinder than what customers get, so say that too. The script measures both on the same phone-sized screen with the browser's own identity, never a borrowed one. Some site builders pick the layout by the browser's identity, so if their phone screenshot shows a shrunken desktop page, say what it shows rather than calling it what phones get. If the site answers the script with a human check, the script measures nothing: leave the measured comparisons out and say why in DESIGN.md, never measure a copy fetched another way. The new site should clear every finding the old one had. If it doesn't, fix the site first.
 
-**The listing** (from gather): rating, count, the category, how many of the visible reviews have an owner reply, how many photos are the owner's, whether hours and a website link are shown. Only what you saw. In Google's limited view (signed out) the reviews, owner replies and photo counts don't show: leave those items out of the pitch and the listing actions, or put them as questions in "What we need from you". Never guess a count.
+**The listing** (from gather): rating, count, the category, how many of the visible reviews have an owner reply, how many photos are the owner's, whether hours and a website link are shown. Only what you saw. In Google's limited view (signed out) only a few reviews show, if any, and photo counts don't: count owner replies on the reviews you saw and say how many that was ("7 of the 8 reviews Google shows a signed-out visitor", as gather notes it); what you couldn't see goes in "What we need from you" as a question. Never guess a count.
 
 ## 2. The page, section by section
 
@@ -43,20 +43,20 @@ A single page at `<site-folder>/pitch/index.html`. In order:
 
 **1. Opening.**
 - A small line: "Prepared for [Business] by Enhanced Site, [Month Year]".
-- The H1 says what their customers already value and what the new site does with it, in one sentence. Not about us. ("Customers already trust you. Now your website shows it on the first screen.")
+- The H1 says what their customers already value and what the new site does with it, in one short sentence (about twelve words at most, so the first phone screen still shows the action). Not about us. ("Customers already trust you. Now your website shows it on the first screen.")
 - A lead paragraph of two or three sentences: their strongest facts (rating and count, years, what customers praise), then the main thing today's site gets wrong, measured.
 - A button: "Open the new site" (to the site's home page, relative link `../`).
 - Beside it on desktop, under it on phones: the **phone compare**, today's first phone screen against the new one (`assets/pitch-compare.html`), with a one-line key under it saying what each screen shows and the date.
 
 **2. "What we found on your current site"** (goal 2). Four to seven findings, the costliest first. Each is a block:
 - A heading that states the problem in the owner's terms ("Your phone number is three screens down").
-- One or two sentences on why it costs customers, from the research (a published figure with its source, or a line from one of their own reviews). A measured finding with no published figure behind it (speed, a covered first screen) needs none: say what it costs the customer in plain words, and never borrow a figure that isn't in research.md.
+- One or two sentences on why it costs customers, from the research (a published figure with its source, or a line from one of their own reviews). A measured finding with no published figure behind it (speed, a covered first screen) needs none: say what it costs the customer in plain words, and never borrow a figure that isn't in `research.md` §4.
 - **Today:** the evidence, measured and specific ("2.8 phone screens down", "11 seconds on a phone connection", "the listing says closed Mondays, the site says open"). A small cropped screenshot helps where words don't (a covered first screen, a broken widget).
 - **New site:** what it does instead, in one sentence, with the same measure ("On the first screen, and in a bar that follows you down the page").
 
-Only findings you can show. Leave out anything the owner can't see or check, and anything the script marked unverified.
+Only findings you can show. Leave out anything the owner can't see or check, and anything the script marked unverified. Something only in the page's code (structured data, the search description) counts when you show where it surfaces: the description in a Google result, the hours Google shows.
 
-**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `../essential-redesign/references/research.md` with its source. Then the **desktop compare** (the same component, class `wide`).
+**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
 
 **4. "How it helps you on Google Maps"** (goal 4). From `local-search.md`:
 - One sentence on what Google says decides local results, quoted, with the source: relevance, distance and prominence.
@@ -78,7 +78,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words. Aim for about fifteen phone screens in all (about 10,000 px tall at 390 px wide; up to seventeen is fine when every block earns its place); if it runs much longer, cut findings and gains before cutting the compares.
+- **Short.** Each block under about 60 words. Aim for 10,000 to 12,000 px tall at 390 px wide in all (about fifteen to eighteen phone screens); if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 
@@ -91,7 +91,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 
 ## 5. Checking it
 
-- `node ../essential-redesign/scripts/check.js http://localhost:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
-- `python3 ../essential-redesign/scripts/verify_quotes.py <reviews> <folder>/pitch/index.html --also <facts> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence goes in a `<span data-quote>` with its own curly quote marks typed outside the span; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
+- `node scripts/check.js http://127.0.0.1:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
+- `python3 scripts/verify_quotes.py <reviews.json> <folder>/pitch/index.html --also <facts.md> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence goes in a `<span data-quote>` with its own curly quote marks typed outside the span; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
 - Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
 - Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

@@ -1,5 +1,5 @@
 /* Live open-now status, computed in the business's own time zone from its confirmed hours.
-   Use it only when the hours are confirmed (composition.md §8). The page is whole without it: every
+   Use it only when the hours are confirmed (design.md §11). The page is whole without it: every
    [data-now] element starts with the hidden attribute and this script shows it.
 
    In the page, once, before this script:
@@ -8,6 +8,8 @@
      </script>
    Days: 0 is Sunday … 6 is Saturday; a missing day is closed. Each slot is [open, close] in minutes after
    midnight (9am = 540, 1pm = 780, 5:30pm = 1050). A lunch break is two slots.
+   Holiday hours the listing shows (optional): "dates": {"2026-12-24":[[480,780]],"2026-12-25":[]} replaces the
+   week's hours on those dates; [] is closed. Add only dates the listing or the business states.
 
    Where it shows, as many places as the design needs:
      <div data-now hidden><span class="now-dot" aria-hidden="true"></span><b class="now-state"></b> <span class="now-next"></span></div>
@@ -32,13 +34,18 @@
   var fmt = function (m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 && h < 24 ? 'pm' : 'am'; h = h % 12 || 12; return h + (mm ? ':' + String(mm).padStart(2, '0') : '') + ap; };
   var now = function () {
     var p = {};
-    new Intl.DateTimeFormat('en-US', { timeZone: H.tz, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+    new Intl.DateTimeFormat('en-US', { timeZone: H.tz, weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
       .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
-    return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: (+p.hour % 24) * 60 + (+p.minute) };
+    return { day: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday), min: (+p.hour % 24) * 60 + (+p.minute), ymd: Date.UTC(+p.year, +p.month - 1, +p.day) };
   };
-  var slots = function (day) { return (H.days && H.days[String(day)]) || []; };
+  // k days after today: that date's holiday hours if given, else the week's hours
+  var slots = function (n, k) {
+    var key = new Date(n.ymd + k * 864e5).toISOString().slice(0, 10);
+    if (H.dates && H.dates[key]) return H.dates[key];
+    return (H.days && H.days[String((n.day + k) % 7)]) || [];
+  };
   var status = function () {
-    var n = now(), today = slots(n.day), i, s;
+    var n = now(), today = slots(n, 0), i, s;
     for (i = 0; i < today.length; i++) {
       s = today[i];
       if (n.min >= s[0] && n.min < s[1]) {
@@ -56,7 +63,7 @@
       }
     }
     for (var k = 1; k <= 7; k++) {
-      var dd = (n.day + k) % 7, sl = slots(dd);
+      var dd = (n.day + k) % 7, sl = slots(n, k);
       if (sl.length) {
         var when = k === 1 ? 'tomorrow' : names[dd];
         return { tpl: 'closed', v: { open: fmt(sl[0][0]), when: when }, k: 'is-closed', state: 'Closed now', next: 'Opens ' + when + ' at ' + fmt(sl[0][0]), short: 'opens ' + when + ' at ' + fmt(sl[0][0]) };
