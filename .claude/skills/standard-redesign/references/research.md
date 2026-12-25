@@ -46,13 +46,13 @@ Hunches to check against this business's reviews. If the reviews disagree, the r
 The business's own reviews are the best evidence you have: real customers saying why they chose it.
 
 1. **Read 15 to 20 reviews start to finish before counting anything.** Note the themes in their words: speed, explained everything, price, gentle, on time, a named person.
-2. **Count the themes** across all of them (aim for the latest 50 to 100):
+2. **Count the themes** across all of them (aim for the latest 50 to 100). Count every review you could read, testimonials on their own site included, and say in DESIGN.md how many came from each source. With fewer than about 30, the counts guide the order and the quotes but don't go on the site as numbers.
    ```bash
    python3 scripts/review_tally.py reviews.json \
      --themes "fast:same day|quick|right away;price:fair|price|reasonable|affordable" \
      --names --exclude "<words in the business name>" --phrases --dump hits.txt
    ```
-   It prints the date range, the rating spread, each theme's count with sample sentences and first and last dates, recurring names (likely staff) and repeated phrases. Theme words match at the start of a word (`car` also counts "care"); end one with `\b` to match it whole. `--help` lists the options.
+   It prints the date range, the rating spread, each theme's count with sample sentences and first and last dates, recurring names (likely staff) and repeated phrases. Theme words match at the start of a word (`car` also counts "care"); end one with `\b` to match it whole. `--help` lists the options. Write each theme as the phrases customers use for that one meaning ("explained everything", "walked me through", "showed me"), not single common words: if adding one word doubles a count, it is catching other meanings.
 3. **Check every count before you print it.** It counts words: "understand" catches "they understand my dog" as well as "explained so I could understand". Skim each theme in `hits.txt` and drop wrong meanings. A theme found only in one stretch of time belongs to that time. Write the count you checked, or "at least".
 4. **Pick quotes.** For each strong review, mark its single strongest sentence. Prefer quotes that answer a question in your table, spread across services and years, recent first.
 5. **Read the lower ratings.** They show what customers fear; answer that fear honestly where you can (how pricing works, what happens after you call).
@@ -91,7 +91,7 @@ Rank the rows by how much each decides the choice (a deal-breaker beats a nice-t
   - **Customers come to the business** (clinic, shop, salon, garage, showroom). A visitor who decides to go must open the place in Google Maps in one tap from anywhere on the site; if they have to search the name in Maps themselves, a competitor or a paid ad can come up first. So: the first phone screen shows the street and town with a Directions link; the phone action bar carries Directions beside the main action; the menu shows the address and Directions; the location section has the address, Directions, a lazy-loaded map and parking or the entrance if known (`design.md` §11).
   - **The business comes to the customer** (plumber, cleaner, mobile groomer): the towns served, in words. The address lives in the footer and the structured data. No map of a shop.
   - **Both:** follow what the reviews and facts show most customers do.
-- **An online booking or quote system they already use** (a booking app, a scheduler) is the path: link to it. A plain hosted form (JotForm, Google Forms) is not such a system: build the request form, and ask in Facts to confirm where requests should go. Without a stable link to the system (one carrying a session code isn't stable), build the form. List the choice in Facts to confirm.
+- **An online booking or quote system they already use** (a booking app, a scheduler) is the path: link to it. A plain hosted form (JotForm, Google Forms) is not such a system: build the request form, and ask in Facts to confirm where requests should go. Without a stable link to the system, build the form. A link with the business's own account or shop ID in it is stable; one carrying a code that changes per visit (a long random token, `session=`) isn't, so use the stable form where both exist. List the choice in Facts to confirm.
 - **Every service leads to the action** with that service already chosen where the system allows it.
 - **Urgent cases are steered to the fastest channel.** Forms ask only for what the business needs to reply, and in a preview never claim anything was sent.
 

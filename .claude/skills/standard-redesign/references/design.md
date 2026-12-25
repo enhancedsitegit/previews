@@ -36,7 +36,7 @@ A Standard site has to make the owner say "this is levels ahead of what I have" 
 **What separates it from a one-page site.** The same kind of page done a little better is only "noticeable when you look". What makes the gap obvious at a glance:
 
 - **A visual language** (§2) in every section, so the site couldn't be another shop's with the logo hidden.
-- **Scale:** photos edge to edge in at least two places where the files allow, and the headlines set as the image (§3).
+- **Scale:** photos edge to edge in at least two places across the site where the files allow, one of them on the home page, and the headlines set as the image (§3).
 - **Depth:** more real content per screen: the work as a set, the people, prices, an hours table with today marked, the policies in plain words.
 - **Proof as a centrepiece** (§7).
 - **Finish:** no empty boxes, no half-filled cards, no repeated sentences, nothing that looks like a placeholder.
@@ -63,6 +63,8 @@ Between them is the answer: **their identity, art-directed.**
    - how labels and captions are set;
    - two or three small marks from their material (the stripe of their awning, a sign's border, a ticket stub, a stamped date, the pattern on their floor).
 
+   A mark is a form, not a claim: the shape of their status dots, the border of their sign or the style of their report's labels can frame a caption, a list or a heading anywhere. A colour that means something in their material (a green that means "passed") keeps that meaning wherever it appears, so use the form freely and the meaning only where it's true.
+
    Use them in every section and at every scale, from the hero to the captions. Then any section cut from the page, logo hidden, is still recognisably theirs and could not be another business's in the same trade. In a blind benchmark of real local sites, this is what put the few clearly above a careful one-page site:
    - an electric-car garage drawn as an engineering sheet: a graph-paper ground, numbered callouts on a cutaway car, small technical labels and a location tag on each photo;
    - a barbershop with its checkerboard, a tilted award sticker and flat colour tiles;
@@ -87,12 +89,14 @@ Between them is the answer: **their identity, art-directed.**
   Avoid the faces generated pages reach for by default: Inter as a display face, Space Grotesk, Poppins, Montserrat, Playfair Display, Fraunces, Instrument Serif. A serif suits a heritage identity; an italic only when their own brand uses one.
 - **Type is the image.** Next to the photos, the headlines are what make a site look expensive at a glance:
   - **The H1 claim** (at most about six words, §6) runs 88 to 112px on desktop and 46 to 60px on phones. That is three lines at most on desktop and four on phones.
-  - **The main section headings** run 56 to 80px; the rest run 40 to 56px.
+  - **The main section headings** (each section's own heading, on every page) run 56 to 80px; headings inside a section run 40 to 56px.
+  - **Inner pages:** the H1 claim runs 64 to 88px on desktop and 40 to 52px on phones, in the same two parts. The 88px claim and the statement band are the home page's.
   - **One statement band on the home page:** a sentence of the business's own, set 110 to 150px alone on the brand or dark colour.
   - **Body text** is 17 to 18px with line-height 1.55 to 1.65 and lines under about 70 characters. Nothing goes under 14px.
 
   In the benchmark, the sites that stood out set their heroes at 90 to 100px; the builds below them used 58 to 72px.
 - **Display weight:** a heavy or black sans at display size wants tight leading (0.88 to 0.95) and tracking (−0.02 to −0.04em). A serif wants a medium weight (about 500), line-height 1.0 to 1.1 and tracking −0.01 to −0.025em. A light book weight looks weak at display size.
+- **Break by phrase:** a claim of two short sentences gives each sentence its own line block (`display:block` spans inside the H1), so no line on any width ends with the first word of the next sentence. Check the phone screenshot for it.
 - **Word space:** condensed and heavy faces shrink it, so words can run together at display sizes. Add `word-spacing` (about 0.1em) and read the headings at 100% on the screenshot.
 - **Hierarchy from size, weight and width,** not decoration. Tracked capitals only for very short labels, and only if the concept calls for them.
 - `text-wrap:balance` on headings, `text-wrap:pretty` on paragraphs. Self-hosted variable woff2, usually two files, with `font-display:swap`.
@@ -104,7 +108,7 @@ Between them is the answer: **their identity, art-directed.**
 - **Tune the neutrals to the photos.** Warm photos (wood, brick, tungsten) want warm whites and greys; cool photos (tile, steel, daylight) want cooler ones.
 - **The ground is theirs.** The page sits on a light ground taken from their material (the paper of their price board, the wall of the shop, the cream of the sign, with a faint pattern of it if the concept calls for one), not plain white, from top to bottom. White is kept for inputs and the odd panel. Plain white with grey bands is the look of a theme.
 - **Colour for rhythm.** Two to four sections above the footer go on the brand's own colours or the dark colour, as full-width bands. An all-pale page reads washed out, its sections blurring together. Beside the ground, one second light tint at most, because near-identical pale backgrounds read as mistakes.
-- **One colour means "act":** the primary buttons and the phone bar. Not decoration.
+- **One colour means "act":** the primary buttons and the phone bar. Not decoration. When their main colour is the ground of the hero or the bands (a yellow sign, say), the action colour is another of their colours, and the main one isn't used for buttons.
 - **Contrast** for every pair in use (4.5:1 for text, 3:1 for large text and controls), including text over photos with its scrim, at every width.
 
 ## 5. Photos
@@ -171,7 +175,7 @@ The first layout that fits is nearly always the same one. On the left: the headl
 | **Portrait-led** | Customers choose a person, and a good portrait of them exists | The person large, with a client's words about them. |
 | **Type-led** | Weak or few photos | The headline very large on the brand or dark colour, the rating as a badge, the actions; a strip of the good photos below. |
 | **Colour field** | A distinctive brand colour | The colour fills the first screen and the headline is set very large on it. One or two photos sit within the field, each at least half the hero's height, ending on the field's line or breaking clearly into the next section (by a third of their height or more). With only small photos, let the type and the facts fill the field and show the people lower down. |
-| **Big split** | A strong photo about 1100 to 2200px wide | The photo runs to the screen edge, 45 to 60% of the width, from the header to the next section, and stacks to a band on phones. This and the colour field with an edge photo are the house default: use one only when the concept calls for it, and make the photo, type and facts do something only this business would. |
+| **Big split** | A strong photo about 1100 to 2200px wide | The photo runs to the screen edge, 45 to 60% of the width, from the header to the next section, and stacks to a band on phones. This and the colour field with a photo running to the screen edge are the house default (a framed photo inside the field is not): use one only when the concept calls for it, and make the photo, type and facts do something only this business would. |
 
 **All forms:**
 
@@ -187,7 +191,7 @@ The first layout that fits is nearly always the same one. On the left: the headl
 ## 7. Proof
 
 - **The rating badge:** the number large, five drawn stars with partial fill, the count, the source and a link ("4.8 from 212 Google reviews"). In the home page's first screen; smaller near the action on inner pages. Once per screen: when the first screen's facts carry it, the reviews section opens on the words (a quote, the owner's replies), not the number again. The date read goes in DESIGN.md and the pitch, not on the site.
-- **The business speaks, not the researcher.** The site is in the business's own voice. How the reviews were read and counted ("of the 34 reviews we could read", "themes counted in…") belongs in DESIGN.md and the pitch: on the page it reads like an outside analyst, and reviewers notice.
+- **The business speaks, not the researcher.** The site is in the business's own voice. How the reviews were read and counted ("of the 40 reviews we could read", "themes counted in…") belongs in DESIGN.md and the pitch: on the page it reads like an outside analyst, and reviewers notice.
 - **Reviews:** word for word, with name, year, stars and source. One set large as a pull quote, the rest in columns of varied lengths. With twelve or more readable reviews, theme chips filter them (`patterns.md` §5). A link to the reviews on the listing sits beside the rating, worded in the site's voice (`local-search.md` §3).
 - **The owner's replies:** where the owner answers reviews under their own name, show a reply under its review, word for word and credited to them. It shows someone who stands behind the work, and blind reviewers rank it above any badge. Add the replies to `reviews.json` as entries of their own so `verify_quotes.py` checks them: the owner's name as it signs, `rating` null, the reply's date as Google shows it, `source` "Google, owner reply".
 - **A quote looks like a quote:** quotation marks or a set-apart style, with the name under it. Set like body text, a customer's praise reads as the business praising itself.
@@ -267,7 +271,7 @@ These are examples. A signature can also come from the business's own published 
 - **Columns end together:** in a split section, the two columns end within about 120px of each other, or the short one is sticky. A heading alone beside a long list leaves an empty column that reads unfinished.
 - **No gaps inside blocks:** no grid row stretched to match a taller neighbour, no card padded out to its neighbour's height, no half-empty card. A box is as tall as its content.
 - **One alignment per block:** a centred heading has centred text and buttons under it. On phones, the main buttons are full width everywhere or content width everywhere.
-- **Few controls, few styles:** buttons only for the main actions (the hero, the signature, the visit section, the closing); text links elsewhere. Two button styles on the whole site, one height per size. A leaving-the-site mark only on buttons that leave, and say once, near the first, that booking opens their booking page. Facts as sentences or hairline rows, not bullet glyphs. Many buttons in many styles make a site look busier and more ordinary.
+- **Few controls, few styles:** buttons only for the main actions (the header, the hero, the signature, the visit section, the closing, the footer, the phone bar); text links elsewhere. Two button styles on the whole site, one height per size. A leaving-the-site mark only on buttons that leave, with the destination in its accessible name; where booking leaves the site, the visit section's text says once, in the business's words, that booking opens their scheduler. Facts as sentences or hairline rows, not bullet glyphs. Many buttons in many styles make a site look busier and more ordinary.
 - **Each heading says something new and names what's in its section.** The section after the hero doesn't restate the H1 in other words, and a slogan over a payment table reads as a mismatch.
 - **Nothing repeats:** no sentence twice on a page, no fact restated in three sections (state it where it decides, link to it elsewhere), no full hours table twice, no small action on every row of a list where one after the list does the job.
 - **Phones are designed, not squeezed:** nothing overflows at 360; tabs fit one row at 360 with short labels; five or more choices become a list or a two-column grid, not tabs; a rating band takes at most half a screen; no thin band of one section's colour is left between two others.
@@ -277,13 +281,13 @@ These are examples. A signature can also come from the business's own published 
 
 - **Shapes with meaning:** radii in a hierarchy (small for inputs and chips, medium for cards, large or none for big photos), or better, one meaning per shape across the site (pills for everything you press, arches for people, the rest square). Hairlines where structure is needed; shadows only for what floats (menus, the phone bar, a badge over a photo). Related facts in cells that share hairline borders read more finished than floating rounded cards.
 - **Icons:** one inline SVG set drawn for this site, one stroke weight. No icon fonts, emoji or mixed sets, and no stock-style line icons standing in for the business's services. Leave icons out where a word is clearer.
-- **Buttons:** at least 48px tall. The label says what happens ("Book a visit", "Call (555) 010-0199"), sits in one span and stays on one line (`white-space:nowrap` on the button; let the row wrap). No sentence explaining what a button does: if it needs one, change the label.
+- **Buttons:** at least 48px tall, the header's included (text links and other tap targets at least 44px). The label says what happens ("Book a visit", "Call (555) 010-0199"), sits in one span and stays on one line (`white-space:nowrap` on the button; let the row wrap). No sentence under a button explaining what it does: if it needs one, change the label.
 - **States:** a quiet hover; a pressed state slightly darker and scaled (`motion.md` §4); a focus ring in the brand's dark colour on light bands and white on dark bands, never the action or error colour; selected as a tinted fill with a 2px border and bold text; an error as an outlined group with a message saying how to fix it; success. Screenshot the states nobody screenshots: menu open, empty submit, a selected option, each step, success, a filter changed.
 - **Typesetting:** phone numbers and prices never break (`white-space:nowrap`); no-break spaces join pairs ("48&nbsp;years"); curly quotes and apostrophes, an en dash for ranges; no line starts with a separator.
 - **Speed:** each page's first load within about 500 KB and 10 requests (under 400 KB is good). The hero image has `fetchpriority="high"` and stays under about 250 KB at the width each screen loads (`srcset`: a full-width 2200px file can run to about 400 KB when phones get a smaller one); a full-width band lower down the same; no other image over about 200 KB. Width and height on every image, a placeholder background in the photo's own main colour, `loading="lazy"` below the first screen. No third-party scripts: reviews are written into the HTML, not loaded from a widget.
 - **Accessibility:** a skip link, landmarks (`header`, `nav`, `main`, `footer`), one H1 and headings in order, alt text on every content image (`alt=""` on decorative ones), tap targets of at least 44px, every control reachable by keyboard in a logical order with a visible ring, live regions for filter results and form errors, star ratings with `aria-label="4.8 out of 5 stars"`.
 - **Forms** (`patterns.md` §6): visible labels, 16px inputs, checked on blur, errors that clear as soon as they're fixed, focus to the first error on submit. Choice steps have one tap target per option, at least 56px tall. An urgent option steers to the fastest channel. Success repeats what was entered and what happens next, and in a preview says plainly that nothing was sent.
-- **Current on day one:** no date on the business's own facts (team, services, photos) that makes the site look old. Dates belong on reviews and press.
+- **Current on day one:** no date on the business's own facts (team, services, photos) that makes the site look old; a photo's capture year stays in photos.md, never in a caption. Dates belong on reviews and press.
 
 ## 14. Template tells
 
@@ -342,8 +346,8 @@ Run it on screenshots at 390 and 1440 (and 360 for tight spots), for the home pa
 5. **Acting from anywhere:** a call or book link reachable at every scroll position on a phone; for visit businesses, Google Maps one tap away from the first screen and from the bar?
 6. **Template tells** (§14): go down the list and name each one the page uses (the services list, the reviews and the visit section are where they hide). Does each one left carry information, and is it in DESIGN.md?
 7. **Rhythm** (§12): no three sections alike in a row, one dominant section, a second photo moment, columns ending together, no gaps inside blocks, and no empty area inside the hero at 1440 (when the headline spans the width, the text and the photos below it start on the same line)?
-8. **Type:** the H1 claim at 88px or more on desktop and within its line limit, one statement band, the main section headings at 56px or more, the body comfortable, nothing under 14px, clear word spaces in condensed headings, no single orphaned word in a heading?
-9. **Photos** (§5): the best one leads; none dark, blurred or hard to make out, however on topic (one weak photo is what reviewers name first); none shown above its size or soft at its size; faces whole at 390 and 1440; edges clean; the set graded as one; each photo's edge on the text column or the screen edge, never a few pixels short; none twice on a page or large on more than two pages?
+8. **Type:** on the home page, the H1 claim at 88px or more on desktop and within its line limit, one statement band, the main section headings at 56px or more, the body comfortable, nothing under 14px, clear word spaces in condensed headings, no single orphaned word in a heading?
+9. **Photos** (§5): the best one leads; none dark, blurred or hard to make out, however on topic (one weak photo is what reviewers name first); none shown above its size or soft at its size; faces whole at 390 and 1440; edges clean; the set graded as one; each photo's edge on the text column or the screen edge, never a few pixels short; none twice on a page or shown at half the screen width or more on more than two pages?
 10. **Proof** (§7): the rating with its count designed and linked; quotes word for word with names and years, set as quotes, no sentence quoted twice on the site (another excerpt of the same review on another page is fine)? Never correct a quote; when a typo would be the first thing a reader notices, pick another.
 11. **Signature:** works by touch, keyboard and without JavaScript?
 12. **Links and labels:** every service reaches its page and the action, with the service chosen where possible; every heading, link and button says what it holds or leads to; a service shown with a photo shows that service?

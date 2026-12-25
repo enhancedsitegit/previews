@@ -27,9 +27,9 @@ The code is plain ES5-style JS, so there's no build step, and it all runs inside
 
 ```css
 :root{
-  --out:cubic-bezier(.16,1,.3,1);   /* enter */
-  --in:cubic-bezier(.7,0,.84,0);    /* exit */
-  /* durations: 100 / 150 / 200 / 300ms only */
+  --out:cubic-bezier(.16,1,.3,1);   /* enter: map to motion.md's --ease-out or --ease-sheet */
+  --in:cubic-bezier(.7,0,.84,0);    /* exit: map to motion.md's --ease-in */
+  /* the durations below are placeholders: motion.md §2 and §3 set the real curves and durations, and win */
 }
 html{scroll-padding-top:88px}       /* = sticky header height + a little, so anchors don't hide under it */
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}

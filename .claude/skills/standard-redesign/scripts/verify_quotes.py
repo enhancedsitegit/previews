@@ -17,6 +17,8 @@ For each quote it:
   - checks that the reviewer's name and the review's year appear next to the quote
     (in the same figure/article/li/blockquote, its parent, or the two elements after it);
   - prints the review's rating, so a low-star review is never shown with five stars.
+Owner replies stored on a review (reply, reply_name, reply_date) are checked the same way,
+with the name the reply is signed with.
 Quotes not found in the reviews are looked up in the --also files (the business's own
 words, press). Those get no attribution check: check the attribution by hand.
 Finally it lists curly-quoted text of six words or more that is NOT inside a quote
@@ -27,6 +29,7 @@ Exit code 1 if any quote fails.
 import argparse
 import difflib
 import html
+import json
 import os
 import re
 import sys
@@ -175,6 +178,21 @@ def closest(frag, reviews):
     return best
 
 
+def owner_replies(path):
+    """Owner replies stored on a review as reply / reply_name / reply_date (gather.md step 6)."""
+    if not path.lower().endswith(".json"):
+        return []
+    data = json.load(open(path, encoding="utf-8"))
+    if isinstance(data, dict):
+        data = data.get("reviews") or data.get("items") or list(data.values())[0]
+    out = []
+    for r in data:
+        if isinstance(r, dict) and (r.get("reply") or r.get("owner_reply")):
+            out.append({"text": r.get("reply") or r.get("owner_reply"), "name": r.get("reply_name") or "",
+                        "date": r.get("reply_date") or r.get("date") or "", "rating": None})
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("reviews")
@@ -182,7 +200,7 @@ def main():
     ap.add_argument("--also", nargs="*", default=[], help="other sources for quotes that aren't reviews: facts, press")
     a = ap.parse_args()
 
-    reviews = load(a.reviews)
+    reviews = load(a.reviews) + owner_replies(a.reviews)
     for r in reviews:
         r["_n"] = norm(r["text"])
     others = [(os.path.basename(p), norm(open(p, encoding="utf-8").read())) for p in a.also]

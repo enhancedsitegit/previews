@@ -43,7 +43,7 @@ A single page at `<site-folder>/pitch/index.html`. In order:
 
 **1. Opening.**
 - A small line: "Prepared for [Business] by Enhanced Site, [Month Year]".
-- The H1 says what their customers already value and what the new site does with it, in one sentence. Not about us. ("Customers already trust you. Now your website shows it on the first screen.")
+- The H1 says what their customers already value and what the new site does with it, in one short sentence (about twelve words at most, so the first phone screen still shows the action). Not about us. ("Customers already trust you. Now your website shows it on the first screen.")
 - A lead paragraph of two or three sentences: their strongest facts (rating and count, years, what customers praise), then the main thing today's site gets wrong, measured.
 - A button: "Open the new site" (to the site's home page, relative link `../`).
 - Beside it on desktop, under it on phones: the **phone compare**, today's first phone screen against the new one (`assets/pitch-compare.html`), with a one-line key under it saying what each screen shows and the date.
@@ -54,7 +54,7 @@ A single page at `<site-folder>/pitch/index.html`. In order:
 - **Today:** the evidence, measured and specific ("2.8 phone screens down", "11 seconds on a phone connection", "the listing says closed Mondays, the site says open"). A small cropped screenshot helps where words don't (a covered first screen, a broken widget).
 - **New site:** what it does instead, in one sentence, with the same measure ("On the first screen, and in a bar that follows you down the page").
 
-Only findings you can show. Leave out anything the owner can't see or check, and anything the script marked unverified.
+Only findings you can show. Leave out anything the owner can't see or check, and anything the script marked unverified. Something only in the page's code (structured data, the search description) counts when you show where it surfaces: the description in a Google result, the hours Google shows.
 
 **3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
 
@@ -78,7 +78,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words. Aim for about fifteen phone screens in all (10,000 to 12,000 px tall at 390 px wide; up to seventeen is fine when every block earns its place); if it runs much longer, cut findings and gains before cutting the compares.
+- **Short.** Each block under about 60 words. Aim for 10,000 to 12,000 px tall at 390 px wide in all (about fifteen to eighteen phone screens); if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 

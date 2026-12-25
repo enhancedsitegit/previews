@@ -29,7 +29,7 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 | Reviews | About 30 or more readable reviews from the last two years | All the reviews, filterable by theme, with the rating and links to the listing |
 | Booking, estimate or quote (call it free only where the business does) | Always | How to get started: the booking link or the form, the other ways to get in touch, what happens next |
 
-- **Fit the ten.** Group services first; then, where booking is a link to their own system, the visit and booking pages can be one ("Visit and book").
+- **Fit the ten.** Group services first; then, where booking is a link to their own system, the visit and booking pages can be one ("Visit and book"): the visit page (§8) with the booking part of §9 under its hero. It keeps the visit page's photo and map, and counts as the booking page for the gates: no closing section, no phone bar.
 - **Group thin services.** A service with one photo and two facts shares a page with its neighbours ("Repairs, regrouting and sealing"), so no page is padding.
 - **No FAQ page.** Each answer sits on the page whose question it answers.
 - **No empty pages:** no blog, no careers page, no reviews page without plenty of recent reviews (older ones stay as proof on the pages they fit, with their years), no town pages.

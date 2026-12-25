@@ -171,3 +171,17 @@ Most sites the roundups call the best scored at or below the Essential page; onl
 - **The page on their ground.** No plain white: warm paper with a grid, blush, cream, with the brand's own colours as full-width bands.
 
 What already worked and stays: the counted review themes, the owner's replies, the shop's own inspection gauge, the dated captions and the named staff. Reviewers called the Standard build "most clearly made for its own business" in content. The changes went into `design.md` §2 (a visual language), §3 (scale), §4 (the ground), §6 (the two-part H1), §8 (names as type) and §16.
+
+**Round 28**, a fresh build of the same auto shop with the benchmark's lessons in the skill. The builder made the shop's yellow bay sign the hero field, set the claim at 112px in the logo's wide heavy capitals in two short sentences with the trade and town above, carried the waiting room's slate–yellow–slate wall stripe between sections, framed the facts and the warranty in the logo's plate, set the services as a list of names at display size and gave the shop's own words a 112px statement band. Every gate passed. Two new tier reviewers ranked it first over Essential and the current site, 8.5 for design from both (Essential 7.5 and 7; the current site 3.5 and 4), "levels ahead" of the current site, the gap to Essential "noticeable when you look" from both. Both would book from it on a phone, but both trusted the Essential page a little more as customers: calm and complete, with an owner reply under every review, a four-step visit with a quote under each step, the whole team and an hours table, where the Standard page's hours, warranty and visit section sat below the part of the 11,000px page their screenshots showed. Two new benchmark reviewers mixed it with the three winners, three mid sites, the Essential page and the round 26 build:
+
+| Site | Design, set C | Design, set D |
+|---|---|---|
+| Electrified Garage (EV repair) | 8.5 | 8.5 |
+| **Standard, round 28** | **8** | **7.5** |
+| Shag Noir (salon) | 8 | 7.5 |
+| Birds Barbershop | 7.5 | 8 |
+| Standard, round 26 | 7.5 | 7 |
+| Essential | 7 | 6.5 |
+| Small Door (vet chain) | 7 | 6.5 |
+
+It now sits level with two of the three sites that clearly beat Essential, a point above Essential, and half a point above round 26; set D named it runner-up for "most clearly made for its own business" ("the colours come from the shop sign, the slider shows how they measure brake pads"). Still below the EV garage, whose small marks run through every scale: a grid ground, numbered section markers, a location line, a rotated margin label, an offset block behind each photo. The builder had kept its strongest mark, the inspection report's green, yellow and red, to one section because the colours carry a meaning; `design.md` §2 now says a mark is a form that can be used anywhere while its meaning stays where it's true. The builder's 29 unclear points went into `gather.md` (budget, retries, a trade review site per trade, Google's relative dates, owner replies in the reviews file, which hosts to ask for), `research.md` (counting own-site testimonials, theme phrases, stable booking links), `design.md` (inner-page type sizes, the action colour beside a brand-colour field, which buttons count as main, breaking a short claim by phrase), `pages.md` (a combined visit-and-book page), `local-search.md`, `motion.md`, `patterns.md` (its timing tokens defer to `motion.md`), `pitch.md` and `verify_quotes.py` (checks quoted owner replies).
