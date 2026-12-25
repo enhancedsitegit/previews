@@ -64,7 +64,7 @@ Scripts (Playwright via `require('playwright')`; if it isn't found, set `NODE_PA
 5. **Plan the pages.** `references/pages.md` and `references/local-search.md` §3: each page with its job, title, H1 and the "service + town" phrase it is written for.
 6. **Photos.** `python3 scripts/photo_sheet.py <photo-dir> <scratch>/sheet` to see what you have, then `scripts/photo_set.py` with a `photos.json` plan (`references/design.md` §5).
 7. **Build.** Plain HTML, CSS and a little vanilla JS: no frameworks, CDNs, widgets, trackers or icon fonts. `assets/site.css` and `assets/site.js` shared by every page, one folder per page, relative links. Self-hosted woff2 fonts with their licence files. Each page's first load within about 500 KB and 10 requests. Every page `noindex, nofollow`, a `robots.txt` that disallows crawling, and a footer line saying it's a preview. Motion last (`references/motion.md`), once layout, copy and photos are right.
-8. **Gates.** Serve the parent folder (`nohup python3 -m http.server <port> --bind 127.0.0.1 > <scratch>/server.log 2>&1 &`; a server started as a time-limited background task stops after about 30 minutes, so check it still answers before each run) and run:
+8. **Gates.** Serve the folder that holds the site folder, with your working files kept outside it so they aren't served (`nohup python3 -m http.server <port> --bind 127.0.0.1 > <scratch>/server.log 2>&1 &`; a server started as a time-limited background task stops after about 30 minutes, so check it still answers before each run) and run:
    ```bash
    node scripts/site_check.js http://127.0.0.1:<port>/<folder>/ <folder> <scratch>/checks/
    python3 scripts/verify_quotes.py <reviews.json> <folder>/<page>/index.html --also <facts.md>   # each page with quotes

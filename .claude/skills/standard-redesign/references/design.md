@@ -86,6 +86,8 @@ Between them is the answer: **their identity, art-directed.**
   - established, heritage: Newsreader, Source Serif 4, Literata, Young Serif, Zilla Slab;
   - text faces: Source Sans 3, Public Sans, Figtree, Hanken Grotesk, Atkinson Hyperlegible, Literata.
 
+  Condensed sign faces are what most garage and trade themes already use. Try a heavy face of normal or wide width beside one (Archivo runs from condensed to expanded) and keep the one that looks like a brand rather than a flyer.
+
   Avoid the faces generated pages reach for by default: Inter as a display face, Space Grotesk, Poppins, Montserrat, Playfair Display, Fraunces, Instrument Serif. A serif suits a heritage identity; an italic only when their own brand uses one.
 - **Type is the image.** Next to the photos, the headlines are what make a site look expensive at a glance:
   - **The H1 claim** (at most about six words, §6) runs 88 to 112px on desktop and 46 to 60px on phones. That is three lines at most on desktop and four on phones.
@@ -118,6 +120,7 @@ Between them is the answer: **their identity, art-directed.**
 **Choose on the contact sheet** (`scripts/photo_sheet.py`), at the size each photo will be shown: sharp, well lit, natural, and about this business only.
 
 - **A person leads.** The hero is the best photo with a person in it: the owner or staff at work, with a customer, or a portrait with warmth (eye contact, a smile, hands at work). A building, an empty room, a product or a tool leads only when it is striking on its own and is what customers come for (a restored storefront, a beautiful salon), never because it is the sharpest file. A plain photo of their building in the first screen is a site built for a search engine, not for a person.
+- **One face, large.** In the first screen, one person (or one group in one frame) big enough to read their expression. A row of headshots is the team section's form; in the hero it reads as a staff directory and none of the faces gets close enough to feel anything. When their only photos of people are plain-wall headshots, lead portrait-led (§6) with the person customers name most, or the owner.
 - **Close-up snapshots of a person** (a selfie, a pulled face, a mask, a cluttered corner) show every flaw at hero size and read as a joke or as damage. They stay out of the first screen at any size, small portraits included, and go beside the words about that person further down, at portrait size. Wide photos of people at work in the place are not snapshots: they can lead.
 - **Who is larger:** when two people share a frame or a screen, the one who leads the business today. A retired founder leads the story, not the team.
 - **Faces blurred for privacy** read as damage at hero size: lead with another photo.
@@ -178,7 +181,7 @@ The first layout that fits is nearly always the same one. On the left: the headl
 | **Full-width photo** | A strong photo about 2200px wide or more | Type set on the photo's quiet part (sky, wall, floor) over a soft scrim, or on a panel covering at most a third of it; never over the subject or busy detail. On phones the photo sits above the type, or the type sits on its darkest part. |
 | **Mosaic** | Several good photos, and variety is the strength (a menu, a range of work) | Three or so photos in an asymmetric grid around the headline, each within its file size. |
 | **Signature-led** | The signature element is the strongest proof (§8) | The compare, the price board or the gallery is the hero, with the headline above or beside it. |
-| **Portrait-led** | Customers choose a person, and a good portrait of them exists | The person large, with a client's words about them. |
+| **Portrait-led** | Customers choose a person, or their only photos of people are portraits | One person, cropped head and shoulders and filling the photo's part of the screen (about half at 1440, most of the photo area on phones), with one client's sentence about them set as a quote beside the photo. Never a row of headshots. |
 | **Type-led** | No usable photo of people and no stock source | The headline very large on the brand or dark colour, the rating as a badge, the actions; a strip of the good photos below. |
 | **Colour field** | A deep brand colour (a bright sign colour is an accent, §4) | The colour fills the first screen and the headline is set very large on it. One or two photos sit within the field, each at least half the hero's height, ending on the field's line or breaking clearly into the next section (by a third of their height or more). With only small photos, let the type and the facts fill the field and show the people lower down. |
 | **Big split** | A strong photo about 1100 to 2200px wide | The photo runs to the screen edge, 45 to 60% of the width, from the header to the next section, and stacks to a band on phones. This and the colour field with a photo running to the screen edge are the house default (a framed photo inside the field is not): use one only when the concept calls for it, and make the photo, type and facts do something only this business would. |
@@ -300,7 +303,7 @@ These are examples. A signature can also come from the business's own published 
 
 Each is fine when the content asks for it and a tell when it's there by reflex. Count them on your screenshots and keep each only where it carries information:
 
-- an eyebrow label above every heading, or a two-tone headline (dark half, grey half) on every section;
+- an eyebrow label above every heading, a short coloured bar under every heading, or a two-tone headline (dark half, grey half) on every section;
 - a pill or badge above the hero headline; three check-mark reassurances under the hero buttons;
 - three or six identical icon cards; 01 / 02 / 03 on what isn't a real sequence; a strip of big numbers that aren't the strongest proof; numbers that count up;
 - a dark rounded panel as the closing section; white and off-white alternating as the only rhythm; the same width, padding and heading treatment for every section;
@@ -334,7 +337,7 @@ Before building anything, add a **Design direction** section to DESIGN.md:
 
 **Then try three first screens.** Going straight from one sketch to the build gives the first form that fits, which is usually the house default. Explore before committing:
 
-1. Build **three first screens that differ in structure,** not only in colour, around the concept's one thing (§6). At most one may be a split or a colour field with an edge photo, and at most one may open on phones with the photo strip, headline, rows and button pair. At least two lead with a photo of people (§5). Each meets the contract (§6) with the real logo, H1, rating, actions and photos, in the chosen type and colours; no motion, no other sections. Put them in one scratch HTML file outside the delivered folder.
+1. Build **three first screens that differ in structure,** not only in colour, around the concept's one thing (§6). At most one may be a split or a colour field with an edge photo, and at most one may open on phones with the photo strip, headline, rows and button pair. At least two lead with a photo of people (§5), and at least one is set in a different display face (another width or family): the face changes the look more than the layout does. Each meets the contract (§6) with the real logo, H1, rating, actions and photos, in the chosen type and colours; no motion, no other sections. Put them in one scratch HTML file outside the delivered folder.
 2. Add a fourth, **the baseline:** the same content as a careful one-page site would set it (a light page, the photo framed in a column beside the text, a plain header, the rating large, a full-width "Call" button with the number, a short quote under the buttons). This is what the owner could get for less, and it is good: a weak baseline makes every option look a level above.
 3. **Screenshot** all four at 1440×900 and 390×664 and look at them side by side. Cover the logo and words on each: if it could be any local business's site, it's the house default.
 4. **Keep the one that is a level above the baseline at a glance** (would a stranger guess, without a second look, that it cost several times more?) and most clearly theirs; combining the best of two is fine. If none is clearly above the baseline, the concept is too timid: push scale, colour or photography (§1) and try again.
@@ -347,7 +350,7 @@ Give this about half an hour; these are throwaway screens. If the build later dr
 Run it on screenshots at 390 and 1440 (and 360 for tight spots), for the home page and each page type. Fix every "no".
 
 1. **Owner's eyes.** Beside their current site's first phone and desktop screens (from the audit), is the difference obvious at a glance, and is the new site still clearly theirs?
-2. **Feeling first.** Cover the words on the first screen: does it show a person and make you feel something, or could it be a listing in a directory? Is it calm (one photo, one line, one or two buttons, the rating line), with the hours and address in the strip below?
+2. **Feeling first.** Cover the words on the first screen: does it show a person and make you feel something, or could it be a listing in a directory? Is it calm (one photo with one face or one group, one line, one or two buttons, the rating line), with the hours and address in the strip below?
 3. **Against a one-page site** (§1): photos edge to edge in at least two places where the files allow; proof designed as a centrepiece, or compact with dated quotes when every review is old (§7); the people or story led by their sharpest photo, shown large?
 4. **Swap and sameness:** would it fit a competitor with the name changed? Does the first screen, on desktop or phone, match the house default (§6)? Crop three sections at random with the logo out of view: is each recognisably this site, in its ground, type, photo shape and marks (§2)?
 5. **First-screen contract** (§6) on phone and desktop for every page type, and the primary action visible at 360×640?
@@ -356,7 +359,7 @@ Run it on screenshots at 390 and 1440 (and 360 for tight spots), for the home pa
 8. **Rhythm** (§12): no three sections alike in a row, one dominant section, a second photo moment, columns ending together, no gaps inside blocks, and no empty area inside the hero at 1440 (when the headline spans the width, the text and the photos below it start on the same line)?
 9. **Type:** on the home page, the H1 claim at 88px or more on desktop and within its line limit, one statement band, the main section headings at 56px or more, the body comfortable, nothing under 14px, clear word spaces in condensed headings, no single orphaned word in a heading?
 10. **Photos** (§5): a person leads; none dark, blurred or hard to make out, however on topic (one weak photo is what reviewers name first); none shown above its size or soft at its size; faces whole at 390 and 1440; edges clean; the set graded as one; each photo's edge on the text column or the screen edge, never a few pixels short; none twice on a page or shown at half the screen width or more on more than two pages?
-11. **Proof** (§7): the rating with its count designed and linked; quotes word for word with names and years, set as quotes, no sentence quoted twice on the site (another excerpt of the same review on another page is fine)? Never correct a quote; when a typo would be the first thing a reader notices, pick another.
+11. **Proof** (§7): the rating with its count designed and linked; quotes word for word with names and years, set as quotes, no customer's sentence quoted twice on the site (another excerpt of the same review on another page is fine)? Never correct a quote; when a typo would be the first thing a reader notices, pick another.
 12. **Signature:** works by touch, keyboard and without JavaScript?
 13. **Links and labels:** every service reaches its page and the action, with the service chosen where possible; every heading, link and button says what it holds or leads to; a service shown with a photo shows that service?
 14. **Read it as a skimming customer:** could any line be taken as an offer, a guarantee or a promise the business never made? ("Take the first one free", meaning whoever is free first, reads as a free service.)
