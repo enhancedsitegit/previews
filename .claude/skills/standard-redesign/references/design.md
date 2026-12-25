@@ -120,7 +120,7 @@ Between them is the answer: **their identity, art-directed.**
 
 **Phone, 390×664, before any scrolling:**
 
-- **The header:** the logo or name, readable, and beside it the top-ranked action as a labelled button ("Book" where most customers book online, "Call" where they phone), the second one labelled too when both fit beside the menu at 360px. A lone icon, or the second action without the first, sends visitors hunting.
+- **The header:** the logo or name, readable, and beside it the top-ranked action as a labelled button ("Book" where most customers book online, "Call" where they phone), the second one labelled too when both fit beside the menu at 360px. Where customers phone, Call stays in the phone header as the page scrolls, even when Book leads in the hero: reviewers asked where they'd call from pick the screen whose header always offers it. A lone icon, or the second action without the first, sends visitors hunting.
 - **What and where:** what the business does and where, in the H1 or right under it.
 - **Proof:** the Google rating with stars and count, linked to the listing, when it is 4.0 or higher; otherwise the strongest visible proof (real work, a credential with its number).
 - **The primary action,** full width or nearly, and at most one secondary. When the header already carries both labelled actions, the hero needs only the primary one.
@@ -162,6 +162,7 @@ The first layout that fits is nearly always the same one. On the left: the headl
 ## 7. Proof
 
 - **The rating badge:** the number large, five drawn stars with partial fill, the count, the source and a link ("4.8 from 212 Google reviews"). In the home page's first screen; smaller near the action on inner pages. Once per screen: when the first screen's facts carry it, the reviews section opens on the words (a quote, the owner's replies), not the number again. The date read goes in DESIGN.md and the pitch, not on the site.
+- **The business speaks, not the researcher.** The site is in the business's own voice. How the reviews were read and counted ("of the 34 reviews we could read", "themes counted in…") belongs in DESIGN.md and the pitch: on the page it reads like an outside analyst, and reviewers notice.
 - **Reviews:** word for word, with name, year, stars and source. One set large as a pull quote, the rest in columns of varied lengths. With twelve or more readable reviews, theme chips filter them (`patterns.md` §5). A link to the reviews on the listing sits beside the rating, worded in the site's voice (`local-search.md` §3).
 - **The owner's replies:** where the owner answers reviews under their own name, show a reply under its review, word for word and credited to them. It shows someone who stands behind the work, and blind reviewers rank it above any badge. Add the replies to `reviews.json` as entries of their own so `verify_quotes.py` checks them: the owner's name as it signs, `rating` null, the reply's date as Google shows it, `source` "Google, owner reply".
 - **A quote looks like a quote:** quotation marks or a set-apart style, with the name under it. Set like body text, a customer's praise reads as the business praising itself.
