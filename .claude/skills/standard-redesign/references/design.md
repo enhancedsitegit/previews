@@ -27,7 +27,7 @@ A Standard site has to make the owner say "this is levels ahead of what I have" 
 |---|---|---|
 | **Theirs, only better** | Built from their identity: logo, sign, colours, premises, era, town, trade. A regular customer knows it's theirs; a competitor couldn't wear it. | Swap in a competitor's name. If it still fits, push the concept further. |
 | **Photography leads** | Their best photo shown big, and photos part of the layout all the way down (a full-width band, portraits, a set of the work), not thumbnails in boxes. | At 1440 the first screen gives a real photo about half its area (less in a colour field, where colour and type carry the rest), and a second big photo moment comes below. |
-| **Type with a voice, at scale** | A display face from the concept, set big, over a quiet, readable text face. | Desktop H1 at least 4× the body size. Squint: is the order of things still clear? |
+| **Type with a voice, at scale** | A display face from the concept, set big, over a quiet, readable text face. | The desktop H1 claim at least 5× the body size, and one statement band. Squint: is the order of things still clear? |
 | **Composition with rhythm** | Sections differ in shape and density, with one dominant section. | Write down each home section's shape: no three in a row alike. |
 | **Proof up front, designed** | The rating and the best reviews as designed objects, where the decision happens. | Rating with count in the first phone screen, linked to the listing. |
 | **Finished in every detail** | Every state designed, one icon style, radii in a hierarchy, nothing stretched, nothing broken at 360px. | The gates pass; the screenshots survive a close look at 200%. |
@@ -35,7 +35,8 @@ A Standard site has to make the owner say "this is levels ahead of what I have" 
 
 **What separates it from a one-page site.** The same kind of page done a little better is only "noticeable when you look". What makes the gap obvious at a glance:
 
-- **Scale:** photos edge to edge in at least two places where the files allow, and a bigger headline.
+- **A visual language** (§2) in every section, so the site couldn't be another shop's with the logo hidden.
+- **Scale:** photos edge to edge in at least two places where the files allow, and the headlines set as the image (§3).
 - **Depth:** more real content per screen: the work as a set, the people, prices, an hours table with today marked, the policies in plain words.
 - **Proof as a centrepiece** (§7).
 - **Finish:** no empty boxes, no half-filled cards, no repeated sentences, nothing that looks like a placeholder.
@@ -54,7 +55,20 @@ Between them is the answer: **their identity, art-directed.**
    - A 1950s corner hardware store: "The shop's painted window sign as a website: chunky condensed capitals in the sign's green, cream paper, the aisles shot straight on."
    - A family dental practice in a converted house: "Calm and domestic: soft daylight photos of the rooms, a friendly rounded sans, the practice's sage door colour, lots of air."
    - A mobile mechanic with a liveried van: "The van's livery: orange and charcoal, a sturdy industrial sans, engines close up and the van on the job."
-3. **Let the concept decide** the display face, the palette, the photo treatment (warm or neutral, tight or wide), the shape language (square and solid, or soft and round), and at most one graphic device taken from their material (the stripe of their awning, the border of their sign), used in one or two places as a frame or divider, never as wallpaper.
+3. **Let the concept decide a visual language,** not just a palette. That means:
+   - the display face;
+   - the ground the page sits on (§4);
+   - the palette;
+   - the photo treatment and the one shape photos take (square with a tag, an arch, a frame on an offset block);
+   - how labels and captions are set;
+   - two or three small marks from their material (the stripe of their awning, a sign's border, a ticket stub, a stamped date, the pattern on their floor).
+
+   Use them in every section and at every scale, from the hero to the captions. Then any section cut from the page, logo hidden, is still recognisably theirs and could not be another business's in the same trade. In a blind benchmark of real local sites, this is what put the few clearly above a careful one-page site:
+   - an electric-car garage drawn as an engineering sheet: a graph-paper ground, numbered callouts on a cutaway car, small technical labels and a location tag on each photo;
+   - a barbershop with its checkerboard, a tilted award sticker and flat colour tiles;
+   - a salon with arched photos, a price list set like a restaurant menu and a strip of house policies.
+
+   A build with more specific content but a neutral look was judged "a visual system any garage could reuse". The marks come from their material and the concept, never from a borrowed idea of luxury (above).
 4. **Keep their logo whole,** as they use it. Never redraw it, crop it, swap in a piece of it (the favicon mark) or retype the name beside a fragment: owners notice a changed logo before anything else. Show a raster logo at no more than half its file width (phones have two or three pixels per point, so anything wider looks soft, and a sharp small logo beats a soft big one), and put "send us your logo file" in Facts to confirm. Only when no usable file exists at all, set the name in the display face.
 5. **Test it:** the swap test (§1), and the regular-customer test: would someone who has been going there for ten years know it as theirs?
 
@@ -71,8 +85,14 @@ Between them is the answer: **their identity, art-directed.**
   - text faces: Source Sans 3, Public Sans, Figtree, Hanken Grotesk, Atkinson Hyperlegible, Literata.
 
   Avoid the faces generated pages reach for by default: Inter as a display face, Space Grotesk, Poppins, Montserrat, Playfair Display, Fraunces, Instrument Serif. A serif suits a heritage identity; an italic only when their own brand uses one.
-- **Scale with confidence.** Headline length and size are one decision: a short H1 (up to about 8 words) runs 72 to 104px on desktop and 44 to 56px on phones; a longer one comes down. At most three lines on desktop and four on phones. Section headings 40 to 60px. Body 17 to 18px, line-height 1.55 to 1.65, lines under about 70 characters. Nothing under 14px.
-- **Display weight:** set a large serif at a medium weight (about 500), line-height 1.0 to 1.1, tracking −0.01 to −0.025em. Bold at 60px and up looks clunky and a light book weight looks weak, so choose a display face that has a medium.
+- **Type is the image.** Next to the photos, the headlines are what make a site look expensive at a glance:
+  - **The H1 claim** (at most about six words, §6) runs 88 to 112px on desktop and 46 to 60px on phones. That is three lines at most on desktop and four on phones.
+  - **The main section headings** run 56 to 80px; the rest run 40 to 56px.
+  - **One statement band on the home page:** a sentence of the business's own, set 110 to 150px alone on the brand or dark colour.
+  - **Body text** is 17 to 18px with line-height 1.55 to 1.65 and lines under about 70 characters. Nothing goes under 14px.
+
+  In the benchmark, the sites that stood out set their heroes at 90 to 100px; the builds below them used 58 to 72px.
+- **Display weight:** a heavy or black sans at display size wants tight leading (0.88 to 0.95) and tracking (−0.02 to −0.04em). A serif wants a medium weight (about 500), line-height 1.0 to 1.1 and tracking −0.01 to −0.025em. A light book weight looks weak at display size.
 - **Word space:** condensed and heavy faces shrink it, so words can run together at display sizes. Add `word-spacing` (about 0.1em) and read the headings at 100% on the screenshot.
 - **Hierarchy from size, weight and width,** not decoration. Tracked capitals only for very short labels, and only if the concept calls for them.
 - `text-wrap:balance` on headings, `text-wrap:pretty` on paragraphs. Self-hosted variable woff2, usually two files, with `font-display:swap`.
@@ -82,7 +102,8 @@ Between them is the answer: **their identity, art-directed.**
 - **From their identity:** sign, logo, van, paint, uniform, the colour of the place in their photos. Refine it (a sign's pure red becomes a deeper red that holds white text); don't replace it. Stock palettes are out unless they really are this business's colours: cream with a serif and terracotta, near-black with one neon accent, navy with amber, purple gradients.
 - **Five to seven tokens:** a background and a second surface; ink and a muted ink; a line colour; the brand colour; an action colour (the brand colour itself if it gives 4.5:1 with its text, otherwise a deeper shade of it); a dark surface.
 - **Tune the neutrals to the photos.** Warm photos (wood, brick, tungsten) want warm whites and greys; cool photos (tile, steel, daylight) want cooler ones.
-- **Colour for rhythm.** At least one section above the footer on the dark or brand colour, so the page isn't pale all the way down: an all-pale page reads washed out, its sections blurring together. Keep dark bands to two or three, or the page turns heavy. Light backgrounds are white plus one pale tint, no more, because near-identical pale backgrounds read as mistakes. A tint is strong as one band and weak as a wash behind everything.
+- **The ground is theirs.** The page sits on a light ground taken from their material (the paper of their price board, the wall of the shop, the cream of the sign, with a faint pattern of it if the concept calls for one), not plain white, from top to bottom. White is kept for inputs and the odd panel. Plain white with grey bands is the look of a theme.
+- **Colour for rhythm.** Two to four sections above the footer go on the brand's own colours or the dark colour, as full-width bands. An all-pale page reads washed out, its sections blurring together. Beside the ground, one second light tint at most, because near-identical pale backgrounds read as mistakes.
 - **One colour means "act":** the primary buttons and the phone bar. Not decoration.
 - **Contrast** for every pair in use (4.5:1 for text, 3:1 for large text and controls), including text over photos with its scrim, at every width.
 
@@ -155,7 +176,11 @@ The first layout that fits is nearly always the same one. On the left: the headl
 **All forms:**
 
 - A hard colour edge (a field in two colours, a panel over a photo) never runs through the headline, a line of facts or between two buttons. Set the type inside one field, or on a panel that spans the edge.
-- The H1 is short and specific: what, where, and what sets them apart, taken from the review themes in plain words with the town ("The [town] dentist nervous patients recommend", for a made-up practice whose reviews keep saying so). The lead is one or two sentences only this business could say. A general slogan, even their own, goes lower on the page or nowhere.
+- **The H1 in two parts,** both inside the one `<h1>`, so it still names the service and town for search:
+  - a smaller first line with the trade and the town ("Family dentist in Oakdale"), in plain text, not a pill;
+  - then the claim, set huge (§3): at most about six words on what sets them apart, from the review themes, in their voice ("Nervous patients welcome here.", for a made-up practice whose reviews keep saying so).
+
+  A claim that needs eight words or a second clause can't be set at the size that makes the page. The lead under it is one or two sentences only this business could say. A general slogan, even their own, goes lower on the page or nowhere.
 - Nothing overlaps the photo except one caption or the rating badge.
 - A light page with one framed photo beside the text is the one-page plan's form. A Standard first screen that could pass for it isn't doing its job.
 
@@ -178,6 +203,7 @@ The first layout that fits is nearly always the same one. On the left: the headl
 
 - **Price list or menu** (anyone who publishes prices): service and price on one line, a one-line description under each, grouped under headings or tabs past about eight. Prices exactly as published, "from" where they say so. No published prices, no prices.
 - **Photo index** (trades, studios): a list of services; on desktop, hovering or focusing a name shows its photo large beside the list; on phones each row has a small photo of that service.
+- **Names as type** (up to about eight services with short names): each a full-width row with its name at display size (48 to 72px on desktop, 32 to 40px on phones), a one-line description and the price where they publish one. The whole row is the link. The list then reads as a menu board, not a table.
 - **Cards with photos:** only when every service has its own good photo, with one larger than the rest to show what matters most.
 
 Every service links to its page (the whole row or card is the link, its title naming the service) and has a direct action with the service chosen where the system allows it (`?work=` on our form, or the booking system's own link for that service).
@@ -275,17 +301,18 @@ Each is fine when the content asks for it and a tell when it's there by reflex. 
 - a colon gloss in sentence after sentence ("Same-day visits are possible: call before noon."); one now and then is fine, a habit reads machine-written;
 - meta strings joined with middle dots ("Monday · today"): write them as words;
 - one coloured or italic word in a headline; "WORD — fragment" labels; monospace data labels;
-- people cut out onto a flat colour; a decorative pattern or an empty frame with nothing in it;
+- people cut out onto a flat colour; a decorative pattern that isn't from their material, or an empty frame with nothing in it;
 - everything centred;
 - the parts every site ends up with when nobody decides: a "Find us on [street]" heading over an hours table and a map, a right-aligned "See all →" link beside each heading, a services list of hairline rows each ending in an arrow, a big rating number over two text links, an FAQ of questions any business could ask. Use each only where this business's content shapes it, and give it the concept's form;
-- the house default first screen (§6).
+- the house default first screen (§6);
+- a look any business in the trade could reuse: sections that, with the logo hidden, could be another shop's (the visual language, §2).
 
 ## 15. Write it down, then try three first screens
 
 Before building anything, add a **Design direction** section to DESIGN.md:
 
 1. The identity material found, each with its source.
-2. The concept in one sentence, and what it decides (type, colour, photo treatment, shape language, the one device if any).
+2. The concept in one sentence, and the visual language it decides (§2): the faces, the ground, the palette, the photo shape, the label style and the marks, with the sections where each appears.
 3. References, if you looked (§2), and the one idea taken from each.
 4. Type: the faces, why each fits, the scale on desktop and phone.
 5. Colour: the tokens with hex values, where each comes from, and the contrast of each text pair.
@@ -310,12 +337,12 @@ Run it on screenshots at 390 and 1440 (and 360 for tight spots), for the home pa
 
 1. **Owner's eyes.** Beside their current site's first phone and desktop screens (from the audit), is the difference obvious at a glance, and is the new site still clearly theirs?
 2. **Against a one-page site** (§1): photos edge to edge in at least two places where the files allow; proof designed as a centrepiece, or compact with dated quotes when every review is old (§7); the people or story led by their sharpest photo, shown large?
-3. **Swap and sameness:** would it fit a competitor with the name changed? Does the first screen, on desktop or phone, match the house default (§6)?
+3. **Swap and sameness:** would it fit a competitor with the name changed? Does the first screen, on desktop or phone, match the house default (§6)? Crop three sections at random with the logo out of view: is each recognisably this site, in its ground, type, photo shape and marks (§2)?
 4. **First-screen contract** (§6) on phone and desktop for every page type, and the primary action visible at 360×640?
 5. **Acting from anywhere:** a call or book link reachable at every scroll position on a phone; for visit businesses, Google Maps one tap away from the first screen and from the bar?
 6. **Template tells** (§14): go down the list and name each one the page uses (the services list, the reviews and the visit section are where they hide). Does each one left carry information, and is it in DESIGN.md?
 7. **Rhythm** (§12): no three sections alike in a row, one dominant section, a second photo moment, columns ending together, no gaps inside blocks, and no empty area inside the hero at 1440 (when the headline spans the width, the text and the photos below it start on the same line)?
-8. **Type:** the H1 confident and within its line limit, the body comfortable, nothing under 14px, clear word spaces in condensed headings, no single orphaned word in a heading?
+8. **Type:** the H1 claim at 88px or more on desktop and within its line limit, one statement band, the main section headings at 56px or more, the body comfortable, nothing under 14px, clear word spaces in condensed headings, no single orphaned word in a heading?
 9. **Photos** (§5): the best one leads; none dark, blurred or hard to make out, however on topic (one weak photo is what reviewers name first); none shown above its size or soft at its size; faces whole at 390 and 1440; edges clean; the set graded as one; each photo's edge on the text column or the screen edge, never a few pixels short; none twice on a page or large on more than two pages?
 10. **Proof** (§7): the rating with its count designed and linked; quotes word for word with names and years, set as quotes, no sentence quoted twice on the site (another excerpt of the same review on another page is fine)? Never correct a quote; when a typo would be the first thing a reader notices, pick another.
 11. **Signature:** works by touch, keyboard and without JavaScript?

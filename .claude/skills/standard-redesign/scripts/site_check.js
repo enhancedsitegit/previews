@@ -80,7 +80,8 @@ const desktopLayout = () => {
   const h1 = document.querySelector('h1'), hb = h1 && h1.getBoundingClientRect();
   const heroImg = hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight && r.right >= innerWidth - 2 && r.left > innerWidth * 0.3 && r.left < innerWidth * 0.7 && r.height > innerHeight * 0.45 && hb.right <= r.left + 8 && hb.top < r.bottom);
   const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`] : [];
-  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero };
+  const h1px = h1 ? Math.max(...[h1, ...h1.querySelectorAll('*')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize))) : 0;
+  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero, h1px };
 };
 
 const phoneAlign = () => {
@@ -219,7 +220,8 @@ const LEAK = [
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §12)`));
     dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (design.md §5)`));
     if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); build it around what only this business has, or say in DESIGN.md why this split is the concept (design.md §6)`));
-    (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; white plus one pale tint, and a strong colour for contrast; near-identical tints blur into each other (design.md §4)`));
+    if ((pg === pages[0] || pg === '') && dl.h1px && dl.h1px < 80) should.push(`/${pg}: at 1440, the H1's largest type is ${Math.round(dl.h1px)}px; set the claim at 88px or more, with the trade and town as a smaller first line, and shorten the claim if it won't fit (design.md §3, §6)`);
+    (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; the ground plus one second tint, and the brand's colours as bands; near-identical tints blur into each other (design.md §4)`));
     (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (design.md §14)`));
     dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (design.md §5)`));
     if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the first screen and beside the hours (design.md §11)`);
