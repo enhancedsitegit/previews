@@ -28,7 +28,7 @@ You need three sets of facts before you write a word.
 - Is anything stale or wrong: old hours, a dated notice, a copyright year, a dead link, an announcement that reads as a warning?
 - Does the site disagree with the Google listing (hours, phone, address, name)? A mismatch is a real problem the owner almost never knows about (`local-search.md` §3).
 - Is the booking or contact path broken, slow or hidden on a phone?
-- Stock photos, a Yelp or Instagram widget that shows blank or other businesses, a cookie notice or a pop-up covering the first screen.
+- A stock photo passed off as theirs (their logo added to a model's shirt, a stranger captioned as their team), a Yelp or Instagram widget that shows blank or other businesses, a cookie notice or a pop-up covering the first screen.
 - What the site does well and what of it we kept (the logo, the colours, the name style, the photos). Owners care that it's still theirs.
 
 If they have no website, the "current site" is what a customer sees when they search for them: the Google listing with no website link, or one pointing nowhere. Audit that instead, and make the pitch about what they miss.

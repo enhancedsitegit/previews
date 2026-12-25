@@ -224,7 +224,7 @@ const LEAK = [
     (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; the ground plus one second tint, and the brand's colours as bands; near-identical tints blur into each other (design.md §4)`));
     (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (design.md §14)`));
     dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (design.md §5)`));
-    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the first screen and beside the hours (design.md §11)`);
+    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the facts strip under the first screen and beside the hours (design.md §6, §11)`);
     (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (design.md §10)`));
     al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (design.md §12)`));
     d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (design.md §2, step 4)`));

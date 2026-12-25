@@ -41,7 +41,7 @@ Use web search only to find these pages. A search result is a pointer, not a sou
 - **Only customers speak for customers.** Quote a review only from the place it was written, word for word.
 - **Only numbers you saw.** Rating and count exactly as shown, with the date. Never estimate, round, or take them from a snippet you didn't open.
 - **A good rating always goes in.** Even with no review text, "4.8 stars from 212 Google reviews", linked to the listing, sits in the first phone screen: 68% of consumers only use businesses rated 4 or higher (research.md §4), so a good rating is the first thing a visitor checks. Under about 4.0, leave it off and say why in DESIGN.md. If you found none, say where you looked.
-- **Photos:** only the business's own. No stock (generic models, staged scenes, watermarks), no customer photos, nothing of another business.
+- **Photos:** gather only the business's own (sources 1 to 3). No customer photos, nothing of another business. A stock photo is a design choice made later (design.md §5), never gathered as theirs.
 - **Blocked is blocked.** If a site refuses automated access (403, 429, a captcha) or gives an automated browser a limited view, note it and move on. One later retry is fine (a captcha can be a passing limit); a second refusal is final. No logins, no paid services, no disguising the browser as a person's (a borrowed user-agent string, stealth plugins). The rating and count are enough to build on. Don't contact the business.
 
 ## Network access
