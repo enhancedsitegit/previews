@@ -37,8 +37,9 @@ html{scroll-padding-top:88px}       /* = sticky header height + a little, so anc
    the footer, the phone bar and dark panels. Missing the header is the usual slip.
    One way: give each dark surface a class such as .on-dark{--focus:#fff} */
 
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition-duration:0s!important;scroll-behavior:auto!important}
+@media (prefers-reduced-motion:reduce){   /* nothing moves; fades and colour changes stay (motion.md, Reduced motion) */
+  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;
+    transition-property:opacity,color,background-color,border-color,box-shadow,text-decoration-color!important;transition-duration:.2s!important}
 }
 ```
 
@@ -72,7 +73,7 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 
 ## 3. Slide-over panel
 
-The panel is built on native `<dialog>`, which gives focus containment and Esc for free. It slides in on enter (300ms, ease-out) and slides out on exit (150ms, ease-in). Esc works at any time.
+The panel is built on native `<dialog>`, which gives focus containment and Esc for free. It slides in on enter and out faster on exit (motion.md sets the durations). Esc works at any time.
 
 Focus goes to the panel's heading when it opens and back to the opener when it closes. Links inside that point at an in-page `#id` close the panel first, then scroll.
 

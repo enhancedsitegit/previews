@@ -84,7 +84,8 @@ def norm(r):
         rating = None
     return {"text": str(g(*TEXT_KEYS)), "rating": rating, "date": fmt_date(g("date", "published_at", "published", "time", "created_at")),
             "name": str(g("name", "author", "reviewer", "reviewer_name", "author_name")),
-            "source": str(g("supplier", "source", "site"))}
+            "source": str(g("supplier", "source", "site")),
+            "count_only": str(r.get("count_only", "")).lower() in ("true", "1", "yes")}
 
 
 def fmt_date(v):

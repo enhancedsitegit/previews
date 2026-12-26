@@ -18,7 +18,8 @@ For each quote it:
     (in the same figure/article/li/blockquote, its parent, or the two elements after it);
   - prints the review's rating, so a low-star review is never shown with five stars.
 Owner replies stored on a review (reply, reply_name, reply_date) are checked the same way,
-with the name the reply is signed with.
+with the name the reply is signed with. A quote found only in reviews marked
+"count_only": true (copies kept for counting themes) fails.
 Quotes not found in the reviews are looked up in the --also files (the business's own
 words, press). Those get no attribution check: check the attribution by hand.
 Finally it lists curly-quoted text of six words or more that is NOT inside a quote
@@ -235,6 +236,12 @@ def main():
                 lo = max(0, m.b - 40)
                 print(f"        closest: {r.get('name') or '?'} {r.get('date') or ''}: …{r['_n'][lo:m.b + m.size + 60]}…")
             continue
+        if all(h[0].get("count_only") for h in hits):
+            fails += 1
+            r = hits[0][0]
+            print(f"FAIL    from a review marked count_only (copied without its date): count it, don't quote it\n        {r.get('name') or '(no name)'}: {short}")
+            continue
+        hits = [h for h in hits if not h[0].get("count_only")]
         ctx = context(n)
         # prefer the review whose name sits next to the quote
         hits.sort(key=lambda h: (not (h[0].get("name") and h[0]["name"] in ctx)))
