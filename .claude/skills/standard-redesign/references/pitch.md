@@ -43,7 +43,8 @@ A single page at `<site-folder>/pitch/index.html`. In order:
 
 **1. Opening.**
 - A small line: "Prepared for [Business] by Enhanced Site, [Month Year]", the month it was built.
-- The H1 says what their customers already value and what the new site does with it, in one short sentence (about twelve words at most, so the first phone screen still shows the action). Not about us. ("Customers already trust you. Now your website shows it on the first screen.")
+- Search phrases and page titles quoted in the pitch go in an element with `data-phrase`, so the quote check doesn't take them for someone's words.
+- The H1 says what their customers already value and what the new site does with it, in one short sentence of twelve words at most, so the first phone screen still shows the action. Not about us. ("Customers already trust you. Now your website shows it on the first screen.")
 - A lead paragraph of two or three sentences: their strongest facts (rating and count, years, what customers praise), then the main thing today's site gets wrong, measured.
 - A button: "Open the new site" (to the site's home page, relative link `../`).
 - Beside it on desktop, under it on phones: the **phone compare**, today's first phone screen against the new one (`assets/pitch-compare.html`), with a one-line key under it saying what each screen shows and the date.

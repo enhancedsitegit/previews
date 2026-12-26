@@ -211,6 +211,8 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
         ld: [...document.querySelectorAll('script[type="application/ld+json"]')].length, favicon: !!document.querySelector('link[rel~=icon]'), lang: document.documentElement.lang };
     });
 
+    // lazy images started loading during the scroll-through: let them finish (4s at most) so the full-page shot isn't blank where they sit
+    await page.evaluate(() => Promise.all([...document.images].filter(i => !i.complete).map(i => new Promise(r => { i.addEventListener('load', r); i.addEventListener('error', r); setTimeout(r, 4000); }))));
     shooting = true;
     await page.screenshot({ path: path.join(out, `${w}-full.png`), fullPage: true });
     // a phone page can be 8,000px+ tall, too tall to read as one image: also save it in readable pieces

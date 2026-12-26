@@ -77,7 +77,7 @@ The pitch gives the owner a short list, built from Google's tips and from what y
 | Verify | You can't see verification from outside. Only mention it as "if you haven't already". | "If you haven't verified your listing, do that first. Google says verifying "tells Google that you're authorized to represent the business, so it's more likely to show up in search results."" |
 | Complete, accurate info | Hours missing or different from the website; no description; the website link missing or pointing to an old page; the category | "Your listing shows no hours. Add them, and make sure they match the new site." |
 | Website link | Where the listing's website link goes | "Point your listing's website link at the new home page (or the booking page, if that's what people need most)." |
-| Respond to reviews | How many of the visible reviews have a reply from the owner | "You've replied to 3 of the 20 most recent reviews." BrightLocal 2026: 89% of consumers expect a response, and 42% are unlikely to use a business that never responds (`research.md` §4). |
+| Respond to reviews | How many of the visible reviews have a reply from the owner | "You've replied to 3 of the 20 most recent reviews." BrightLocal 2026: 89% of consumers expect a response, and 42% are unlikely to use a business that never responds (this skill's `references/research.md` §4). |
 | Photos | How many photos are by the owner, and how recent | "Customers have added 60 photos; you've added 4. Add your own: the work, the shop front, the team." |
 | Services and categories | The services the listing shows, if any | "Add the same services as the new site's pages, in the same words." |
 

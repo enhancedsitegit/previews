@@ -23,7 +23,8 @@ with the name the reply is signed with. A quote found only in reviews marked
 Quotes not found in the reviews are looked up in the --also files (the business's own
 words, press). Those get no attribution check: check the attribution by hand.
 Finally it lists curly-quoted text of six words or more that is NOT inside a quote
-element, so nothing quoted escapes the check.
+element, so nothing quoted escapes the check. Quoted text that isn't anyone's words
+(a search phrase, a page title in the pitch) goes in an element with data-phrase.
 
 Exit code 1 if any quote fails.
 """
@@ -88,15 +89,15 @@ class Tree(HTMLParser):
             self.cur.kids.append(data)
 
 
-def text(n, skip_attrib=False):
+def text(n, skip_attrib=False, skip_phrase=False):
     out = []
     for k in n.kids:
         if isinstance(k, str):
             out.append(k)
-        elif skip_attrib and k.tag in ATTRIB:
+        elif (skip_attrib and k.tag in ATTRIB) or (skip_phrase and "data-phrase" in k.attrs):
             continue
         else:
-            t = text(k, skip_attrib)
+            t = text(k, skip_attrib, skip_phrase)
             out.append(f" {t} " if k.tag in BLOCK else t)
     return re.sub(r"\s+", " ", "".join(out)).strip()
 
@@ -110,6 +111,13 @@ def walk(n):
 
 def is_quote(n):
     return n.tag in ("blockquote", "q") or "data-quote" in n.attrs
+
+
+def ancestors(n):
+    p = n.parent
+    while isinstance(p, Node):
+        yield p
+        p = p.parent
 
 
 def inside_quote(n):
@@ -252,7 +260,7 @@ def main():
         if rep:
             repaired_n += 1
             notes.append("apostrophes restored where the source dropped them: say so in the note beside the reviews")
-        if name and not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", ctx):
+        if name and not re.search(r"(?<!\w)" + re.escape(name) + r"(?!\w)", ctx, re.I):
             notes.append(f"the name “{name}” isn't next to the quote")
         if year and year not in ctx:
             notes.append(f"the year {year} isn't next to the quote")
@@ -275,7 +283,9 @@ def main():
     for n in walk(t.root):
         if n.tag not in LEAF or is_quote(n) or inside_quote(n) or any(k.tag in HAS_BLOCK or is_quote(k) for k in walk(n)):
             continue
-        for m in re.finditer(r"“([^”]{20,})”", text(n)):
+        if "data-phrase" in n.attrs or any("data-phrase" in a.attrs for a in ancestors(n)):
+            continue
+        for m in re.finditer(r"“([^”]{20,})”", text(n, skip_phrase=True)):
             if len(m.group(1).split()) >= 6 and m.group(1) not in seen:
                 seen.add(m.group(1))
                 stray.append(m.group(1))
