@@ -58,7 +58,7 @@ fs.mkdirSync(out, { recursive: true });
       R.lcpSeconds = +((await p.evaluate(() => window.__lcp)) / 1000).toFixed(1);
       R.transferKB = Math.round(bytes / 1024); R.requests = requests; R.failedRequests = failed.slice(0, 10);
       // often this machine's network, not the site: never report these as the site's fault. Tracking and analytics hosts don't change what a visitor sees.
-      const TRACK = /google-analytics|googletagmanager|doubleclick|googlesyndication|googleadservices|facebook\.net|connect\.facebook|pinterest|p\.typekit\.net|hotjar|clarity\.ms|segment|mixpanel|tiktok|bing\.com|ads\.|pixel|stats\.|analytics/i;
+      const TRACK = /google-analytics|googletagmanager|doubleclick|googlesyndication|googleadservices|facebook\.net|connect\.facebook|pinterest|p\.typekit\.net|hotjar|clarity\.ms|segment|mixpanel|tiktok|bing\.com|ads\.|pixel|stats\.|analytics|gaug\.es|plausible|matomo/i;
       R.hostsThatFailedHere = [...netFailed].filter(h => !TRACK.test(h));
       R.trackingHostsBlockedHere = [...netFailed].filter(h => TRACK.test(h));
       R.otherFailedHosts = [...otherFailed].filter(([h]) => !TRACK.test(h)).map(([h, why]) => `${h} (${why})`);

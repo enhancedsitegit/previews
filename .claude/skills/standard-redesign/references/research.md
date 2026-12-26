@@ -46,7 +46,7 @@ Hunches to check against this business's reviews. If the reviews disagree, the r
 The business's own reviews are the best evidence you have: real customers saying why they chose it.
 
 1. **Read 15 to 20 reviews start to finish before counting anything.** Note the themes in their words: speed, explained everything, price, gentle, on time, a named person.
-2. **Count the themes** across all of them (aim for the latest 50 to 100). Count every review you could read, testimonials on their own site included, and say in DESIGN.md how many came from each source. With fewer than about 30, the counts guide the order and the quotes but don't go on the site as numbers.
+2. **Count the themes** across all of them (as many as `gather.md` step 2 gives). Count every review you could read, testimonials on their own site included, and say in DESIGN.md how many came from each source. With fewer than about 30, the counts guide the order and the quotes but don't go on the site as numbers.
    ```bash
    python3 scripts/review_tally.py reviews.json \
      --themes "fast:same day|quick|right away;price:fair|price|reasonable|affordable" \

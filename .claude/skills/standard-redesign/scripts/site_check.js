@@ -80,9 +80,13 @@ const desktopLayout = () => {
   const h1 = document.querySelector('h1'), hb = h1 && h1.getBoundingClientRect();
   const heroImg = hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight && r.right >= innerWidth - 2 && r.left > innerWidth * 0.3 && r.left < innerWidth * 0.7 && r.height > innerHeight * 0.45 && hb.right <= r.left + 8 && hb.top < r.bottom);
   const acts = hb ? [...document.querySelectorAll('main a, main button')].filter(vis).map(e => e.getBoundingClientRect()).filter(b => b.top > hb.top && b.bottom < innerHeight) : [];
-  const framed = !heroImg && hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight * 0.6 && r.left > innerWidth * 0.45 && r.width > innerWidth * 0.2 && r.height > innerHeight * 0.4 && hb.left < r.left - 200 && acts.some(b => b.right <= r.left + 8 && b.bottom > r.top && b.top < r.bottom));
+  // one large framed photo in one half, the claim and the buttons beside it in the other: either way round, it is one layout
+  const across = (r, b) => b.bottom > r.top && b.top < r.bottom;
+  const sideOf = r => r.left > innerWidth * 0.45 && hb.left < r.left - 200 && acts.some(b => b.right <= r.left + 8 && across(r, b)) ? 'right'
+    : r.right < innerWidth * 0.55 && hb.left >= r.right - 8 && acts.some(b => b.left >= r.right - 8 && across(r, b)) ? 'left' : '';
+  const framed = !heroImg && hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight * 0.6 && r.width > innerWidth * 0.2 && r.height > innerHeight * 0.4 && sideOf(r));
   const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`]
-    : framed ? [`the claim and buttons sit left of one framed photo in the right half (from about ${Math.round(framed.left / innerWidth * 100)}% of the width)`] : [];
+    : framed ? [`the claim and buttons sit beside one framed photo in the ${sideOf(framed)} half; moving the photo to the other side is the same layout`] : [];
   const h1px = h1 ? Math.max(...[h1, ...h1.querySelectorAll('*')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize))) : 0;
   return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero, h1px };
 };

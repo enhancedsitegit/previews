@@ -206,7 +206,7 @@ async function extra(page) {
       // focus moving into an embedded frame (a map) settles a moment later, and the page may mark it by script
       if (await p.evaluate(() => document.activeElement && document.activeElement.tagName === 'IFRAME')) await p.waitForTimeout(250);
       const r = await p.evaluate(i => { const el = document.activeElement; if (!el || el === document.body) return null;
-        if (el.hasAttribute('data-st-i')) return { wrapped: true };   // back at a stop already seen
+        if (el.hasAttribute('data-st-i')) return el.tagName === 'IFRAME' ? { inFrame: true } : { wrapped: true };   // back at a stop already seen, or tabbing inside a map
         el.setAttribute('data-st-i', i);
         const cs = getComputedStyle(el), inside = parseFloat(cs.outlineOffset) < 0 || /inset/.test(cs.boxShadow);
         // A ring drawn inside the element (negative offset, inset shadow) sits on the element's own fill.
@@ -228,6 +228,13 @@ async function extra(page) {
           name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40) }; }, i);
       if (!r) continue;
       if (r.wrapped) break;
+      if (r.inFrame) {   // Tab walks the embedded map's own controls: move focus to the stop after the frame and go on
+        const moved = await p.evaluate(() => { const f = document.activeElement;
+          const all = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,iframe,[tabindex]:not([tabindex="-1"])')].filter(e => !e.disabled && e.getClientRects().length);
+          const n = all.slice(all.indexOf(f) + 1).find(e => !f.contains(e)); if (n) n.focus(); return !!n; });
+        if (!moved) break;
+        continue;
+      }
       if (!r.ring) noRing.push(r.name);
       else if (r.rr !== null && r.rr < 3) faint.push(`${r.name} ${r.rr.toFixed(2)}:1`);
       if (r.ring && !picks[r.tone]) picks[r.tone] = i;

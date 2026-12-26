@@ -170,6 +170,7 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
         if (!vis(el)) return;
         const r = el.getBoundingClientRect(), s = getComputedStyle(el);
         if (el.tagName === 'INPUT' && (el.type === 'radio' || el.type === 'checkbox')) return; // judged by their label
+        if (r.width <= 2 || r.height <= 2) return; // visually hidden (a screen-reader label, a skip link until focused)
         const inline = el.tagName === 'A' && s.display === 'inline' && el.closest('p,li,dd,blockquote,figcaption');
         if (inline) return; // links inside running text are exempt
         // a word link is as wide as its word: judge it by height; icon-only controls need 44 both ways

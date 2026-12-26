@@ -59,7 +59,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 **3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
 
 **4. "How it helps you on Google Maps"** (goal 4). From `local-search.md`:
-- One sentence on what Google says decides local results, quoted, with the source: relevance, distance and prominence.
+- One sentence on what Google says decides local results, quoted as written, with the source (`local-search.md` §1).
 - Three short blocks, one per factor: what Google means, in a line; what the new site does about it, specific to them ("Each service has its own page, named the way people search: Drain cleaning, Water heaters, Boiler repair").
 - What happens after the tap: Maps sends people to the website link, and the site turns them into calls and bookings.
 - "On your Google listing": three or four actions, each with what you saw ("You've replied to 2 of your 20 newest reviews").
