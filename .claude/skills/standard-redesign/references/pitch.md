@@ -28,7 +28,7 @@ You need three sets of facts before you write a word.
 - Is anything stale or wrong: old hours, a dated notice, a copyright year, a dead link, an announcement that reads as a warning?
 - Does the site disagree with the Google listing (hours, phone, address, name)? A mismatch is a real problem the owner almost never knows about (`local-search.md` §3).
 - Is the booking or contact path broken, slow or hidden on a phone?
-- Stock photos, a Yelp or Instagram widget that shows blank or other businesses, a cookie notice or a pop-up covering the first screen.
+- A stock photo passed off as theirs (their logo added to a model's shirt, a stranger captioned as their team), a Yelp or Instagram widget that shows blank or other businesses, a cookie notice or a pop-up covering the first screen.
 - What the site does well and what of it we kept (the logo, the colours, the name style, the photos). Owners care that it's still theirs.
 
 If they have no website, the "current site" is what a customer sees when they search for them: the Google listing with no website link, or one pointing nowhere. Audit that instead, and make the pitch about what they miss.
@@ -59,7 +59,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 **3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
 
 **4. "How it helps you on Google Maps"** (goal 4). From `local-search.md`:
-- One sentence on what Google says decides local results, quoted, with the source: relevance, distance and prominence.
+- One sentence on what Google says decides local results, quoted as written, with the source (`local-search.md` §1).
 - Three short blocks, one per factor: what Google means, in a line; what the new site does about it, specific to them ("Each service has its own page, named the way people search: Drain cleaning, Water heaters, Boiler repair").
 - What happens after the tap: Maps sends people to the website link, and the site turns them into calls and bookings.
 - "On your Google listing": three or four actions, each with what you saw ("You've replied to 2 of your 20 newest reviews").
@@ -78,7 +78,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words. Aim for 10,000 to 12,000 px tall at 390 px wide in all (about fifteen to eighteen phone screens); if it runs much longer, cut findings and gains before cutting the compares.
+- **Short.** Each block under about 60 words. Aim for 10,000 to 13,000 px tall at 390 px wide in all (about fifteen to twenty phone screens); if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 
@@ -91,7 +91,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 
 ## 5. Checking it
 
-- `node scripts/check.js http://127.0.0.1:<port>/<folder>/pitch/ <out>`: no must-fix. Its should-fix for missing structured data is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
+- `node scripts/check.js http://127.0.0.1:<port>/<folder>/pitch/ <out>`: no must-fix. A should-fix for missing structured data, if it raises one, is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
 - `python3 scripts/verify_quotes.py <reviews.json> <folder>/pitch/index.html --also <facts.md> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence goes in a `<span data-quote>` with its own curly quote marks typed outside the span; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
 - Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
 - Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

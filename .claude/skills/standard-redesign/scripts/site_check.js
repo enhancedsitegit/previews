@@ -79,7 +79,14 @@ const desktopLayout = () => {
   const ruledQuotes = ruled.length > 2 ? [`${ruled.length} quotes with a rule down the left`] : [];
   const h1 = document.querySelector('h1'), hb = h1 && h1.getBoundingClientRect();
   const heroImg = hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight && r.right >= innerWidth - 2 && r.left > innerWidth * 0.3 && r.left < innerWidth * 0.7 && r.height > innerHeight * 0.45 && hb.right <= r.left + 8 && hb.top < r.bottom);
-  const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`] : [];
+  const acts = hb ? [...document.querySelectorAll('main a, main button')].filter(vis).map(e => e.getBoundingClientRect()).filter(b => b.top > hb.top && b.bottom < innerHeight) : [];
+  // one large framed photo in one half, the claim and the buttons beside it in the other: either way round, it is one layout
+  const across = (r, b) => b.bottom > r.top && b.top < r.bottom;
+  const sideOf = r => r.left > innerWidth * 0.45 && hb.left < r.left - 200 && acts.some(b => b.right <= r.left + 8 && across(r, b)) ? 'right'
+    : r.right < innerWidth * 0.55 && hb.left >= r.right - 8 && acts.some(b => b.left >= r.right - 8 && across(r, b)) ? 'left' : '';
+  const framed = !heroImg && hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight * 0.6 && r.width > innerWidth * 0.2 && r.height > innerHeight * 0.4 && sideOf(r));
+  const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`]
+    : framed ? [`the claim and buttons sit beside one framed photo in the ${sideOf(framed)} half; moving the photo to the other side is the same layout`] : [];
   const h1px = h1 ? Math.max(...[h1, ...h1.querySelectorAll('*')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize))) : 0;
   return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero, h1px };
 };
@@ -219,12 +226,12 @@ const LEAK = [
     await p.setViewportSize({ width: 390, height: 844 });
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §12)`));
     dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (design.md §5)`));
-    if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); build it around what only this business has, or say in DESIGN.md why this split is the concept (design.md §6)`));
+    if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); nearly every build lands here, so build it around what only this business has (one of your other trial forms, design.md §15), or say in DESIGN.md why the concept needs this layout (design.md §6)`));
     if ((pg === pages[0] || pg === '') && dl.h1px && dl.h1px < 80) should.push(`/${pg}: at 1440, the H1's largest type is ${Math.round(dl.h1px)}px; set the claim at 88px or more, with the trade and town as a smaller first line, and shorten the claim if it won't fit (design.md §3, §6)`);
     (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; the ground plus one second tint, and the brand's colours as bands; near-identical tints blur into each other (design.md §4)`));
     (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (design.md §14)`));
     dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (design.md §5)`));
-    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the first screen and beside the hours (design.md §11)`);
+    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the facts strip under the first screen and beside the hours (design.md §6, §11)`);
     (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (design.md §10)`));
     al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (design.md §12)`));
     d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (design.md §2, step 4)`));

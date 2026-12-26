@@ -46,7 +46,7 @@ Hunches to check against this business's reviews. If the reviews disagree, the r
 The business's own reviews are the best evidence you have: real customers saying why they chose it.
 
 1. **Read 15 to 20 reviews start to finish before counting anything.** Note the themes in their words: speed, explained everything, price, gentle, on time, a named person.
-2. **Count the themes** across all of them (aim for the latest 50 to 100). Count every review you could read, testimonials on their own site included, and say in DESIGN.md how many came from each source. With fewer than about 30, the counts guide the order and the quotes but don't go on the site as numbers.
+2. **Count the themes** across all of them (as many as `gather.md` step 2 gives). Count every review you could read, testimonials on their own site included, and say in DESIGN.md how many came from each source. With fewer than about 30, the counts guide the order and the quotes but don't go on the site as numbers.
    ```bash
    python3 scripts/review_tally.py reviews.json \
      --themes "fast:same day|quick|right away;price:fair|price|reasonable|affordable" \
@@ -88,7 +88,7 @@ Rank the rows by how much each decides the choice (a deal-breaker beats a nice-t
 
 - **List every channel the business really supports** and rank them for this situation: urgent, call first; planned, quote or book; appointment-based, book; customers come to them, directions and hours.
 - **Decide whether getting there is part of the action.**
-  - **Customers come to the business** (clinic, shop, salon, garage, showroom). A visitor who decides to go must open the place in Google Maps in one tap from anywhere on the site; if they have to search the name in Maps themselves, a competitor or a paid ad can come up first. So: the first phone screen shows the street and town with a Directions link; the phone action bar carries Directions beside the main action; the menu shows the address and Directions; the location section has the address, Directions, a lazy-loaded map and parking or the entrance if known (`design.md` §11).
+  - **Customers come to the business** (clinic, shop, salon, garage, showroom). A visitor who decides to go must open the place in Google Maps in one tap from anywhere on the site; if they have to search the name in Maps themselves, a competitor or a paid ad can come up first. So: the facts strip right under the first screen shows the street and town with a Directions link; the phone action bar carries Directions beside the main action; the menu shows the address and Directions; the location section has the address, Directions, a lazy-loaded map and parking or the entrance if known (`design.md` §11).
   - **The business comes to the customer** (plumber, cleaner, mobile groomer): the towns served, in words. The address lives in the footer and the structured data. No map of a shop.
   - **Both:** follow what the reviews and facts show most customers do.
 - **An online booking or quote system they already use** (a booking app, a scheduler) is the path: link to it. A plain hosted form (JotForm, Google Forms) is not such a system: build the request form, and ask in Facts to confirm where requests should go. Without a stable link to the system, build the form. A link with the business's own account or shop ID in it is stable; one carrying a code that changes per visit (a long random token, `session=`) isn't, so use the stable form where both exist. List the choice in Facts to confirm.

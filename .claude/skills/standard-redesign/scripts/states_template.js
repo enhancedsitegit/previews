@@ -123,7 +123,8 @@ async function extra(page) {
   page.setDefaultTimeout(ACTION_TIMEOUT);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  // Errors from another site's embed (a map's tiles) are that site's, not the page's: count only this site's own.
+  page.on('console', m => { if (m.type() !== 'error') return; const src = (m.location() || {}).url || ''; if (src && !src.startsWith(new URL(url).origin)) return; errors.push(m.text()); });
   await page.goto(url, { waitUntil: 'load' }); await settle(page);
   await shot(page, '00-top');
 
@@ -205,7 +206,7 @@ async function extra(page) {
       // focus moving into an embedded frame (a map) settles a moment later, and the page may mark it by script
       if (await p.evaluate(() => document.activeElement && document.activeElement.tagName === 'IFRAME')) await p.waitForTimeout(250);
       const r = await p.evaluate(i => { const el = document.activeElement; if (!el || el === document.body) return null;
-        if (el.hasAttribute('data-st-i')) return { wrapped: true };   // back at a stop already seen
+        if (el.hasAttribute('data-st-i')) return el.tagName === 'IFRAME' ? { inFrame: true } : { wrapped: true };   // back at a stop already seen, or tabbing inside a map
         el.setAttribute('data-st-i', i);
         const cs = getComputedStyle(el), inside = parseFloat(cs.outlineOffset) < 0 || /inset/.test(cs.boxShadow);
         // A ring drawn inside the element (negative offset, inset shadow) sits on the element's own fill.
@@ -227,6 +228,13 @@ async function extra(page) {
           name: (el.innerText || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40) }; }, i);
       if (!r) continue;
       if (r.wrapped) break;
+      if (r.inFrame) {   // Tab walks the embedded map's own controls: move focus to the stop after the frame and go on
+        const moved = await p.evaluate(() => { const f = document.activeElement;
+          const all = [...document.querySelectorAll('a[href],button,input:not([type=hidden]),select,textarea,summary,iframe,[tabindex]:not([tabindex="-1"])')].filter(e => !e.disabled && e.getClientRects().length);
+          const n = all.slice(all.indexOf(f) + 1).find(e => !f.contains(e)); if (n) n.focus(); return !!n; });
+        if (!moved) break;
+        continue;
+      }
       if (!r.ring) noRing.push(r.name);
       else if (r.rr !== null && r.rr < 3) faint.push(`${r.name} ${r.rr.toFixed(2)}:1`);
       if (r.ring && !picks[r.tone]) picks[r.tone] = i;
@@ -234,7 +242,7 @@ async function extra(page) {
     ok(noRing.length === 0, `${label}: focus ring on every tab stop` + (noRing.length ? ' — missing on: ' + [...new Set(noRing)].join(', ') : ''));
     ok(faint.length === 0, `${label}: focus ring contrasts with the band behind it (≥ 3:1)` + (faint.length ? ' — faint on: ' + [...new Set(faint)].join(', ') : ''));
     if (p === dpage) for (const tone of ['light', 'dark']) {
-      if (picks[tone] === undefined) { console.log(`NOTE no focusable control sits on a ${tone} band, so no focus-${tone}.png`); continue; }
+      if (picks[tone] === undefined) { console.log(`NOTE no focusable control sits on a ${tone} band, so no focus-${tone}.png (fine when the design puts none there)`); continue; }
       await dpage.keyboard.press('Tab');   // keyboard mode, so the next focus() shows :focus-visible
       await dpage.evaluate(i => { const el = document.querySelector(`[data-st-i="${i}"]`); el.focus(); el.scrollIntoView({ block: 'center' }); }, picks[tone]);
       await settle(dpage);
