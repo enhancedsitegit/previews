@@ -85,8 +85,15 @@ const desktopLayout = () => {
   const sideOf = r => r.left > innerWidth * 0.45 && hb.left < r.left - 200 && acts.some(b => b.right <= r.left + 8 && across(r, b)) ? 'right'
     : r.right < innerWidth * 0.55 && hb.left >= r.right - 8 && acts.some(b => b.left >= r.right - 8 && across(r, b)) ? 'left' : '';
   const framed = !heroImg && hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight * 0.6 && r.width > innerWidth * 0.2 && r.height > innerHeight * 0.4 && sideOf(r));
+  // the poster: the claim centred across the width, one framed photo centred under it, words on one side of it and the actions on the other
+  const tb = h1 && (() => { const g = document.createRange(); g.selectNodeContents(h1); return g.getBoundingClientRect(); })();
+  const mid = r => Math.abs((r.left + r.right) / 2 - innerWidth / 2);
+  const poster = !heroImg && !framed && tb && tb.width > innerWidth * 0.45 && mid(tb) < innerWidth * 0.06 && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect())
+    .find(r => r.top >= tb.bottom - 40 && r.top < innerHeight * 0.75 && r.width > innerWidth * 0.18 && r.width < innerWidth * 0.55 && mid(r) < innerWidth * 0.08
+      && acts.some(b => across(r, b) && (b.left >= r.right - 8 || b.right <= r.left + 8)));
   const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`]
-    : framed ? [`the claim and buttons sit beside one framed photo in the ${sideOf(framed)} half; moving the photo to the other side is the same layout`] : [];
+    : framed ? [`the claim and buttons sit beside one framed photo in the ${sideOf(framed)} half; moving the photo to the other side is the same layout`]
+    : poster ? ['the poster: the claim centred across the width, one photo centred under it, the lead on one side and the rating and actions on the other'] : [];
   const h1px = h1 ? Math.max(...[h1, ...h1.querySelectorAll('*')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize))) : 0;
   return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero, h1px };
 };
