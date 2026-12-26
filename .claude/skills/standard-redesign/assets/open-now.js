@@ -12,7 +12,7 @@
    week's hours on those dates; [] is closed. Add only dates the listing or the business states.
 
    Hours table (optional): give each day's row data-day="0" … "6" and its hours cell data-hours, with the
-   week's hours written in the HTML as usual. Today's row gets is-today and aria-current="date"; a row whose
+   week's hours written in the HTML as usual. A row for several days lists them: data-day="1 2 3 4 5". Today's row gets is-today and aria-current="date"; a row whose
    coming date has holiday hours shows them ("Closed on Dec 25 (holiday)") and goes back after that date.
 
    Where it shows, as many places as the design needs:
@@ -24,9 +24,10 @@
 
    In the business's own words (optional): add "say" to the hours data, one sentence per state, and the
    whole sentence goes in .now-state (.now-next is emptied). Placeholders: {close} the closing time, {open}
-   the next opening time, {when} "today", "tomorrow" or a day name, {then} ", then 2pm to 5pm" when the
+   the next opening time, {when} "today", "tomorrow", a day name, or
+   a day and date when it is a week or more away, {then} ", then 2pm to 5pm" when the
    day has a second slot.
-     "say": {"open": "The chairs are open until {close}", "soon": "Last cuts before {close}",
+     "say": {"open": "The ovens are on until {close}", "soon": "Last loaves before {close}",
              "closed": "Back {when} at {open}"}
    The default wording is the same on every site this studio builds, so a second site in the portfolio
    gives it away; write the business's own. */
@@ -34,6 +35,7 @@
   var d = document, data = d.getElementById('hours-data'), spots = d.querySelectorAll('[data-now]'), rows = d.querySelectorAll('[data-day]');
   if (!data || !(spots.length || rows.length) || !window.Intl) return;
   var H; try { H = JSON.parse(data.textContent); } catch (e) { return; }
+  var mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var fmt = function (m) { var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 && h < 24 ? 'pm' : 'am'; h = h % 12 || 12; return h + (mm ? ':' + String(mm).padStart(2, '0') : '') + ap; };
   var now = function () {
@@ -66,26 +68,37 @@
         return { tpl: 'closed', v: { open: fmt(today[i][0]), when: 'today' }, k: 'is-closed', state: 'Closed now', next: (back ? 'Back at ' : 'Opens at ') + fmt(today[i][0]), short: (back ? 'back at ' : 'opens at ') + fmt(today[i][0]) };
       }
     }
-    for (var k = 1; k <= 7; k++) {
+    for (var k = 1; k <= 28; k++) {   // past a week for a holiday break
       var dd = (n.day + k) % 7, sl = slots(n, k);
       if (sl.length) {
-        var when = k === 1 ? 'tomorrow' : names[dd];
+        var on = new Date(n.ymd + k * 864e5), when = k === 1 ? 'tomorrow' : names[dd] + (k > 6 ? ', ' + mon[on.getUTCMonth()] + ' ' + on.getUTCDate() + ',' : '');
         return { tpl: 'closed', v: { open: fmt(sl[0][0]), when: when }, k: 'is-closed', state: 'Closed now', next: 'Opens ' + when + ' at ' + fmt(sl[0][0]), short: 'opens ' + when + ' at ' + fmt(sl[0][0]) };
       }
     }
     return null;
   };
-  var mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var table = function (n) {
     rows.forEach(function (r) {
-      var k = (+r.getAttribute('data-day') - n.day + 7) % 7, dt = new Date(n.ymd + k * 864e5);
-      var h = H.dates && H.dates[dt.toISOString().slice(0, 10)], cell = r.querySelector('[data-hours]');
-      r.classList.toggle('is-today', k === 0);
-      if (k === 0) r.setAttribute('aria-current', 'date'); else r.removeAttribute('aria-current');
+      // one row can stand for several days (data-day="1 2 3 4 5"): the coming holidays among them follow its usual hours
+      var ks = r.getAttribute('data-day').trim().split(/\s+/).map(function (d) { return (+d - n.day + 7) % 7; }).sort(function (a, b) { return a - b; }), many = ks.length > 1;
+      var day = function (k) { return new Date(n.ymd + k * 864e5); }, hol = function (k) {
+        var x = H.dates && H.dates[day(k).toISOString().slice(0, 10)];
+        return x && !x.length && !(H.days && H.days[String((n.day + k) % 7)] || []).length ? undefined : x;   // closed on a day that is always closed isn't a holiday
+      };
+      var cell = r.querySelector('[data-hours]'), today = ks[0] === 0, on = function (k) { return mon[day(k).getUTCMonth()] + ' ' + day(k).getUTCDate(); };
+      r.classList.toggle('is-today', today);
+      if (today) r.setAttribute('aria-current', 'date'); else r.removeAttribute('aria-current');
       if (!cell) return;
       if (cell.getAttribute('data-week') == null) cell.setAttribute('data-week', cell.textContent);
-      cell.textContent = h ? (h.length ? h.map(function (s) { return fmt(s[0]) + ' to ' + fmt(s[1]); }).join(', ') : 'Closed') +
-        ' on ' + mon[dt.getUTCMonth()] + ' ' + dt.getUTCDate() + ' (holiday)' : cell.getAttribute('data-week');
+      // days in a row with the same hours read as one stretch: "Closed Dec 28 to Jan 1 (holiday)"
+      var runs = [];
+      ks.forEach(function (k) {
+        var h = hol(k), last = runs[runs.length - 1]; if (!h) return;
+        var t = h.length ? h.map(function (s) { return fmt(s[0]) + ' to ' + fmt(s[1]); }).join(', ') : 'Closed';
+        if (last && last.t === t && last.to === k - 1) last.to = k; else runs.push({ t: t, from: k, to: k });
+      });
+      var note = runs.map(function (u) { return u.t + (u.from === u.to ? ' on ' + on(u.from) : (u.t === 'Closed' ? ' ' : ', ') + on(u.from) + ' to ' + on(u.to)) + ' (holiday)'; }).join('. ');
+      cell.textContent = !note ? cell.getAttribute('data-week') : (many ? cell.getAttribute('data-week') + '. ' : '') + note;
     });
   };
   var paint = function () {

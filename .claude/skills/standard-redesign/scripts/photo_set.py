@@ -17,6 +17,8 @@ photos.json maps each source file to its treatment:
   src      the source file, when the key is a label (two crops of one photo)
   ratio    "w:h" crop around the focus point ("orig" keeps the frame)
   focus    [x, y] from 0 to 1, the point to keep in view (default centre)
+  crop     [left, top, right, bottom] from 0 to 1, cut to first, to come in
+           closer than the ratio alone would (ratio and focus then apply to it)
   widths   output widths in px; any wider than the cropped file are replaced
            by the crop's own width, so a photo is never enlarged (default: the
            cropped width only)
@@ -100,6 +102,11 @@ def main():
             continue
         img = Image.open(path)
         img = ImageOps.exif_transpose(img).convert("RGB")
+        if p.get("crop"):
+            l, t, r, b = p["crop"]
+            if not (0 <= l < r <= 1 and 0 <= t < b <= 1):
+                sys.exit(f'{src}: "crop" is [left, top, right, bottom], each from 0 to 1')
+            img = img.crop((round(l * img.width), round(t * img.height), round(r * img.width), round(b * img.height)))
         img = crop_ratio(img, p.get("ratio"), p.get("focus", [0.5, 0.5]))
         if p.get("mono"):
             img = warm_mono(img)

@@ -51,6 +51,7 @@ const desktopLayout = () => {
     });
     const side = cols.filter(o => o.r - o.l > 160 && !o.k.some(sticky));
     if (side.length < 2 || !side.some(o => o.k.length === 1)) return;
+    if (side.some(o => o.k.some(k => k.querySelectorAll('details').length > 2))) return;   // a heading beside a list of questions: its height changes as they open
     const t0 = Math.min(...side.map(o => o.t)), band = side.filter(o => o.t - t0 < 120);
     if (band.length < 2) return;
     const bs = band.map(o => Math.max(...o.k.map(contentBottom))), gap = Math.max(...bs) - Math.min(...bs);
@@ -216,7 +217,16 @@ const LEAK = [
       document.querySelectorAll('body *').forEach(e => {
         const s = getComputedStyle(e), r = e.getBoundingClientRect();
         if (s.position !== 'fixed' || r.height < 30 || r.height > 160 || r.bottom < innerHeight - 4 || r.width < innerWidth * 0.8 || s.visibility === 'hidden' || +s.opacity < 0.5) return;
-        e.querySelectorAll('a, button').forEach(b => { const q = b.getBoundingClientRect(); if (q.width && (b.scrollWidth > b.clientWidth + 1 || q.right > innerWidth + 1 || q.left < -1)) out.push((b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30)); });
+        e.querySelectorAll('a, button').forEach(b => { const q = b.getBoundingClientRect(), t = { left: q.right, right: q.left };
+          // the visible label's own box: not a hover fill drawn past the edge, nor text kept for screen readers
+          const w = document.createTreeWalker(b, NodeFilter.SHOW_TEXT);
+          while (w.nextNode()) {
+            const n = w.currentNode; if (!n.textContent.trim()) continue;
+            let hid = false; for (let x = n.parentElement; x && x !== b; x = x.parentElement) { const z = x.getBoundingClientRect(); if (z.width < 3 || z.height < 3 || getComputedStyle(x).clipPath === 'inset(50%)') hid = true; }
+            if (hid) continue;
+            const g = document.createRange(); g.selectNodeContents(n); const c = g.getBoundingClientRect(); t.left = Math.min(t.left, c.left); t.right = Math.max(t.right, c.right);
+          }
+          if (q.width && (t.right > q.right + 1 || t.left < q.left - 1 || q.right > innerWidth + 1 || q.left < -1)) out.push((b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30)); });
       });
       return [...new Set(out)];
     }).catch(() => []);

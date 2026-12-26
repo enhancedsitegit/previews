@@ -155,7 +155,7 @@ Visitors decide in seconds, and on feeling before facts: a person they would tru
 **Phone, 390×664, before any scrolling:**
 
 - **The header:** the logo or name, readable, and beside it the top-ranked action as a labelled button ("Book" where most customers book online, "Call" where they phone), the second one labelled too when both fit beside the menu at 360px. Where customers phone, Call stays in the phone header as the page scrolls.
-- **The photo of people** (§5), at least about 40% of the screen's height, cropped on faces and hands, never squeezed into a thumbnail.
+- **The photo of people** (§5), at least about 40% of the screen's height (a third on a phone under a two-line claim), cropped on faces and hands, never squeezed into a thumbnail.
 - **The H1** in two parts (below), and at most one short sentence.
 - **The rating** as one compact line (stars, number, count, linked to the listing) when it is 4.0 or higher.
 - **The actions:** the primary one full width. Where customers phone, which at most local businesses they do even with online booking, the number is on a button: the primary itself when calling leads ("Call (555) 010-0199"), otherwise a second button the same height. Nothing else competes with them.
@@ -195,7 +195,7 @@ The first layout that fits is nearly always the same one. On the left: the headl
 
   A claim that needs eight words or a second clause can't be set at the size that makes the page. The lead under it is one or two sentences only this business could say. A general slogan, even their own, goes lower on the page or nowhere.
 - Every form has a person in it, except type-led.
-- Nothing overlaps the photo except one caption or the rating line.
+- Nothing overlaps the photo except one caption, the rating line, or one panel with the rating and actions over its quiet part, a third of it at most.
 - A light page with one framed photo beside the text is the one-page plan's form. A Standard first screen that could pass for it isn't doing its job.
 
 ## 7. Proof
@@ -208,7 +208,7 @@ The first layout that fits is nearly always the same one. On the left: the headl
 - **Quotes beside what they speak to:** a review naming a person beside that person (§9), one about a service beside that service. Never the same quote twice on a page.
 - **Recent and varied years:** the most recent readable quotes that say the thing well, with their years spread. Every quote from the same old year reads as dated.
 - **Every readable review older than two years:** the rating and count stay compact (beside a heading), and four to six short quotes carry the proof, each with its year, beside the step, service or person they speak to.
-- **Few readable reviews, or only the rating:** the rating becomes the centrepiece, a section of its own with the number set large, the stars, the count, the source and the link, and at most one quote, in a form that comes from the concept. Its line speaks to someone choosing, in the site's own words, not to past customers. A small badge on the hero alone isn't proof designed as a centrepiece.
+- **Few readable reviews, or only the rating:** the rating becomes the centrepiece, a section of its own with the number set large, the stars, the count, the source and the link, and at most one quote, in a form that comes from the concept. Its line speaks to someone choosing, in the site's own words, not to past customers. A small badge on the hero alone isn't proof designed as a centrepiece. With no review text at all, set that number beside their own photos of the work, so what people rated is in view.
 - **Press, awards, credentials:** only what the inputs state, with source and year; logos only if the business has them. Nothing that looks like a seal they don't have.
 
 ## 8. Services, the work and the signature
@@ -229,7 +229,7 @@ Every service links to its page (the whole row or card is the link, its title na
 - **Before and after compare** (work that changes how things look): a drag-to-compare slider over a pair taken from the same angle. The after photo is clipped with `clip-path: inset(0 0 0 var(--p))`; a full-height line and a round handle mark the split; an invisible `input type=range` laid over it drives `--p`, so drag, click and arrow keys all work. Tabs choose the piece. Without JavaScript, the two sit side by side with Before and After labels. Never force a pair into a crop that enlarges either photo.
 - **Filterable gallery** (a range of work or styles): chips filter a grid; each photo opens larger in a dialog with its caption and a link to its service.
 - **Tabbed menu or price list,** when the offer itself is what people compare.
-These are examples. A signature can also come from the business's own published process or numbers (an inspection rule drawn as a gauge, a price calculator from their price list) when that is their strongest proof. Draw it with the finish of the rest of the site, real proportions and detail, never flat blocks that read as a toy. One built from a process supports the proof rather than replacing it: place it after the reviews and the services, and keep it within one phone screen; on wide screens it is still the dominant section (§12).
+These are examples. A signature can also come from the business's own published process or numbers (an inspection rule drawn as a gauge, a price calculator from their price list) when that is their strongest proof. Draw it with the finish of the rest of the site, real proportions and detail, never flat blocks that read as a toy. One built from a process supports the proof rather than replacing it: place it after the reviews and the services, and keep it within one phone screen; on wide screens it is still the dominant section (§12). A price list people read line by line may run to two.
 
 - **Team picker** (customers choose a person): a card per person with portrait, name, a review quote naming them and a button that books with them if the system allows it. Up to about six people, show every card at once, because tabs that hide the team read as hidden content. Every card is complete, or the quote is left out for everyone.
 
@@ -243,7 +243,7 @@ These are examples. A signature can also come from the business's own published 
 - **Header:** the logo on every page (once the hero scrolls away, it's the only thing that says whose site this is), readable and sharp (§2), the nav, the phone number and the main action. Sticky and compact on scroll; it never wraps. Over a dark or colour hero, the header takes the hero's colour with no seam when the logo reads on it; otherwise a light header meets the hero as a clearly different colour, never two near-identical shades.
 - **Closing:** near the end, the primary action once more, with the phone and, for visit businesses, the address. Its form comes from the concept (a full-width photo with the action, a band on the brand colour, the hours and the map together), not a dark rounded panel by reflex. A band in the colour that marks actions would leave its button no colour of its own: use the brand or dark colour for the band. On every page except the booking or estimate page. A photo closing belongs to the home page: repeated on every page it breaks the two-page limit on big photos (§16 item 10), so inner pages close on the band.
 - **Footer:** a designed ending: the name, address and phone exactly as on the Google listing, today's hours or a link to them (not a second full table), the main action, the page links, their social links, and the preview line. No credits for fonts, tools or the builder; font licences stay with the font files. It runs to the bottom edge with no strip of another colour under it.
-- **Phone action bar:** appears once the hero's buttons scroll away; hides over forms, the closing section, the footer and open panels; carries the primary action plus Directions (visit businesses) or Call. Everything in it fits at 360px. No `body` padding for it: the bar hides over the footer, and the padding would show as a strip. Code in `patterns.md` §4.
+- **Phone action bar:** appears once the hero's buttons scroll away; hides over forms, the closing section, the footer and open panels; carries the actions the sticky header doesn't already show at that size: the primary action if it isn't there, Directions (visit businesses), Call. Everything in it fits at 360px. No `body` padding for it: the bar hides over the footer, and the padding would show as a strip. Code in `patterns.md` §4.
 - **Menus and panels:** behaviour in `patterns.md` §3; the services menu and phone menu in `pages.md` §3.
 
 ## 11. Location and hours

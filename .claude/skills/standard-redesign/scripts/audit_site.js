@@ -75,10 +75,18 @@ fs.mkdirSync(out, { recursive: true });
           return !!hit && (hit === e || e.contains(hit) || hit.contains(e));
         };
         // Fixed or sticky layers taller than a header that cover the first screen (cookie notices, announcement bars, chat bubbles, pop-ups)
-        const covers = [...document.querySelectorAll('body *')].filter(e => { const s = getComputedStyle(e); return (s.position === 'fixed' || s.position === 'sticky') && vis(e); })
-          .map(e => { const r = e.getBoundingClientRect(); const h = Math.max(0, Math.min(r.bottom, H) - Math.max(r.top, 0)), w = Math.max(0, Math.min(r.right, W) - Math.max(r.left, 0)); return { e, area: w * h, h, text: (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 70) }; })
-          .filter(c => c.h > 90 && c.area > W * H * 0.08 && c.text)
-          .filter((c, i, a) => !a.some((d, j) => j !== i && d.e.contains(c.e)));
+        // measured by what is painted on top, point by point: a transparent container around a small banner counts only where the banner shows
+        const layerOf = e => { let top = null; for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (s.position === 'fixed' || s.position === 'sticky') top = p; } return top; };
+        const alpha = c => { const m = /rgba?\(([^)]+)\)/.exec(c || ''); if (!m) return c && c !== 'transparent' ? 1 : 0; const v = m[1].split(/[,/ ]+/).filter(Boolean); return v.length > 3 ? parseFloat(v[3]) : 1; };
+        const painted = (e, layer) => { if (/^(img|picture|svg|video|canvas|iframe|path|input|button)$/i.test(e.tagName)) return true; for (let p = e; p; p = p.parentElement) { const s = getComputedStyle(p); if (alpha(s.backgroundColor) > 0.1 || s.backgroundImage !== 'none') return true; if (p === layer) return false; } return false; };
+        const NX = 39, NY = 66, tally = new Map();
+        for (let iy = 0; iy < NY; iy++) for (let ix = 0; ix < NX; ix++) {
+          const hit = document.elementFromPoint((ix + 0.5) * W / NX, (iy + 0.5) * H / NY), layer = hit && layerOf(hit);
+          if (!layer || !painted(hit, layer)) continue;
+          const t = tally.get(layer) || { n: 0, y0: iy, y1: iy }; t.n++; t.y0 = Math.min(t.y0, iy); t.y1 = Math.max(t.y1, iy); tally.set(layer, t);
+        }
+        const covers = [...tally].map(([e, t]) => ({ share: t.n / (NX * NY), h: (t.y1 - t.y0 + 1) * H / NY, text: (e.innerText || '').trim().replace(/\s+/g, ' ').slice(0, 70) }))
+          .filter(c => c.h > 90 && c.share > 0.08 && c.text);
         const links = [...document.querySelectorAll('a[href]')];
         const tel = links.filter(a => a.href.startsWith('tel:'));
         const maps = links.filter(a => /google\.[a-z.]+\/maps|maps\.google|goo\.gl\/maps|maps\.app\.goo\.gl|\/\/g\.page\/|maps\.apple\.com/.test(a.href));
@@ -117,7 +125,7 @@ fs.mkdirSync(out, { recursive: true });
           brokenImages: imgs.filter(i => i.complete && i.naturalWidth === 0 && (i.currentSrc || i.getAttribute('src')) && i.getClientRects().length).length, images: imgs.length,
           iframes: [...document.querySelectorAll('iframe')].map(f => (f.src || '').split('/')[2]).filter(Boolean),
           wordCount: text.split(/\s+/).length,
-          coveringLayers: covers.map(c => ({ text: c.text, percentOfScreen: Math.round(c.area / (W * H) * 100) })),
+          coveringLayers: covers.map(c => ({ text: c.text, percentOfScreen: Math.round(c.share * 100) })),
         };
       }));
       const fullH = await p.evaluate(() => document.documentElement.scrollHeight);
