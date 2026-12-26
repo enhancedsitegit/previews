@@ -8,7 +8,7 @@ Use this when you're given only a business and something that identifies it (a t
 
 | # | Source | Take from it | Never take from it |
 |---|---|---|---|
-| 1 | **The business's own website** (every page in its menu and footer) | Facts in its own words, photos, logo, booking link | — |
+| 1 | **The business's own website** (every page in its menu and footer, and a reviews or survey page it links to on a vendor's domain) | Facts in its own words, photos, logo, booking link | — |
 | 2 | **Its Google listing** (Google Maps, read in a browser, step 3) | Rating and review count, the reviews you can read, photos posted by the owner, category, phone, hours, website link | Photos posted by customers |
 | 3 | **Its own Facebook and Instagram pages**, if the website or listing links to them | Its own photos, posts and About text | Comments by others |
 | 4 | **Yelp**, plus at most one site of its trade where customers really review: a garage's on CARFAX or RepairPal, a dentist's or doctor's on Healthgrades, a salon's or barber's on Booksy or Vagaro. Take the first that the website or listing links to, else the first that opens; if none fits the trade, skip it | Rating and count; reviews if readable | Anything not written by a reviewer or the business |
