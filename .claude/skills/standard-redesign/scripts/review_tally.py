@@ -135,10 +135,20 @@ def main():
     a = ap.parse_args()
 
     revs = load(a.file)
+    # the same review copied twice (a testimonial on their site that is also on Google) counts once: keep the dated copy
+    key = lambda r: re.sub(r"[^a-z0-9]+", " ", r["text"].lower()).strip()[:80]
+    kept, dropped = {}, 0
+    for r in sorted(revs, key=lambda r: (not r["date"], r.get("count_only", False))):
+        k = key(r)
+        if k in kept or any(k and (k.startswith(o) or o.startswith(k)) and min(len(k), len(o)) >= 40 for o in kept):
+            dropped += 1
+            continue
+        kept[k] = r
+    revs = list(kept.values())
     n = len(revs)
     if not n:
         sys.exit("No reviews with text found.")
-    print(f"{n} reviews with text")
+    print(f"{n} reviews with text" + (f" ({dropped} duplicate cop{'y' if dropped == 1 else 'ies'} left out)" if dropped else ""))
     dates = sorted(r["date"] for r in revs if r["date"])
     if dates:
         print(f"dates (as given, sorted as text): {dates[0]} … {dates[-1]}")

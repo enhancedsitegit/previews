@@ -155,7 +155,7 @@ Visitors decide in seconds, and on feeling before facts: a person they would tru
 **Phone, 390×664, before any scrolling:**
 
 - **The header:** the logo or name, readable, and beside it the top-ranked action as a labelled button ("Book" where most customers book online, "Call" where they phone), the second one labelled too when both fit beside the menu at 360px. Where customers phone, Call stays in the phone header as the page scrolls.
-- **The photo of people** (§5), at least about 40% of the screen, cropped on faces and hands, never squeezed into a thumbnail.
+- **The photo of people** (§5), at least about 40% of the screen's height, cropped on faces and hands, never squeezed into a thumbnail.
 - **The H1** in two parts (below), and at most one short sentence.
 - **The rating** as one compact line (stars, number, count, linked to the listing) when it is 4.0 or higher.
 - **The actions:** the primary one full width. Where customers phone, which at most local businesses they do even with online booking, the number is on a button: the primary itself when calling leads ("Call (555) 010-0199"), otherwise a second button the same height. Nothing else competes with them.

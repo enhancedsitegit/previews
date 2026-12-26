@@ -114,7 +114,8 @@ const phoneAlign = () => {
     const hr = h.getBoundingClientRect(), br = box.getBoundingClientRect();
     if (r - l < 0.9 * br.width && Math.abs((l + r) / 2 - (hr.left + hr.right) / 2) > 24) out.push(`"${h.textContent.trim().replace(/\s+/g, ' ').slice(0, 50)}" is centred, its buttons are not`);
   });
-  const statusN = [...document.querySelectorAll('body *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && /^\s*(open now|closed now|closing soon|closed today)/i.test(n.textContent)) && vis(e)).length;
+  const spots = [...document.querySelectorAll('[data-now]')].filter(vis).length;   // open-now.js status spots, whatever their wording (`say`)
+  const statusN = spots || [...document.querySelectorAll('body *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && /^\s*(open now|closed now|closing soon|closed today)/i.test(n.textContent)) && vis(e)).length;
   const ft = [...document.querySelectorAll('footer')].map(f => f.innerText).join(' ');
   const credit = ft.match(/[^.\n]*(\bfonts?\b[^.\n]*licen[cs]e|open font licen[cs]e|\b(designed|built|made|website|site) by\b|powered by)[^.\n]*/i);
   return { alignMix: out, credit: credit ? [credit[0].trim().slice(0, 90)] : [], statusN };
