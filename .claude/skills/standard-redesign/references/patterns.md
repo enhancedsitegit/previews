@@ -180,7 +180,7 @@ On phones only, a bar fixed to the bottom shows the one or two main actions. It 
 .bar .btn{min-height:50px}
 @media (min-width:760px){.bar{display:none}}
 ```
-If customers come to the business, one of the bar's buttons is Directions, linking to Google Maps (see design.md, "Location and hours"). With three actions (Call, Book, Directions), make Directions a compact icon-and-word button so all three fit at 360px.
+If customers come to the business, one of the bar's buttons is Directions, linking to Google Maps (see design.md, "Location and hours"). With three actions (Call, Book, Directions), make Directions a compact icon-and-word button so all three fit at 360px. A bar docked from the start follows the same rule.
 
 Don't add bottom padding to `body` for the bar. The bar hides over the footer, so the end of the page is never covered. Padding on `body` would also show the body's colour as a strip under a dark footer.
 

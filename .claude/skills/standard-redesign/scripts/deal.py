@@ -11,14 +11,16 @@ recent builds used (history.jsonl beside this skill's SKILL.md).
   deal.py redeal <deal.json> --part <A|B>.<part> --why "…"      deals one part again, when the facts rule it out
   deal.py keep <deal.json> --chose <A|B> --screens <first_screen.json>   records the finished build for the next ones
 
---lead   the kind of the main reason (two only when the top two are equal): price, person, trust, results, speed, place, method,
+--lead   the kind of the main reason, and the kind of fear it answers when that is another one ("method,trust"): price, person, trust, results, speed, place, method,
          care, range
 --has    what the inputs hold, seen with your own eyes: wide (a photo 2000px wide or more, sharp at that size, with a quiet area),
-         person (a sharp photo of someone, 900px or more), portrait (one person, 500px or more), team (three or more matching
-         portraits), photos (eight or more good photos, at least one a close view of the work), pair (a true before and after),
+         person (a sharp photo, 900px or more, of someone who works there now or a customer), portrait (one person
+         who works there now, looking at the camera, 500px or more), team (three or more matching
+         portraits good enough for a first screen), photos (eight or more good photos, at least one a close view of the work), pair (a true before and after),
          place (premises worth travelling to, not a plain building), reviews (at least one good quote with a name), prices
          (published), process (stated steps), number (a checkable figure, not a price, that is itself a reason), object (something
-         customers hold or read, that you have a picture of), services (six or more), words (the owner's own published words),
+         customers hold or read, that you have a picture of), services (six or more), words (the owner's own published
+         words, plain enough to open with, that carry the main reason),
          visit (customers come to them), hours (confirmed)
 """
 import argparse, colorsys, datetime, hashlib, json, random, re, sys
@@ -67,7 +69,7 @@ OPENINGS = {
     'the-people': ('team', 'person care trust', 'person', 'The people you would deal with stand side by side across the full width, named, with what each is known for; the claim runs above or below them.', 'The faces come first, two of them large and a third cut by the edge, names under; the claim and the lead follow.'),
     'one-figure': ('number', 'results trust person care', 'words', 'One checkable figure (years, people, pieces, never a price) at enormous size, set against a photo and the sentence that makes it matter to the reader.', 'The figure across the width with a person standing in or against it, and the claim as the sentence that finishes it.'),
     'everything-listed': ('services', 'range results', 'list', 'All they do as one large typographic list that is the page itself; the photo beside it changes with the line you point at.', 'One photo as a band at the top, then the list at large size running off the fold, each line a way in; the claim is its first line.'),
-    'the-usual-way': ('words person', 'trust method price speed', 'words', 'What people usually put up with, set quiet, against what happens here, set loud beside a photo of it happening. Only things this business has published about how it works.', 'The usual way in one quiet line at the top, struck by this shop\'s way in large type, the claim; then the photo of it happening.'),
+    'the-usual-way': ('words person', 'trust method price speed', 'words', 'What people usually put up with, set quiet, against what happens here, set loud beside a photo of it happening. The usual way stays general and never points at a competitor; what happens here is only what this business has published.', 'The usual way in one quiet line at the top, struck by this shop\'s way in large type, the claim; then the photo of it happening.'),
     'three-tall-pictures': ('person photos', 'any', 'photo', 'Three tall photos side by side, each with one reason as its caption at reading size; the claim runs across the top or the foot.', 'The three stand side by side at the top edge, 45% of the screen, one of them a face; the claim under them; the reasons are their captions on the next screen.'),
     'right-now': ('hours person', 'speed place range', 'words', 'What a person can do this minute: open or not, how soon, how to get in, with the claim about it, beside whoever will answer.', 'The state of the day and the claim as one sentence, over a photo of the person who will pick up or open the door.'),
 }
@@ -75,15 +77,15 @@ MASTHEADS = {
     'band': 'The logo large in a band of its own, the navigation on a second line under it. Phone: the logo large on its own band, the word Menu at the end of it.',
     'centred': 'The logo in the middle, the navigation split either side. Phone: the logo in the middle, Menu at one side.',
     'rail': 'A narrow column down the left edge holds the logo, the navigation, the address and the action; the page scrolls beside it. Phone: a slim bar with the logo and Menu.',
-    'foot': 'The navigation runs along the foot of the first screen and sticks to the top once it gets there; the logo sits above. Phone: the logo at the top, Menu in a bar at the foot, with the actions when they are docked.',
+    'foot': 'The navigation runs along the foot of the first screen and sticks to the top once it gets there; the logo sits above. Phone: the logo at the top, Menu in a bar at the foot, with the actions when they are docked (four don\'t fit at 360px: then Menu goes to the top).',
     'inside': 'No bar at the top: the logo sits at the head of the words, part of the composition, with the navigation small at the far side. Phone: the logo at the head of the words, a round Menu button in the corner.',
     'plain': 'One line: logo, navigation, phone number as text. Phone: the logo and Menu.',
 }
 # Every action appears once on the first screen; this says where.
 ACTIONS = {
     'with-the-words': 'Phone: the header has only the logo and Menu; the one or two buttons sit with the words, sized to their labels or full width.',
-    'dock': 'Phone: a bar at the foot of the screen, there from the start, holds the one or two actions; no button anywhere else on the first screen, so the words get the room.',
-    'one-each': 'Phone: the second action is a labelled button in the header and the first one sits with the words; neither appears twice.',
+    'dock': 'Phone: a bar at the foot of the screen, there from the start, holds the one or two actions, plus Directions as a compact third when customers come to the place; no button anywhere else on the first screen, so the words get the room. Desktop: the buttons sit with the words, or in the rail.',
+    'one-each': 'Phone: the second action is a labelled button in the header and the first one sits with the words; neither appears twice. Once the first has scrolled away, a slim bar at the foot holds it alone.',
 }
 REASONS = {
     'large-sentences': 'Each reason is one full sentence at 28 to 44px, its proof in a small line under it; no boxes, no icons.',
@@ -92,7 +94,7 @@ REASONS = {
     'on-the-picture': 'One large photo or their object with three to five short callouts, each pointing at the thing that proves it.',
     'beside-its-photo': 'Each reason beside the photo that shows it, the photos of different sizes and the sides uneven.',
     'one-big-then-rest': 'The strongest reason takes a screen of its own; the others follow as one short paragraph each in a row.',
-    'a-paragraph': 'The whole case as one large flowing paragraph (30 to 40px) with the facts in it linked or marked; the proof sits in the margin.',
+    'a-paragraph': 'The whole case as one large flowing paragraph (30 to 40px), three or four sentences, its facts picked out the way this world would do it (weight, colour, size, a figure set large; underlines are what everyone does); the proof sits in the margin.',
 }
 LAYOUTS = {
     'margin': 'A wide text column with a narrow margin column for captions, proof and asides, down the whole page.',
@@ -135,7 +137,7 @@ def recent_faces(rows, n=8):
 
 def check_worlds(worlds, rows, me):
     bad = []
-    need = ['name', 'family', 'from', 'ground', 'colour', 'display', 'text', 'photo', 'marks', 'why', 'finest']
+    need = ['name', 'family', 'from', 'ground', 'colour', 'display', 'text', 'photo', 'marks', 'why', 'finest', 'theme']
     for i, w in enumerate(worlds, 1):
         miss = [k for k in need if not w.get(k)]
         if miss: bad.append(f'world {i} ({w.get("name", "no name")}): missing {", ".join(miss)}')
@@ -161,6 +163,9 @@ def check_worlds(worlds, rows, me):
         if f in used: bad.append(f'{w["name"]}: {w["display"]} was used in a recent build; run `deal.py faces`')
         if f in seen: bad.append(f'{w["name"]} and {seen[f]} share the display face {w["display"]}; one world each')
         seen[f] = w['name']
+    old = ({r.get('theme') for r in rows[-10:]} | {r.get('theme') for r in rows if r['id'] == me}) - {None, ''}
+    for w in worlds:
+        if w['theme'].strip().lower() in old: bad.append(f'{w["name"]}: a recent build was already made from a {w["theme"]}; replace it')
     mine = {r.get('family') for r in rows if r['id'] == me}
     again = [w['name'] for w in worlds if w['family'].strip().lower() in mine]
     if again: bad.append(f'this business was built before in the family of {", ".join(again)}; replace with other families')
@@ -239,7 +244,7 @@ def main():
     else:
         if a.chose not in ('A', 'B') or not a.screens: ap.error('keep needs --chose A or B and --screens <first_screen.json>')
         s = data[a.chose]; m = json.loads(Path(a.screens).read_text()); m = m[0] if isinstance(m, list) else m
-        rows.append({'id': data['id'], 'date': data['date'], 'family': s['world']['family'].strip().lower(), 'faces': [s['world']['display'], s['world']['text']], 'ground': s['world']['ground'],
+        rows.append({'id': data['id'], 'date': data['date'], 'family': s['world']['family'].strip().lower(), 'theme': s['world'].get('theme', '').strip().lower(), 'faces': [s['world']['display'], s['world']['text']], 'ground': s['world']['ground'],
                      **{p: s[p] for p in POOLS}, 'phone': m['phone']['grid'], 'desktop': m['desktop']['grid']})
         write_history(rows); print(f'Recorded build {data["id"]} in {HISTORY}. Commit it with the site, so the next build avoids what this one used.')
 

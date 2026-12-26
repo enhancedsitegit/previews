@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // What a visitor gets on the first screen, measured: the words, the actions, the photo, and how the parts are laid out.
 //
-// Usage: node first_screen.js <url> [<url> …] [--history <history.jsonl>] [--json <out.json>]
+// Usage: node first_screen.js <url> [<url> …] [--history <history.jsonl>] [--json <out.json>] [--shots <dir>]
 //   Prints, for the first phone screen (390×664): the headline, the words of support under it, each action with how many
 //   times it appears, and the photo's share; then the second phone screen's words. Read it as a stranger who sees only that text.
+//   --shots saves both phone screens and the desktop one as a-phone1.png, a-phone2.png, a-desktop.png, b-… in the order of the URLs.
 //   With two URLs or more, also prints how alike their layouts are. With --history, compares with earlier builds (deal.py keeps the file).
 //
 // site_check.js uses measure() and alike() for its first-screen checks.
@@ -17,7 +18,7 @@ const readScreen = ([COLS, ROWS]) => {
   const seen = e => { for (let x = e; x && x !== document.body; x = x.parentElement) { const s = getComputedStyle(x); if (s.visibility === 'hidden' || s.display === 'none' || +s.opacity < 0.05) return false; const r = x.getBoundingClientRect(); if ((r.width < 3 || r.height < 3) && s.overflow !== 'visible') return false; } return true; };
   const act = e => e.closest('a[href], button, [role=button], summary');
   const looksButton = a => { const s = getComputedStyle(a), r = a.getBoundingClientRect(); const bg = !/rgba\(0, 0, 0, 0\)|transparent/.test(s.backgroundColor), line = ['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(s['border' + k + 'Width']) >= 1); return r.height >= 30 && (bg || line); };
-  const h1 = [...document.querySelectorAll('h1')].find(vis);
+  const h1 = [...document.querySelectorAll('h1')].find(e => vis(e) || (getComputedStyle(e).display === 'contents' && [...e.children].some(vis)));
   const clip = r => ({ l: Math.max(0, r.left), t: Math.max(0, r.top), r: Math.min(W, r.right), b: Math.min(H, r.bottom) });
   const boxes = [];   // [kind, rect]
   const support = [], labels = new Map();
@@ -66,12 +67,12 @@ const readScreen = ([COLS, ROWS]) => {
 };
 
 // page: a Playwright page already on the URL. Returns { phone, second, desktop }.
-async function measure(page) {
-  const at = async (w, h, y) => { await page.setViewportSize({ width: w, height: h }); await page.evaluate(v => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(450); return page.evaluate(readScreen, [COLS, ROWS]); };
-  const phone = await at(390, 664, 0);
+async function measure(page, shot) {
+  const at = async (w, h, y, name) => { await page.setViewportSize({ width: w, height: h }); await page.evaluate(v => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(450); if (shot) await page.screenshot({ path: `${shot}-${name}.png` }); return page.evaluate(readScreen, [COLS, ROWS]); };
+  const phone = await at(390, 664, 0, 'phone1');
   // the next screen starts where this one stopped being readable: above a bar docked at the foot, and under a header that stays
   const [foot, top] = await page.evaluate(() => { let f = 0, t = 0; document.querySelectorAll('body *').forEach(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (!/fixed|sticky/.test(s.position) || r.width < innerWidth * 0.8 || r.height < 30 || r.height > 200 || s.visibility === 'hidden') return; if (r.bottom >= innerHeight - 4 && s.position === 'fixed') f = Math.max(f, innerHeight - r.top); if (r.top <= 4) t = Math.max(t, r.bottom); }); return [f, t]; });
-  const second = await at(390, 664, Math.round(664 - foot - top)), desktop = await at(1440, 900, 0);
+  const second = await at(390, 664, Math.round(664 - foot - top), 'phone2'), desktop = await at(1440, 900, 0, 'desktop');
   await page.evaluate(() => scrollTo(0, 0));
   return { phone, second, desktop };
 }
@@ -92,10 +93,11 @@ module.exports = { measure, alike };
 if (require.main === module) (async () => {
   const { chromium } = require('playwright'), fs = require('fs');
   const argv = process.argv.slice(2), opt = k => { const i = argv.indexOf(k); return i < 0 ? '' : argv.splice(i, 2)[1]; };
-  const hist = opt('--history'), json = opt('--json');
+  const hist = opt('--history'), json = opt('--json'), shots = opt('--shots');
+  if (shots) fs.mkdirSync(shots, { recursive: true });
   if (!argv.length) { console.error('Usage: node first_screen.js <url> [<url> …] [--history <file>] [--json <out>]'); process.exit(2); }
   const b = await chromium.launch(), out = [];
-  await Promise.all(argv.map(async (u, i) => { const p = await b.newPage({ viewport: { width: 390, height: 664 } }); await p.goto(u, { waitUntil: 'load', timeout: 45000 }).catch(() => {}); await p.waitForTimeout(900); out[i] = { url: u, ...await measure(p) }; await p.close(); }));
+  await Promise.all(argv.map(async (u, i) => { const p = await b.newPage({ viewport: { width: 390, height: 664 } }); await p.goto(u, { waitUntil: 'load', timeout: 45000 }).catch(() => {}); await p.waitForTimeout(900); out[i] = { url: u, ...await measure(p, shots && `${shots}/${String.fromCharCode(97 + i)}`) }; await p.close(); }));
   await b.close();
   for (const o of out) {
     console.log(`\n=== ${o.url}\nFIRST PHONE SCREEN  (${o.phone.words} words besides the headline and buttons, photo ${o.phone.photo}% of the screen)\n  Headline: ${o.phone.h1}\n  Support:  ${o.phone.support.join(' | ') || '(none)'}`);

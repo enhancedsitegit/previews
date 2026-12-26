@@ -33,7 +33,7 @@ With no readable reviews, reason it from the situation, the low ratings this tra
 
 ## 2. What the others say
 
-Open the first screens of three competitors in the same town for five minutes. If a site refuses or this network blocks it, read its Google listing instead and move on; it isn't worth asking for access. Write down what they all claim (their names stay in your scratch notes: DESIGN.md is served with the preview). Family-owned, quality, honest, experienced, friendly, free estimates: whatever is on all three is not a reason to choose anyone. This business can still say it, but only as the specific fact behind it.
+Open the first screens of three competitors in the same town for five minutes. If a site refuses or this network blocks it, read its Google listing and the lines search results print under its name instead, and move on; it isn't worth asking for access. Write down what they all claim (their names stay in your scratch notes: DESIGN.md is served with the preview). Family-owned, quality, honest, experienced, friendly, free estimates: whatever is on all three is not a reason to choose anyone. This business can still say it, but only as the specific fact behind it.
 
 ## 3. The reasons
 
@@ -49,7 +49,7 @@ List every true thing in the inputs that bears on §1. Turn each into a reason: 
 
 Grade each from 0 to 2 on three things: does it answer what they fear most, is it specific enough to check, and would the shop down the road be unable to print it? **Keep the best three to five.** The top one is the main reason, and its kind (price, person, trust, results, speed, place, method, care, range) decides what the site opens with.
 
-**The main reason makes them want this one; the others stop them worrying.** What they'll get here that they can't get next door (the hands, the result, the way it's done, the people) pulls. A clear price, a warranty, an easy booking remove a doubt: they belong right under it, not on top, unless price really is why people come. A shop with fifty years behind it that opens on "$30" has made itself the cheap one.
+**The main reason makes them want this one; the others stop them worrying.** What they'll get here that they can't get next door (the hands, the result, the way it's done, the people) pulls. A clear price, a warranty, an easy booking remove a doubt: they belong right under it, not on top, unless price really is why people come. A tailor with three generations behind them who opens on "Hems from $18" has made themselves the cheap one.
 
 A reason says what the fact supports and no more. Promises, guarantees, times and prices are only the ones the business has published.
 
@@ -72,7 +72,7 @@ A reason says what the fact supports and no more. Promises, guarantees, times an
 
 Then every candidate meets six tests:
 
-1. **Stranger:** from the headline and the lead alone, can someone say what is sold, where, and why here?
+1. **Stranger:** from the headline and the lead alone, can someone say what is sold, where, and why here? They've never heard of the owner, the founder or the shop: a name helps only beside what that person does for them ("Ana owns the shop, and she cuts your hair"), and a claim that needs the history explained fails.
 2. **Rival:** could the shop down the road print it tomorrow? Then it isn't a reason.
 3. **So what:** does it change what the reader does?
 4. **Counter:** would the owner say it out loud to a customer?
@@ -97,7 +97,7 @@ Most visitors arrive on a phone, where only the words that earn their place fit.
 - the claim;
 - the lead, with at least two specific reasons in it;
 - a face or the work, large: about a third of the screen, more when the photo is good (a quarter when the opening leads with something else);
-- the rating with its count, when it is 4.0 or higher, said the way this opening talks ("229 people rate us 4.7" in the lead, a figure, a line on the object), here or at the top of the second screen;
+- the rating with its count, when it is 4.0 or higher, said the way this opening talks (part of a sentence, a large figure, a line on the object, beside the quote), in wording of its own each time, here or at the top of the second screen;
 - one main action, and a second if customers really use both. **Each action appears once;** a phone number anywhere is the call action. The same "Call" or "Book" in the header and again under the headline spends the reader's attention twice and takes the room the message needs.
 
 That is about 20 to 40 words besides the headline and the button labels. More, and the screen turns into a form. Hours, the address and the open status come after the case is made, unless getting in right now is the reason.
@@ -119,7 +119,7 @@ As many sections as there are questions, usually six to nine. Every service page
 
 ## 7. When the facts are thin
 
-A small business that has published little still has reasons. Look at who answers the phone and does the work, how a job goes, what they won't do, how long they've been on the same street, what customers keep repeating, what the photos show. The rating and count are a reason by themselves ("212 people rate us 4.8").
+A small business that has published little still has reasons. Look at who answers the phone and does the work, how a job goes, what they won't do, how long they've been on the same street, what customers keep repeating, what the photos show. The rating and count are a reason by themselves.
 
 Never fill the gap with adjectives. Write the page on the two or three reasons that stand, and put the questions that would give better ones at the top of Facts to confirm ("Do you give the price before starting?", "Who will the customer deal with?"). They go in the pitch too: an owner answers those gladly.
 
