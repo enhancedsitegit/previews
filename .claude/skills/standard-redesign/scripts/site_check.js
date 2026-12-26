@@ -11,7 +11,8 @@
 // site-wide checks: leaked template text, unique titles and descriptions, one H1, internal links, structured data,
 // the same phone number everywhere, noindex on every page, and layout faults blind reviewers marked: a column that
 // ends far above its neighbour, photos shown as small stickers, round frames at many sizes, a centred heading over
-// buttons that aren't.
+// buttons that aren't. The first screens are measured too (first_screen.js): an action shown twice, too few words to say
+// why to choose this business, a layout like an earlier build's.
 // Exit code 0 = PASS (no must-fix anywhere), 1 = FAIL.
 
 const { chromium } = require('playwright');
@@ -19,6 +20,8 @@ const { execFile } = require('child_process');
 const run = (cmd, a) => new Promise(res => execFile(cmd, a, { timeout: 400000, env: process.env, maxBuffer: 1 << 24 }, () => res()));
 const fs = require('fs');
 const path = require('path');
+const { measure, alike } = require('./first_screen.js');
+const HISTORY = path.join(__dirname, '..', 'history.jsonl');
 
 // Layout checks: run in the page. desktopLayout at 1440 wide, phoneAlign at 390.
 const desktopLayout = () => {
@@ -95,8 +98,7 @@ const desktopLayout = () => {
   const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`]
     : framed ? [`the claim and buttons sit beside one framed photo in the ${sideOf(framed)} half; moving the photo to the other side is the same layout`]
     : poster ? ['the poster: the claim centred across the width, one photo centred under it, the lead on one side and the rating and actions on the other'] : [];
-  const h1px = h1 ? Math.max(...[h1, ...h1.querySelectorAll('*')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize))) : 0;
-  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero, h1px };
+  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero };
 };
 
 const phoneAlign = () => {
@@ -151,7 +153,7 @@ const LEAK = [
 ];
 
 (async () => {
-  const must = [], should = [], per = {};
+  const must = [], should = [], per = {}, reads = [];
   // 1. check.js on every page, three at a time (each takes a minute or two)
   pages.forEach(pg => { per[pg] = { slug: pg ? pg.replace(/\/$/, '').replace(/\//g, '_') : 'home' }; });
   if (!skipPage) {
@@ -234,25 +236,34 @@ const LEAK = [
     await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
     const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [], houseHero: [] }));
-    await p.setViewportSize({ width: 390, height: 664 }); await p.evaluate(() => scrollTo(0, 0)); await p.waitForTimeout(300);
-    const callBtn = await p.evaluate(() => [...document.querySelectorAll('a[href^="tel:"]')].some(a => {
-      const r = a.getBoundingClientRect(), s = getComputedStyle(a);
-      const looksBtn = s.backgroundColor !== 'rgba(0, 0, 0, 0)' || ['Top', 'Right', 'Bottom', 'Left'].every(k => parseFloat(s['border' + k + 'Width']) >= 1);
-      return looksBtn && r.top >= 0 && r.bottom <= innerHeight && r.height >= 44 && r.width >= 160 && s.visibility !== 'hidden' && (a.innerText.match(/\d/g) || []).length >= 7;
-    })).catch(() => true);
-    if (!callBtn && (pg === pages[0] || pg === '')) should.push(`/${pg}: at 390×664, no button in the first screen shows the phone number ("Call (555) 010-0199", full width or as big as the main button); a header "Call" or a "Tap to call" link isn't enough (design.md §6). If customers here really don't phone, say so in DESIGN.md`);
+    // the first screens: every action once, the message there, the layout not one an earlier build used
+    const home = pg === pages[0] || pg === '', fs1 = await measure(p).catch(() => null);
+    if (fs1) {
+      for (const [k, v] of Object.entries(fs1.phone.actions)) if (v.length > 1) must.push(`/${pg}: at 390×664, the "${k}" action is on the first screen ${v.length} times (${v.map(x => `"${x}"`).join(', ')}); show each action once and give the room to the message (message.md §5, patterns.md §2)`);
+      for (const [k, v] of Object.entries(fs1.desktop.actions)) if (v.length > 1) should.push(`/${pg}: at 1440×900, the "${k}" action is on the first screen ${v.length} times (${v.map(x => `"${x}"`).join(', ')}); the header's copy arrives once the opening's own has scrolled away (patterns.md §2)`);
+      if (home) {
+        const n = fs1.phone.words, two = n + fs1.second.words;
+        if (n < 25) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; a visitor can't tell from that why to choose this business. Give it 25 to 60, with at least two specific reasons (message.md §5)`);
+        if (n > 75) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; keep the strongest 25 to 60 and move the rest to the second screen (message.md §5)`);
+        if (two < 60) should.push(`/${pg}: the first two phone screens hold ${two} words together; the second makes the case, with three to five reasons and their proof (message.md §5)`);
+        reads.push(`**First phone screen.** ${fs1.phone.h1}`, `> ${fs1.phone.support.join(' ') || '(no words besides the headline)'}`, `Actions: ${Object.entries(fs1.phone.actions).map(([k, v]) => `${k} ×${v.length}`).join(', ') || 'none'}. Photo: about ${fs1.phone.photo}% of the screen.`, '', '**Second phone screen.**', `> ${fs1.second.support.join(' ')}`);
+        const past = fs.existsSync(HISTORY) ? fs.readFileSync(HISTORY, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone) : [];
+        const near = past.map(h => ({ h, a: alike(fs1.phone.grid, h.phone), d: alike(fs1.desktop.grid, h.desktop) })).filter(x => !(x.a > 0.995 && x.d > 0.995)).sort((x, y) => y.a - x.a)[0];   // itself, once recorded
+        if (near) reads.push('', `Layout against ${past.length} earlier builds: the nearest is ${Math.round(100 * near.a)}% alike on the phone, ${Math.round(100 * near.d)}% on the desktop.`);
+        if (near && near.a > 0.75) should.push(`/${pg}: at 390×664, the first screen is laid out ${Math.round(100 * near.a)}% like an earlier build (${near.h.date}); change where things sit, not the colours (direction.md §4)`);
+      }
+    }
     await p.setViewportSize({ width: 390, height: 844 });
-    dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §12)`));
+    dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §11)`));
     dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (design.md §5)`));
-    if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); nearly every build lands here, so build it around what only this business has (one of your other trial forms, design.md §15), or say in DESIGN.md why the concept needs this layout (design.md §6)`));
-    if ((pg === pages[0] || pg === '') && dl.h1px && dl.h1px < 80) should.push(`/${pg}: at 1440, the H1's largest type is ${Math.round(dl.h1px)}px; set the claim at 88px or more, with the trade and town as a smaller first line, and shorten the claim if it won't fit (design.md §3, §6)`);
-    (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; the ground plus one second tint, and the brand's colours as bands; near-identical tints blur into each other (design.md §4)`));
-    (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (design.md §14)`));
+    if (home) (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen has drifted back to the usual page (${x}); build the opening that was dealt (direction.md §3, §4)`));
+    (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; near-identical tints blur into each other: keep the ground and one second tint (design.md §4)`));
+    (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (design.md §12)`));
     dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (design.md §5)`));
-    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it in the facts strip under the first screen and beside the hours (design.md §6, §11)`);
-    (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (design.md §10)`));
-    al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (design.md §12)`));
-    d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (design.md §2, step 4)`));
+    if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it where people decide to come and beside the hours (design.md §10)`);
+    (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (design.md §9)`));
+    al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (design.md §11)`));
+    d.logoSoft.forEach(l => should.push(`/${pg}: header logo looks soft on phones: ${l}; show a raster logo at no more than half its file width (design.md §2)`));
     d.tabsCut.forEach(t => should.push(`/${pg}: tabs "${t}" don't fit one row at 390px (some run off the edge or scroll); give them short labels on phones (motion.md §3, segmented tabs)`));
     d.tels.forEach(t => (phones[t] = phones[t] || new Set()).add(pg));
     d.hrefs.forEach(h => links.add(h + '\u0000' + pg));
@@ -284,6 +295,7 @@ const LEAK = [
   const L = [`# Site check: ${pass ? 'PASS' : 'FAIL'}`, '', `${base} · ${pages.length} pages · ${new Date().toISOString().slice(0, 16)}`, '',
     '| Page | Title | check.js must / should | Structured data |', '|---|---|---|---|',
     ...pages.map(pg => `| /${pg} | ${per[pg].title || ''} | ${skipPage ? 'skipped' : `${per[pg].must ?? '?'} / ${per[pg].should ?? '?'}`} | ${per[pg].ld || ''} |`), '',
+    ...(reads.length ? ['## What a visitor reads first', '', 'Read this as someone with three other businesses open. Would you call this one?', '', ...reads, ''] : []),
     `## Must fix (${M.length})`, ...(M.length ? M.map(x => '- ' + x) : ['- none']), '',
     `## Should fix (${S.length})`, ...(S.length ? S.map(x => '- ' + x) : ['- none']), '',
     'Should-fix items are fixed too, unless DESIGN.md says why one is right as it is. Each page\'s screenshots and full report are in its folder here.'];

@@ -24,7 +24,8 @@ You need three sets of facts before you write a word.
 **The current site** (SKILL.md step 2): `scripts/audit_site.js` on their home page, and on one or two pages that matter (the booking or contact page, the main service page). It measures on a throttled phone and saves screenshots. Then look at the screenshots yourself and add what a script can't judge. Note each finding with where it is and how you know.
 
 - Where is the phone number, the rating and the main action, in phone screens from the top? (A phone screen is 664px tall at 390px wide. Divide the element's distance from the top by 664.)
-- Does the first screen say what the business does and where?
+- **Does the first screen say why to choose them?** Run `scripts/first_screen.js` on it: the words a visitor gets, any action shown twice. A first screen with a slogan and no reason is often the costliest finding of all, and the owner has never seen it that way. Quote what it says today beside what the new one says.
+- Does it say what the business does and where?
 - Is anything stale or wrong: old hours, a dated notice, a copyright year, a dead link, an announcement that reads as a warning?
 - Does the site disagree with the Google listing (hours, phone, address, name)? A mismatch is a real problem the owner almost never knows about (`local-search.md` §3).
 - Is the booking or contact path broken, slow or hidden on a phone?
@@ -57,7 +58,7 @@ A single page at `<site-folder>/pitch/index.html`. In order:
 
 Only findings you can show. Leave out anything the owner can't see or check, and anything the script marked unverified. Something only in the page's code (structured data, the search description) counts when you show where it surfaces: the description in a Google result, the hours Google shows.
 
-**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
+**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table). **The first is the message:** the main reason to choose them, now said on the first screen in a sentence, with the reasons that follow it (show them; owners rarely see their own strengths written down). Then the ones that matter most here: their best reviews beside what they prove, one-tap booking or directions, a page for each service, the proof piece. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
 
 **4. "How it helps you on Google Maps"** (goal 4). From `local-search.md`:
 - One sentence on what Google says decides local results, quoted as written, with the source (`local-search.md` §1).

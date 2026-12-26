@@ -57,7 +57,7 @@ Any entrance animation should only hide its content under `.js`, so the page sti
 
 ## 2. Header edge on scroll
 
-The header shows an edge (a border or shadow) only once the page has scrolled. At the top it sits flat on the hero.
+The header shows an edge (a border or shadow) only once the page has scrolled. At the top it sits flat on the opening. **The main button isn't in the header while the opening shows it** (each action once per screen, `direction.md` §4): it arrives when the opening's own has scrolled away.
 
 ```js
 var hdr=d.querySelector('.hdr');
@@ -67,7 +67,18 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 ```css
 .hdr{position:sticky;top:0;z-index:40;border-bottom:1px solid transparent;transition:border-color .2s var(--out),box-shadow .2s var(--out)}
 .hdr.is-stuck{border-bottom-color:var(--line)}
+/* the header's copy of the main action: its place is kept, so nothing shifts when it arrives */
+.hdr .late{visibility:hidden;opacity:0;transition:opacity .2s var(--out),visibility 0s linear .2s}
+.hdr.has-action .late{visibility:visible;opacity:1;transition:opacity .2s var(--out)}
 ```
+```js
+// #hero-cta wraps the opening's own buttons (on the phone too, unless they sit in the bar)
+var cta=d.getElementById('hero-cta');
+if(cta&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){
+  hdr.classList.toggle('has-action',!e.isIntersecting&&e.boundingClientRect.top<0)})}).observe(cta);
+else hdr.classList.add('has-action');
+```
+Inner pages with no buttons in their opening start with `has-action` on.
 
 ---
 
@@ -149,7 +160,7 @@ If one panel opens another (for example a menu item that opens the booking panel
 
 ## 4. Phone action bar
 
-On phones only, a bar fixed to the bottom shows the one or two main actions. It appears **only after the hero's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise. It doesn't repeat what the sticky header already carries: give it the other actions (design.md §10). It hides:
+On phones only, a bar fixed to the bottom shows the one or two main actions. It appears **only after the opening's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise. It doesn't repeat what the header carries: give it the other actions (design.md §9). **When the deal docks the actions** (`direction.md` §3), the bar is there from the start and the opening has no buttons of its own: leave out `#hero-cta`, start with `hero:false`, and keep the bar's height clear of the words at 360×640. It hides:
 
 - over the closing call-to-action band, which already shows the same actions;
 - over the footer;
@@ -182,8 +193,8 @@ var bar=window.bar={el:d.getElementById('bar'),hero:true,close:false,foot:false,
 }};
 if('IntersectionObserver' in window){
   // hero: "still visible or not yet reached" both count as showing the hero buttons
-  new IntersectionObserver(function(es){es.forEach(function(e){bar.hero=e.isIntersecting||e.boundingClientRect.top>0}); bar.sync()})
-    .observe(d.getElementById('hero-cta'));
+  var own=d.getElementById('hero-cta'); if(!own)bar.hero=false;   // docked: no buttons in the opening
+  else new IntersectionObserver(function(es){es.forEach(function(e){bar.hero=e.isIntersecting||e.boundingClientRect.top>0}); bar.sync()}).observe(own);
   new IntersectionObserver(function(es){es.forEach(function(e){bar.close=e.isIntersecting}); bar.sync()})
     .observe(d.getElementById('closing'));
   new IntersectionObserver(function(es){es.forEach(function(e){bar.foot=e.isIntersecting}); bar.sync()})

@@ -1,5 +1,5 @@
 /* Live open-now status, computed in the business's own time zone from its confirmed hours.
-   Use it only when the hours are confirmed (design.md §11). The page is whole without it: every
+   Use it only when the hours are confirmed (design.md §10). The page is whole without it: every
    [data-now] element starts with the hidden attribute and this script shows it.
 
    In the page, once, before this script:
