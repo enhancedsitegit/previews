@@ -122,9 +122,10 @@ async function extra(page) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(ACTION_TIMEOUT);
   const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  const NOISE = /transition was (aborted|skipped)/i;   // leaving a page during its crossfade: the browser's note, not a fault
+  page.on('pageerror', e => { if (!NOISE.test(e.message)) errors.push(e.message); });
   // Errors from another site's embed (a map's tiles) are that site's, not the page's: count only this site's own.
-  page.on('console', m => { if (m.type() !== 'error') return; const src = (m.location() || {}).url || ''; if (src && !src.startsWith(new URL(url).origin)) return; errors.push(m.text()); });
+  page.on('console', m => { if (m.type() !== 'error' || NOISE.test(m.text())) return; const src = (m.location() || {}).url || ''; if (src && !src.startsWith(new URL(url).origin)) return; errors.push(m.text()); });
   await page.goto(url, { waitUntil: 'load' }); await settle(page);
   await shot(page, '00-top');
 

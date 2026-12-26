@@ -44,7 +44,7 @@ Build only the pages the business can fill truthfully from the inputs. Ten is th
 
 ## 3. The header, services menu and phone menu
 
-- **Nav:** five items or fewer: Services, then the other pages (Our work, About, Visit), set in the dealt masthead (`direction.md` §3). The phone number stands beside it as clickable text on a desktop; the main button joins the header once the opening's own has scrolled away (`patterns.md` §2).
+- **Nav:** five items or fewer: Services, then the other pages (Our work, About, Visit), set in the dealt masthead (`direction.md` §3); a side rail has the height to list every page and needs no Services panel. The phone number stands beside it as clickable text on a desktop; the main button joins the header once the opening's own has scrolled away (`patterns.md` §2).
 - **Current page:** its nav item gets `aria-current="page"` and the indicator pill sits behind it; on a service page, the Services item carries it.
 - **Services menu:** the Services item is a button that opens a small panel listing each service page with a one-line description (no icons; a small photo of that service is fine where every item has one), plus "All services" (the home page's services section). It opens on click or Enter and on mouse hover after a short delay; it closes on Escape, a click outside, and when focus leaves it. Without JavaScript it opens on keyboard focus.
 - **Phone menu:** a slide-over (`patterns.md` §3) listing the service pages under "Services", then the other pages, then the main action, the call button and, for visit businesses, the address with Directions. The current page is marked.

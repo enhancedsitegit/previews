@@ -101,4 +101,4 @@ The first screen is a promise; most sites break it one scroll later with the sam
 - **The dealt form for the reasons** is the second phone screen and the matching part of the desktop page.
 - **Let sections differ in height, density and ground:** one very full, one nearly empty, one all photograph.
 - **Inner pages** share the world, the masthead and the parts, and open in their own way: a service page opens on that service's own reason, not on a smaller copy of the home page.
-- When the site is finished, record it so the next one differs: `python3 scripts/deal.py keep <scratch>/deal.json --chose A --screens <scratch>/first.json` with the finished home page measured, and commit the skill's `history.jsonl` with the site.
+- When the site is finished, record it so the next one differs: `python3 scripts/deal.py keep <scratch>/deal.json --chose A --screens <scratch>/first.json` with the finished home page measured, and commit the skill's `history.jsonl` with the site. A business is known there by a code made from its phone number, so a second build of the same one is kept away from everything its first one used.
