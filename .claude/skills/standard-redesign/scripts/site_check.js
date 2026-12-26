@@ -244,6 +244,9 @@ const LEAK = [
   }
   Object.entries(titles).filter(([t, ps]) => ps.length > 1).forEach(([t, ps]) => must.push(`Same title on ${ps.map(x => '/' + x).join(', ')}: "${t}"`));
   Object.entries(descs).filter(([t, ps]) => t && ps.length > 1).forEach(([t, ps]) => must.push(`Same description on ${ps.map(x => '/' + x).join(', ')}`));
+  // a toll-free line beside a local one is usually someone else's (a warranty or finance helpline), not a second business number
+  const tollFree = t => /^\+?1?8(00|33|44|55|66|77|88)\d{7}$/.test(t);
+  if (Object.keys(phones).some(t => !tollFree(t))) Object.keys(phones).filter(tollFree).forEach(t => delete phones[t]);
   if (Object.keys(phones).length > 1) should.push(`More than one phone number is linked: ${Object.entries(phones).map(([t, s]) => `${t} on ${[...s].length} page(s)`).join('; ')}. Fine if the business really has two lines; otherwise use the one on the Google listing everywhere (unless the listing's appears nowhere else the business publishes, which usually means a call-tracking line: local-search.md §3).`);
   if (!Object.keys(phones).length) must.push('No tap-to-call link on any page');
 
