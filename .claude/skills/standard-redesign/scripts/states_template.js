@@ -27,7 +27,7 @@ const CONFIG = {
   success: '#done',                         // element shown on success
   bar: '#bar',                              // phone action bar (null if none)
   barOnClass: 'on',                         // class the bar gets when shown
-  heroCta: '#hero-cta',                     // the hero's own buttons
+  heroCta: '#hero-cta',                     // the opening's own buttons; null when the deal docks the actions in the bar from the start
   closing: '#closing',                      // YOUR closing call-to-action band's selector (the bar hides over it); null on a page without one
   // Every other way into a panel. Each flow starts from a fresh page load:
   //   name, opener (selector), panel (the dialog it opens),
@@ -122,9 +122,10 @@ async function extra(page) {
   const page = await ctx.newPage();
   page.setDefaultTimeout(ACTION_TIMEOUT);
   const errors = [];
-  page.on('pageerror', e => errors.push(e.message));
+  const NOISE = /transition was (aborted|skipped)/i;   // leaving a page during its crossfade: the browser's note, not a fault
+  page.on('pageerror', e => { if (!NOISE.test(e.message)) errors.push(e.message); });
   // Errors from another site's embed (a map's tiles) are that site's, not the page's: count only this site's own.
-  page.on('console', m => { if (m.type() !== 'error') return; const src = (m.location() || {}).url || ''; if (src && !src.startsWith(new URL(url).origin)) return; errors.push(m.text()); });
+  page.on('console', m => { if (m.type() !== 'error' || NOISE.test(m.text())) return; const src = (m.location() || {}).url || ''; if (src && !src.startsWith(new URL(url).origin)) return; errors.push(m.text()); });
   await page.goto(url, { waitUntil: 'load' }); await settle(page);
   await shot(page, '00-top');
 
@@ -141,9 +142,10 @@ async function extra(page) {
   // Sticky bar: hidden at top, shown after the hero, hidden over closing band and footer
   if (await exists(page, CONFIG.bar)) {
     const on = () => page.evaluate(([s, c]) => document.querySelector(s).classList.contains(c), [CONFIG.bar, CONFIG.barOnClass]);
-    ok(!(await on()), 'bar hidden while hero buttons are visible');
-    await page.evaluate(s => { const h = document.querySelector(s); scrollTo(0, h.getBoundingClientRect().bottom + scrollY + 200); }, CONFIG.heroCta); await settle(page);
-    ok(await on(), 'bar shown once hero buttons scroll away'); await shot(page, '02-bar-shown');
+    if (!CONFIG.heroCta) { ok(await on(), 'docked bar shown from the start'); await page.evaluate(() => scrollTo(0, 900)); await settle(page); }
+    else ok(!(await on()), 'bar hidden while hero buttons are visible');
+    if (CONFIG.heroCta) await page.evaluate(s => { const h = document.querySelector(s); scrollTo(0, h.getBoundingClientRect().bottom + scrollY + 200); }, CONFIG.heroCta); await settle(page);
+    ok(await on(), 'bar shown further down'); await shot(page, '02-bar-shown');
     // check.js sees the page at the top, where the bar is hidden, so its buttons are checked here
     const low = await page.evaluate(s => [...document.querySelectorAll(s + ' a, ' + s + ' button')].map(b => {
       const r = __ct.ratio(__ct.px(getComputedStyle(b).color), __ct.bgOf(b));

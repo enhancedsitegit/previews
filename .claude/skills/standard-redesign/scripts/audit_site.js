@@ -55,6 +55,11 @@ fs.mkdirSync(out, { recursive: true });
     }
     if (R.refused) await p.screenshot({ path: path.join(out, 'phone-first.png') });
     if (!R.error && !R.refused) {
+      // a number on screen that the page's own code doesn't hold was swapped in by a call-tracking script: it isn't the business's real number
+      const tens = t => [...new Set((t.match(/\(?\d{3}\)?[\s.\u00a0-]{0,2}\d{3}[\s.\u00a0-]\d{4}|tel:[+\d().\s-]{10,20}/g) || []).map(x => x.replace(/\D/g, '').slice(-10)).filter(x => x.length === 10))];
+      const code = resp ? await resp.text().catch(() => '') : '', shown = tens(await p.evaluate(() => (document.body.innerText || '') + ' ' + [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href')).join(' ')));
+      R.phoneNumbersShown = shown; const inCode = new Set([...tens(code), ...tens(code.replace(/<[^>]+>/g, '')), ...(code.match(/\d{10,11}/g) || []).map(x => x.slice(-10))]);
+      R.numbersSwappedIn = code ? shown.filter(x => !inCode.has(x)) : [];
       R.lcpSeconds = +((await p.evaluate(() => window.__lcp)) / 1000).toFixed(1);
       R.transferKB = Math.round(bytes / 1024); R.requests = requests; R.failedRequests = failed.slice(0, 10);
       // often this machine's network, not the site: never report these as the site's fault. Tracking and analytics hosts don't change what a visitor sees.
@@ -162,6 +167,9 @@ fs.mkdirSync(out, { recursive: true });
     if (!R.mapsLinks && !R.mapEmbed) add('medium', 'There is no one-tap link to directions in Google Maps.', 'Someone ready to visit has to search the name again, and Maps may show a competitor or an ad first.');
     if (!R.mentionsReviews) add('high', 'No reviews or rating appear on the page.', 'Star ratings are one of the first things people check before choosing a local business.');
     if (R.coveringLayers && R.coveringLayers.length) add('high', `On a phone, ${R.coveringLayers.map(c => `a layer covering about ${c.percentOfScreen}% of the first screen ("${c.text}…")`).join(' and ')}.`, 'Whatever covers the first screen is what the visitor reads first, before the business.');
+    const fmt = x => `(${x.slice(0, 3)}) ${x.slice(3, 6)}-${x.slice(6)}`;
+    if (R.numbersSwappedIn && R.numbersSwappedIn.length) add('info', `${R.numbersSwappedIn.map(fmt).join(', ')} is on the page but not in its code: a script put it there, usually call tracking.`, 'Find the real number before using any on the new site (local-search.md §3).');
+    if (R.phoneNumbersShown && R.phoneNumbersShown.length > 1) add('info', `The page shows ${R.phoneNumbersShown.length} phone numbers: ${R.phoneNumbersShown.map(fmt).join(', ')}.`, 'Check which one the Google listing and the shop use.');
     if (!R.ctasInFirstScreen.length) add('medium', 'The first phone screen has no clear action (call, book, estimate).', 'Visitors have to hunt for the next step.');
     if (R.textUnder12px > R.textSamples * 0.2) add('medium', `${R.textUnder12px} of ${R.textSamples} pieces of text are smaller than 12px on a phone.`, 'Hard to read without zooming.');
     if (R.tapTargetsUnder24px > 5) add('low', `${R.tapTargetsUnder24px} links or buttons are smaller than 24px.`, 'Easy to mis-tap on a phone.');

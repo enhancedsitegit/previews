@@ -197,9 +197,14 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
         while (p) { const ps = getComputedStyle(p); if (ps.backgroundImage !== 'none' && !/gradient/.test(ps.backgroundImage)) { overImg = true; break; }
           const b = rgb(ps.backgroundColor); if (b && b.a > 0.9) { bg = b.c; break; } if (b && b.a > 0.05) { overImg = true; break; } p = p.parentElement; }
         if (overImg) return; if (!bg) bg = [255, 255, 255];
-        const L1 = lum(fg.c), L2 = lum(bg), ratio = (Math.max(L1, L2) + .05) / (Math.min(L1, L2) + .05);
+        const against = g => { const a = lum(fg.c), b = lum(g); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+        let ratio = against(bg);
         const size = parseFloat(s.fontSize), bold = +s.fontWeight >= 700, large = size >= 24 || (bold && size >= 18.66);
         const need = large ? 3 : 4.5;
+        if (ratio < need) {   // looks low: check what is really painted behind the words, which may be a photo or a panel that isn't a parent
+          const y0 = scrollY, x0 = scrollX; el.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+          const g = document.createRange(); g.selectNodeContents(el); const q = g.getBoundingClientRect(), under = document.elementsFromPoint(q.left + q.width / 2, q.top + q.height / 2); scrollTo({ left: x0, top: y0, behavior: 'instant' });
+          for (const e of under) { if (/^(IMG|VIDEO|CANVAS)$/.test(e.tagName) || /url\(/.test(getComputedStyle(e).backgroundImage)) return; const b = rgb(getComputedStyle(e).backgroundColor); if (b && b.a > 0.9) { ratio = against(b.c); break; } } }
         if (ratio < need) { const k = sel(el) + ratio.toFixed(2); if (seen.has(k)) return; seen.add(k);
           lowC.push(`${sel(el)} "${el.textContent.trim().slice(0, 28)}" ${ratio.toFixed(2)}:1 (needs ${need})`); }
       });

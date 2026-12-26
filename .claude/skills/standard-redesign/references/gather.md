@@ -33,6 +33,7 @@ Use web search only to find these pages. A search result is a pointer, not a sou
    - `facts.md`: each fact with its source; a ratings block (source, rating, count, link, date read); dated or conflicting items marked;
    - `reviews.json`: a list of `{text, name, rating, date, source}`, the format `scripts/review_tally.py` and `scripts/verify_quotes.py` read. An owner's reply goes on its review as `reply` (word for word), `reply_name` (the name it's signed with; empty if unsigned) and `reply_date`; `verify_quotes.py` checks quoted replies too. Testimonials from their own site go in the same file with `source` saying so (`date` null when the page gives none), and copies kept for counting get `"count_only": true`, which `verify_quotes.py` refuses to let you quote;
    - `photos/` and `photos.md` (one line each: where it came from, what it visibly shows); `brand/` for the logo and identity material;
+   - `reasons.md`: everything that could be a reason to choose them, in their words with its source: how they price and quote, what they promise in writing, who does the work and for how long, how a visit or job goes, how soon, what they refuse to do, what customers say they did differently. This is the raw material of the message (`message.md`), and a page read only for services and hours will miss it;
    - `sources.md`: each page used, what it matched on, and each that blocked you.
 
 ## Rules that keep bad information out

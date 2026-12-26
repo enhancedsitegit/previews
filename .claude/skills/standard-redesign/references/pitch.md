@@ -24,7 +24,8 @@ You need three sets of facts before you write a word.
 **The current site** (SKILL.md step 2): `scripts/audit_site.js` on their home page, and on one or two pages that matter (the booking or contact page, the main service page). It measures on a throttled phone and saves screenshots. Then look at the screenshots yourself and add what a script can't judge. Note each finding with where it is and how you know.
 
 - Where is the phone number, the rating and the main action, in phone screens from the top? (A phone screen is 664px tall at 390px wide. Divide the element's distance from the top by 664.)
-- Does the first screen say what the business does and where?
+- **Does the first screen say why to choose them?** Run `scripts/first_screen.js` on it: the words a visitor gets, any action shown twice. A first screen with a slogan and no reason is often the costliest finding of all, and the owner has never seen it that way. Quote what it says today beside what the new one says.
+- Does it say what the business does and where?
 - Is anything stale or wrong: old hours, a dated notice, a copyright year, a dead link, an announcement that reads as a warning?
 - Does the site disagree with the Google listing (hours, phone, address, name)? A mismatch is a real problem the owner almost never knows about (`local-search.md` §3).
 - Is the booking or contact path broken, slow or hidden on a phone?
@@ -57,7 +58,7 @@ A single page at `<site-folder>/pitch/index.html`. In order:
 
 Only findings you can show. Leave out anything the owner can't see or check, and anything the script marked unverified. Something only in the page's code (structured data, the search description) counts when you show where it surfaces: the description in a Google result, the hours Google shows.
 
-**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table): the rating first, their best reviews with names, one-tap booking or directions, a page for each service, the signature interaction. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
+**3. "Why the new site brings in more customers"** (goal 3). Three to five things the new site adds that the old one never had, each tied to what their customers weigh (the decision table). **The first is the message:** the main reason to choose them, now said on the first screen in a sentence, with the reasons that follow it (show them; owners rarely see their own strengths written down). Then the ones that matter most here: their best reviews beside what they prove, one-tap booking or directions, a page for each service, the proof piece. Each with its reason: a sentence from one of their reviews, or a figure from `research.md` §4 with its source. Then the **desktop compare** (the same component, class `wide`).
 
 **4. "How it helps you on Google Maps"** (goal 4). From `local-search.md`:
 - One sentence on what Google says decides local results, quoted as written, with the source (`local-search.md` §1).
@@ -79,7 +80,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words, its Today and New site lines included. Aim for 10,000 to 13,000 px tall at 390 px wide in all (about fifteen to twenty phone screens); if it runs much longer, cut findings and gains before cutting the compares.
+- **Short.** Each block about 60 words, 80 with a source, its Today and New site lines included. Aim for 10,000 to 13,000 px tall at 390 px wide in all (about fifteen to twenty phone screens); if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 
@@ -93,6 +94,6 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 ## 5. Checking it
 
 - `node scripts/check.js http://127.0.0.1:<port>/<folder>/pitch/ <out>`: no must-fix. A should-fix for missing structured data, if it raises one, is expected here (the pitch is not part of the site and is noindex); every other should-fix gets fixed.
-- `python3 scripts/verify_quotes.py <reviews.json> <folder>/pitch/index.html --also <facts.md> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence goes in a `<span data-quote>` with its own curly quote marks typed outside the span; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
+- `python3 scripts/verify_quotes.py <reviews.json> <folder>/pitch/index.html --also <facts.md> references/local-search.md`: every quote passes, the reviews against the reviews and Google's words against `local-search.md`. The script reads only `<blockquote>`, `<q>` and elements with `data-quote`: put every quoted sentence (a review, Google's own words) in one of them, inline ones included, or it isn't checked. A fragment quoted inside a sentence is written `“<span data-quote>their words</span>”`: without the curly marks it reads as our own sentence; `<q>` adds a second pair of marks around text that already has them. Words quoted from their current site go in `facts.md` too, with the page they came from, so the check can find them.
 - Read it once as the owner, on a phone screenshot. For each of the four goals, find the sentence that delivers it. If you can't, it isn't there yet.
 - Check every number against `audit.json` for both sites, and every Google quote against `local-search.md`.

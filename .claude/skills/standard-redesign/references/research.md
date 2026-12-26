@@ -1,6 +1,6 @@
 # Research: what this business's customers weigh
 
-The goal is a ranked **decision table**: the questions a customer of *this* business asks before choosing, the evidence for each, and where the site answers it. The table decides what the home page says and in what order. Without it you fall back on the last site you made, which is how sites start to look alike.
+The goal is a ranked **decision table**: the questions a customer of *this* business asks before choosing, the evidence for each, and where the site answers it. It feeds the message (`message.md`), which decides what the site says and in what order. Without it you fall back on the last site you made.
 
 ## Contents
 
@@ -10,7 +10,7 @@ The goal is a ranked **decision table**: the questions a customer of *this* busi
 4. Published evidence you can cite
 5. The decision table
 6. The ways to act
-7. From the table to the home page
+7. From the table to the page
 
 ## 1. The buying situation
 
@@ -54,7 +54,7 @@ The business's own reviews are the best evidence you have: real customers saying
    ```
    It prints the date range, the rating spread, each theme's count with sample sentences and first and last dates, recurring names (likely staff) and repeated phrases. Theme words match at the start of a word (`car` also counts "care"); end one with `\b` to match it whole. `--help` lists the options. Write each theme as the phrases customers use for that one meaning ("explained everything", "walked me through", "showed me"), not single common words: if adding one word doubles a count, it is catching other meanings.
 3. **Check every count before you print it.** It counts words: "understand" catches "they understand my dog" as well as "explained so I could understand". Skim each theme in `hits.txt` and drop wrong meanings. A theme found only in one stretch of time belongs to that time. Write the count you checked, or "at least".
-4. **Pick quotes.** For each strong review, mark its single strongest sentence. Prefer quotes that answer a question in your table, spread across services and years, recent first.
+4. **Pick quotes.** For each strong review, mark its single strongest sentence, then read it cold, without the rest of the review: "I've never seen a dog so happy to leave" turns on itself. Keep a quote away from the photo of a team member who shares the reviewer's name; it reads as staff praising themselves. Prefer quotes that answer a question in your table, spread across services and years, recent first.
 5. **Read the lower ratings.** They show what customers fear; answer that fear honestly where you can (how pricing works, what happens after you call).
 6. **Note comparisons and backstories** ("called five places", "after the dealer quoted double"): they tell you who arrives and what they compare against.
 
@@ -82,21 +82,21 @@ One row per customer question:
 |---|---|---|---|
 | "Will it hurt, will they judge me?" | "gentle" in 31 of 80 reviews; "never felt judged" in 9 | Gentleness quotes beside the dentist's portrait; her own words | Home, second section; About |
 
-Rank the rows by how much each decides the choice (a deal-breaker beats a nice-to-have), how often customers raise it (the counts), and how distinctive this business's answer is (what only they can say beats what every competitor says). The top one or two rows shape the first screen: the headline, the proof, the photo.
+Rank the rows by how much each decides the choice (a deal-breaker beats a nice-to-have), how often customers raise it (the counts), and how distinctive this business's answer is (what only they can say beats what every competitor says). The top rows become the main reasons (`message.md` §3).
 
 ## 6. The ways to act
 
 - **List every channel the business really supports** and rank them for this situation: urgent, call first; planned, quote or book; appointment-based, book; customers come to them, directions and hours.
 - **Decide whether getting there is part of the action.**
-  - **Customers come to the business** (clinic, shop, salon, garage, showroom). A visitor who decides to go must open the place in Google Maps in one tap from anywhere on the site; if they have to search the name in Maps themselves, a competitor or a paid ad can come up first. So: the facts strip right under the first screen shows the street and town with a Directions link; the phone action bar carries Directions beside the main action; the menu shows the address and Directions; the location section has the address, Directions, a lazy-loaded map and parking or the entrance if known (`design.md` §11).
+  - **Customers come to the business** (clinic, shop, salon, garage, showroom). A visitor who decides to go must open the place in Google Maps in one tap from anywhere on the site; if they have to search the name in Maps themselves, a competitor or a paid ad can come up first. So: the menu shows the address and Directions; the phone action bar carries Directions; the location section has the address, Directions, a lazy-loaded map and parking or the entrance if known (`design.md` §10).
   - **The business comes to the customer** (plumber, cleaner, mobile groomer): the towns served, in words. The address lives in the footer and the structured data. No map of a shop.
   - **Both:** follow what the reviews and facts show most customers do.
 - **An online booking or quote system they already use** (a booking app, a scheduler) is the path: link to it. A plain hosted form for booking (JotForm, Google Forms) is not such a system: build the request form, and ask in Facts to confirm where requests should go. A working hosted form for something else (a refill, records or a quote request) stays, linked. Without a stable link to the system, build the form. A link with the business's own account or shop ID in it is stable; one carrying a code that changes per visit (a long random token, `session=`) isn't, so use the stable form where both exist. List the choice in Facts to confirm.
 - **Every service leads to the action** with that service already chosen where the system allows it.
 - **Urgent cases are steered to the fastest channel.** Forms ask only for what the business needs to reply, and in a preview never claim anything was sent.
 
-## 7. From the table to the home page
+## 7. From the table to the page
 
-- The home page's order follows the rank. A section with no row behind it isn't built.
+- The message (`message.md`) turns the table into reasons, a claim and an order. A section with no row behind it isn't built.
 - The actions sit where a reader has just had a question answered.
-- Expect the order to differ between businesses: for a dentist the people may come second, for a roofer the finished roofs and the estimate process, for a locksmith the phone and the area covered. If your order matches the last site you made, go back to the table.
+- Expect the order to differ between businesses. If yours matches the last site you made, go back to the table.

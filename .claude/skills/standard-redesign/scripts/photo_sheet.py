@@ -86,7 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("photo_dir")
     ap.add_argument("out_dir")
-    ap.add_argument("--brand", "--logo", dest="brand")
+    ap.add_argument("--brand", "--logo", dest="brand", help="one image file (not a folder): the logo, sign or van")
     ap.add_argument("--per-sheet", type=int, default=20)
     a = ap.parse_args()
 
@@ -128,7 +128,7 @@ def main():
     print(f"{'#':>3}  {'file':<44} {'size':>11}  {'shape':<9} {'bytes':>8}  {'max CSS width @1.5x':>19}  note")
     for i, f, w, h, o, b, mw, note in rows:
         print(f"{i:>3}  {f[:44]:<44} {f'{w}x{h}':>11}  {o:<9} {human(b):>8}  {f'{mw}px':>19}  {note}")
-    print("\nHero candidates need max CSS width >= the hero slot (often 560-720px on desktop);"
+    print("\nCandidates for a large photo need max CSS width >= the slot it is for (often 560-720px on desktop);"
           " smaller photos can still lead on phones (~360-400px).")
 
     # sheets
