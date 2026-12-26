@@ -86,7 +86,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("photo_dir")
     ap.add_argument("out_dir")
-    ap.add_argument("--brand", "--logo", dest="brand")
+    ap.add_argument("--brand", "--logo", dest="brand", help="one image file (not a folder): the logo, sign or van")
     ap.add_argument("--per-sheet", type=int, default=20)
     a = ap.parse_args()
 

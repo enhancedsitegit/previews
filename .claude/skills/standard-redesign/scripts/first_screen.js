@@ -68,7 +68,10 @@ const readScreen = ([COLS, ROWS]) => {
 // page: a Playwright page already on the URL. Returns { phone, second, desktop }.
 async function measure(page) {
   const at = async (w, h, y) => { await page.setViewportSize({ width: w, height: h }); await page.evaluate(v => scrollTo({ top: v, behavior: 'instant' }), y); await page.waitForTimeout(450); return page.evaluate(readScreen, [COLS, ROWS]); };
-  const phone = await at(390, 664, 0), second = await at(390, 664, 664), desktop = await at(1440, 900, 0);
+  const phone = await at(390, 664, 0);
+  // the next screen starts where this one stopped being readable: above a bar docked at the foot, and under a header that stays
+  const [foot, top] = await page.evaluate(() => { let f = 0, t = 0; document.querySelectorAll('body *').forEach(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (!/fixed|sticky/.test(s.position) || r.width < innerWidth * 0.8 || r.height < 30 || r.height > 200 || s.visibility === 'hidden') return; if (r.bottom >= innerHeight - 4 && s.position === 'fixed') f = Math.max(f, innerHeight - r.top); if (r.top <= 4) t = Math.max(t, r.bottom); }); return [f, t]; });
+  const second = await at(390, 664, Math.round(664 - foot - top)), desktop = await at(1440, 900, 0);
   await page.evaluate(() => scrollTo(0, 0));
   return { phone, second, desktop };
 }

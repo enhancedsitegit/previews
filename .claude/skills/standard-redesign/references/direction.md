@@ -2,7 +2,7 @@
 
 Left to choose, you will make the page you always make: cream or navy, one photo beside the headline, two buttons, a strip of facts. Each looks fine alone; side by side, a garage, a vet and a barber turn out to be one template in different colours. Owners notice. So the direction isn't chosen from habit. You list what could fit this business, a script deals from the list, and you build what it deals as well as you can.
 
-Start only when the message is written (`message.md`). The direction exists to deliver it.
+Start only when the message is written (`message.md`): the direction exists to deliver it. Read `design.md` §1 to §5 first, and look at the photo sheet (`scripts/photo_sheet.py`): what the photos can carry decides half of this.
 
 ## Contents
 
@@ -15,15 +15,17 @@ Start only when the message is written (`message.md`). The direction exists to d
 
 ## 1. The rut
 
-Write two sentences: the page this trade always gets, and the tasteful opposite you would reach for to avoid it (cream ground, serif headline, one warm accent). Both are out.
+Write two sentences: the page this trade always gets, and the tasteful opposite you would reach for to avoid it (usually a cream or pale ground, a serif headline and one warm accent, all together). Both are out, and so is a dealt direction that has slid back into either.
 
 ## 2. Seven worlds
 
 A **world** is a way of making things look that already exists and that this business's customers know by heart: the way swimming clubs print their certificates, the way a harbour marks its berths, the way seed packets are drawn, the way a town's bus timetable is set. It gives the site its ground, colours, type voices, photo shapes, labels and small marks, all related, which is what makes a design look intended rather than assembled.
 
+**Take each world at its finest.** Every tradition has a cheap version and a beautiful one: the museum's poster, not the supermarket's; the good hotel's key card, not the raffle ticket. The site has to look expensive (`design.md` §1), so write down what makes the best-made version worth keeping, and build that. Handbills, price tags, warning signs and discount posters are out.
+
 **Find them in the customers' lives and the town,** not only in the trade: what they read, collect, play, watch and queue for; the town's buildings, industry, water, sport and signs; the years the business comes from; the graphic traditions of its craft (its notation, manuals, labels, maps). The trade's own tools and paperwork are the first idea everyone has, so at most one world comes from there.
 
-Write at least seven to `<scratch>/worlds.json`, from at least four families (print, signage, transport, sport, household, landscape, textile, architecture, instruments, packaging, broadcast, craft, school, music, food and so on):
+Write at least seven to `<scratch>/worlds.json`, from at least four families (print, signage, books and maps, transport, sport, household, landscape, textile, architecture, instruments, packaging, broadcast, craft, school, music, food and so on):
 
 ```json
 [{ "name": "County swimming certificates",
@@ -35,12 +37,13 @@ Write at least seven to `<scratch>/worlds.json`, from at least four families (pr
    "display": "Petrona", "text": "Work Sans",
    "photo": "square, hung straight on with a wide even border, caption centred under it",
    "marks": "lane lines as dividers; the award's ruled name line under headings",
+   "finest": "the county championship's: heavy paper, one seal, a lot of empty space, small perfect type",
    "trade": false }]
 ```
 
 - **Their identity stays.** The logo is untouched, their main colour stays the main colour or the action colour, and their photos lead. The world is how those are set. A customer of ten years should know at once whose site it is.
 - **A system, not a costume.** Take the proportions, the spacing, the type, the way information is ordered. No paper texture, tape, torn edges, wood grain or props drawn in CSS.
-- **Colour plans differ:** quiet (near-neutral, colour only for the action), committed (their colour carries a third or more of the page), two-colour, drenched (the colour is the ground), photo-led. Grounds differ too: at most two of the seven are cream or warm off-white, and at least two have real colour or depth.
+- **Colour plans differ:** quiet (near-neutral, colour only for the action), committed (their colour carries a third or more of the page), two-colour, drenched (the colour is the ground), photo-led. Grounds differ too: at most two of the seven are cream or warm off-white, and at least two have real colour or depth. A loud colour at full strength is never the ground: use its deep or its soft version, and let the loud one be small.
 - **Faces differ,** one per world: `python3 scripts/deal.py faces` lists open-licence faces by voice, without the ones recent builds used. Look at the name of the business set in each before writing it down.
 
 ## 3. The deal
@@ -52,18 +55,18 @@ python3 scripts/deal.py deal <scratch>/worlds.json --phone "<the business's numb
 
 `--lead` is the kind of the main reason (`message.md` §3); `--has` is what the facts and photos can support (`--help` lists both). It checks the list, then deals **two complete directions,** each with a world, an opening (how the first screen makes its case), a masthead, where the actions sit on a phone, a form for the reasons and a page layout. It leaves out what recent builds used, and everything this business had before.
 
-**Keep what you are dealt.** The combination you wouldn't have picked is the point: working it out is the design. The opening is the boss; the other parts bend to it. When a fact or a photo truly rules a part out, `deal.py redeal` deals that part again and records why. "It would look more usual another way" is not a reason.
+**Keep what you are dealt.** The combination you wouldn't have picked is the point: working it out is the design. The opening is the boss, above all in **what the eye meets first on a phone;** the other parts bend to it, and where two disagree the one named first in the deal wins. When a fact or a photo truly rules a part out, `deal.py redeal` deals that part again and records why. "It would look more usual another way" is not a reason.
 
 ## 4. Two first screens
 
-Build both, as well as each other, in two scratch HTML files outside the delivered folder: real logo, words, photos and faces. The first two phone screens and the first desktop screen of each; no motion, no other sections. **Phone first,** composed for a phone, not a desktop page folded up.
+Build both, as well as each other, in two scratch HTML files outside the delivered folder: real logo, words, photos and faces. The first two phone screens and the first desktop screen of each; what a desktop shows below that can stay rough. No motion, no other sections. **Phone first,** composed for a phone, not a desktop page folded up.
 
 What every first screen delivers, whatever its form:
 
 - **The message, whole:** what `message.md` §5 says the first two screens hold. If the words don't fit the form, change the form, not the message.
 - **Each action once,** on the phone and on the desktop. The header doesn't repeat what sits with the words; once those scroll away, the header or the phone bar takes the action over (`patterns.md` §2 and §4). On a desktop the phone number stands in the header as text you can click.
-- **Someone to feel something about:** a person, a hand at work or the result people come for is on the first phone screen, big enough to read the expression or the detail; if the opening leads with something else (a price list, an object), the person comes in the second.
-- **One thing dominates.** Squint: one element wins, then the eye knows where to go.
+- **Someone to feel something about:** a face, hands at work or the result people come for, on the first phone screen, about a third of it, big enough to read the expression. When the opening leads with a list, a figure or an object, a quarter will do, and the second screen gives the person half. A thumbnail in a corner is not a person.
+- **One thing dominates, with room around it.** Squint: one element wins. Count what's on the phone's first screen: past six separate things (logo, claim, lead, photo, action, one more), take something off.
 - **Type sized to the words:** a three-word claim can run 120px on a desktop and 64px on a phone; a fourteen-word claim is stronger at 64 and 38 than broken over seven lines. The lead is at least 18px on a phone.
 - **The main action is visible at 360×640.**
 - The H1 holds the claim and, somewhere in it, the trade and the town (a smaller first line does it).
@@ -74,11 +77,11 @@ Then take the screenshots at 390×664 and 1440×900, and run
 node scripts/first_screen.js <url A> <url B> --history <skill>/history.jsonl --json <scratch>/first.json
 ```
 
-It prints the words a visitor gets, any action shown twice, and how alike the layout is to earlier builds. Above about 75% on the phone, the layout is one you have made before: change where things sit, not the colours.
+It prints the words a visitor gets, any action shown twice, and how alike the layout is to earlier builds. Above about 75% on either, the layout is one you have made before: change where things sit, not the colours. (A and B being alike doesn't matter; only one of them will exist.)
 
 ## 5. Choose and write it down
 
-Look at the two beside their current site. **Which one would make you call this business?** That one. If it's close, take the one that is less like anything you have seen for this trade. Don't blend the two into something in between. If neither is clearly better than a careful template, list new worlds and deal once more.
+Look at the two beside their current site and ask two questions. **Which one would make you call this business? Which one looks as if it cost five times more than the site they have?** The one that wins both. If they split, fix what the better message lacks in finish: finish can be worked on, a weak message can't. If it's close, take the one less like anything you have seen for this trade. Don't blend the two. If neither looks expensive, or both are flyers, list new worlds and deal once more.
 
 Then write **Direction** in DESIGN.md, short enough to hold in mind while building:
 

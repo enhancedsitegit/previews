@@ -11,13 +11,15 @@ recent builds used (history.jsonl beside this skill's SKILL.md).
   deal.py redeal <deal.json> --part <A|B>.<part> --why "…"      deals one part again, when the facts rule it out
   deal.py keep <deal.json> --chose <A|B> --screens <first_screen.json>   records the finished build for the next ones
 
---lead   what the main reason to choose this business is about: price, person, trust, results, speed, place, method, care, range
---has    what the inputs hold: wide (a sharp photo 2000px wide or more with a quiet area), person (a sharp photo of someone,
-         900px or more), portrait (one person, 500px or more), team (three or more matching portraits), photos (eight or more
-         good photos), pair (a true before and after), place (a striking photo of the premises), reviews (review text you can
-         quote), prices (published), process (stated steps), number (a checkable figure that is itself a reason), object
-         (something of theirs customers hold or read: a report, a card, a board), services (six or more), words (the owner's own
-         published words), visit (customers come to them), hours (confirmed)
+--lead   the kind of the main reason (two only when the top two are equal): price, person, trust, results, speed, place, method,
+         care, range
+--has    what the inputs hold, seen with your own eyes: wide (a photo 2000px wide or more, sharp at that size, with a quiet area),
+         person (a sharp photo of someone, 900px or more), portrait (one person, 500px or more), team (three or more matching
+         portraits), photos (eight or more good photos, at least one a close view of the work), pair (a true before and after),
+         place (premises worth travelling to, not a plain building), reviews (at least one good quote with a name), prices
+         (published), process (stated steps), number (a checkable figure, not a price, that is itself a reason), object (something
+         customers hold or read, that you have a picture of), services (six or more), words (the owner's own published words),
+         visit (customers come to them), hours (confirmed)
 """
 import argparse, colorsys, datetime, hashlib, json, random, re, sys
 from pathlib import Path
@@ -47,32 +49,33 @@ REFLEX = {f.strip().lower() for f in '''Inter, Roboto, Open Sans, Lato, Montserr
 Fraunces, Cormorant, Cormorant Garamond, EB Garamond, Lora, DM Sans, DM Serif Display, DM Serif Text, Syne, Outfit, Plus Jakarta Sans, Manrope, Sora, Urbanist,
 Instrument Serif, Instrument Sans, Bricolage Grotesque, Archivo, Archivo Black, Cinzel, Lobster, Pacifico, Nunito, Quicksand, Figtree, JetBrains Mono, Geist'''.replace('\n', ' ').split(',')}
 
-# How the first screen makes its case. (what the inputs must hold, the reasons it carries best, desktop, phone)
+# How the first screen makes its case: (what the inputs must hold, the reasons it carries best, what the eye meets first on a
+# phone, desktop, phone). The phone order differs on purpose: small line, claim, paragraph, stars, button is a template too.
 OPENINGS = {
-    'claim-as-picture': ('', 'any', 'The claim is the picture: set so large it fills the width, with a photo of a person cut into the line of type where a word ends, and the reasons along its foot.', 'The claim takes the top half in the largest type that fits, the lead under it; the photo starts just above the fold and runs off it.'),
-    'photo-to-the-edges': ('wide', 'any', 'One photo fills the screen edge to edge. The words sit in its quiet part at reading size and the claim is large but not huge; a solid strip along the foot holds the reasons.', 'The phone gets its own crop, filling the screen; a solid panel rises from the foot with the claim, the lead and the action, and the face shows above it.'),
-    'note-to-the-customer': ('words', 'trust person care method', 'A short note to the customer at 24 to 32px, its first line the claim, in the owner\'s own published words, with their photo and name where a signature goes.', 'The note fills the screen like a letter; the face sits small beside the greeting and large in the next screen.'),
-    'pick-your-situation': ('services', 'range speed trust care', 'The claim, then what brings people in, in their words: three to five situations, each a wide row that says what happens here and opens that page.', 'The claim and lead on top; the situations are the lower half and are the way in, so there is no separate button.'),
-    'price-first': ('prices', 'price range trust', 'Their prices are the pitch: the claim over a set of real services and prices, set large like a board, with what a price includes.', 'The claim, one line on what the price includes, then four or five prices with the first two readable before scrolling.'),
-    'straight-answers': ('', 'trust speed price method care', 'The three or four things people ask before choosing (what will it cost, who will do it, how soon, what if it goes wrong), each question small and its answer large.', 'The claim as the first answer, then the questions as short pairs, two of them on the first screen.'),
-    'a-customer-says-it': ('reviews', 'trust person care results', 'One customer\'s sentence is the largest thing on the screen, with their name; the business\'s claim and reasons answer it beside or under it.', 'The quote leads, the business replies in the lead, and the action follows the reply.'),
-    'wall-of-work': ('photos', 'results range', 'The work covers the screen as a tight wall of pieces of unequal size; the words take the place of two or three of them.', 'Two columns of work cut by the edges fill the upper part; the words stand on solid ground below and overlap nothing.'),
-    'before-after': ('pair', 'results method', 'One piece before and after fills most of the screen and can be dragged; the words name what was done and what it means.', 'The pair at full width, then the claim about it, the lead and the action.'),
-    'their-own-object': ('object', 'trust method price', 'The thing customers hold or read (a report, a card, a board, a ticket) is drawn flat and large, and its own fields carry the claim, the reasons and the action.', 'The same object recomposed for a hand: its heading is the claim, its first lines the reasons, its last line the action.'),
-    'how-a-visit-goes': ('process', 'method trust care speed', 'What happens when you come in or call, as three or four moments across the screen, each with its photo or its plain sentence; the claim runs over them.', 'The claim, then the moments as a line you can follow down, the first two on the first screen.'),
-    'the-place-itself': ('place visit', 'place care person', 'The room or the street as the visitor will see it, wide, with the words where a sign would be, and the way to get there as part of the picture.', 'The place fills the top, cropped to its best corner; the words and the address sit under it as one block.'),
-    'the-people': ('team', 'person care trust', 'The people you would deal with stand side by side across the full width, named, with what each is known for; the claim runs above them.', 'The claim and lead, then the people in a row that runs off the edge, with the first two faces large.'),
-    'one-figure': ('number', 'results trust price person', 'One checkable figure at enormous size, with the sentence that makes it matter to the reader set against it.', 'The figure across the full width, the sentence that explains it, then the lead and the action.'),
-    'everything-listed': ('services', 'range price results', 'All they do as one large typographic list that is the page itself; the photo beside it changes with the line you point at.', 'The claim, the lead, then the list at large size running off the fold, each line a way in.'),
-    'the-usual-way': ('words', 'trust method price speed', 'What people usually put up with, set quiet, against what happens here, set loud, line by line. Only things this business has published about how it works.', 'The claim, then the pairs stacked: the usual way in one line, this shop\'s way in the next, larger.'),
-    'three-tall-pictures': ('person photos', 'any', 'Three tall photos side by side, each with one reason as its caption at reading size; the claim runs across the top.', 'The claim, then the three as rows: a square photo and its reason beside it, two rows on the first screen.'),
-    'right-now': ('hours', 'speed place range', 'What a person can do this minute: open or not, how soon, how to get in, with the claim about it; the state of the day sets the words.', 'The state of the day and the claim as one sentence, the lead, then the action that fits this hour.'),
+    'claim-as-picture': ('', 'any', 'words', 'The claim is the picture: set so large it fills the width, with a photo of a person cut into the line of type where a word ends, and the lead along its foot.', 'The claim starts at the top edge in the largest type that fits, a person cut into it; the trade and town close it; the lead is short and low.'),
+    'photo-to-the-edges': ('wide', 'any', 'photo', 'One photo fills the screen edge to edge. The words sit in its quiet part, the claim large but not huge; the reasons run along the foot.', 'The photo, in its own crop, fills the whole screen behind the logo; the words stand on its darkest part or on a panel at the foot, and the face stays clear above them.'),
+    'note-to-the-customer': ('words portrait', 'trust person care method', 'person', 'A short note to the customer at 24 to 32px, its first line the claim, from the owner\'s own published words, with their photo large beside it and their name where a signature goes.', 'The face first, at least a third of the screen, looking at the reader; the note starts beside or under it at 22 to 26px, the claim being its first sentence, not a headline above it.'),
+    'pick-your-situation': ('services', 'range speed trust care', 'list', 'What brings people in, in their words: three to five situations, each a wide row that says what happens here and opens that page; the claim asks the question they answer.', 'The claim is a question of one or two lines; the situations follow at once, large, each a way in; a photo of someone in one of them sits between or behind the rows. No separate button.'),
+    'price-board': ('prices', 'price range trust', 'object', 'The board is the hero: real services and prices set large and beautifully, the claim as its heading, a person at work beside it at full height.', 'A photo of the work or the person across the top third; the board rises over its foot with the claim as its heading and the first three prices.'),
+    'straight-answers': ('', 'trust speed price method care', 'words', 'The three or four things people ask before choosing, each question small and its answer large, set around one photo of the person who answers them.', 'The first question at the top edge and the claim as its answer; the person who would answer it beside or under it, large; the next pair at the fold.'),
+    'a-customer-says-it': ('reviews', 'trust person care results', 'quote', 'One customer\'s sentence is the largest thing on the screen, with their name; the business answers it with its claim and reasons, smaller, beside a photo of the person they praise.', 'The quote starts at the top, large, with the name; the person it is about comes under it, large; the claim and the lead answer it at half its size.'),
+    'wall-of-work': ('photos', 'results range', 'photo', 'The work covers the screen as a tight wall of pieces of unequal size; the words take the place of two or three of them.', 'The work fills the top half in two columns cut by the edges; the words stand on solid ground below and overlap nothing.'),
+    'before-after': ('pair', 'results method', 'photo', 'One piece before and after fills most of the screen and can be dragged; the words name what was done and what it means.', 'The pair fills the top half and can be dragged; the claim is about that piece.'),
+    'their-own-object': ('object', 'trust method price', 'object', 'The thing customers hold or read (a report, a card, a board, a ticket) is drawn flat and large, and its own fields carry the claim, the reasons, a photo and the action.', 'The object fills the screen, recomposed for a hand: its photo slot holds the person, its heading is the claim, its lines the reasons, its last line the action.'),
+    'how-a-visit-goes': ('process', 'method trust care speed', 'photo', 'What happens when you come in or call, as three or four moments across the screen, each with its photo or its plain sentence; the claim runs over them.', 'The first moment is a photo across the top; the claim under it, then the moments as a line you follow down with your thumb.'),
+    'the-place-itself': ('place visit', 'place care person', 'photo', 'The room or the street as the visitor will see it, wide, with the words where a sign would be.', 'The place fills the top half, cropped to its best corner with someone in it if there is one; the words sit under it as one quiet block.'),
+    'the-people': ('team', 'person care trust', 'person', 'The people you would deal with stand side by side across the full width, named, with what each is known for; the claim runs above or below them.', 'The faces come first, two of them large and a third cut by the edge, names under; the claim and the lead follow.'),
+    'one-figure': ('number', 'results trust person care', 'words', 'One checkable figure (years, people, pieces, never a price) at enormous size, set against a photo and the sentence that makes it matter to the reader.', 'The figure across the width with a person standing in or against it, and the claim as the sentence that finishes it.'),
+    'everything-listed': ('services', 'range results', 'list', 'All they do as one large typographic list that is the page itself; the photo beside it changes with the line you point at.', 'One photo as a band at the top, then the list at large size running off the fold, each line a way in; the claim is its first line.'),
+    'the-usual-way': ('words person', 'trust method price speed', 'words', 'What people usually put up with, set quiet, against what happens here, set loud beside a photo of it happening. Only things this business has published about how it works.', 'The usual way in one quiet line at the top, struck by this shop\'s way in large type, the claim; then the photo of it happening.'),
+    'three-tall-pictures': ('person photos', 'any', 'photo', 'Three tall photos side by side, each with one reason as its caption at reading size; the claim runs across the top or the foot.', 'The three stand side by side at the top edge, 45% of the screen, one of them a face; the claim under them; the reasons are their captions on the next screen.'),
+    'right-now': ('hours person', 'speed place range', 'words', 'What a person can do this minute: open or not, how soon, how to get in, with the claim about it, beside whoever will answer.', 'The state of the day and the claim as one sentence, over a photo of the person who will pick up or open the door.'),
 }
 MASTHEADS = {
     'band': 'The logo large in a band of its own, the navigation on a second line under it. Phone: the logo large on its own band, the word Menu at the end of it.',
     'centred': 'The logo in the middle, the navigation split either side. Phone: the logo in the middle, Menu at one side.',
     'rail': 'A narrow column down the left edge holds the logo, the navigation, the address and the action; the page scrolls beside it. Phone: a slim bar with the logo and Menu.',
-    'foot': 'The navigation runs along the foot of the first screen and sticks to the top once it gets there; the logo sits alone above. Phone: the logo alone at the top, Menu in the bar at the foot.',
+    'foot': 'The navigation runs along the foot of the first screen and sticks to the top once it gets there; the logo sits above. Phone: the logo at the top, Menu in a bar at the foot, with the actions when they are docked.',
     'inside': 'No bar at the top: the logo sits at the head of the words, part of the composition, with the navigation small at the far side. Phone: the logo at the head of the words, a round Menu button in the corner.',
     'plain': 'One line: logo, navigation, phone number as text. Phone: the logo and Menu.',
 }
@@ -97,11 +100,11 @@ LAYOUTS = {
     'cells': 'One grid of cells sharing hairlines; sections merge cells into big and small ones instead of sitting in rows.',
     'offset': 'Two unequal columns that swap which is wide, with things starting at different heights and photos crossing the line between them.',
     'centre-line': 'One central measure for words, with photos and tables breaking out of it to both edges.',
-    'sideways': 'Down the page, some sections run sideways past the edge (work, people, reviews) and can be moved by hand.',
+    'sideways': 'Down the page, some sections run sideways past the edge (work, people, reviews) and can be moved by hand; nothing the case depends on sits out of view.',
 }
 SKIP = {'opening': 6, 'masthead': 2, 'actions': 1, 'reasons': 3, 'layout': 2}   # how many recent builds each part avoids
 POOLS = {'opening': OPENINGS, 'masthead': MASTHEADS, 'actions': ACTIONS, 'reasons': REASONS, 'layout': LAYOUTS}
-NEEDS = {'reason-and-witness': 'reviews', 'beside-its-photo': 'person', 'on-the-picture': 'person'}
+NEEDS = {'reason-and-witness': 'reviews', 'beside-its-photo': 'photos', 'on-the-picture': 'photos'}
 LEADS = 'price person trust results speed place method care range'.split()
 TAGS = 'wide person portrait team photos pair place reviews prices process number object services words visit hours'.split()
 
@@ -132,7 +135,7 @@ def recent_faces(rows, n=8):
 
 def check_worlds(worlds, rows, me):
     bad = []
-    need = ['name', 'family', 'from', 'ground', 'colour', 'display', 'text', 'photo', 'marks', 'why']
+    need = ['name', 'family', 'from', 'ground', 'colour', 'display', 'text', 'photo', 'marks', 'why', 'finest']
     for i, w in enumerate(worlds, 1):
         miss = [k for k in need if not w.get(k)]
         if miss: bad.append(f'world {i} ({w.get("name", "no name")}): missing {", ".join(miss)}')
@@ -145,6 +148,8 @@ def check_worlds(worlds, rows, me):
     if sum(bool(w.get('trade')) for w in worlds) > 1: bad.append('more than one world made of the trade\'s own tools or paperwork ("trade": true); keep one')
     pale = [w for w in worlds if (lambda t: t[1] > 0.86 and 25 <= t[0] <= 65 and t[3] > 0.012)(tone(w['ground']))]
     if len(pale) > 2: bad.append(f'{len(pale)} cream or warm off-white grounds ({", ".join(w["ground"] for w in pale)}); two at most')
+    loud = [w for w in worlds if (lambda t: t[3] > 0.6 and 0.36 < t[1] < 0.75)(tone(w['ground']))]
+    for w in loud: bad.append(f'{w["name"]}: {w["ground"]} over a whole page is a flyer; use a deep or a soft version as the ground and keep the loud one small')
     strong = [w for w in worlds if tone(w['ground'])[1] < 0.8]
     if len(strong) < 2: bad.append('fewer than two grounds with real colour or depth (lightness under 80%); a list of pale pages is one page')
     if len({w['colour'].split(':')[0].strip().lower() for w in worlds}) < 3: bad.append('fewer than three colour strategies (quiet, committed, two-colour, drenched, photo-led)')
@@ -166,6 +171,8 @@ def allowed(part, rows, me, has, leads, taken=()):
     pool = POOLS[part]; keys = list(pool)
     if part == 'opening':
         keys = [k for k in keys if all(n in has for n in pool[k][0].split()) and (pool[k][1] == 'any' or set(pool[k][1].split()) & set(leads))]
+        firsts = {pool[t][2] for t in taken if t in pool} | {pool[r[part]][2] for r in rows[-2:] if r.get(part) in pool}   # what the eye meets first differs too
+        keys = [k for k in keys if pool[k][2] not in firsts] if len([k for k in keys if pool[k][2] not in firsts]) >= 2 else keys
     keys = [k for k in keys if all(n in has for n in NEEDS.get(k, '').split())]
     mine = {r.get(part) for r in rows if r['id'] == me}
     fresh = [k for k in keys if k not in taken and k not in mine and k not in {r.get(part) for r in rows[-SKIP[part]:]}]
@@ -177,13 +184,13 @@ def allowed(part, rows, me, has, leads, taken=()):
 
 def text_of(part, k):
     v = POOLS[part][k]
-    return f'{k}\n      Desktop: {v[2]}\n      Phone:   {v[3]}' if part == 'opening' else f'{k}: {v}'
+    return f'{k} (first thing seen on a phone: {v[2]})\n      Desktop: {v[3]}\n      Phone:   {v[4]}' if part == 'opening' else f'{k}: {v}'
 
 
 def show(d):
     for s in 'AB':
         x = d[s]; w = x['world']
-        print(f'\nDIRECTION {s}\n  world     {w["name"]} ({w["family"]}), from: {w["from"]}\n            ground {w["ground"]}; {w["colour"]}; {w["display"]} with {w["text"]}\n            photos: {w["photo"]}; marks: {w["marks"]}')
+        print(f'\nDIRECTION {s}\n  world     {w["name"]} ({w["family"]}), from: {w["from"]}\n            at its finest: {w["finest"]}\n            ground {w["ground"]}; {w["colour"]}; {w["display"]} with {w["text"]}\n            photos: {w["photo"]}; marks: {w["marks"]}')
         for p in POOLS: print(f'  {p:9} {text_of(p, x[p])}')
     print('\nBuild both first screens (references/direction.md §4). Keep the deal; if a fact or a photo truly rules a part out: deal.py redeal <deal.json> --part A.opening --why "…"')
 

@@ -41,7 +41,7 @@ Read each when its step comes, not all at once.
 | `references/direction.md` | Step 5: seven worlds, the deal, two first screens, the choice |
 | `references/pages.md` | Step 6: the page set and each page type |
 | `references/local-search.md` | Step 6, and for the pitch: Google's own words and the build checklist |
-| `references/design.md` | Steps 7 to 10: type, colour, photos, proof, every part of the site, the critique list |
+| `references/design.md` | §1 to §5 at step 5, the rest at steps 7 to 10: type, colour, photos, proof, every part of the site, the critique list |
 | `references/motion.md` | Step 8, last: the motion layer |
 | `references/pitch.md` | Step 11: the owner pitch |
 | `references/patterns.md` | When you build a menu, panel, phone bar, filter or form: tested behaviour code to copy |
@@ -64,11 +64,11 @@ Scripts (Playwright via `require('playwright')`; if it isn't found, set `NODE_PA
 
 1. **Gather.** Given only a name and an identifier, follow `references/gather.md`. Given a brief, check it against the same rules.
 2. **Audit their current site.** `node scripts/audit_site.js <their-url> <scratch>/audit/current/` on the home page and the booking or contact page. Then look at the screenshots and note what the script can't judge (`references/pitch.md` §1). If it reports blocked hosts that serve their fonts or images, ask for them and run it again.
-3. **Research.** `references/research.md`: the buying situation, the review tally, the decision table, the ranked ways to act, and whether customers come to the business.
+3. **Research.** `references/research.md`: the buying situation, the review tally, the decision table, the ranked ways to act, and whether customers come to the business. The decision table goes in DESIGN.md.
 4. **The message.** `references/message.md`: the person choosing, what competitors all say, the reasons with their proof, the claim and the lead, the first two phone screens as plain text, the home page as a list of headings. Don't start designing until the text alone would make you call.
-5. **The direction.** `references/direction.md`: at least seven worlds, `scripts/deal.py`, both dealt first screens built and compared, one chosen and written down. Build nothing else before this choice.
+5. **The direction.** `python3 scripts/photo_sheet.py <photo-dir> <scratch>/sheet` to see what the photos can carry, then `references/direction.md`: at least seven worlds, `scripts/deal.py`, both dealt first screens built and compared, one chosen and written down. Build nothing else before this choice.
 6. **Plan the pages.** `references/pages.md` and `references/local-search.md` §3: each page with its job, its own reason, title, H1 and the "service + town" phrase it is written for.
-7. **Photos.** `python3 scripts/photo_sheet.py <photo-dir> <scratch>/sheet` to see what you have (before step 5, which needs to know), then `scripts/photo_set.py` with a `photos.json` plan (`references/design.md` §5).
+7. **Photos.** `scripts/photo_set.py` with a `photos.json` plan (`references/design.md` §5).
 8. **Build.** Plain HTML, CSS and a little vanilla JS: no frameworks, CDNs, widgets, trackers or icon fonts. `assets/site.css` and `assets/site.js` shared by every page, one folder per page, relative links. Self-hosted woff2 fonts with their licence files. Each page's first load within about 500 KB and 10 requests. The business's JSON-LD on every page (`references/local-search.md` §4). Every page `noindex, nofollow`, a `robots.txt` that disallows crawling, and a footer line saying it's a preview. Motion last (`references/motion.md`), once layout, copy and photos are right.
 9. **Gates.** Serve a folder that holds the site folder and nothing else of yours (a link to the site in an empty folder will do), so the site runs under a path as it will when published and your working files aren't served (`nohup python3 -m http.server <port> --bind 127.0.0.1 > <scratch>/server.log 2>&1 &`; a server started as a time-limited background task stops after about 30 minutes, so check it still answers before each run) and run (`site_check.js` takes three to four minutes for ten pages: start it in the background):
    ```bash

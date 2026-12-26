@@ -31,6 +31,16 @@
 
 A page like the one they have, done a little better, is only noticed when you look. The gap has to be obvious from across the room.
 
+**What looks expensive,** whatever the world:
+
+- **Few things on a screen, with room around them,** and one of them large.
+- **Photography you could stand in:** at least one photo at the full width of the screen or most of its height, well cropped and graded, on the home page and again further down.
+- **A clear step between sizes.** The claim is three to five times the lead, and nothing sits in between by accident: three sizes on a screen, not six.
+- **Large areas are deep, soft or quiet; loud colour is small.** Bright yellow or red from edge to edge, heavy condensed capitals, boxes in every colour: that is a flyer, and it tells people the shop is cheap.
+- **Things line up exactly:** the photo's edge with the text's, baselines across columns, figures in a column by their digits.
+- **The small things are finished:** captions, hairlines, the rating, the menu, the buttons, the footer.
+- **It moves calmly** (`motion.md`).
+
 ## 2. Their identity
 
 - **Collect it** (`gather.md` step 5): the logo and how the name is written; the sign, storefront, van, uniforms; the inside of the place; price boards; old photos; the founding year; the tools and words of the trade; what customers praise.
@@ -41,7 +51,7 @@ A page like the one they have, done a little better, is only noticed when you lo
 ## 3. Type
 
 - **Two families at most:** the world's display face and a text face that reads easily at 17 to 18px. One is fine when it has the range.
-- **The headlines are the image.** Set the claim as large as its words allow: about 72 to 130px on a desktop for a short one, 52 to 76px for a long one; on phones 36 to 64px. Five lines at most on a phone, four on a desktop. Section headings 40 to 80px, varied by what the section needs rather than one size for all.
+- **The headlines are the image.** Set the claim as large as its words allow: about 72 to 130px on a desktop for a short one, 52 to 88px for a long one; on phones 34 to 60px. Five lines at most on a phone, four on a desktop. Section headings 40 to 80px, varied by what the section needs rather than one size for all.
 - **The lead is not small print:** 20 to 26px on a desktop, 18 to 20px on a phone. Body text 17 to 18px, line-height 1.5 to 1.65, lines under about 70 characters. Nothing under 14px.
 - **Fit the face:** a heavy sans at display size wants tight leading (0.9 to 1.0) and tracking (−0.01 to −0.035em); a serif a medium weight, 1.0 to 1.1. Condensed and heavy faces close up the space between words: add `word-spacing` and read the headings at 100%.
 - **Break by phrase.** Two short sentences get their own line each (`display:block` spans in the H1). `text-wrap:balance` on headings, `pretty` on paragraphs.
@@ -52,7 +62,7 @@ A page like the one they have, done a little better, is only noticed when you lo
 
 - **Their colour, used on purpose.** Take it from the logo, sign, van or the place, deepen it if it must hold white text, and use it the way the world's colour plan says, all the way down the page. Colour used timidly everywhere is what makes a site look like a theme.
 - **Five to seven tokens:** ground, second surface, ink, muted ink, line, brand, action. One colour means "act" and is used for nothing else.
-- **A bright sign colour at full strength over a whole screen** reads as a discount shop unless the world really is that loud and the type and spacing are calm. Deepen it, or use it in one block against quiet ones.
+- **A bright sign colour at full strength** belongs on the action, a rule, a tag or one block against quiet ones. Over a whole screen it reads as a discount shop: use its deep or its soft version there.
 - **Neutrals lean to the photos:** warm photos want warm whites, cool ones cool. Two pale tints that nearly match read as a mistake.
 - **Contrast** for every pair in use, at every width, text over photos included: 4.5:1 for text, 3:1 for large text and controls.
 
@@ -174,7 +184,7 @@ A page like the one they have, done a little better, is only noticed when you lo
 
 Each is fine when the content asks for it and a tell when it's there by reflex. Count them on your screenshots:
 
-- a slogan, a photo and two buttons as the whole first screen; the same action in the header and under the headline;
+- a slogan, a photo and two buttons as the whole first screen; the same action in the header and under the headline; on a phone, the stack of small line, claim, paragraph, stars, button;
 - a photo beside the headline, whichever side; a rating card floating on the photo's corner; a pill above the headline; three check marks under the buttons;
 - a strip of facts in cells right under the first screen; a "Find us" heading over an hours table and a map; a services list of hairline rows each ending in an arrow;
 - a small label above every heading, a short bar under it, one word of a headline in another colour or in italics;
@@ -195,17 +205,18 @@ On screenshots at 390 and 1440 (360 for tight spots), for the home page and each
 3. **Owner's eyes.** Beside their current site's first screens, is the difference obvious at a glance, and is it still clearly theirs?
 4. **Not a template.** `first_screen.js --history`: under about 75% alike to every earlier build on the phone? Three random sections with the logo hidden: recognisably this site? No two home sections in the same form?
 5. **Headings only.** Read them in order: do they make the case by themselves?
-6. **People.** Someone with a readable face, large, on the first or second phone screen?
-7. **The deal.** Is the dealt opening, layout and world visible at full strength, or has it drifted back towards a photo beside a headline?
-8. **Tells** (§12): name each one you find. Does each one left carry information?
-9. **Type and colour:** claim as large as its words allow, lead easy to read, clear word spaces, the colour plan kept to the end of the page?
-10. **Photos** (§5): none dark, blurred, soft or above its size; faces whole at 390 and 1440; graded as one set; none twice on a page or large on more than two pages?
-11. **Proof** (§6): beside the reason it proves; quotes word for word; the rating with its count and link; no quote twice on the site? Never correct a quote: if a typo is the first thing you notice, pick another.
-12. **The proof piece** works by touch, keyboard and without JavaScript, and shows the main reason?
-13. **Links and labels:** every heading, link and button says what it holds or leads to; every service reaches its page and the action?
-14. **As a skimming customer:** could any line be taken for an offer or a promise the business never made?
-15. **Honesty:** every claim traceable to the inputs; unconfirmed facts off the page and in Facts to confirm?
-16. **Phones:** composed, not squeezed; the last screen ends with the footer at the bottom edge?
-17. **Visit businesses:** Google Maps one tap away from the menu, the phone bar and the visit section?
-18. **States, local search, motion:** §11, `local-search.md` §3, `motion.md` §6?
-19. **Gates:** `site_check.js`, every quote and the states script pass?
+6. **People.** A readable face, hands at work or the result, about a third of the first phone screen, and large again further down?
+7. **Expensive** (§1): few things per screen, one big photo, three sizes, loud colour small, everything lined up? Would the owner guess it cost five times their current site?
+8. **The deal.** Is the dealt opening, layout and world visible at full strength, or has it drifted back towards a photo beside a headline?
+9. **Tells** (§12): name each one you find. Does each one left carry information?
+10. **Type and colour:** claim as large as its words allow, lead easy to read, clear word spaces, the colour plan kept to the end of the page?
+11. **Photos** (§5): none dark, blurred, soft or above its size; faces whole at 390 and 1440; graded as one set; none twice on a page or large on more than two pages?
+12. **Proof** (§6): beside the reason it proves; quotes word for word; the rating with its count and link; no quote twice on the site? Never correct a quote: if a typo is the first thing you notice, pick another.
+13. **The proof piece** works by touch, keyboard and without JavaScript, and shows the main reason?
+14. **Links and labels:** every heading, link and button says what it holds or leads to; every service reaches its page and the action?
+15. **As a skimming customer:** could any line be taken for an offer or a promise the business never made?
+16. **Honesty:** every claim traceable to the inputs; unconfirmed facts off the page and in Facts to confirm?
+17. **Phones:** composed, not squeezed; the last screen ends with the footer at the bottom edge?
+18. **Visit businesses:** Google Maps one tap away from the menu, the phone bar and the visit section?
+19. **States, local search, motion:** §11, `local-search.md` §3, `motion.md` §6?
+20. **Gates:** `site_check.js`, every quote and the states script pass?
