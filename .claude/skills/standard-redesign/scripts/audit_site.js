@@ -58,7 +58,8 @@ fs.mkdirSync(out, { recursive: true });
       // a number on screen that the page's own code doesn't hold was swapped in by a call-tracking script: it isn't the business's real number
       const tens = t => [...new Set((t.match(/\(?\d{3}\)?[\s.\u00a0-]{0,2}\d{3}[\s.\u00a0-]\d{4}|tel:[+\d().\s-]{10,20}/g) || []).map(x => x.replace(/\D/g, '').slice(-10)).filter(x => x.length === 10))];
       const code = resp ? await resp.text().catch(() => '') : '', shown = tens(await p.evaluate(() => (document.body.innerText || '') + ' ' + [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href')).join(' ')));
-      R.phoneNumbersShown = shown; R.numbersSwappedIn = code ? shown.filter(x => !code.replace(/\D/g, '').includes(x)) : [];
+      R.phoneNumbersShown = shown; const inCode = new Set([...tens(code), ...tens(code.replace(/<[^>]+>/g, '')), ...(code.match(/\d{10,11}/g) || []).map(x => x.slice(-10))]);
+      R.numbersSwappedIn = code ? shown.filter(x => !inCode.has(x)) : [];
       R.lcpSeconds = +((await p.evaluate(() => window.__lcp)) / 1000).toFixed(1);
       R.transferKB = Math.round(bytes / 1024); R.requests = requests; R.failedRequests = failed.slice(0, 10);
       // often this machine's network, not the site: never report these as the site's fault. Tracking and analytics hosts don't change what a visitor sees.
