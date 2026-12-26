@@ -78,7 +78,7 @@ Only findings you can show. Leave out anything the owner can't see or check, and
 - **No jargon.** Not SEO, LCP, schema, NAP, CTA, above the fold, conversion, UX. Say "the first screen on a phone", "how fast it shows up", "the details Google reads", "the button to book".
 - **Numbers exact, with their measure.** "2.8 phone screens down", not "far down". "About 11 seconds", with the conditions in the footnote.
 - **Every claim checkable.** Their reviews quoted word for word with name and source. Published figures with the source and year. Our measurements with the date and method. No invented percentages, no "studies show", no promised results ("more bookings", "rank higher"). "Brings in more customers" is the case we make from evidence, not a number we promise.
-- **Short.** Each block under about 60 words. Aim for 10,000 to 12,000 px tall at 390 px wide in all (about fifteen to eighteen phone screens); if it runs much longer, cut findings and gains before cutting the compares.
+- **Short.** Each block under about 60 words. Aim for 10,000 to 13,000 px tall at 390 px wide in all (about fifteen to twenty phone screens); if it runs much longer, cut findings and gains before cutting the compares.
 
 ## 4. Building it
 

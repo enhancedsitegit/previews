@@ -123,7 +123,8 @@ async function extra(page) {
   page.setDefaultTimeout(ACTION_TIMEOUT);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  page.on('console', m => m.type() === 'error' && errors.push(m.text()));
+  // Errors from another site's embed (a map's tiles) are that site's, not the page's: count only this site's own.
+  page.on('console', m => { if (m.type() !== 'error') return; const src = (m.location() || {}).url || ''; if (src && !src.startsWith(new URL(url).origin)) return; errors.push(m.text()); });
   await page.goto(url, { waitUntil: 'load' }); await settle(page);
   await shot(page, '00-top');
 
@@ -234,7 +235,7 @@ async function extra(page) {
     ok(noRing.length === 0, `${label}: focus ring on every tab stop` + (noRing.length ? ' — missing on: ' + [...new Set(noRing)].join(', ') : ''));
     ok(faint.length === 0, `${label}: focus ring contrasts with the band behind it (≥ 3:1)` + (faint.length ? ' — faint on: ' + [...new Set(faint)].join(', ') : ''));
     if (p === dpage) for (const tone of ['light', 'dark']) {
-      if (picks[tone] === undefined) { console.log(`NOTE no focusable control sits on a ${tone} band, so no focus-${tone}.png`); continue; }
+      if (picks[tone] === undefined) { console.log(`NOTE no focusable control sits on a ${tone} band, so no focus-${tone}.png (fine when the design puts none there)`); continue; }
       await dpage.keyboard.press('Tab');   // keyboard mode, so the next focus() shows :focus-visible
       await dpage.evaluate(i => { const el = document.querySelector(`[data-st-i="${i}"]`); el.focus(); el.scrollIntoView({ block: 'center' }); }, picks[tone]);
       await settle(dpage);

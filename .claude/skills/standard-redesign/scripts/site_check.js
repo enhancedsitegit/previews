@@ -79,7 +79,10 @@ const desktopLayout = () => {
   const ruledQuotes = ruled.length > 2 ? [`${ruled.length} quotes with a rule down the left`] : [];
   const h1 = document.querySelector('h1'), hb = h1 && h1.getBoundingClientRect();
   const heroImg = hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight && r.right >= innerWidth - 2 && r.left > innerWidth * 0.3 && r.left < innerWidth * 0.7 && r.height > innerHeight * 0.45 && hb.right <= r.left + 8 && hb.top < r.bottom);
-  const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`] : [];
+  const acts = hb ? [...document.querySelectorAll('main a, main button')].filter(vis).map(e => e.getBoundingClientRect()).filter(b => b.top > hb.top && b.bottom < innerHeight) : [];
+  const framed = !heroImg && hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight * 0.6 && r.left > innerWidth * 0.45 && r.width > innerWidth * 0.2 && r.height > innerHeight * 0.4 && hb.left < r.left - 200 && acts.some(b => b.right <= r.left + 8 && b.bottom > r.top && b.top < r.bottom));
+  const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`]
+    : framed ? [`the claim and buttons sit left of one framed photo in the right half (from about ${Math.round(framed.left / innerWidth * 100)}% of the width)`] : [];
   const h1px = h1 ? Math.max(...[h1, ...h1.querySelectorAll('*')].filter(vis).map(e => parseFloat(getComputedStyle(e).fontSize))) : 0;
   return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero, h1px };
 };
@@ -219,7 +222,7 @@ const LEAK = [
     await p.setViewportSize({ width: 390, height: 844 });
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §12)`));
     dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (design.md §5)`));
-    if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); build it around what only this business has, or say in DESIGN.md why this split is the concept (design.md §6)`));
+    if (pg === pages[0] || pg === '') (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen is the house default (${x}); nearly every build lands here, so build it around what only this business has (one of your other trial forms, design.md §15), or say in DESIGN.md why the concept needs this layout (design.md §6)`));
     if ((pg === pages[0] || pg === '') && dl.h1px && dl.h1px < 80) should.push(`/${pg}: at 1440, the H1's largest type is ${Math.round(dl.h1px)}px; set the claim at 88px or more, with the trade and town as a smaller first line, and shorten the claim if it won't fit (design.md §3, §6)`);
     (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; the ground plus one second tint, and the brand's colours as bands; near-identical tints blur into each other (design.md §4)`));
     (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (design.md §14)`));
