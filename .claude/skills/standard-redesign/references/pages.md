@@ -58,7 +58,7 @@ The home page follows the decision table's order (`research.md` §7) and sends p
 - The signature section ends with a link to the work page, if there is one.
 - The people section keeps the photo and the strongest quote and links to About, where the full team and history live.
 - The visit section keeps the address, hours and map and links to the visit page.
-- The FAQ keeps four or five general questions.
+- The FAQ keeps four or five general questions; when the page's sections already answer them, it goes.
 
 ## 5. Service pages
 
