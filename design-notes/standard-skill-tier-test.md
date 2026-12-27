@@ -278,3 +278,17 @@ Also learned:
 - A photo of one person beside "the vet who…" says that person is the vet.
 
 The skill gets rebuilt on this once the look is approved.
+
+**Round 42, "clean" turns out to be a template too.** On the two hand-made pages: yes, rebuild the skill around this look, "but make sure you are careful not to make it a template. Especially the landing page add unique elements… which right now they do." Fair: both opened with a headline, a rounded photo and two buttons, then tiles, a portrait, a coloured review band, steps and a closing panel.
+
+So there are two halves, and the skill now says it that way: a **base** that is the same discipline for everyone (white, their colour, whole bright photos, plain bold type, few forms), and **three moments** on the home page made of material only that business has. Done by hand first, on three businesses:
+
+| | Opening | Motif, reused | Signature |
+|---|---|---|---|
+| Vet | The paw from the logo, filled with their pets and a technician holding a puppy | Oval toe shapes hold the service photos; paw prints cross the review band | A trail of prints over "Some people drive an hour to see us" |
+| Plumber | The ribbon from the logo carries the photo's lower edge | The same curve starts the blue band; services hang on a pipe ending in a drop | Eight phone icons, seven missed, one answered |
+| Auto shop | All eleven staff standing on the yellow and blue stripe painted on the waiting room wall | The stripe closes the page above the footer | Three brake pads, green, yellow and red, at their real thresholds |
+
+What it took each time was looking, not inventing: the logo at 600px, the portraits in a row, the photos of the rooms. The stripe on the wall had been in the photos through ten earlier builds.
+
+In the skill: `direction.md` rewritten (material list, eight ways to make an opening, the swap test, motif, signature, the page's own order), `design.md` rewritten around the calm base, the random deal and its worlds removed, `history.py` to keep builds apart. Gate rules that pushed pages the wrong way are gone (photo beside a headline flagged only when it is a plain one, portrait line-ups and centred halves allowed) and new ones flag tinted pages, more than three bands, more than two band colours and sliced photos.
