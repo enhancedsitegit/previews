@@ -101,7 +101,16 @@ const desktopLayout = () => {
     const a = r.width / r.height, n = i.naturalWidth / i.naturalHeight, shown = Math.min(a / n, n / a);
     if (shown < 0.6 && r.width < innerWidth * 0.98) sliced.push(`${(i.currentSrc || i.src).split('/').pop().split('?')[0]} shows ${Math.round(shown * 100)}% of itself in "${head(i)}"`);
   });
-  return { emptyCol: [...new Set(emptyCol)], smallPhoto, tints, ruledQuotes, plainHero, colour: [...ground, ...loud, ...many], sliced };
+  // a headline cut into pieces around a photo, and paragraphs set against the right edge
+  const pieces = [];
+  const top1 = document.querySelector('main h1');
+  if (top1)   /* judged by its text: a headline set with display:contents has no box */ {
+    const em = parseFloat(getComputedStyle(top1).fontSize), w = document.createTreeWalker(top1, NodeFilter.SHOW_TEXT), rs = [];
+    while (w.nextNode()) { if (!w.currentNode.textContent.trim()) continue; const g = document.createRange(); g.selectNodeContents(w.currentNode); rs.push(...[...g.getClientRects()].filter(r => r.width > 8)); }
+    if (rs.some(a => rs.some(b => b.left - a.right > em * 0.6 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > em * 0.4 && !rs.some(c => c !== a && c !== b && c.left >= a.right - 2 && c.right <= b.left + 2 && Math.abs(c.top - a.top) < em * 0.5)))) pieces.push('the headline is split into separate pieces; set it as one block');
+  }
+  document.querySelectorAll('main p').forEach(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (vis(e) && /right|end/.test(s.textAlign) && s.direction !== 'rtl' && r.width > 140 && r.height > parseFloat(s.lineHeight) * 1.8) pieces.push(`"${e.textContent.trim().slice(0, 40)}" is a right-aligned paragraph; set it left`); });
+  return { pieces, emptyCol: [...new Set(emptyCol)], smallPhoto, tints, ruledQuotes, plainHero, colour: [...ground, ...loud, ...many], sliced };
 };
 
 const phoneAlign = () => {
@@ -245,7 +254,7 @@ const LEAK = [
     if (off.length) should.push(`/${pg}: at 320, ${off.join(', ')} ${off.length > 1 ? 'run' : 'runs'} off the right edge; size it to the screen`);
     await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
-    const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], tints: [], ruledQuotes: [], plainHero: [], colour: [], sliced: [] }));
+    const dl = await p.evaluate(desktopLayout).catch(() => ({ pieces: [], emptyCol: [], smallPhoto: [], tints: [], ruledQuotes: [], plainHero: [], colour: [], sliced: [] }));
     // the first screens: every action once, the message there, the layout not one an earlier build used
     const home = pg === pages[0] || pg === '', fs1 = await measure(p).catch(() => null);
     if (fs1) {
@@ -262,16 +271,17 @@ const LEAK = [
         if (read && read.quotes > 6) should.push(`/${pg}: ${read.quotes} customer quotes on the home page; keep the four to six that prove something, one beside each thing (design.md §6)`);
         if (two < 45) should.push(`/${pg}: the first two phone screens hold ${two} words together; the second makes the case, with three to five reasons and their proof (message.md §5)`);
         reads.push(`**First phone screen.** ${fs1.phone.h1}`, `> ${fs1.phone.support.join(' ') || '(no words besides the headline)'}`, `Actions: ${Object.entries(fs1.phone.actions).map(([k, v]) => `${k} ×${v.length}`).join(', ') || 'none'}. Photo: about ${fs1.phone.photo}% of the screen.`, '', '**Second phone screen.**', `> ${fs1.second.support.join(' ')}`);
-        const past = fs.existsSync(HISTORY) ? fs.readFileSync(HISTORY, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone) : [];
+        const past = fs.existsSync(HISTORY) ? fs.readFileSync(HISTORY, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone).slice(-7) : [];   // the last six, and this one if it is recorded
         const near = past.map(h => ({ h, a: alike(fs1.phone.grid, h.phone), d: alike(fs1.desktop.grid, h.desktop) })).filter(x => !(x.a > 0.995 && x.d > 0.995)).sort((x, y) => y.a - x.a)[0];   // itself, once recorded
         if (near) reads.push('', `Layout against ${past.length} earlier builds: the nearest is ${Math.round(100 * near.a)}% alike on the phone, ${Math.round(100 * near.d)}% on the desktop.`);
         const wide = past.map(h => ({ h, d: alike(fs1.desktop.grid, h.desktop), a: alike(fs1.phone.grid, h.phone) })).filter(x => !(x.a > 0.995 && x.d > 0.995)).sort((x, y) => y.d - x.d)[0];
         if (wide && wide.d > 0.75) should.push(`/${pg}: at 1440×900, the first screen is laid out ${Math.round(100 * wide.d)}% like an earlier build (${wide.h.date}: ${wide.h.opening || wide.h.way || 'no opening on record'}); change where things sit (direction.md §6)`);
         if (fs1.phone.photo < 15 && fs1.second.photo < 30) should.push(`/${pg}: a phone visitor sees almost no photo in the first two screens (${fs1.phone.photo}% and ${fs1.second.photo}%); people answer to people, so give a face or the work real room (direction.md §6)`);
-        if (near && near.a > 0.75) should.push(`/${pg}: at 390×664, the first screen is laid out ${Math.round(100 * near.a)}% like an earlier build (${near.h.date}: ${near.h.opening || near.h.way || 'no opening on record'}); change where things sit, not the colours (direction.md §6)`);
+        if (near && near.a > 0.75) (near.a > 0.85 ? must : should).push(`/${pg}: at 390×664, the first screen is laid out ${Math.round(100 * near.a)}% like an earlier build (${near.h.date}: ${near.h.opening || near.h.way || 'no opening on record'}); change where things sit, not the colours (direction.md §6)`);
       }
     }
     await p.setViewportSize({ width: 390, height: 844 });
+    (dl.pieces || []).forEach(x => should.push(`/${pg}: at 1440, ${x} (design.md §3, §11)`));
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §11)`));
     dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it larger or leave it out (design.md §5)`));
     if (home) (dl.plainHero || []).forEach(x => should.push(`/${pg}: at 1440, the opening is ${x}, the layout every business has; let its shape, its line or its people make the opening theirs (direction.md §2)`));

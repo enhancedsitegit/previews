@@ -42,7 +42,7 @@ The opening is the first thing an owner compares with the last site they saw, so
 | `line` | A curve, stripe or edge from their logo or walls that runs through the opening, cuts the photo and carries on down the page | A logo or a place with a strong line, a bright photo |
 | `line-up` | The real set standing together as one picture: the team, the vans, the cakes, the finished chairs | Five or more photos taken alike |
 | `object` | One thing of theirs or of the customer's, large and clean, that does part of the layout's work | A sharp photo of it on a plain ground, or a drawing simple enough to do well |
-| `picture` | One photo good enough to be the whole opening, with their edge, their lettering or their own words in it | A photo 2000px wide with a quiet area, a person or the result in it |
+| `picture` | One photo good enough to be the whole opening, with their edge, their lettering or their own words in it; or two of theirs that say one thing together | A photo 2000px wide with a quiet area, a person or the result in it; for a pair, the same light, scale and direction |
 | `lettering` | Their own word or name as the picture, with people or work in and around it | A short word that already means something to a customer. Never the founding year |
 | `change` | Before and after, as the opening | A true pair, taken from the same angle |
 | `tool` | The first thing the customer does, drawn from their material: point at what hurts, pick the room, enter the town | A question with four to six answers that sends people to the right page |
@@ -97,7 +97,7 @@ Measure and photograph both:
 node scripts/first_screen.js <url A> <url B> --history <skill>/history.jsonl --json <scratch>/first.json --shots <scratch>/first
 ```
 
-It prints the words a visitor gets, any action shown twice, and how alike the layout is to earlier builds. Above about 75%, set yours beside what the record says of that build (its opening and its order; the page itself isn't here): if a stranger would feel they're related, change where things sit; if they plainly differ, keep yours and say so in DESIGN.md.
+It prints the words a visitor gets, any action shown twice, and how alike the layout is to earlier builds. The script compares the last six builds. Above 85% on the phone, change the order: what comes first, where the picture sits, what the picture is. From 75% to 85%, set yours beside what the record says of that build (its opening and its order; the page itself isn't here): if a stranger would feel they're related, change where things sit; if they plainly differ, keep yours and say so in DESIGN.md.
 
 Then look at the two beside the business's current site, and answer in this order:
 

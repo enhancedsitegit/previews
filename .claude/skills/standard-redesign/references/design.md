@@ -49,7 +49,7 @@ When beauty and cleverness disagree, beauty wins. An owner forgives a plain sect
 
 - **One family, two at most.** A clean, friendly face with real weight in its bold, close in feeling to the lettering in their logo: round logo, rounder face; square logo, squarer face; a shop with a carved old sign can carry a sturdy slab or serif in its headlines, with a sans for the text. `python3 scripts/history.py show` lists good open-licence faces by feeling, without the ones recent builds used. Set the headline in three of them before choosing.
 - **Sizes.** Headline 36 to 42px on a phone, 56 to 72px on a desktop. Section headings 30 to 34px and 42 to 50px, all the same. Text 17 to 18px, line-height 1.5 to 1.6. Small print 15 to 16px, nothing under 14. That is the whole scale.
-- **Headline:** bold (600 to 700), line-height 1.05 to 1.12, tracking about −0.02em. Three lines on a phone, four at most; two or three on a desktop. Longer than that, and the claim needs cutting.
+- **Headline:** bold (600 to 700), line-height 1.05 to 1.12, tracking about −0.02em. Three lines on a phone, four at most; two or three on a desktop. Longer than that, and the claim needs cutting. It is one block, read in one go: never split around a photo or into two columns, however well the halves match the picture.
 - **Its strongest words may take the brand colour:** the ones that carry the reason, in one place, never a random word.
 - **The lead** is one short paragraph, 17 to 19px on a phone, 19 to 21px on a desktop, in a softer ink. Two or three lines.
 - **Short paragraphs everywhere.** On a phone three or four lines, then a picture, a heading or space.
@@ -174,7 +174,7 @@ The photos make or break the page. Choose them before the layout.
 
 - **One column width** (about 1120 to 1200px), 20px at the sides on a phone. Everything hangs on its edges, except full bands and the opening.
 - **One space between sections:** about 72px on a phone, 112px on a desktop, everywhere. Inside a section: 12 to 16px from heading to text, 24 to 32px to what follows.
-- **Balance.** Two halves end together or are centred on each other. No half-empty card, no row with a hole, no photo twice the weight of its text. A section's heading and what it heads share one alignment: both centred or both left.
+- **Balance.** Two halves end together or are centred on each other. No half-empty card, no row with a hole, no photo twice the weight of its text. A section's heading and what it heads share one alignment: both centred or both left. Nothing is right-aligned except numbers in a table, and no text leaves the page's side margins.
 - **Phones first,** and composed: photo, heading, a line or two, the link. Nothing overflows at 320. Five or more choices become a list. Wide things get a phone form of their own.
 - **Few controls:** two button styles, one height. Buttons for the main actions, text links elsewhere.
 - **Nothing repeats:** no sentence twice on a page, no fact in three sections, no second hours table.
