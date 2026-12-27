@@ -253,3 +253,28 @@ What the round changed: a claim can't hang on a name the reader hasn't met; no e
 - **By eye:** beside the first design, nobody would take them for one template: type, ground, arrangement and claim all differ, on the desktop and the phone. A is the calmest, B has the best words and opens on a boiler on the phone. Neither can be better than its photos: a van and two boilers.
 
 **Fixed after it:** a role that only customers describe can carry the claim without names, once two recent reviews agree, and is the first thing to confirm; a face painted on a van belongs to the van; the claim is about twice the lead on a phone; the deal says which worlds were left out and how many openings are really free. A business with few photos had only two fresh openings left, so three join that need words and facts alone: one customer's true story, promises paired with the customers who saw them kept, and the towns they cover. A fourth, a drawing of the house cut through, was tried and dropped: drawn in code it looks like clip art, and it puts a diagram where a person belongs. The three new openings have been dealt but not yet built.
+
+**Round 41, the owner of Enhanced Site opens the three published sites on a phone.** The verdict: "The designs are ugly. And they feel convoluted. And they dont look balanced. And the use of colors is a disaster." Two sites were given as the example of images and colours done well: californiahvacs.com and veg.com. Every gate had passed and the notes above called the same pages strong, so neither the gates nor my eye measure beauty.
+
+Measured at 390px, full page:
+
+| | The two examples | Our three |
+|---|---|---|
+| Ground | White, or white and one very pale grey | The whole page tinted: navy, teal, or sage and cream |
+| Loud colour | One or two brand colours, on buttons, a few words and one or two full bands | Three to five grounds that keep swapping |
+| Photos | Whole, bright, rounded, the full column wide, never covered or cut; people and animals facing us | Small, sliced by rows, half a column wide, tabbed over, or dark |
+| Section forms | Three or four, repeated: heading, a line or two, picture or cards | A new structure each time: tab letters, a gauge, a picker, ledgers, frames |
+| Headline | Says the trade and place in plain words | A riddle first, the trade in small type |
+| Words between pictures | One short paragraph | Whole screens of type |
+
+**The cause is the skill.** It makes the builder invent themes, deals two at random, demands grounds with "real colour or depth", rewards odd structure and says to keep what was dealt. It treated different as the goal. The visitor should notice the people, the offer and the button, and never the theme.
+
+**Two home pages designed by hand to test the opposite** (the vet and the plumber; not published): white ground, one brand colour taken from the logo, one plain bold sans, whole photos in one corner shape, the trade and town in the headline with the key words in the brand colour, four section forms, one coloured band for the reviews. They still differ from each other: photo below the words against photo on top (behind the words on a desktop), pills against square buttons, photo tiles against icon rows, a map against a list of towns.
+
+Also learned:
+- The plumber's own website had a bright picture of a smiling woman on her phone. Earlier builds dismissed it as stock and led with a dim van. Pictures a business already uses on its site are the first place to look; the owner confirms the licence.
+- `height` attributes on images without `height:auto` in the CSS crop the photo to the attribute.
+- Star rows must show the real average, not five full stars.
+- A photo of one person beside "the vet who…" says that person is the vet.
+
+The skill gets rebuilt on this once the look is approved.
