@@ -1,263 +1,202 @@
-# Spring Glen Veterinary Clinic: Standard site
+# Spring Glen Veterinary Clinic: the new site
 
-Preview of a proposed new website for Spring Glen Veterinary Clinic, 1632 Whitney Ave, Hamden, CT 06517, (203) 248-2104. Built 23 December 2026. The brief, audit, checks and working files are outside this folder.
+1632 Whitney Avenue, Hamden, Connecticut, (203) 248-2104. Facts read 2026-12-26. Google category: Veterinarian (the home page's title says "Vet for Dogs and Cats in Hamden, CT"). Ten pages, plus a page for the owner in `pitch/`. Everything is a preview: `noindex`, `robots.txt` disallows crawling, and the request form sends nothing yet.
 
-## The job
+## Message
 
-A pet owner in Hamden (often new to the area, or unhappy with their last vet) is choosing where to take a dog or cat. The site has to make them trust this clinic in the first screen (the Google rating, the people, how they explain things) and make starting easy: an existing client books in the Pet Portal, a new client calls or sends a request, everyone can open the clinic in Google Maps in one tap and sees whether it is open right now (it closes every day for lunch).
+### The person choosing
+- **What just happened.** She moved to Hamden this autumn and her dog has a raw patch he won't stop licking. She typed "vet near me" and has four clinics open. (Four of the 50 surveys we could read are from people new to the area; one describes exactly this.)
+- **What else she could do.** Pick the clinic with more stars, one that opens on Saturday, drive back to the old vet two hours away, or wait and see.
+- **What she's afraid of.** Agreeing to a long list of tests she doesn't understand, feeling hurried, and a dog who has to be dragged through the door next time.
+- **What she wants to feel.** That she knows what's wrong, why this is the plan, and that he'll be fine going back.
+- **What would settle it.** People who could go anywhere and still drive an hour, saying why.
 
-## Research
+### What the others say
+The sites of three other Hamden clinics couldn't be opened from this session's network, so only their Google listings were read. Their ratings run from below ours to slightly above it, and two of them show Saturday hours. So the rating and the hours can support the case here, but can't be the reason.
 
-### Buying situation
+### Decision table
+Counts come from reading all 50 readable client surveys (Nov 2020 to Apr 2021).
 
-| Question | Answer |
-|---|---|
-| Urgency | Mostly planned (wellness, vaccines, dental, surgery); sometimes a sick pet "pronto" (LindP, 2020). No published emergency service: the old emergency page is gone. |
-| Where | At the clinic, 1632 Whitney Ave. Customers come to it: Directions, hours and the map matter. |
-| One-off or ongoing | Ongoing: a relationship over a pet's life ("taken care of our sheepdogs for 30 years", MariM, 2020). |
-| Prices | Not published. One survey complaint about a quote lower than the bill (JacqE, 2020). Payment policy and CareCredit are published. |
-| Risk | Health of a family member; licensed profession; anesthesia for dental and surgery. |
-| How they feel | Worried about the pet, sometimes nervous ("i was so nervous", AmanM, 2021); new to the area and looking for a vet they can trust. |
-| Who decides | The owner, often a family; pets have names in almost every review. |
-| How they compare | Ask other dog owners (AmanM), read reviews, compare with past vets ("treatment plans involve doing the most extensive, and expensive, procedures", BriaD, 2020). |
-
-### Reviews (newest 50 post-visit surveys, 5 Nov 2020 to 19 Apr 2021; Google review text is not visible signed out)
-
-Counted with `review_tally.py`, then checked by reading each hit:
-- Dr. Mags named in 11 of 50.
-- Explaining and taking time (explained, summarized, re-explain, spent a lot of time, explanations, answered my questions): 7 of 50 (AnnR, AmanM, JohnW, BriaD, JacqE, CarlJ, DianS).
-- New clients or new to the area: 9 of 50 (JohnW, DianS, JacqE, WendM 26 Nov, AlecD, ElsyR, LindP, BriaD, AmanM).
-- Drive a long way to come: 3 of 50 (EverW from Torrington, SaraJ "almost an hour", WendM "an hour away"); the tally's 4th hit ("Drive up appointments") is a false match.
-- 15 of 50 mention curbside care during COVID; none of those are quoted.
-- Ratings: 49 five stars, 1 four stars.
-- Lower notes: JacqE (quoted $140, charged $220, "I would have appreciated an update on price"). AlexG and JohnW missed being in the room (COVID).
-- Named staff: Dr. Mags (11), Kayla (1, JoeS), Sarah (1, LoisD, an adoption, personal), Dr. Cosgrove (2) and Deena and Sophia (1): the last three are not on the current team page, so they are not on the site.
-
-Published evidence used: BrightLocal Local Consumer Review Survey 2026 (68% only use businesses rated 4 stars or higher; 92% care about star ratings; 44% care that reviews were posted in the last month; 54% go on to the website after reading positive reviews; 89% expect responses, 42% unlikely to use a business that never responds). Nielsen Norman Group, "Trustworthy Design" (up-front disclosure, current content) and "Photos as Web Content" (real people studied, stock ignored).
-
-### Decision table (ranked)
-
-| # | Customer question | Evidence | The site's answer | Where |
-|---|---|---|---|---|
-| 1 | Do other pet owners trust them? | Google 4.6 from 340 reviews (23 Dec 2026); BrightLocal 68% use only 4+ stars; 49 of the newest 50 surveys gave five stars | Rating with stars, count and link in the first screen of every page; compact again beside the people section (every readable review is over two years old, so no rating band of its own; dated quotes carry the proof, composition §3) | Hero; people section; header area of inner pages |
-| 2 | Will the vet explain things and not rush or upsell? | 7 of 50 surveys praise explanations and time; BriaD on "practical" vs "extensive, and expensive" plans; own words: "all of your questions will be addressed" | H1 "A Hamden vet for dogs and cats who takes the time to explain"; Dr. Mags section with two dated quotes on explaining (JohnW, BriaD) | First screen; section 2 |
-| 3 | Who will treat my pet? | Dr. Mags named in 11 of 50; team page lists four people with photos; NN/g | Dr. Mags shown large with what clients say; the team on About | Section 2; About |
-| 4 | Do they take new patients, and how do I start? | 9 of 50 surveys are new clients; own words "If you’re new to Southern Connecticut…"; the Pet Portal is for existing clients only | "New here?" section with the first visit in their own steps and a new client's quote; the booking page has the portal for clients and a request form for new ones | Section 5; Book page |
-| 5 | Do they do what my pet needs? | Service pages on their site; "no two pets are exactly the same" | Signature: the Dog / Cat care guide (what a visit covers for that animal, the core vaccines from their list), then service rows to one page per service | Sections 3 and 4; service pages |
-| 6 | Are they open now, where, can I park? | Mon–Fri 9–5, closed 1–2 daily for lunch, weekends closed (site, every page; Google shows Wednesday 9–1, 2–5); wheelchair accessible parking lot and restroom (listing); old site has hours 5.5 phone screens down | Open-now status with lunch break in the first screen; hours table with today marked; address, Directions, map, parking | Hero; section 6; Visit page |
-| 7 | What will it cost, how do I pay? | JacqE's quote vs bill; payment policy and CareCredit published | Payment in full at the visit, the cards, cash and CareCredit, in plain words; no prices invented | Visit section, Book page, FAQ |
-| 8 | Can I get refills and food? | In-house pharmacy, online order forms, online store, price match "call for details" | Pharmacy page | Services; Pharmacy page |
-
-### Ways to act (ranked)
-
-1. **Book a visit** (primary, every page): goes to the Book page, which sends existing clients to the Pet Portal and gives new clients a request form. The portal's own login is the only working online system, and it only serves people already on file.
-2. **Call (203) 248-2104** (secondary): answered in clinic hours; the fastest way to be seen.
-3. **Directions** (Google Maps, name and full address): in the first screen, the phone menu and the phone bar.
-Phone bar: Book, Call, Directions (icon and word).
-
-## Design direction
-
-### Identity material found
-- Logo (home header, springglenvetclinic.com, 251×80 only): a grey paw print whose pad holds a teal dog silhouette and a light-blue cat silhouette, the name in a soft teal book serif.
-- Colours from the logo: teal #68B0B0 (the dog), sky #A9D6EE (the cat), paw grey #D0D0D0.
-- Their words: "no two pets are exactly the same, so they shouldn’t all be treated the same", "“Cookie cutter” care isn’t something you’ll find here", "better known as Dr. Mags", "compassion and professionalism with love and even some fun".
-- Their photos: the cat in a window (Google cover photo, posted by the clinic, Aug 2024); four team portraits, each holding a patient (site, 2022); a staff member with a golden puppy (home page).
-- Place: Whitney Avenue in the Spring Glen part of Hamden, "a couple miles from Lake Whitney".
-
-### Concept
-**The dog and the cat in their logo, side by side.** The logo puts a teal dog and a sky-blue cat together in one paw; the site does the same: the first screen is split into the logo's teal and sky, a dog's photo on the teal side and a cat's on the sky side, one headline across both. Teal keeps meaning dogs and sky keeps meaning cats in the signature Dog / Cat care guide. The type echoes their book-serif wordmark. Personal and neighbourly, never cookie-cutter: every claim is theirs or their clients'.
-
-What it decides:
-- **Type:** a book serif for display (Newsreader, upright, medium weight) answering the serif in their wordmark; a friendly, open sans for reading (Figtree).
-- **Colour:** teal and sky from the logo at full strength in the two halves (hero, closing band); deep teal for the action; a deep teal-ink for the one dark band and the footer; white plus one pale sky tint.
-- **Photos:** daylight snapshots shown at their own size in tall rounded frames, faces and paws whole; no cut-outs, no stock.
-- **Shape language:** pills for everything you press; photos in rectangles with a 20px radius; information in hairline cells, square.
-- **The one device:** the teal / sky pair, used in the hero split, the Dog / Cat guide and the closing band. Nowhere else.
-
-### References
-Skipped: the brief is to work from the business's own material, and looking up other practices' sites wasn't needed to judge this one (direction.md §4 marks it optional).
-
-### Type
-- Display: **Newsreader** (variable, weight 500 for headings). A transitional book serif like the logo's lettering, with a sturdy medium weight at large sizes. Upright only.
-- Text: **Figtree** (variable, 400/600). Open, friendly, very readable at 17–18px, with plain figures for the phone number and hours.
-- Scale (phone / desktop): H1 40 / 84; section H2 34 / 52; H3 22 / 26; lead 18 / 21; body 17 / 18; small 15 / 15. Nothing under 14px.
-
-### Colour
-
-| Token | Hex | From | Use | Contrast |
-|---|---|---|---|---|
-| --dog | #68B0B0 | logo dog | hero and closing left half | ink on it 6.2:1 |
-| --sky | #A9D6EE | logo cat | hero and closing right half; action on the dark band | ink on it 10.0:1; on --deep 8.1:1 |
-| --teal | #1D6A6C | logo teal, deepened | primary buttons, phone bar, links | white on it 6.3:1 |
-| --deep | #10393B | teal, darkest | signature band, footer | white on it 12.6:1 |
-| --ink | #182628 | | text | 15.6:1 on white |
-| --muted | #4A5B5E | | secondary text (white and tint only, never on the halves) | 7.1:1 on white, 6.4:1 on tint |
-| --tint | #E8F4FA | sky, pale | one band per page at most | |
-| --line | #D3DFE2 | paw grey, cooled | hairlines | |
-
-### Photos
-
-| Photo | Where | Crop | Why |
+| Customer question | Evidence | The site's answer | Where |
 |---|---|---|---|
-| Cat in the window (Google cover, owner's) | Home hero, sky side | 4:5 crop from x 792 (right of the flag, which hangs across the window's top-left), ears whole; shown square on phones | The sharpest photo they have, and theirs. The flag can't share a frame with the ears (their tips sit higher than its lower edge), so every crop starts right of it. Shown at most 290px wide (442px file). |
-| Sara with a white puppy | Home hero, dog side (4:5, square on phones); About (whole) | Around her face and the puppy | A person with a patient, no mask, not a selfie |
-| Dr. Mags with a kitten | Home people section; About | 3:4 whole | The person reviews name most; his photo pulls a face, so it stands beside the words about him, never in a first screen |
-| Kayla, Abby | About | 3:4 whole | Team cards, all four with photos |
-| Golden puppy and a team member | Home "New here?" section | 6:7 whole | A first visit's feeling; the only other photo over 200px wide |
-| Small 272px files (exam room, waiting room, kittens, three staff) | Not used | | They would show under 200px wide or above their size |
+| Will someone explain it to me? | explaining, answering or going through options: 11 of 50; home page: "all of your questions will be addressed" | the claim and the lead | first screen |
+| Will I be sold things we don't need? | BriaD on other vets' "most extensive, and expensive" plans; extra vaccines only after questions about how the pet lives | BriaD's words; "we ask before we add one" | second screen, vaccines page |
+| Will my pet hate it? | AmanM, AlecD | "he came to the car and was HAPPY" | second screen |
+| Is it any good? | 4.6 from 340 on Google; 3 of 50 stay although they live far away | the question over the claim; the rating | first screen |
+| Who will we see? | Dr. Mags named in 11 of 50; Sara over 10 years; MariM's sheepdogs, 30 years | names, faces, years | first and second screen, team |
+| Is surgery safe? | exam and blood work the same day; treat and postpone if something shows; a licensed technician monitors | the same, in one sentence | second screen, surgery page |
+| What will it cost, how do I pay? | no prices published; cards, cash, CareCredit with a decision right away; one survey says the bill was higher than the quote | how payment works; the rest is a question for the clinic | book page |
+| When and where? | Mon to Fri 9 to 5, closed 1 to 2; Whitney Avenue | hours, map, directions | visit |
 
-### Signature interaction
-**"No two pets alike": a Dog / Cat care guide.** A two-way switch in the logo's colours (teal Dog, sky Cat). Each side lists what a wellness visit covers for that animal, the core vaccines from their own list (canine: rabies, distemper, hepatitis, parvovirus, parainfluenza; feline: rabies, distemper, calicivirus, herpes virus type I), the lifestyle vaccine they mention for that animal (Bordetella; feline leukemia for outdoor cats), what changes for a puppy or a kitten, and one dated client sentence; it ends with "Request a dog visit" / "Request a cat visit" opening the booking form with the animal chosen. The proof it carries: clients praise being told things up front ("how you equip me to better care for him", KathS, 2021), and the guide does that before the visit. Keyboard: arrow keys between tabs. Without JavaScript both panels show, one after the other.
+Ways to act, in order: book, call, directions (customers come to the clinic, so directions are in the phone bar, the menu, the visit section and the footer). "Book a visit" goes to the site's own `book/` page: new clients fill in a three-step request, and clients who have been before go to the pet portal, because the portal page we opened serves only people who already have an account.
 
-### Sketches
+### The reasons
+| The fact | As a reason | Proof |
+|---|---|---|
+| **Main (person and trust).** Dr. Mags and the team explain | "We explain it until it makes sense." | 11 of 50 surveys; "thank you for taking the time to re-explain treatment when I was confused" (AmanM, 2021) |
+| Clients stay although they live an hour away | "Why drive an hour to a vet in Hamden?" | WendM 2021, SaraJ 2020, EverW 2021 (from Torrington) |
+| Extra vaccines depend on the pet's life | "We ask before we add one." | their vaccinations page |
+| Surgery waits if the tests show something | "If something's off, we can treat that and postpone." | their surgery page |
+| The people stay | "Sara, our head technician, here over 10 years." | their team page; MariM, 2020 |
 
-Phone first screen (390×664):
+### The claim and the lead
+> **Why drive an hour to a vet in Hamden? Because we explain it until it makes sense.**
+>
+> Dr. Mags goes through what he's found, what he'd do and why. 340 Google reviews in, we stand at 4.6 out of 5.
+
+Six tests: a stranger knows the trade, the town and the reason; the clinic down the road can't ask that question; it tells a worried owner which one to call; Dr. Mags could say it at the desk; the surveys and the home page back it; and it sits beside someone you'd ask. Thirteen lines were tried, of nine kinds. The nearest others were "Some of our clients drive an hour to see Dr. Mags" (evidence, not what you get) and "We ask how your pet lives before we suggest a vaccine" (true, but too narrow to lead).
+
+### The first two phone screens in words
+**One.** Why drive an hour to a vet in Hamden? Because we explain it until it makes sense. / Dr. Mags goes through what he's found, what he'd do and why. / 340 Google reviews in, we stand at 4.6 out of 5. / Book a visit. Call us.
+
+**Two.** Will my dog hate it? "…he came to the car and was HAPPY." AmanM, 2021. / Does Dr. Mags go straight for the costliest treatment? "He was very practical and informative" BriaD, 2020. / Who will we see? Sara, our head technician, here over 10 years. And Dr. Mags, who leads the clinic.
+
+For comparison, today's first phone screen says that the clinic is closed for Christmas and reopens on January 4, 2022.
+
+## Direction
+
+**Chosen: A,** and carried through all ten pages.
+
+### 1. Thesis
+People drive an hour down the parkway for a vet who explains things, so the site speaks the way a good parkway sign does: one calm panel, a few large words, and you know where you are.
+
+### 2. World: the parkway you drive in on
+Clients come from Torrington and beyond. The model is the parkway as its 1930s designers drew it: small calm signs, exactly spaced, among trees. The proportions and the lettering are borrowed. There are no arrows, shields or reflectors.
+
+| Token | Hex | For | Contrast |
+|---|---|---|---|
+| Sign | `#0E464C` | their teal, deepened: the panel with the claim, later the board of distances and the footer | white on it 10.5 |
+| Sky | `#D3E4E6` | the ground of the cells | ink on it 10.9 |
+| Haze | `#E4EEEF` | second surface, the long paragraph | muted text on it 6.4 |
+| Inner line | `#A9D6E3` | their light blue: the sign's inset line and the questions on the sign | on the sign 6.7 |
+| Ink | `#0B2F34` | type | |
+| Muted | `#365A5F` | questions, names under quotes | on sky 5.7 |
+| Centre line | `#F6BC4B` | booking, and nothing else | ink on it 8.3 |
+| Hairline | `#A3C2C7` | between cells | |
+
+- **Type:** Overpass for everything, drawn from the US highway alphabet (open licence, self-hosted). Claim 112 / 40px at weight 800; answers 29 / 30px at 700; lead 22 / 18px; questions 18px at 600. Sentence case throughout.
+- **Photos:** straight-edged, filling their cell and cut off by the edge of the sign. Never framed, never floating.
+- **Labels:** the question itself, small, above each answer.
+- **Marks:** the thin line set inside the sign, with one radius; hairlines between cells. Lines giving a place and a distance are kept for the visit section.
+- **Logo:** their own file, untouched, on the deep teal, where its light outline reads best. It is 251px wide, so it's shown at 125px.
+
+### 3. First screen
+The claim on the sign dominates. On the phone the photo is the other half of the pair.
+
 ```
-+------------------------------+
-| [logo]   [Call] [Book] [≡]   |
-|##############|###############|
-|## teal       |  sky        ##|
-|## [Sara +    | [cat, 4:5]  ##|
-|##  puppy 4:5]|             ##|
-|##############|###############|
-| A Hamden vet for dogs and    |
-| cats who takes the time to   |
-| explain (H1)                 |
-| ★★★★½ 4.6 · 340 Google rev. >|
-| ● Open now until 1pm, then 2 |
-| 1632 Whitney Ave  Directions |
-| [ Book a visit ][ Call ]     |
-+------------------------------+
+PHONE 390x664                      DESKTOP 1440x900
++--------------------------+       +---------------------------------+------------+
+| logo               (=)   | sign  | logo     menu . . (203) 248-2104|            |
+| Why drive an hour ...?   |       |                                 |   Sara     |
+| Because we               |       | Why drive an hour to a vet ...? |   and the  |
+| explain it until         |       | Because we                      |   puppy    |
+| it makes sense.          |       | explain it until                |            |
++---------+----------------+       | it makes sense.                 |            |
+| Dr. Mags|                |       |                                 +------------+
+| goes ...|   Sara and     |       | Dr. Mags goes ...  [Book]       | Who will   |
+| 340 ... |   the puppy,   |       +----------------+----------------+ we see?    |
+| 4.6     |   to the fold  |       | Will my dog    | Costliest      | Sara, ...  |
+| [Book]  |                |       | hate it?       | treatment?     | Dr. Mags   |
+| [Call]  |                |       | "...HAPPY."    | "practical"    |            |
++---------+----------------+       +----------------+----------------+------------+
 ```
 
-Desktop first screen (1440×900):
-```
-+--------------------------------------------------------------------------+
-| [logo]                    Services v  About  Visit  (203) 248-2104 [Book] |
-|################ teal ################|################ sky ##############|
-|        A Hamden vet for dogs and cats who takes the time to explain       |
-|                           (H1, centred, 84px)                             |
-|   Dr. Mags leads a small team at 1632 Whitney Ave in Spring Glen (lead)  |
-|  ★ 4.6 340 Google reviews  |  ● Open now until 1pm  |  1632 Whitney Ave > |
-|                    [ Book a visit ] [ Call (203) 248-2104 ]               |
-|        +--------+                    |                   +--------+       |
-|        | Sara + |   For dogs         |        For cats   | cat in |       |
-|        | puppy  |                    |                   | window |       |
-+--------+--------+--------------------+-------------------+--------+-------+
-```
+### 4. The home page, section by section
+| Heading | Form |
+|---|---|
+| Why drive an hour to a vet in Hamden? Because we explain it until it makes sense. | the sign and its cells |
+| We recommend the core vaccines … we ask before we add one | one paragraph lettered like a sign: the connecting words small, the facts as large lines, the way a sign sets its destinations; three notes in the margin cell |
+| Ask the people who make the drive. | the second sign: Torrington, An hour, 30 years, 4.6, each with the words behind it |
+| Which vaccines would yours get? | the proof piece, on a pale blue sign |
+| What brings you in? | six cells of different sizes in the customer's own words, each to its page |
+| Come ten minutes early the first time. | the road: one line with four stops |
+| Dr. Mags takes his time. | portrait to the edge, one large quote, two short answers |
+| We're on Whitney Avenue, a couple of miles from Lake Whitney. | the cat at the window at full height with the open-now line on it; hours and map beside |
+| Bring us your questions. | pale blue, one line, book or call |
 
-Home page, section by section:
-1. Hero: teal | sky halves, centred type, two tall photos standing on the bottom edge.
-2. "Dr. Mags" (white): asymmetric split, his portrait large on the left, two dated quotes on explaining set as type on the right, the compact rating beside the heading, link to About.
-3. Signature "No two pets alike" (deep band, dominant): heading, Dog / Cat switch, the panel as two columns of facts plus a quote.
-4. Services (white): a tight list of six rows, each the service's name, one line, to its page.
-5. "New here?" (tint): the first visit as four real steps with the puppy photo beside them, one new client's quote, and three FAQs.
-6. Visit (white): hours table with today marked and the live status, address, parking, payment, Directions and the map, one client's line about the drive.
-7. Closing (teal | sky halves again): "Book a visit" and the phone, the address.
-8. Footer (deep).
+**Two changes since the first screens.** The rating is said in this site's own way ("340 Google reviews in, we stand at 4.6 out of 5"; on the board, "4.6. The average of all 340 reviews on Google, out of 5"). The facts inside the long paragraph are picked out by size, as a road sign does it, and no longer underlined or highlighted.
 
-A service page (Dental care):
-```
-Home / Services / Dental care
-+-------------------------------- tint ---------------------------------+
-| Dog and cat teeth cleaning in Hamden (H1, type-led)   ★ 4.6 · 340 >    |
-| lead: cleaning and polishing under anesthesia, with dental X-rays      |
-| [Book a dental visit] [Call]     1632 Whitney Ave · Directions         |
-+-----------------------------------------------------------------------+
-| What's included: hairline list           | Signs to watch for          |
-| How a dental day goes: 3 real steps (anesthesia, blood work, X-rays)   |
-| Questions (details)                                                    |
-| Other services: 3 rows                                                 |
-| Closing halves                                                         |
-```
+### 5. The proof piece
+"Which vaccines would yours get?" You pick dog or cat, then answer the kind of question they ask at the visit (does your cat go outside?). The core list appears, and the extras show with the reason for each. It proves the main reason by explaining something. It uses only their published lists, works by touch and keyboard, and without JavaScript both lists simply show. The one-line explanations ("a virus that goes for the liver") are general veterinary knowledge in plain words, for Dr. Mags to read before launch.
 
-### Template tells checked
-- Eyebrows, two-tone headings, pill above the H1, three check marks, icon cards, 01/02/03 on non-sequences, stats strip, rating card floating on the hero photo, hover lift, photo zoom, middle-dot meta strings, a colon gloss habit, rules down the left of every quote: none.
-- Kept, with the information each carries: numbered steps for the first visit, surgery day and pharmacy orders (each a real sequence the customer goes through, from their pages); one centred set piece (the hero over the split, which is the concept); the dark band is used once above the footer (the signature).
-- The house default first screen (headline and facts on the left, photo to the right edge): not used. The hero is centred over two colour halves with two photos standing in them.
+### 6. The deal
+| | A | B |
+|---|---|---|
+| World | The parkway you drive in on (transport) | The woven lead and collar (textile) |
+| Opening | straight answers | a customer says it |
+| Masthead | inside the composition | along the foot |
+| Actions on a phone | with the words | docked |
+| Reasons | a paragraph | large sentences |
+| Layout | cells | margin |
 
-### First screens tried (direction.md §11)
+- Dealt from eight worlds. The others were museum animal portraits, casement windows, a trail map, a field guide, picture books and a studbook. Nothing was dealt again.
+- Told to the script: main reason person and trust; portrait, reviews, services, process, number, visit and hours. No photo is wide enough to fill a desktop.
+- **Which one would make you call?** A. The question every newcomer has is answered in the largest type on the screen, the face takes up 45% of the phone, and the second screen adds four more reasons. In B the customer's sentence is warm, but the clinic's own answer is small and the second phone screen holds one reason.
+- **Which looks as if it cost five times more?** On a desktop B is at least A's equal: the woven band that turns the corner and becomes the menu is its best idea. On a phone, where most people arrive, A is calmer and the logo reads better on the deep teal. B's pale cotton with a brown button also sits closer to the tasteful page this direction was meant to avoid.
+- The two aren't blended.
+- `first_screen.js` against the earlier builds: the finished home page is at most 63% alike on the phone and 47% on the desktop. A's first phone version, with a full-width photo under the claim, was 82 to 85% alike to three of them, so the photo moved beside the lead.
 
-Screenshots in the working folder `options/`.
-- **A, colour field** (`opt-a-d.png`, `opt-a-m.png`): deep teal field, the H1 large on the left, the cat in an arch on the right, facts in a sign strip along the bottom. Strong, but text-left and photo-right is the house default in other clothes, and on phones the rating fell below the fold.
-- **B, type-led** (`opt-b-*.png`): a very large H1 on white with the cat set inline in the words, a dark fact strip and a strip of four portraits below. The inline cat is too small to read, and the strip needs the cat wider than its file allows.
-- **C, the logo's dog and cat** (`opt-c-*.png`): the screen split into the logo's teal and sky, one portrait standing in each half, the H1 centred across both, facts in one line, the two buttons. On phones the two photos sit side by side above the text.
-- **Baseline** (`base-*.png`): light page, the cat framed in a column beside the text.
-
-**Chosen: C**, with the halves at the logo's full teal and sky rather than pale tints (the pale version read washed out and added two pale backgrounds). Covered logo and words, it is still recognisably theirs (their two colours, a dog and a cat side by side), and it is a different kind of page from the baseline at a glance, which A and the baseline are not.
+### 7. Motion
+Page-to-page crossfade; the menu and the phone bar slide in and leave faster than they came; the services panel, the vaccine answer and the form steps rise a few pixels. The status dot rings only while the clinic is open. Nothing fades in on scroll and no photo zooms. With reduced motion only colour fades remain.
 
 ## Pages
+| Page | Job and its own reason | Title | H1 | Written for |
+|---|---|---|---|---|
+| `/` | the case | Spring Glen Veterinary Clinic: Vet for Dogs and Cats in Hamden, CT | Why drive an hour to a vet in Hamden? Because we explain it until it makes sense. | vet Hamden CT |
+| `checkups-vaccines/` | extra vaccines depend on how the pet lives | Dog and Cat Checkups and Vaccines in Hamden, CT | We ask how yours lives before we add a vaccine. | dog vaccines Hamden |
+| `teeth-cleaning/` | X-rays below the gum line, always under anesthesia | Dog and Cat Teeth Cleaning in Hamden, CT | Most of the trouble is below the gum line. | dog teeth cleaning Hamden |
+| `skin-xrays-heart/` | the cause before the treatment; a radiologist reads the X-rays | Itchy Skin, X-rays and Heart Checks for Pets in Hamden, CT | We look for the cause first. | vet dermatology, pet X-ray Hamden |
+| `spay-neuter-surgery/` | exam and blood work the same day; they can postpone | Spay, Neuter and Pet Surgery in Hamden, CT | If the tests show something, we can stop and treat that first. | spay neuter Hamden |
+| `food-medicine-behavior/` | a vet approves every prescription; price match on many products | Pet Food, Medicine and Behavior Advice in Hamden, CT | A vet approves every prescription before you pick it up. | pet prescription refill Hamden |
+| `saying-goodbye/` | the family can stay | Cat and Dog Euthanasia in Hamden, CT | You can stay with them. | cat dog euthanasia Hamden |
+| `our-team/` | the people | Our Vet Team in Hamden, CT | The people who'll do the explaining. | Dr. Mags, vet team Hamden |
+| `visit/` | where, when, what if you're closed | Vet Hours and Directions in Hamden, CT | On Whitney Avenue, near Lake Whitney. | vet hours Hamden |
+| `book/` | new clients ask, existing clients use the portal | Book a Vet Appointment in Hamden, CT | Tell us what's going on. | vet appointment Hamden |
 
-Google listing category: **Veterinarian**. The home page says "veterinarian" in the Dr. Mags paragraph and the title.
+Each H1 starts with the search phrase as a small question line above the answer. The titles end with the clinic's name.
 
-| Page | Title | H1 | Written for |
-|---|---|---|---|
-| / | Spring Glen Veterinary Clinic: Vet for Dogs and Cats in Hamden, CT | A Hamden vet for dogs and cats who takes the time to explain | vet Hamden CT, veterinarian Hamden |
-| /wellness-vaccines/ | Pet Wellness Exams and Vaccines in Hamden, CT \| Spring Glen Veterinary Clinic | Wellness exams and vaccines in Hamden | pet vaccinations Hamden |
-| /dental-care/ | Dog and Cat Dental Care in Hamden, CT \| … | Dental care for dogs and cats in Hamden | dog teeth cleaning Hamden |
-| /spay-neuter-surgery/ | Spay, Neuter and Pet Surgery in Hamden, CT \| … | Spay, neuter and surgery in Hamden | spay and neuter Hamden |
-| /diagnostics/ | Pet X-Rays and Diagnostics in Hamden, CT \| … | X-rays and diagnostics for pets in Hamden | pet x-ray Hamden |
-| /end-of-life-care/ | Pet Euthanasia and End-of-Life Care in Hamden, CT \| … | End-of-life care for dogs and cats in Hamden | pet euthanasia Hamden |
-| /pharmacy/ | Pet Pharmacy and Prescription Refills in Hamden, CT \| … | Pet pharmacy and prescription refills in Hamden | pet prescription refill Hamden |
-| /about/ | About Dr. Mags and Our Team in Hamden, CT \| … | Dr. Mags and the team at Spring Glen, Hamden | Dr. Mags Hamden vet |
-| /visit/ | Hours, Directions and Parking in Hamden, CT \| … | Visit us at 1632 Whitney Ave, Hamden | Spring Glen vet hours, 1632 Whitney Ave |
-| /book/ | Book a Vet Appointment in Hamden, CT \| … | Book a vet visit in Hamden | vet appointment Hamden |
+**How the inner pages differ.** Checkups: Abby stands in front of the sign, on the right. Teeth: the sign's own line becomes the gum line, and the page carries on below it. Skin: three things an owner would say, each a link down the page. Surgery: Kayla on the left, then the day as a board from "8–10 hours before" to "10–14 days after". Food: no photo, five short answers and four how-to videos. Goodbye: quiet type, no photo, no booking button, only the phone. Team: four portraits. Visit: the cat at the window with the open-now line. Book: two ways in, then the form.
 
-No search volumes were measured. Counseling (diet, behavior) sits on the wellness page, as part of the wellness visit, where their own page puts it.
+### Photos
+- All photos are the clinic's own. The team portraits are 600 pixels wide, so they never show wider than 400. The Google cover photo of the cat is the largest file and has the full-height place on the home and visit pages. The status line covers the flag that is cut off at its top edge.
+- The puppy photo is 346 pixels wide and is shown at 230 or less, so it stays a small, warm detail.
+- Four older photos on the current site are 272 pixels wide. They're too small for this design; larger originals would be very welcome.
+- **Check at launch:** the structured data names `https://springglenvetclinic.com/assets/img/sara-600.webp` as the clinic's image. Make sure the file is at that address.
 
-Booking: the only online system (Covetrus Pet Portal) opens on "Log in to your account" and "Find your account", so it serves existing clients. Every Book button goes to the Book page, which leads with the portal button for clients and has our own three-step request form for new clients (`?pet=` and `?work=` choose the animal and the visit; it shows what would be sent and sends nothing). The open-now status is used because the site's hours block and Google's listing agree (Wednesday 9–1 and 2–5 on Google; Monday to Friday with the 1–2pm lunch break on every page of the site); the conflicting "six days a week" line and the vendor page are in Facts to confirm.
+## Gate results (2026-12-26)
+| Check | Result |
+|---|---|
+| `site_check.js`, ten pages | pass: 0 must-fix, 0 should-fix |
+| `verify_quotes.py`, every page with quotes | 17 quotes, 0 failed; none is used twice on the site |
+| States script, home page | 22 of 22: menu, phone bar, the vaccine tool for dog and cat, focus rings, reduced motion |
+| States script, book page | 24 of 24: every error, back and forward, the note to call if it can't wait, the summary |
+| `first_screen.js` | 26 words beside the headline and buttons on the first phone screen, photo 41%, each action once |
+| Pitch: `check.js`, `verify_quotes.py` | 0 must-fix, 0 should-fix; 8 quotes, 0 failed |
+| Speed, home page, simulated slow phone | main content 1.1 s, complete 1.6 s, 189 KB in 7 requests (today's site: 3.5 s, 5.2 s, 866 KB in 74) |
 
-## Reviews on the site
+Two notes. Three of the home page's state runs logged a browser message, "Transition was aborted", when the menu opened another page. The page itself loaded normally. It didn't come back in the last four runs or in nine separate tries, and we haven't found the cause; it would only mean that one page change skips its crossfade. The new site was served from our own machine and the current one from its host, so the speeds are close, not exact.
 
-All quotes are word for word from the clinic's post-visit survey page (Covetrus, linked from their site's "Our Reviews" widget), with the reviewer's name exactly as the page gives it (the survey system shows the first four letters of the first name and an initial run together, such as "JohnW") and the month. No characters were repaired: every quote chosen needed none. AnnR's line on explaining was dropped from the home page in the critique, because its "helpful-explained" would be the first thing a reader noticed; BriaD's line on Dr. Mags explaining his thought process stands in its place. Every readable review is from November 2020 to April 2021, so the rating stays compact and the quotes stand beside what they back; there is no reviews page. None of the quotes chosen describe curbside (COVID) visits or name staff who aren't on the current team page.
+## Notes on the material
+- Every quote passes `verify_quotes.py`. The survey page drops apostrophes ("I ve never seen"); only those were restored.
+- The surveys are from 2020 and 2021 and are dated that way on the page. The clinic's own survey page is the source, not Google.
+- Dr. Mags' portrait with the kitten is a playful shot. It sits beside the words about him, further down the page. Sara's photo at the desk leads because it is wide, relaxed and shows the clinic's jacket.
 
 ## Facts to confirm
+1. Do clients still drive in from an hour away? Both openings rest on surveys from 2020 and 2021. Current Google reviews would let us use newer words.
+2. A larger photo of Dr. Mags at work with a pet or an owner, and the original files of the team photos.
+3. The logo file, larger or as a vector.
+4. Hours: the hours table says Monday to Friday 9 to 5, closed 1 to 2, but the home page also says "six days a week". Google shows Saturday closed.
+5. If a visit is going to cost more than the quote, do you call first? If so, it belongs on the page.
+6. Are emergencies seen the same day? The site has a sentence about it that visitors can't see.
+7. Are Sara, Kayla and Abby still in the roles on the team page, and is Sara's "over 10 years" now a larger number?
+8. Does the online booking link work on your phone? One of the links on the current site gave an error in testing; the preview uses the address that opened.
+9. The senior discount one client mentions, and the "reduced prices for annual visits" on the promotions page: are they current, and what are the terms?
 
-1. **Current Google reviews.** Google's review text wasn't readable for us, and the newest review we could read anywhere is from April 2021. Send us 4 to 6 recent Google reviews you're happy to show (or let us read them on your Business Profile), and we'll swap them in for the 2020–2021 survey quotes.
-2. **Hours.** The site shows Monday to Friday 9am–5pm, closed 1–2pm for lunch, closed weekends (your site's hours block and Google agree). Your home page also says "We’re open six days a week", and the AppointMaster review page lists Monday–Friday 9–7 and Saturday 9–2. Which is right today?
-3. **Holiday closures.** The old site still shows a 2021 Christmas and New Year popup. Which holidays do you close for? We'd show a short notice only when one is coming up.
-4. **Emergencies and after hours.** The old "Having an emergency?" page is gone (404). What should a client do when their pet is sick outside your hours, and do you see same-day sick visits? The site currently only says "If your pet is unwell today, please call."
-5. **Who is on the team now.** We show Dr. Mags, Sara (Head Technician), Kayla (Practice Manager) and Abby (Veterinary Assistant, part time), from the team page and its 2022 photos. Anyone to add or remove? A sentence from each, and a bio for Dr. Mags (his is "Bio coming soon")?
-6. **Pet Portal.** Can new clients use it (it opens on "Find your account")? Is https://olsr1.covetrus.com/?AID=sBpbTu353GaLE523TYID86KWJHQF8VG3R8EQHJZW2&cl=1 the right link to keep?
-7. **Where form requests go.** Which email or system should first-visit and refill requests reach, and do you call people back to book (the site says "we’ll call you to set up a time")?
-8. **Offers.** Your promotions page says "NEW Reduced Prices for annual visits", and a client mentions a senior discount. Are either current, and what exactly are they? Neither is on the site yet.
-9. **Radiologist.** Your diagnostics page says every X-ray is evaluated by a board-certified radiologist. Is that still so? The site repeats it.
-10. **Online store.** Is springglenvetclinic.securevetsource.com still active? We couldn't reach it, so it isn't linked.
-11. **Google review link.** Send us your own short review link from your Business Profile for the "Leave us a review" links (they open your Maps listing for now).
-12. **Logo file.** We only have a 251×80 copy of the logo, so it's shown small. A larger file or the original artwork would let it show sharper and bigger.
-13. **Photos.** A few photos of the front of the clinic, the parking lot, the waiting room and an exam room would let the Visit page show the place. All the photos we have are 2022 team portraits and one cat.
-14. **Map pin.** The map uses the embed from your contact page. Confirm it drops the pin on 1632 Whitney Ave.
-15. **Species.** The site says you care for dogs and cats. Do you see any other animals?
-16. **Street address format.** The header of the old site reads "Hamden, CT 0651" (the 7 is missing); the new site uses 06517 everywhere, as Google does.
-
-## Changes after the critique passes (as built)
-
-The sketches above are the plan; these are the places the build moved from it, and why.
-
-- **Service pages have no FAQ.** Each one drafted for dental, surgery, diagnostics, end-of-life, pharmacy and wellness repeated a sentence already on that page ("nothing repeats", composition critique). The home page keeps three (paying, running late, prescription food), the Book page two.
-- **Dental, surgery, end-of-life and pharmacy pages carry no client quote.** None of the 50 readable surveys mentions those services; a general quote there would repeat the home page's proof. The rating with its link stands in the first screen of each. Diagnostics quotes KentG (blood drawn, followed up) and ElizP; wellness DianS and JacqE.
-- **"What's included" lists run in two columns** on desktop where there is no side content, so no section leaves half the width empty.
-- **Pharmacy:** the pick-up step says "any time we're open" instead of restating the hours, and the offers list no longer restates "approved by a veterinarian" from the steps.
-- **Footer hours** are one line with a link ("Open Monday to Friday. Hours and directions"); the full table lives on the home page and the Visit page only, and the open-now status shows at most twice per page.
-- **Uneven two-column sections** (visit, pharmacy, wellness, surgery) use a sticky short column on desktop instead of leaving a gap of 450px or more beside the long one.
-- **Tap targets:** inline rating, address, Directions, footer and "post-visit survey" caption links have a 44px tap area (caption links get it from padding with an equal negative margin, so the text doesn't move).
-- **No-JavaScript view:** the Dog and Cat panels both show, one after the other, with the switch hidden; the hours fall back to the written line. Reloading halfway down the page shows everything in view at once (no entrance motion).
-
-## Gates
-
-Run on 23 December 2026 against http://localhost:8863/spring-glen-vet/.
-
-- `site_check.js` (all 10 pages): **PASS**, 0 must-fix, 0 should-fix. Every page has VeterinaryCare and LocalBusiness structured data, a unique title, noindex. The first run had 10 must-fix (tap targets under 24px: the visually hidden map link, inline Directions, "340 Google reviews", the footer phone, a "Book a visit" cell) and 14 should-fix (24 to 44px targets; four pages with one column ending far above the other); the second had 10 should-fix (caption "post-visit survey" links 24px tall, footer "Visit" and "Yelp" under 44px wide). All fixed as listed above.
-- Home page measured with `audit_site.js` the same way as the current site: 1.7 seconds to load and to the main content, 272 KB in 10 requests, no covering layer, tap-to-call and Directions in the first screen, no tap target under 24px, no text under 12px.
-
-- `states.js` on the home page: 22 passed, 0 failed (menu, services menu, phone bar showing and hiding, Dog and Cat switch with keys, lazy map, focus rings on phone and desktop, reduced motion, no console errors). An earlier run had one failure: Google's map tiles inside the embedded map (google.com/maps/vt) were refused by this machine's network (403), which check.js lists under "inside embedded frames, not counted". The map is Google's own embed of their listing, so this is the sandbox, not the page; the latest run had no errors.
-- `states.js` on the Book page: 23 passed, 0 failed (the three steps, errors on blur and submit, the "For:" chip from `?pet=` and `?work=`, the summary that says nothing was sent, focus, reduced motion).
-- `verify_quotes.py` (reviews.json, with facts.md): home 6, wellness 4, diagnostics 2, about 4, visit 1 quotes checked; 0 failed, 0 warnings. Pitch: 17 checked against reviews.json, facts.md and local-search.md; 0 failed, 0 warnings.
-- Pitch `check.js`: 0 must-fix; 1 should-fix, "No LocalBusiness JSON-LD", expected (the pitch is not part of the site and is noindex). Length on a phone: 11,368px, 17.1 screens.
-
-## Pitch notes
-
-- The compares use the `phone-first.png` and `desktop-first.png` that `audit_site.js` saved for both sites on 23 December 2026, converted to WebP (780 × 1328 and 1440 × 900). The current site's audit could not reach api-ro.userway.org: that host serves the UserWay accessibility button, not the site's fonts, images or booking, so the only difference from what customers see is that floating button. The compares stay.
-- The cropped emergency-page image is a screenshot of https://springglenvetclinic.com/having-an-emergency/ (status 404) taken the same day at the same phone size, cropped, not edited.
-- Listing actions are limited to what the signed-out view showed: the appointment link to covetrus.com, no description, one owner photo (the cat, August 2024). Review replies and photo counts weren't visible, so replies are a question in "What we need from you".
-- Speed is in the footnote only (4 seconds to the main content today, 1.7 on the new site, same throttling); it isn't one of the findings, because the covered first screen is the bigger and more visible problem.
+10. Can someone new use the pet portal after all, and where should requests from the new form go: an email address or the desk?
+11. The refill and food forms on today's site: the preview brings them together as "A refill, or food and behavior advice". Is that enough for the desk?
+12. Dr. Mags to read the plain-word vaccine explanations, the spay and neuter age line (8 weeks to 6 months, depending on the breed) and the surgery timeline.
+13. Holiday hours for December 31 and January 1. The site asks people to call around a holiday; the open-now line follows the weekly hours only.
+14. Where should people go in an emergency when you're closed? The visit page gives only the ASPCA poison line, which your client-education page already links to.
+15. Is "We're not looking for anyone right now" still true?
+16. Your own Google review link; the footer opens the listing until then.
+17. At launch: the Google Maps embed (it couldn't load on our machine, so please check it on yours), and the structured data image above.

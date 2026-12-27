@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riley Plumbing and Heating: your new website, and why</title>
+<meta name="description" content="What we found on the Riley Plumbing and Heating website, what the new one does about it, and how it helps on Google Maps.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#B9CCC4">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/host-grotesk.woff2" crossorigin>
+<link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:"Host Grotesk";src:url(../assets/fonts/host-grotesk.woff2) format("woff2");font-weight:300 800;font-display:swap}
+
+:root{--cmp-today:#9a2b2b;--cmp-new:#1f5f4a;--cmp-tint:#eef1f0;--cmp-line:#d6dcda;--cmp-ink:#1a1f1e;--cmp-muted:#4d5755}
+@property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cmpx{--p:50%;margin:0;max-width:400px}
+.cmpx.wide{max-width:960px;margin-top:40px}
+.cmpx.anim{transition:--p var(--t-move,.42s) var(--ease-move,cubic-bezier(.32,.08,.24,1))}
+.cmpx-legend{display:flex;justify-content:space-between;margin:0 -8px 8px}
+.cmpx-legend button{appearance:none;border:0;background:none;font-family:inherit;font-weight:650;font-size:15px;line-height:1;color:var(--cmp-muted);min-height:44px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:background-color var(--t-hover,.24s) var(--ease,cubic-bezier(.25,.1,.25,1)),color var(--t-hover,.24s) var(--ease,cubic-bezier(.25,.1,.25,1))}
+.cmpx-legend button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cmp-today)}
+.cmpx-legend [data-show=after]::before{background:var(--cmp-new)}
+.cmpx-legend button:hover,.cmpx-legend button[aria-pressed=true]{background:var(--cmp-tint);color:var(--cmp-ink)}
+.cmpx-frame{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--cmp-line);background:var(--cmp-tint);box-shadow:0 24px 50px -28px rgb(0 0 0/.45);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.wide .cmpx-frame{border-radius:14px}
+.cmpx-frame img{width:100%;pointer-events:none;-webkit-user-drag:none}
+.cmpx-after{position:absolute;inset:0;overflow:hidden;transform:translateX(var(--p))}
+.cmpx-after img{position:absolute;inset:0;height:100%;transform:translateX(calc(var(--p) * -1))}
+.cmpx-rule{position:absolute;inset:0;transform:translateX(var(--p));pointer-events:none}
+.cmpx-rule::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.2)}
+.cmpx-knob{position:absolute;top:50%;left:clamp(calc(26px - var(--p)),0px,calc(100% - 26px - var(--p)));width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--cmp-ink);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgb(0 0 0/.55),0 0 0 1px rgb(0 0 0/.14);pointer-events:auto;touch-action:none;cursor:ew-resize}
+.cmpx-knob:focus-visible{outline:3px solid var(--cmp-new);outline-offset:3px;border-radius:50%}
+.cmpx figcaption{margin-top:16px}
+.cmpx-hint{font-size:15px;color:var(--cmp-muted)}
+.cmpx-key{margin:14px 0 0;display:grid;gap:12px}
+.wide .cmpx-key{gap:12px 40px}
+@media (min-width:760px){.wide .cmpx-key{grid-template-columns:1fr 1fr}}
+.cmpx-key div{font-size:15.5px;line-height:1.5;color:var(--cmp-muted)}
+.cmpx-key dt{display:inline;font-weight:700;color:var(--cmp-ink)}
+.cmpx-key dt::after{content:": "}
+.cmpx-key dd{display:inline;margin:0}
+
+:root{--steel:#B9CCC4;--case:#8DA89D;--rail:#D9E2D6;--card:#FBF9F1;--rule:#CFCBB8;--ink:#13204F;--ink-2:#33406A;--on-navy:#D8E3EF;--red:#C2212A;--red-2:#A5161F;--pad:16px;--gap:72px;
+ --cmp-today:#A5161F;--cmp-new:#182E7C;--cmp-tint:#D9E2D6;--cmp-line:#8DA89D;--cmp-ink:#13204F;--cmp-muted:#33406A;--ease:cubic-bezier(.25,.1,.25,1);--ease-out:cubic-bezier(.23,1,.32,1);--ease-move:cubic-bezier(.32,.08,.24,1);--t-move:.42s;--t-hover:.24s}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--steel);color:var(--ink);font:450 18px/1.52 "Host Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block;height:auto;max-width:100%} h1,h2,h3,h4,p,ol,ul,dl,figure,blockquote{margin:0;padding:0} ol,ul{list-style:none}
+a{color:inherit;text-underline-offset:.18em} :focus-visible{outline:3px solid #182E7C;outline-offset:3px;border-radius:4px} .navy :focus-visible{outline-color:#fff}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:var(--pad)}
+h1,h2{font-weight:800;letter-spacing:-.036em;line-height:1;text-wrap:balance} h3{font-weight:750;letter-spacing:-.022em;line-height:1.12;text-wrap:balance} p{text-wrap:pretty}
+h1{font-size:clamp(38px,10.6vw,58px)} h2{font-size:clamp(34px,9vw,52px)} h3{font-size:25px}
+.by{font-size:16px;font-weight:550;margin-bottom:14px}
+.btn{display:inline-grid;place-items:center;min-height:52px;padding:0 26px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:18px;text-decoration:none;transition:background-color var(--t-hover) var(--ease),transform .16s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.top{padding:26px 0 var(--gap)} .top .lead{margin:16px 0 22px;font-size:19px;line-height:1.48} .top .cmpx{margin-top:34px}
+.sec{padding-block:var(--gap)} .card{background:var(--card)} .navy{background:var(--ink);color:#fff} .intro{margin-top:14px;max-width:38em;font-size:19px}
+.finds>li{border-top:2px solid var(--ink);padding:20px 0 34px} .finds{margin-top:32px} .finds>li:last-child{padding-bottom:0}
+.say .n{display:block;font-weight:800;font-size:34px;line-height:1;letter-spacing:-.04em;margin-bottom:10px} .say p{margin-top:9px}
+.two{display:grid;gap:12px;margin-top:18px;align-items:start}
+.box{border-radius:10px;padding:16px 18px 18px} .box h4{font-size:16px;font-weight:700;margin-bottom:3px} .box p{line-height:1.48}
+.t{background:var(--rail)} .s{background:var(--ink);color:#fff} .s h4{color:var(--on-navy)}
+.box img{border-radius:6px;margin-top:14px;width:100%;max-width:580px} .maps{margin-top:44px} .maps>div+div{margin-top:36px}
+.gains{margin-top:32px} .gains>li{border-top:1px solid var(--ink);padding:20px 0 30px} .gains p{margin-top:8px}
+.q{margin-top:16px;padding-left:18px;border-left:3px solid var(--case)} .q blockquote{font-size:20px;line-height:1.38;font-weight:550;letter-spacing:-.01em} .q blockquote::before{content:"\201C"} .q blockquote::after{content:"\201D"} .q figcaption{font-size:16px;margin-top:6px;color:var(--ink-2)}
+.navy .q{border-color:#5E75B8} .navy .q figcaption{color:var(--on-navy)}
+.fac{margin-top:32px;display:grid;gap:14px} .fac>li{background:var(--card);color:var(--ink);border-radius:10px;padding:18px 18px 22px} .fac .g{color:var(--ink-2);margin-top:6px} .fac .g+p{margin-top:10px}
+.todo{margin-top:22px} .todo li{border-top:1px solid rgb(216 227 239/.4);padding:14px 0 18px} .todo b{display:block;font-weight:750;font-size:20px;letter-spacing:-.015em}
+.list{margin-top:24px} .list li{border-top:1px solid var(--rule);padding:13px 0 15px} .list b{font-weight:750}
+.kept{margin-top:20px;font-size:20px;line-height:1.5}
+.asks{counter-reset:a;margin-top:28px} .asks li{counter-increment:a;border-top:2px solid var(--ink);padding:14px 0 22px;display:grid;grid-template-columns:44px 1fr} .asks li::before{content:counter(a);font-weight:800;font-size:30px;line-height:1.05;letter-spacing:-.03em} .asks h3{font-size:23px} .asks p{margin-top:6px}
+.end{padding-block:var(--gap) 40px} .end .btn{margin-top:22px} .foot{font-size:16px;line-height:1.55;color:var(--ink-2);margin-top:52px;padding-top:18px;border-top:1px solid rgb(19 32 79/.35)} .foot p+p{margin-top:10px}
+.cmpx-hint,.cmpx-key div,.note,.cmpx-legend button{font-size:16px} .note{color:var(--ink-2);margin-top:10px} .card .t{background:var(--rail)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:var(--red-2)}}
+@media (min-width:900px){
+ :root{--pad:48px;--gap:124px} body{font-size:19px}
+ .top{padding:56px 0 var(--gap)} .top .wrap{display:grid;grid-template-columns:1fr 380px;column-gap:88px;align-items:start} .top .cmpx{margin:0} h1{font-size:clamp(60px,6.1vw,84px);line-height:.94} .top .lead{font-size:23px;line-height:1.42;margin:28px 0 30px;max-width:27em} .top .words{padding-top:44px}
+ h2{font-size:clamp(50px,4.8vw,64px)} h3{font-size:32px} .intro{font-size:22px;margin-top:20px}
+ .finds{margin-top:60px} .finds>li{display:grid;grid-template-columns:5fr 7fr;column-gap:56px;padding:30px 0 60px} .two{grid-template-columns:1fr 1fr;gap:18px;margin-top:4px} .box{padding:22px 24px 26px}
+ .say .n{font-size:44px} .gains{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px} .gains>li{padding:24px 0 48px} .q blockquote{font-size:22px}
+ .fac{grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px} .fac>li{padding:26px 26px 30px} .maps{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;margin-top:64px} .maps>div+div{margin-top:0} .maps .todo{margin-top:14px}
+ .g57{display:grid;grid-template-columns:5fr 7fr;column-gap:56px} .list,.asks{margin-top:6px} .asks li{grid-template-columns:72px 1fr;padding:20px 0 28px} .asks li::before{font-size:40px} .asks h3{font-size:27px} .kept{margin-top:0;font-size:24px;line-height:1.42}
+}
+@media (prefers-reduced-motion:reduce){.btn,.btn:active{transform:none}.cmpx.anim{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<section class="top"><div class="wrap"><div class="words">
+  <p class="by">Prepared for Riley Plumbing and Heating by Enhanced Site, December 2026</p>
+  <h1>Your customers say a Riley answers. Now your website says it too.</h1>
+  <p class="lead">People give you 4.4 stars from 86 Google reviews, and they name you: Nancy on the phone, Scott and Steve at the door. You’ve been doing this since 1985. Today’s site keeps those reviews more than six phone screens down, and takes about 5 seconds to show up.</p>
+  <a class="btn" href="../">Open the new site</a></div>
+  <figure class="cmpx" aria-label="Your home page on a phone, today and on the new site">
+      <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>New site</button></div>
+      <div class="cmpx-frame">
+        <img src="img/today-phone.webp" width="780" height="1328" alt="Today, on a phone: the number and logo, half a photo of a family on a sofa, and the words Let Our Family Take Care of Your Family. No rating and no reason to choose you." draggable="false">
+        <div class="cmpx-after"><img src="img/new-phone.webp" width="780" height="1328" alt="The new site, on a phone: What’s wrong? A Riley answers. A Riley fixes it. The price promise, problems to tap, your van, and buttons to call or request service." draggable="false"></div>
+        <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the new site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+      <figcaption>
+        <p class="cmpx-hint">Drag the line to compare, or tap Today or New site.</p>
+        <dl class="cmpx-key"><div><dt>Today</dt><dd>your number, a slogan and half a photo of a family on a sofa.</dd></div><div><dt>New site</dt><dd>why to call you, the price promise, the problem to tap, your van and your number.</dd></div></dl>
+        <p class="note">Both taken at the same screen size on 26 December 2026.</p>
+      </figcaption>
+    </figure>
+</div></section>
+
+<section class="sec card"><div class="wrap"><h2>What we found on your current site</h2>
+<ol class="finds">
+<li><div class="say"><span class="n" aria-hidden="true">1</span><h3>Your first screen doesn’t say why to call you.</h3><p>Someone with water on the floor is choosing between a few names. Yours greets them with a slogan any family firm could use, so the thing your customers praise never gets its chance.</p></div>
+    <div class="two"><div class="box t"><h4>Today</h4><p>“<span data-quote>Let Our Family Take Care of Your Family</span>”. Sixteen words in all, the last of them cut off. No price promise, and nobody’s name.</p></div><div class="box s"><h4>New site</h4><p>“<span data-phrase>A Riley answers. A Riley fixes it.</span>” Then the price promise, five problems to tap, and your number.</p></div></div></li>
+<li><div class="say"><span class="n" aria-hidden="true">2</span><h3>Your 86 reviews are six phone screens down.</h3><p>92% of people care about star ratings, and 68% only use businesses rated 4 stars or higher (BrightLocal, 2026). You have 4.4, and it’s a long scroll to find it.</p></div>
+    <div class="two"><div class="box t"><h4>Today</h4><p>The rating starts 6.4 phone screens down the home page. The contact page doesn’t show it at all.</p></div><div class="box s"><h4>New site</h4><p>It’s right under the first screen, 1.2 screens down, and a customer’s own words sit beside each promise.</p></div></div></li>
+<li><div class="say"><span class="n" aria-hidden="true">3</span><h3>It takes about 5 seconds to show up on a phone.</h3><p>When the heat is out, that’s long enough to go back and tap the next name.</p></div>
+    <div class="two"><div class="box t"><h4>Today</h4><p>About 5 seconds for the main picture and headline, 10.6 to finish. 93 separate files, 1.6 MB.</p></div><div class="box s"><h4>New site</h4><p>About 1 second, in the same test. 7 files, 0.16 MB.</p></div></div></li>
+<li><div class="say"><span class="n" aria-hidden="true">4</span><h3>Your $50 offer goes nowhere.</h3><p>It’s one of the first things people read on a computer. The button promises more, and then there isn’t any.</p></div>
+    <div class="two"><div class="box t"><h4>Today</h4><p>“<span data-quote>$50 OFF ANY PLUMBING REPAIR WITH US!</span>” The Learn More button brings them back to the same page, with no terms.</p><img src="img/today-offer.webp" width="880" height="440" loading="lazy" alt="The $50 offer on today’s home page, with its Learn More button"></div><div class="box s"><h4>New site</h4><p>We left it off until you tell us the terms. A real offer deserves a line that says how to use it.</p></div></div></li>
+<li><div class="say"><span class="n" aria-hidden="true">5</span><h3>Most of the photos are of other people.</h3><p>Eye-tracking by Nielsen Norman Group found that people skip decorative stock photos and study real photos of real people and real work.</p></div>
+    <div class="two"><div class="box t"><h4>Today</h4><p>On 15 of the pages we read, the picture files are named “shutterstock”. A furnace photo on your blog carries another company’s name in its file details.</p></div><div class="box s"><h4>New site</h4><p>Only pictures from your own listing and pages: the van with the Riley Smiley Face, a boiler, a water heater. There’s room waiting for the three of you.</p></div></div></li>
+<li><div class="say"><span class="n" aria-hidden="true">6</span><h3>Nobody can tell when you’re in.</h3><p>Google shows office hours. Your site shows none, and says 24/7. Someone calling at four on a Tuesday can’t tell who will pick up.</p></div>
+    <div class="two"><div class="box t"><h4>Today</h4><p>Google says Monday to Wednesday, 8:30 AM to 3:30 PM. The site lists no hours, and the footer says © 2021.</p></div><div class="box s"><h4>New site</h4><p>Every page says you take emergencies day and night, beside the number. Office hours go in as soon as you confirm them.</p></div></div></li>
+</ol></div></section>
+
+<section class="sec"><div class="wrap"><h2>Why the new site brings in more customers</h2>
+<ul class="gains">
+<li><h3>It opens with your best reason.</h3><p>Same family on the phone and on the job. Then what follows from it: you hear the price before any work begins, you’re never asked for a part you don’t need, and someone comes day or night. All of it was already on your site, a few pages in. Now each promise is on the home page with a customer beside it.</p><figure class="q"><blockquote>Scott (dad) and Steve (son) have years of experience. … Nancy (mom) handles the phone and is a great communicator.</blockquote><figcaption>Dennis C., Google review, 2025</figcaption></figure></li>
+<li><h3>It asks what you ask.</h3><p>What’s wrong? Five answers, one tap each, and every one opens a page about that job: drains, heat, leaks, sump pumps, hot water.</p><figure class="q"><blockquote>When I called Riley&#39;s a person picked up and asked me what was wrong.</blockquote><figcaption>Benjamin W., Google review, 2020</figcaption></figure></li>
+<li><h3>It helps before it sells.</h3><p>“<span data-phrase>Some of it you can fix before you call.</span>” We turned the advice on your blog into a card for each problem: what to try first, and when to stop and call you. Nothing shows better that you don’t sell what isn’t needed.</p><figure class="q"><blockquote>You never feel like you are being oversold or talked into something you do not need.</blockquote><figcaption>Lee A., Google review, 2026</figcaption></figure></li>
+<li><h3>Asking for service takes three short steps.</h3><p>What is it, how soon, where are you. If it can’t wait, the form says to call and shows the number. Today’s form is four empty boxes and a button marked “<span data-quote>Submit</span>”.</p></li>
+</ul>
+<figure class="cmpx wide" aria-label="Your home page on a computer, today and on the new site">
+      <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>New site</button></div>
+      <div class="cmpx-frame">
+        <img src="img/today-desktop.webp" width="1440" height="900" alt="Today, on a computer: a $50 offer over a stock kitchen photo, a Learn More button, and the top of a form." draggable="false">
+        <div class="cmpx-after"><img src="img/new-desktop.webp" width="1440" height="900" alt="The new site, on a computer: the headline and price promise, five problems to choose from, your van, the call button and the 4.4 rating from 86 Google reviews." draggable="false"></div>
+        <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the new site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      </div>
+      <figcaption>
+        <p class="cmpx-hint">Drag the line to compare, or tap Today or New site.</p>
+        <dl class="cmpx-key"><div><dt>Today</dt><dd>a $50 offer whose button leads back to this page, and the top of a form.</dd></div><div><dt>New site</dt><dd>the reason, the promise, five problems to choose from, your van and your rating.</dd></div></dl>
+        <p class="note">Both taken at the same screen size on 26 December 2026.</p>
+      </figcaption>
+    </figure>
+</div></section>
+
+<section class="sec navy"><div class="wrap"><h2>How it helps you on Google Maps</h2>
+<p class="intro">Google says: <q data-quote>Local results are mainly based on relevance, distance, and popularity.</q> Here is what a website can do about each.</p>
+<ul class="fac">
+<li><h3>Relevance</h3><p class="g">Google’s words: “<span data-quote>how well a Business Profile matches what someone is searching for</span>”.</p><p>Each job has its own page, named the way people search: <span data-phrase>Drain and Sewer Cleaning in Berlin, CT</span>, <span data-phrase>Boiler and Furnace Repair in Berlin, CT</span>. Google reads your website when it builds your profile.</p></li>
+<li><h3>Distance</h3><p class="g">Google’s words: “<span data-quote>how far each business is from the customer who&#39;s searching</span>”.</p><p>No website can move you closer. The new one does say where you are: your address on every page, written the way Google has it, and in the details Google reads, which today’s pages don’t have.</p></li>
+<li><h3>Prominence</h3><p class="g">Google’s words: “<span data-quote>More reviews and positive ratings can help your business&#39;s local ranking.</span>”</p><p>Your rating links to your Google reviews, and the foot of every page has a one-tap link to leave one. Send it after each job.</p></li>
+</ul>
+<div class="maps"><div><h3>After the tap</h3><p style="margin-top:10px">Maps shows your name. Then people open your website to decide. After reading good reviews, 54% go on to the business’s website (BrightLocal, 2026). That’s where the new one does its work: the reason, the price promise, the number and the rating, all within the first two screens.</p>
+<p style="margin-top:16px">Google also says: <q data-quote>There&#39;s no way to request or pay for a better local ranking on Google.</q> So we won’t promise you a position. We make sure the people it sends you find a reason to call.</p></div>
+<div><h3>On your Google listing</h3><ul class="todo">
+<li><b>Keep replying.</b>You’ve answered all 8 of the reviews Google shows a signed-out visitor. In BrightLocal’s survey, 42% of people are unlikely to use a business that never responds.</li>
+<li><b>Check your hours.</b>We could see Monday to Wednesday and the New Year’s holiday. Make sure the whole week is there, and that it matches the new site.</li>
+<li><b>Add faces.</b>The photos we could see are your van and a boiler. Add Nancy, Scott and Steve.</li>
+<li><b>Update the website link.</b>When the new site goes live, point the listing at its home page and use the same service names in both places.</li></ul></div></div>
+</div></section>
+
+<section class="sec card"><div class="wrap g57"><h2>What we kept</h2><p class="kept">Your logo. Your navy and your red. The van and its Riley Smiley Face. Your number, in reach on every page. Your own promises, almost word for word, and the advice you wrote on your blog. It should still feel like yours, because it’s made of it.</p></div></section>
+
+<section class="sec"><div class="wrap g57"><h2>What we need from you</h2>
+<ol class="asks">
+<li><div><h3>Photos of Nancy, Scott and Steve at work</h3><p>The pictures you have made the site yours. New ones of the people are the biggest gain left, because customers want to see who is coming to the house. A phone in good daylight is fine.</p></div></li>
+<li><div><h3>Is it still the three of you?</h3><p>The whole site rests on a Riley answering and a Riley doing the work. Tell us if anyone else picks up or goes out.</p></div></li>
+<li><div><h3>Who answers after 3:30?</h3><p>Do you still take emergencies day and night? And what are your office hours on Thursday and Friday?</p></div></li>
+<li><div><h3>Is the $50 offer still on?</h3><p>If so, on which jobs, until when, and once per customer? The same for financing.</p></div></li>
+<li><div><h3>Where should requests go?</h3><p>An email address you check every day, so the form can reach you.</p></div></li>
+</ol></div></section>
+
+<section class="end card"><div class="wrap"><h2>Have a look on your phone.</h2><p class="intro">The menu, the five problems, the cards on the home page and the request form all work. The form doesn’t send anything yet, and nothing goes live until you say so.</p><a class="btn" href="../">Open the new site</a>
+<div class="foot"><p>Reviews and rating: your Google listing and the Google reviews shown on your website, read on 26 December 2026. Google shows a signed-out visitor only some of the reviews, photos and hours, so there may be more than we saw.</p>
+<p>Speed: both home pages were opened the same way on 26 December 2026, on a phone-sized screen with a simulated slow 4G connection. The new site was served from our own machine and yours from its usual host, and two tracking tools on your site were blocked here, which makes today’s numbers a little kinder than what customers get. A phone screen is 390 by 664.</p>
+<p>BrightLocal, Local Consumer Review Survey 2026 (1,002 US adults). Nielsen Norman Group, Photos as Web Content. Google’s words are from its help page Tips to improve your local ranking on Google, read in December 2026.</p>
+<p>Enhanced Site made this page and the preview it links to. Neither is listed on Google.</p></div></div></section>
+</main>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.cmpx').forEach(function(c){
+    var f=c.querySelector('.cmpx-frame'), k=c.querySelector('.cmpx-knob'),
+        bB=c.querySelector('[data-show=before]'), bA=c.querySelector('[data-show=after]'),
+        p=50, touched=false, drag=null;
+    function set(v,anim){
+      p=Math.max(0,Math.min(100,v));
+      c.classList.toggle('anim',!!anim);
+      c.style.setProperty('--p',p+'%');
+      var r=Math.round(p);
+      k.setAttribute('aria-valuenow',r);
+      k.setAttribute('aria-valuetext',r===100?'Today’s site only':r===0?'New site only':r+'% today, '+(100-r)+'% new site');
+      bB.setAttribute('aria-pressed',String(r===100));
+      bA.setAttribute('aria-pressed',String(r===0));
+    }
+    function fromX(x,anim){var b=f.getBoundingClientRect(); set((x-b.left)/b.width*100,anim)}
+    f.addEventListener('pointerdown',function(e){
+      if(e.button>0) return; touched=true;
+      drag={id:e.pointerId,x:e.clientX,moved:false,mouse:e.pointerType==='mouse'};
+      if(drag.mouse){f.setPointerCapture(e.pointerId); fromX(e.clientX,false); e.preventDefault()}
+    });
+    f.addEventListener('pointermove',function(e){
+      if(!drag||e.pointerId!==drag.id) return;
+      if(!drag.mouse&&!drag.moved){ if(Math.abs(e.clientX-drag.x)<6) return; f.setPointerCapture(e.pointerId) }
+      drag.moved=true; fromX(e.clientX,false);
+    });
+    f.addEventListener('pointerup',function(e){
+      if(drag&&!drag.mouse&&!drag.moved) fromX(e.clientX,!reduce);
+      drag=null;
+    });
+    f.addEventListener('pointercancel',function(){drag=null});
+    k.addEventListener('keydown',function(e){
+      var step={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-20,PageUp:20}[e.key];
+      touched=true;
+      if(e.key==='Home') set(0,!reduce);
+      else if(e.key==='End') set(100,!reduce);
+      else if(step) set(p+step,false);
+      else return;
+      e.preventDefault();
+    });
+    bB.addEventListener('click',function(){touched=true; set(p===100?50:100,!reduce)});
+    bA.addEventListener('click',function(){touched=true; set(p===0?50:0,!reduce)});
+    if(reduce||!('IntersectionObserver' in window)){ set(50,false); return }
+    set(100,false);
+    var io=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting) return;
+      io.disconnect();
+      var imgs=[].slice.call(c.querySelectorAll('img'));
+      Promise.all(imgs.map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(function(){
+        setTimeout(function(){
+          if(touched) return;
+          set(0,true);
+          setTimeout(function(){ if(!touched) set(50,true) },1400);
+        },350);
+      });
+    },{threshold:.55});
+    io.observe(f);
+  });
+})();
+</script>
+</body>
+</html>
