@@ -154,11 +154,11 @@ const LEAK = [
 
 (async () => {
   const must = [], should = [], per = {}, reads = [];
-  // 1. check.js on every page, three at a time (each takes a minute or two)
+  // 1. check.js on every page, two at a time (each looks at three widths at once)
   pages.forEach(pg => { per[pg] = { slug: pg ? pg.replace(/\/$/, '').replace(/\//g, '_') : 'home' }; });
   if (!skipPage) {
     const queue = [...pages];
-    await Promise.all([0, 1, 2].map(async () => { while (queue.length) { const pg = queue.shift(); await run('node', [CHECK, base + pg, path.join(out, per[pg].slug)]); } }));
+    await Promise.all([0, 1].map(async () => { while (queue.length) { const pg = queue.shift(); await run('node', [CHECK, base + pg, path.join(out, per[pg].slug)]); } }));
   }
   for (const pg of pages) {
     if (skipPage) continue;
@@ -176,9 +176,8 @@ const LEAK = [
   // 2. Site-wide checks
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
-  const p = await ctx.newPage();
   const titles = {}, descs = {}, phones = {}, links = new Set();
-  for (const pg of pages) {
+  const checkPage = async (p, pg) => {
     const url = base + pg;
     await p.goto(url, { waitUntil: 'load', timeout: 60000 }).catch(e => must.push(`/${pg}: did not load (${e.message.split('\n')[0]})`));
     await p.waitForTimeout(400);
@@ -245,7 +244,9 @@ const LEAK = [
         const n = fs1.phone.words, two = n + fs1.second.words;
         if (n < 20) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; a visitor can't tell from that why to choose this business. Give it 20 to 40, with at least two specific reasons (message.md §5)`);
         if (n > 55) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; keep the strongest 20 to 40 and move the rest to the second screen, so a face or the work has room (message.md §5)`);
-        if (two < 60) should.push(`/${pg}: the first two phone screens hold ${two} words together; the second makes the case, with three to five reasons and their proof (message.md §5)`);
+        const lost = Object.keys(fs1.desktop.actions).filter(k => !(k in fs1.laptop.actions));
+        if (fs1.laptop.lines > 4 || lost.length) should.push(`/${pg}: at 1024×768, the headline takes ${fs1.laptop.lines} lines${lost.length ? ` and the first screen loses its ${lost.join(' and ')} action` : ''}; size the opening for that width too`);
+        if (two < (fs1.foot > 30 ? 50 : 60)) should.push(`/${pg}: the first two phone screens hold ${two} words together; the second makes the case, with three to five reasons and their proof (message.md §5)`);
         reads.push(`**First phone screen.** ${fs1.phone.h1}`, `> ${fs1.phone.support.join(' ') || '(no words besides the headline)'}`, `Actions: ${Object.entries(fs1.phone.actions).map(([k, v]) => `${k} ×${v.length}`).join(', ') || 'none'}. Photo: about ${fs1.phone.photo}% of the screen.`, '', '**Second phone screen.**', `> ${fs1.second.support.join(' ')}`);
         const past = fs.existsSync(HISTORY) ? fs.readFileSync(HISTORY, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone) : [];
         const near = past.map(h => ({ h, a: alike(fs1.phone.grid, h.phone), d: alike(fs1.desktop.grid, h.desktop) })).filter(x => !(x.a > 0.995 && x.d > 0.995)).sort((x, y) => y.a - x.a)[0];   // itself, once recorded
@@ -273,7 +274,9 @@ const LEAK = [
     // same-page anchors
     d.hrefs.filter(h => h.split('#')[0] === url.split('#')[0] && h.includes('#') && h.split('#')[1]).forEach(h => { const id = decodeURIComponent(h.split('#')[1]); if (!d.ids.includes(id)) must.push(`/${pg}: link to #${id}, which isn't on the page`); });
     per[pg].title = d.title;
-  }
+  };
+  const todo = [...pages];   // side by side, each worker in its own page
+  await Promise.all([0, 1, 2, 3].map(async () => { const p = await ctx.newPage(); while (todo.length) { const pg = todo.shift(); await checkPage(p, pg).catch(e => must.push(`/${pg}: the site-wide check stopped (${(e.message || '').split('\n')[0]})`)); } await p.close(); }));
   Object.entries(titles).filter(([t, ps]) => ps.length > 1).forEach(([t, ps]) => must.push(`Same title on ${ps.map(x => '/' + x).join(', ')}: "${t}"`));
   Object.entries(descs).filter(([t, ps]) => t && ps.length > 1).forEach(([t, ps]) => must.push(`Same description on ${ps.map(x => '/' + x).join(', ')}`));
   // a toll-free line beside a local one is usually someone else's (a warranty or finance helpline), not a second business number
@@ -287,13 +290,14 @@ const LEAK = [
   for (const entry of links) {
     const [h, from] = entry.split('\u0000');
     const u = h.split('#')[0];
-    if (!(u in checked)) { try { const r = await p.request.get(u, { timeout: 20000 }); checked[u] = r.status(); } catch (e) { checked[u] = 'error'; } }
+    if (!(u in checked)) { try { const r = await ctx.request.get(u, { timeout: 20000 }); checked[u] = r.status(); } catch (e) { checked[u] = 'error'; } }
     if (checked[u] !== 200) must.push(`/${from}: link to ${u.replace(base, '/')} answers ${checked[u]}`);
   }
   await b.close();
 
   const uniq = a => [...new Set(a)];
-  const M = uniq(must), S = uniq(should);
+  const order = l => { const i = pages.indexOf((l.match(/^\/([^:]*):/) || [, null])[1]); return i < 0 ? 99 : i; }, byPage = a => uniq(a).map((l, i) => [l, i]).sort((x, y) => order(x[0]) - order(y[0]) || x[1] - y[1]).map(x => x[0]);
+  const M = byPage(must), S = byPage(should);
   const pass = M.length === 0;
   const L = [`# Site check: ${pass ? 'PASS' : 'FAIL'}`, '', `${base} · ${pages.length} pages · ${new Date().toISOString().slice(0, 16)}`, '',
     '| Page | Title | check.js must / should | Structured data |', '|---|---|---|---|',

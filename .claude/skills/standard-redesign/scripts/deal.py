@@ -13,7 +13,7 @@ recent builds used (history.jsonl beside this skill's SKILL.md).
 
 --lead   the kind of the main reason, and the kind of fear it answers when that is another one ("method,trust"): price, person, trust, results, speed, place, method,
          care, range
---has    what the inputs hold, seen with your own eyes: wide (a photo 2000px wide or more, sharp at that size, with a quiet area),
+--has    what the inputs hold, seen with your own eyes: wide (a photo 2000px wide or more, sharp at that size, with a quiet area; lettering across it is not quiet),
          person (a sharp photo, 900px or more, of someone who works there now or a customer), portrait (one person
          who works there now, looking at the camera, 500px or more), team (three or more matching
          portraits good enough for a first screen), photos (eight or more good photos, at least one a close view of the work), pair (a true before and after),
@@ -21,7 +21,7 @@ recent builds used (history.jsonl beside this skill's SKILL.md).
          (published), process (stated steps), number (a checkable figure, not a price, that is itself a reason), object (something
          customers hold or read, that you have a picture of), services (six or more), words (the owner's own published
          words, plain enough to open with, that carry the main reason),
-         visit (customers come to them), hours (confirmed)
+         visit (customers come to them), area (they go to customers, and the towns are published), hours (confirmed)
 """
 import argparse, colorsys, datetime, hashlib, json, random, re, sys
 from pathlib import Path
@@ -45,6 +45,10 @@ FACES = {
     'stencil': 'Stardos Stencil, Saira Stencil One, Allerta Stencil, Big Shoulders Stencil Display, Sirin Stencil',
     'text': 'Source Sans 3, Public Sans, Atkinson Hyperlegible, Libre Franklin, Work Sans, IBM Plex Sans, Mulish, Karla, Noto Sans, Source Serif 4, PT Serif, Merriweather Sans, Hind, Red Hat Text, Nunito Sans, Assistant, Anek Latin, Albert Sans',
 }
+
+# How a headline sounds from across the room. Two plain sans faces are one look to a visitor, whatever their names.
+SOUNDS = {'plain sans': 'grotesque humanist rounded drafting text', 'wide sans': 'wide', 'narrow': 'condensed', 'slab': 'slab clarendon', 'serif': 'book contrast flared', 'sign': 'sign stencil'}
+SOUND = {f.strip().lower(): g for g, vs in SOUNDS.items() for v in vs.split() for f in FACES[v].split(',')}
 
 # Faces generated pages reach for by reflex.
 REFLEX = {f.strip().lower() for f in '''Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Raleway, Oswald, Bebas Neue, Space Grotesk, Space Mono, Playfair Display,
@@ -72,12 +76,15 @@ OPENINGS = {
     'the-usual-way': ('words person', 'trust method price speed', 'words', 'What people usually put up with, set quiet, against what happens here, set loud beside a photo of it happening. The usual way stays general and never points at a competitor; what happens here is only what this business has published.', 'The usual way in one quiet line at the top, struck by this shop\'s way in large type, the claim; then the photo of it happening.'),
     'three-tall-pictures': ('person photos', 'any', 'photo', 'Three tall photos side by side, each with one reason as its caption at reading size; the claim runs across the top or the foot.', 'The three stand side by side at the top edge, 45% of the screen, one of them a face; the claim under them; the reasons are their captions on the next screen.'),
     'right-now': ('hours person', 'speed place range', 'words', 'What a person can do this minute: open or not, how soon, how to get in, with the claim about it, beside whoever will answer.', 'The state of the day and the claim as one sentence, over a photo of the person who will pick up or open the door.'),
+    'one-story': ('reviews', 'trust speed person care results', 'story', 'One customer\'s true story is the screen, in two or three beats from their review (what had gone wrong, what this business did, how it ended), their own words set large between short plain lines; the claim is what the story proves.', 'The story opens at the top with the trouble, in the customer\'s words; the turn comes large in the middle of the screen; the claim and the name close it. Whoever or whatever it is about stands beside the turn.'),
+    'promised-and-done': ('reviews process', 'trust price care method', 'pair', 'Each promise the business publishes faces a customer saying it happened, two or three pairs across the full width, promise large, proof beside it; the claim heads them and a photo of the work or the van closes the row.', 'The first promise in large type at the top edge with its customer straight under it, as one pair; the claim follows as what the pairs add up to; the second pair crosses the fold.'),
+    'the-towns-they-cover': ('area', 'place speed range trust', 'names', 'The towns they go to are the picture: their names set large, ordered by distance from the shop, theirs marked; the claim says what someone there gets, beside the person or the van that comes.', 'The names run from edge to edge at the top, cut by the sides, the shop\'s own town picked out; the van or the person arrives in front of them; the claim and the lead follow.'),
 }
 MASTHEADS = {
     'band': 'The logo large in a band of its own, the navigation on a second line under it. Phone: the logo large on its own band, the word Menu at the end of it.',
     'centred': 'The logo in the middle, the navigation split either side. Phone: the logo in the middle, Menu at one side.',
     'rail': 'A narrow column down the left edge holds the logo, the navigation, the address and the action; the page scrolls beside it. Phone: a slim bar with the logo and Menu.',
-    'foot': 'The navigation runs along the foot of the first screen and sticks to the top once it gets there; the logo sits above. Phone: the logo at the top, Menu in a bar at the foot, with the actions when they are docked (four don\'t fit at 360px: then Menu goes to the top).',
+    'foot': 'The navigation runs along the foot of the first screen and sticks to the top once it gets there; the logo sits above. Phone: the logo at the top, Menu in a bar at the foot (whatever the actions part says of Menu), with the actions when they are docked (four don\'t fit at 360px: then Menu goes to the top).',
     'inside': 'No bar at the top: the logo sits at the head of the words, part of the composition, with the navigation small at the far side. Phone: the logo at the head of the words, a round Menu button in the corner.',
     'plain': 'One line: logo, navigation, phone number as text. Phone: the logo and Menu.',
 }
@@ -108,7 +115,7 @@ SKIP = {'opening': 6, 'masthead': 2, 'actions': 1, 'reasons': 3, 'layout': 2}   
 POOLS = {'opening': OPENINGS, 'masthead': MASTHEADS, 'actions': ACTIONS, 'reasons': REASONS, 'layout': LAYOUTS}
 NEEDS = {'reason-and-witness': 'reviews', 'beside-its-photo': 'photos', 'on-the-picture': 'photos'}
 LEADS = 'price person trust results speed place method care range'.split()
-TAGS = 'wide person portrait team photos pair place reviews prices process number object services words visit hours'.split()
+TAGS = 'area wide person portrait team photos pair place reviews prices process number object services words visit hours'.split()
 
 
 def history():
@@ -133,6 +140,28 @@ def tone(hexa):
 
 def recent_faces(rows, n=8):
     return {f.lower() for r in rows[-n:] for f in r.get('faces', [])}
+
+
+def sound(w):
+    """A world's or a past build's headline voice: its own "sound", or the one its display face has in FACES."""
+    face = w.get('display') or (w.get('faces') or [''])[0]
+    return SOUND.get(face.strip().lower()) or (w.get('sound') or '').strip().lower() or None
+
+
+def ground_side(w):
+    hue, light, _, chroma = tone(w['ground'])
+    return 'dark' if light < 0.25 else 'near-white or grey' if chroma < 0.03 or (light > 0.86 and 25 <= hue <= 65) else 'green to blue' if 75 <= hue <= 260 else 'red to yellow or purple'
+
+
+def worn(rows):
+    """What the eye has had enough of: the headline voices of the last two builds, and a kind of ground both of them had."""
+    last = rows[-2:]; g = [ground_side(r) for r in last]
+    return {sound(r) for r in last} - {None}, ({g[0]} if len(g) == 2 and g[0] == g[1] else set())
+
+
+def fresh_look(worlds, rows):
+    v, g = worn(rows); best = [w for w in worlds if sound(w) not in v and ground_side(w) not in g]
+    return best if len({w['family'].strip().lower() for w in best}) > 1 else [w for w in worlds if sound(w) not in v]
 
 
 def check_worlds(worlds, rows, me):
@@ -163,6 +192,14 @@ def check_worlds(worlds, rows, me):
         if f in used: bad.append(f'{w["name"]}: {w["display"]} was used in a recent build; run `deal.py faces`')
         if f in seen: bad.append(f'{w["name"]} and {seen[f]} share the display face {w["display"]}; one world each')
         seen[f] = w['name']
+    for w in worlds:
+        if not sound(w) or sound(w) not in SOUNDS: bad.append(f'{w["name"]}: say how {w["display"]} sounds, "sound": one of {", ".join(SOUNDS)}')
+        if w in pale and sound(w) == 'serif': bad.append(f'{w["name"]}: a serif headline on cream is the page made by everyone avoiding the usual one; change the ground or the face')
+    if bad: return bad
+    if len({sound(w) for w in worlds}) < 4: bad.append(f'headlines in {len({sound(w) for w in worlds})} voices ({", ".join(sorted({sound(w) for w in worlds}))}); at least four of: {", ".join(SOUNDS)}')
+    v, g = worn(rows); free = fresh_look(worlds, rows)
+    if len(free) < 4 or len({w['family'].strip().lower() for w in free}) < 2 or any(ground_side(w) in g for w in free):
+        bad.append(f'the last two builds had headlines in {" and ".join(sorted(v)) or "no known voice"}' + (f' and both had a ground that is {next(iter(g))}' if g else '') + '; at least four worlds, from two families or more, must have neither, because the deal is made from those')
     old = ({r.get('theme') for r in rows[-10:]} | {r.get('theme') for r in rows if r['id'] == me}) - {None, ''}
     for w in worlds:
         if w['theme'].strip().lower() in old: bad.append(f'{w["name"]}: a recent build was already made from a {w["theme"]}; replace it')
@@ -209,6 +246,9 @@ def main():
         used = recent_faces(rows)
         for v, s in FACES.items():
             fs = [f for f in s.split(', ') if f.lower() not in used]; rnd.shuffle(fs); print(f'{v:10} {", ".join(fs[:7])}')
+        v, g = worn(rows)
+        if v: print(f'\nThe last two builds had headlines in {" and ".join(sorted(v))}' + (f', both on a ground that is {next(iter(g))}' if g else '') + '. Give at least four worlds something else: the deal is made from those.')
+        print('The voices: ' + '; '.join(f'{k} ({vs.replace(" ", ", ")})' for k, vs in SOUNDS.items()) + '. A face that isn\'t listed here needs "sound" in its world.')
         print('\nAny other open-licence face is fine too, except the reflex ones and those recent builds used. Install: npm pack @fontsource-variable/<name> (or @fontsource/<name>); the package holds the woff2 files and the licence.')
         return
     if not a.file: ap.error(f'{a.do} needs a file')
@@ -222,18 +262,22 @@ def main():
         bad = check_worlds(worlds, rows, me)
         if bad:
             print('The list of worlds needs work before a deal:'); [print('- ' + b) for b in bad]; sys.exit(1)
-        first = rnd.choice(worlds); second = rnd.choice([w for w in worlds if w['family'].strip().lower() != first['family'].strip().lower()])
+        free = fresh_look(worlds, rows); first = rnd.choice(free); others = [w for w in free if w['family'].strip().lower() != first['family'].strip().lower()]
+        second = rnd.choice([w for w in others if sound(w) != sound(first)] or others)
         d = {'id': me, 'date': datetime.date.today().isoformat(), 'lead': leads, 'has': has, 'redeals': [], 'A': {'world': first}, 'B': {'world': second}, 'worlds': worlds}
         for p in POOLS:
             d['A'][p] = rnd.choice(allowed(p, rows, me, has, leads)); d['B'][p] = rnd.choice(allowed(p, rows, me, has, leads, (d['A'][p],)))
         Path(a.out).write_text(json.dumps(d, indent=1, ensure_ascii=False)); show(d)
-        print(f'\n(openings the facts allow: {len(allowed("opening", [], me, has, leads))} of {len(OPENINGS)})')
+        fits, now = len(allowed('opening', [], me, has, leads)), len(allowed('opening', rows, me, has, leads))
+        print(f'\n(openings the facts allow: {fits} of {len(OPENINGS)}, {now} of them not used lately)')
+        out = [w['name'] for w in worlds if w not in free]
+        if out: print(f'(not in the draw, too close to the last two builds in voice or ground: {", ".join(out)})')
     elif a.do == 'redeal':
         if not (a.part and a.why and re.fullmatch(r'[AB]\.\w+', a.part)): ap.error('redeal needs --part A.opening (or B.reasons, A.world…) and --why')
         s, p = a.part.split('.'); other = 'B' if s == 'A' else 'A'
         gone = {r['was'] for r in data['redeals'] if r['part'].split('.')[1] == p}
         if p == 'world':
-            was = data[s]['world']['name']; left = [w for w in data['worlds'] if w['name'] not in gone | {was, data[other]['world']['name']} and w['family'] != data[other]['world']['family']]
+            was = data[s]['world']['name']; left = [w for w in fresh_look(data['worlds'], rows) if w['name'] not in gone | {was, data[other]['world']['name']} and w['family'] != data[other]['world']['family']]
             if not left: sys.exit('No world left to deal; add new ones to the list and deal again.')
             data[s]['world'] = rnd.choice(left)
         elif p in POOLS:
@@ -244,7 +288,7 @@ def main():
     else:
         if a.chose not in ('A', 'B') or not a.screens: ap.error('keep needs --chose A or B and --screens <first_screen.json>')
         s = data[a.chose]; m = json.loads(Path(a.screens).read_text()); m = m[0] if isinstance(m, list) else m
-        rows.append({'id': data['id'], 'date': data['date'], 'family': s['world']['family'].strip().lower(), 'theme': s['world'].get('theme', '').strip().lower(), 'faces': [s['world']['display'], s['world']['text']], 'ground': s['world']['ground'],
+        rows.append({'id': data['id'], 'date': data['date'], 'family': s['world']['family'].strip().lower(), 'theme': s['world'].get('theme', '').strip().lower(), 'faces': [s['world']['display'], s['world']['text']], 'sound': sound(s['world']), 'ground': s['world']['ground'],
                      **{p: s[p] for p in POOLS}, 'phone': m['phone']['grid'], 'desktop': m['desktop']['grid']})
         write_history(rows); print(f'Recorded build {data["id"]} in {HISTORY}. Commit it with the site, so the next build avoids what this one used.')
 
