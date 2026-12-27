@@ -73,8 +73,13 @@ async function measure(page, shot) {
   // the next screen starts where this one stopped being readable: above a bar docked at the foot, and under a header that stays
   const [foot, top] = await page.evaluate(() => { let f = 0, t = 0; document.querySelectorAll('body *').forEach(e => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); if (!/fixed|sticky/.test(s.position) || r.width < innerWidth * 0.8 || r.height < 30 || r.height > 200 || s.visibility === 'hidden') return; if (r.bottom >= innerHeight - 4 && s.position === 'fixed') f = Math.max(f, innerHeight - r.top); if (r.top <= 4) t = Math.max(t, r.bottom); }); return [f, t]; });
   const second = await at(390, 664, Math.round(664 - foot - top), 'phone2'), desktop = await at(1440, 900, 0, 'desktop');
+  // a small laptop or a tablet on its side, where a headline sized for 1440 runs long and pushes the button away
+  const small = await at(1024, 768, 0, 'laptop'), fit = await page.evaluate(() => { const h = document.querySelector('h1'); if (!h) return null;
+    const w = document.createTreeWalker(h, 4), bits = []; for (let n; (n = w.nextNode());) if (n.data.trim()) { const g = document.createRange(); g.selectNodeContents(n); bits.push({ size: parseFloat(getComputedStyle(n.parentElement).fontSize), rows: [...g.getClientRects()].filter(r => r.width > 2) }); }
+    const big = Math.max(...bits.map(b => b.size)), mids = bits.filter(b => b.size > big * 0.7).flatMap(b => b.rows.map(r => (r.top + r.bottom) / 2)).sort((x, y) => x - y);   // the headline's own lines, not a small line inside the h1
+    return { lines: mids.filter((m, i) => !i || m - mids[i - 1] > big * 0.5).length }; });
   await page.evaluate(() => scrollTo(0, 0));
-  return { phone, second, desktop };
+  return { phone, second, desktop, foot, laptop: { ...(fit || { lines: 0 }), actions: small.actions } };
 }
 
 // How alike two grids are, 0 to 1, over the cells where either has something in it.

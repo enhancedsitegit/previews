@@ -125,7 +125,7 @@ A page like the one they have, done a little better, is only noticed when you lo
 
 ## 9. Header, closing, footer and phone bar
 
-- **Header:** in the dealt masthead. The logo on every page, readable and sharp; the phone number as clickable text on a desktop. It never wraps, and never shows an action that is already on the same screen: the main button joins it once the opening's own has scrolled away (`patterns.md` §2). Where most customers phone, Call stays one tap away on a phone all the way down.
+- **Header:** in the dealt masthead. The logo on every page, readable and sharp; the phone number as clickable text on a desktop. It never wraps, and never shows an action that is already on the same screen: whatever the opening has a button for, the number included when that button is Call, joins the header once the opening's own has scrolled away (`patterns.md` §2). Where most customers phone, Call stays one tap away on a phone all the way down.
 - **Closing:** the action once more, with what happens next and, for visit businesses, the address, in a form of its own. On every page except the booking or estimate page. Not a dark rounded panel.
 - **Footer:** a designed ending: name, address and phone exactly as on the Google listing, today's hours or a link to them, the page links, their social links, the preview line. No credits. It runs to the bottom edge.
 - **Phone bar:** the actions the header doesn't show, once the opening's own have scrolled away (or from the start, when the deal docks them). Hidden over forms, the closing, the footer and open panels. Everything fits at 360px, no `body` padding. Code in `patterns.md` §4.

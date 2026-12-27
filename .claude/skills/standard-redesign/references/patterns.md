@@ -160,7 +160,12 @@ If one panel opens another (for example a menu item that opens the booking panel
 
 ## 4. Phone action bar
 
-On phones only, a bar fixed to the bottom shows the one or two main actions. It appears **only after the opening's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise. It doesn't repeat what the header carries: give it the other actions (design.md §9). **When the deal docks the actions** (`direction.md` §3), the bar is there from the start and the opening has no buttons of its own: leave out `#hero-cta`, start with `hero:false`, and keep the bar's height clear of the words at 360×640. It hides:
+On phones only, a bar fixed to the bottom shows the one or two main actions, in one of two ways (the deal says which, `direction.md` §3):
+
+- **Docked:** the bar is there from the start and the opening has no buttons of its own on a phone. Leave out `#hero-cta`, start with `hero:false`, and keep the bar's height clear of the words at 360×640.
+- **Any other deal:** it appears **only after the opening's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise.
+
+It doesn't repeat what the header carries: give it the other actions (design.md §9). It hides:
 
 - over the closing call-to-action band, which already shows the same actions;
 - over the footer;

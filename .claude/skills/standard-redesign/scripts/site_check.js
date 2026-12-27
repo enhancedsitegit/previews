@@ -245,7 +245,9 @@ const LEAK = [
         const n = fs1.phone.words, two = n + fs1.second.words;
         if (n < 20) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; a visitor can't tell from that why to choose this business. Give it 20 to 40, with at least two specific reasons (message.md §5)`);
         if (n > 55) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; keep the strongest 20 to 40 and move the rest to the second screen, so a face or the work has room (message.md §5)`);
-        if (two < 60) should.push(`/${pg}: the first two phone screens hold ${two} words together; the second makes the case, with three to five reasons and their proof (message.md §5)`);
+        const lost = Object.keys(fs1.desktop.actions).filter(k => !(k in fs1.laptop.actions));
+        if (fs1.laptop.lines > 4 || lost.length) should.push(`/${pg}: at 1024×768, the headline takes ${fs1.laptop.lines} lines${lost.length ? ` and the first screen loses its ${lost.join(' and ')} action` : ''}; size the opening for that width too`);
+        if (two < (fs1.foot > 30 ? 50 : 60)) should.push(`/${pg}: the first two phone screens hold ${two} words together; the second makes the case, with three to five reasons and their proof (message.md §5)`);
         reads.push(`**First phone screen.** ${fs1.phone.h1}`, `> ${fs1.phone.support.join(' ') || '(no words besides the headline)'}`, `Actions: ${Object.entries(fs1.phone.actions).map(([k, v]) => `${k} ×${v.length}`).join(', ') || 'none'}. Photo: about ${fs1.phone.photo}% of the screen.`, '', '**Second phone screen.**', `> ${fs1.second.support.join(' ')}`);
         const past = fs.existsSync(HISTORY) ? fs.readFileSync(HISTORY, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone) : [];
         const near = past.map(h => ({ h, a: alike(fs1.phone.grid, h.phone), d: alike(fs1.desktop.grid, h.desktop) })).filter(x => !(x.a > 0.995 && x.d > 0.995)).sort((x, y) => y.a - x.a)[0];   // itself, once recorded

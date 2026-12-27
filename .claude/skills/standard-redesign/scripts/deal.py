@@ -46,6 +46,10 @@ FACES = {
     'text': 'Source Sans 3, Public Sans, Atkinson Hyperlegible, Libre Franklin, Work Sans, IBM Plex Sans, Mulish, Karla, Noto Sans, Source Serif 4, PT Serif, Merriweather Sans, Hind, Red Hat Text, Nunito Sans, Assistant, Anek Latin, Albert Sans',
 }
 
+# How a headline sounds from across the room. Two plain sans faces are one look to a visitor, whatever their names.
+SOUNDS = {'plain sans': 'grotesque humanist rounded drafting text', 'wide sans': 'wide', 'narrow': 'condensed', 'slab': 'slab clarendon', 'serif': 'book contrast flared', 'sign': 'sign stencil'}
+SOUND = {f.strip().lower(): g for g, vs in SOUNDS.items() for v in vs.split() for f in FACES[v].split(',')}
+
 # Faces generated pages reach for by reflex.
 REFLEX = {f.strip().lower() for f in '''Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Raleway, Oswald, Bebas Neue, Space Grotesk, Space Mono, Playfair Display,
 Fraunces, Cormorant, Cormorant Garamond, EB Garamond, Lora, DM Sans, DM Serif Display, DM Serif Text, Syne, Outfit, Plus Jakarta Sans, Manrope, Sora, Urbanist,
@@ -135,6 +139,28 @@ def recent_faces(rows, n=8):
     return {f.lower() for r in rows[-n:] for f in r.get('faces', [])}
 
 
+def sound(w):
+    """A world's or a past build's headline voice: its own "sound", or the one its display face has in FACES."""
+    face = w.get('display') or (w.get('faces') or [''])[0]
+    return SOUND.get(face.strip().lower()) or (w.get('sound') or '').strip().lower() or None
+
+
+def ground_side(w):
+    hue, light, _, chroma = tone(w['ground'])
+    return 'dark' if light < 0.25 else 'near-white or grey' if chroma < 0.03 or (light > 0.86 and 25 <= hue <= 65) else 'green to blue' if 75 <= hue <= 260 else 'red to yellow or purple'
+
+
+def worn(rows):
+    """What the eye has had enough of: the headline voices of the last two builds, and a kind of ground both of them had."""
+    last = rows[-2:]; g = [ground_side(r) for r in last]
+    return {sound(r) for r in last} - {None}, ({g[0]} if len(g) == 2 and g[0] == g[1] else set())
+
+
+def fresh_look(worlds, rows):
+    v, g = worn(rows); best = [w for w in worlds if sound(w) not in v and ground_side(w) not in g]
+    return best if len({w['family'].strip().lower() for w in best}) > 1 else [w for w in worlds if sound(w) not in v]
+
+
 def check_worlds(worlds, rows, me):
     bad = []
     need = ['name', 'family', 'from', 'ground', 'colour', 'display', 'text', 'photo', 'marks', 'why', 'finest', 'theme']
@@ -163,6 +189,14 @@ def check_worlds(worlds, rows, me):
         if f in used: bad.append(f'{w["name"]}: {w["display"]} was used in a recent build; run `deal.py faces`')
         if f in seen: bad.append(f'{w["name"]} and {seen[f]} share the display face {w["display"]}; one world each')
         seen[f] = w['name']
+    for w in worlds:
+        if not sound(w) or sound(w) not in SOUNDS: bad.append(f'{w["name"]}: say how {w["display"]} sounds, "sound": one of {", ".join(SOUNDS)}')
+        if w in pale and sound(w) == 'serif': bad.append(f'{w["name"]}: a serif headline on cream is the page made by everyone avoiding the usual one; change the ground or the face')
+    if bad: return bad
+    if len({sound(w) for w in worlds}) < 4: bad.append(f'headlines in {len({sound(w) for w in worlds})} voices ({", ".join(sorted({sound(w) for w in worlds}))}); at least four of: {", ".join(SOUNDS)}')
+    v, g = worn(rows); free = fresh_look(worlds, rows)
+    if len(free) < 4 or len({w['family'].strip().lower() for w in free}) < 2 or any(ground_side(w) in g for w in free):
+        bad.append(f'the last two builds had headlines in {" and ".join(sorted(v)) or "no known voice"}' + (f' and both had a ground that is {next(iter(g))}' if g else '') + '; at least four worlds, from two families or more, must have neither, because the deal is made from those')
     old = ({r.get('theme') for r in rows[-10:]} | {r.get('theme') for r in rows if r['id'] == me}) - {None, ''}
     for w in worlds:
         if w['theme'].strip().lower() in old: bad.append(f'{w["name"]}: a recent build was already made from a {w["theme"]}; replace it')
@@ -209,6 +243,9 @@ def main():
         used = recent_faces(rows)
         for v, s in FACES.items():
             fs = [f for f in s.split(', ') if f.lower() not in used]; rnd.shuffle(fs); print(f'{v:10} {", ".join(fs[:7])}')
+        v, g = worn(rows)
+        if v: print(f'\nThe last two builds had headlines in {" and ".join(sorted(v))}' + (f', both on a ground that is {next(iter(g))}' if g else '') + '. Give at least four worlds something else: the deal is made from those.')
+        print('The voices: ' + '; '.join(f'{k} ({vs.replace(" ", ", ")})' for k, vs in SOUNDS.items()) + '. A face that isn\'t listed here needs "sound" in its world.')
         print('\nAny other open-licence face is fine too, except the reflex ones and those recent builds used. Install: npm pack @fontsource-variable/<name> (or @fontsource/<name>); the package holds the woff2 files and the licence.')
         return
     if not a.file: ap.error(f'{a.do} needs a file')
@@ -222,7 +259,8 @@ def main():
         bad = check_worlds(worlds, rows, me)
         if bad:
             print('The list of worlds needs work before a deal:'); [print('- ' + b) for b in bad]; sys.exit(1)
-        first = rnd.choice(worlds); second = rnd.choice([w for w in worlds if w['family'].strip().lower() != first['family'].strip().lower()])
+        free = fresh_look(worlds, rows); first = rnd.choice(free); others = [w for w in free if w['family'].strip().lower() != first['family'].strip().lower()]
+        second = rnd.choice([w for w in others if sound(w) != sound(first)] or others)
         d = {'id': me, 'date': datetime.date.today().isoformat(), 'lead': leads, 'has': has, 'redeals': [], 'A': {'world': first}, 'B': {'world': second}, 'worlds': worlds}
         for p in POOLS:
             d['A'][p] = rnd.choice(allowed(p, rows, me, has, leads)); d['B'][p] = rnd.choice(allowed(p, rows, me, has, leads, (d['A'][p],)))
@@ -233,7 +271,7 @@ def main():
         s, p = a.part.split('.'); other = 'B' if s == 'A' else 'A'
         gone = {r['was'] for r in data['redeals'] if r['part'].split('.')[1] == p}
         if p == 'world':
-            was = data[s]['world']['name']; left = [w for w in data['worlds'] if w['name'] not in gone | {was, data[other]['world']['name']} and w['family'] != data[other]['world']['family']]
+            was = data[s]['world']['name']; left = [w for w in fresh_look(data['worlds'], rows) if w['name'] not in gone | {was, data[other]['world']['name']} and w['family'] != data[other]['world']['family']]
             if not left: sys.exit('No world left to deal; add new ones to the list and deal again.')
             data[s]['world'] = rnd.choice(left)
         elif p in POOLS:
@@ -244,7 +282,7 @@ def main():
     else:
         if a.chose not in ('A', 'B') or not a.screens: ap.error('keep needs --chose A or B and --screens <first_screen.json>')
         s = data[a.chose]; m = json.loads(Path(a.screens).read_text()); m = m[0] if isinstance(m, list) else m
-        rows.append({'id': data['id'], 'date': data['date'], 'family': s['world']['family'].strip().lower(), 'theme': s['world'].get('theme', '').strip().lower(), 'faces': [s['world']['display'], s['world']['text']], 'ground': s['world']['ground'],
+        rows.append({'id': data['id'], 'date': data['date'], 'family': s['world']['family'].strip().lower(), 'theme': s['world'].get('theme', '').strip().lower(), 'faces': [s['world']['display'], s['world']['text']], 'sound': sound(s['world']), 'ground': s['world']['ground'],
                      **{p: s[p] for p in POOLS}, 'phone': m['phone']['grid'], 'desktop': m['desktop']['grid']})
         write_history(rows); print(f'Recorded build {data["id"]} in {HISTORY}. Commit it with the site, so the next build avoids what this one used.')
 

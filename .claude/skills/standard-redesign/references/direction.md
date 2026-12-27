@@ -45,7 +45,7 @@ Write at least seven to `<scratch>/worlds.json`, from at least four families (pr
 - **A system, not a costume.** Take the proportions, the spacing, the type, the way information is ordered. No paper texture, tape, torn edges, wood grain or props drawn in CSS.
 - **`theme`** is one everyday noun for the thing itself (certificate, sea chart, timetable, seed packet). The deal refuses one a recent build used.
 - **Colour plans differ:** quiet (near-neutral, colour only for the action), committed (their colour carries a third or more of the page), two-colour, drenched (the colour is the ground), photo-led. Grounds differ too: at most two of the seven are cream or warm off-white, and at least two have real colour or depth. A loud colour at full strength is never the ground: use its deep or its soft version, and let the loud one be small.
-- **Faces differ,** one per world: `python3 scripts/deal.py faces` lists open-licence faces by voice, without the ones recent builds used. Look at the name of the business set in each before writing it down.
+- **Faces differ, and so do their voices.** A visitor doesn't tell two plain sans faces apart: heavy sans headlines on three sites in a row are one design. So the list needs at least four of the six voices (plain sans, wide sans, narrow, slab, serif, sign), and the deal is made only from worlds whose headline voice the last two builds didn't use, on a ground they didn't both have. `python3 scripts/deal.py faces` says which those are, and lists open-licence faces by voice without the recent ones. Look at the name of the business set in each before writing it down.
 
 ## 3. The deal
 
