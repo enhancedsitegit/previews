@@ -114,7 +114,7 @@ The photos make or break the page. Choose them before the layout.
 
 - **Proof sits with the reason it proves:** the sentence about the price beside the price, the review naming a person beside that person. A separate wall of praise is the weakest way to use it.
 - **The rating** is a number, stars, the count and the source ("4.8 from 212 Google reviews"), linked to the listing, with the stars filled to the real figure (a gold row cut at rating ÷ 5 over a grey one), never five full ones for a 4.4. Early on the page as part of the case, and once more, designed, where the reviews are. The date read goes in DESIGN.md.
-- **Reviews** are word for word, with name, year, stars and source, and look like someone else talking (quotation marks or a set-apart style). Few and well chosen beats many: the most recent that say the thing well, years spread. With twelve or more readable ones, chips can filter them (`patterns.md` §5).
+- **Reviews** are word for word, with name, year, stars and source, and look like someone else talking (quotation marks or a set-apart style). **Four to six on the home page,** each beside the thing it proves, most under 20 words: the most recent that say it well, years spread. A quote in every row of a list turns the list into homework; give the list its few words and let one quote speak for all of it. The rest go on the pages they belong to. With twelve or more readable ones, chips can filter them (`patterns.md` §5).
 - **The owner's replies,** where they answer under their own name, shown under the review and credited, word for word. Few things say more about who stands behind the work. Store them in `reviews.json` (`reply`, `reply_name`, `reply_date`).
 - **When every readable review is over two years old,** the rating stays compact and four to six short dated quotes carry the proof.
 - **When only the rating is readable,** set the number large, with the stars, count, source and link, beside their own photos of the work.
@@ -178,7 +178,7 @@ The photos make or break the page. Choose them before the layout.
 - **Phones first,** and composed: photo, heading, a line or two, the link. Nothing overflows at 320. Five or more choices become a list. Wide things get a phone form of their own.
 - **Few controls:** two button styles, one height. Buttons for the main actions, text links elsewhere.
 - **Nothing repeats:** no sentence twice on a page, no fact in three sections, no second hours table.
-- **Six to eight sections** on the home page. A phone page over about ten screens has things on it nobody will read.
+- **Six to eight sections** on the home page, **300 to 500 words** in all, and at most ten phone screens (8,400px at 390 wide). Past that it stops feeling calm and becomes something to read. Cut the weakest section before trimming every one.
 
 **Finish**
 

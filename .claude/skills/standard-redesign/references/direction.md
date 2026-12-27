@@ -97,7 +97,7 @@ Measure and photograph both:
 node scripts/first_screen.js <url A> <url B> --history <skill>/history.jsonl --json <scratch>/first.json --shots <scratch>/first
 ```
 
-It prints the words a visitor gets, any action shown twice, and how alike the layout is to earlier builds. Above about 75%, look at the two side by side: if they'd feel related to a stranger, change where things sit; if they plainly differ, keep yours and say so in DESIGN.md.
+It prints the words a visitor gets, any action shown twice, and how alike the layout is to earlier builds. Above about 75%, set yours beside what the record says of that build (its opening and its order; the page itself isn't here): if a stranger would feel they're related, change where things sit; if they plainly differ, keep yours and say so in DESIGN.md.
 
 Then look at the two beside the business's current site, and answer in this order:
 
