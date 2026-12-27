@@ -13,7 +13,7 @@ recent builds used (history.jsonl beside this skill's SKILL.md).
 
 --lead   the kind of the main reason, and the kind of fear it answers when that is another one ("method,trust"): price, person, trust, results, speed, place, method,
          care, range
---has    what the inputs hold, seen with your own eyes: wide (a photo 2000px wide or more, sharp at that size, with a quiet area),
+--has    what the inputs hold, seen with your own eyes: wide (a photo 2000px wide or more, sharp at that size, with a quiet area; lettering across it is not quiet),
          person (a sharp photo, 900px or more, of someone who works there now or a customer), portrait (one person
          who works there now, looking at the camera, 500px or more), team (three or more matching
          portraits good enough for a first screen), photos (eight or more good photos, at least one a close view of the work), pair (a true before and after),
@@ -21,7 +21,7 @@ recent builds used (history.jsonl beside this skill's SKILL.md).
          (published), process (stated steps), number (a checkable figure, not a price, that is itself a reason), object (something
          customers hold or read, that you have a picture of), services (six or more), words (the owner's own published
          words, plain enough to open with, that carry the main reason),
-         visit (customers come to them), hours (confirmed)
+         visit (customers come to them), area (they go to customers, and the towns are published), hours (confirmed)
 """
 import argparse, colorsys, datetime, hashlib, json, random, re, sys
 from pathlib import Path
@@ -76,12 +76,15 @@ OPENINGS = {
     'the-usual-way': ('words person', 'trust method price speed', 'words', 'What people usually put up with, set quiet, against what happens here, set loud beside a photo of it happening. The usual way stays general and never points at a competitor; what happens here is only what this business has published.', 'The usual way in one quiet line at the top, struck by this shop\'s way in large type, the claim; then the photo of it happening.'),
     'three-tall-pictures': ('person photos', 'any', 'photo', 'Three tall photos side by side, each with one reason as its caption at reading size; the claim runs across the top or the foot.', 'The three stand side by side at the top edge, 45% of the screen, one of them a face; the claim under them; the reasons are their captions on the next screen.'),
     'right-now': ('hours person', 'speed place range', 'words', 'What a person can do this minute: open or not, how soon, how to get in, with the claim about it, beside whoever will answer.', 'The state of the day and the claim as one sentence, over a photo of the person who will pick up or open the door.'),
+    'one-story': ('reviews', 'trust speed person care results', 'story', 'One customer\'s true story is the screen, in two or three beats from their review (what had gone wrong, what this business did, how it ended), their own words set large between short plain lines; the claim is what the story proves.', 'The story opens at the top with the trouble, in the customer\'s words; the turn comes large in the middle of the screen; the claim and the name close it. Whoever or whatever it is about stands beside the turn.'),
+    'promised-and-done': ('reviews process', 'trust price care method', 'pair', 'Each promise the business publishes faces a customer saying it happened, two or three pairs across the full width, promise large, proof beside it; the claim heads them and a photo of the work or the van closes the row.', 'The first promise in large type at the top edge with its customer straight under it, as one pair; the claim follows as what the pairs add up to; the second pair crosses the fold.'),
+    'the-towns-they-cover': ('area', 'place speed range trust', 'names', 'The towns they go to are the picture: their names set large, ordered by distance from the shop, theirs marked; the claim says what someone there gets, beside the person or the van that comes.', 'The names run from edge to edge at the top, cut by the sides, the shop\'s own town picked out; the van or the person arrives in front of them; the claim and the lead follow.'),
 }
 MASTHEADS = {
     'band': 'The logo large in a band of its own, the navigation on a second line under it. Phone: the logo large on its own band, the word Menu at the end of it.',
     'centred': 'The logo in the middle, the navigation split either side. Phone: the logo in the middle, Menu at one side.',
     'rail': 'A narrow column down the left edge holds the logo, the navigation, the address and the action; the page scrolls beside it. Phone: a slim bar with the logo and Menu.',
-    'foot': 'The navigation runs along the foot of the first screen and sticks to the top once it gets there; the logo sits above. Phone: the logo at the top, Menu in a bar at the foot, with the actions when they are docked (four don\'t fit at 360px: then Menu goes to the top).',
+    'foot': 'The navigation runs along the foot of the first screen and sticks to the top once it gets there; the logo sits above. Phone: the logo at the top, Menu in a bar at the foot (whatever the actions part says of Menu), with the actions when they are docked (four don\'t fit at 360px: then Menu goes to the top).',
     'inside': 'No bar at the top: the logo sits at the head of the words, part of the composition, with the navigation small at the far side. Phone: the logo at the head of the words, a round Menu button in the corner.',
     'plain': 'One line: logo, navigation, phone number as text. Phone: the logo and Menu.',
 }
@@ -112,7 +115,7 @@ SKIP = {'opening': 6, 'masthead': 2, 'actions': 1, 'reasons': 3, 'layout': 2}   
 POOLS = {'opening': OPENINGS, 'masthead': MASTHEADS, 'actions': ACTIONS, 'reasons': REASONS, 'layout': LAYOUTS}
 NEEDS = {'reason-and-witness': 'reviews', 'beside-its-photo': 'photos', 'on-the-picture': 'photos'}
 LEADS = 'price person trust results speed place method care range'.split()
-TAGS = 'wide person portrait team photos pair place reviews prices process number object services words visit hours'.split()
+TAGS = 'area wide person portrait team photos pair place reviews prices process number object services words visit hours'.split()
 
 
 def history():
@@ -265,7 +268,10 @@ def main():
         for p in POOLS:
             d['A'][p] = rnd.choice(allowed(p, rows, me, has, leads)); d['B'][p] = rnd.choice(allowed(p, rows, me, has, leads, (d['A'][p],)))
         Path(a.out).write_text(json.dumps(d, indent=1, ensure_ascii=False)); show(d)
-        print(f'\n(openings the facts allow: {len(allowed("opening", [], me, has, leads))} of {len(OPENINGS)})')
+        fits, now = len(allowed('opening', [], me, has, leads)), len(allowed('opening', rows, me, has, leads))
+        print(f'\n(openings the facts allow: {fits} of {len(OPENINGS)}, {now} of them not used lately)')
+        out = [w['name'] for w in worlds if w not in free]
+        if out: print(f'(not in the draw, too close to the last two builds in voice or ground: {", ".join(out)})')
     elif a.do == 'redeal':
         if not (a.part and a.why and re.fullmatch(r'[AB]\.\w+', a.part)): ap.error('redeal needs --part A.opening (or B.reasons, A.world…) and --why')
         s, p = a.part.split('.'); other = 'B' if s == 'A' else 'A'

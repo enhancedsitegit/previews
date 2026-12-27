@@ -5,7 +5,7 @@
 //   Prints, for the first phone screen (390×664): the headline, the words of support under it, each action with how many
 //   times it appears, and the photo's share; then the second phone screen's words. Read it as a stranger who sees only that text.
 //   --shots saves both phone screens and the desktop one as a-phone1.png, a-phone2.png, a-desktop.png, b-… in the order of the URLs.
-//   With two URLs or more, also prints how alike their layouts are. With --history, compares with earlier builds (deal.py keeps the file).
+//   With --history, compares with earlier builds (deal.py keeps the file).
 //
 // site_check.js uses measure() and alike() for its first-screen checks.
 
@@ -109,7 +109,6 @@ if (require.main === module) (async () => {
     for (const [k, v] of Object.entries(o.phone.actions)) console.log(`  ${k}: ${v.length > 1 ? 'SHOWN ' + v.length + ' TIMES' : 'once'} (${v.join(' / ')})`);
     console.log(`SECOND PHONE SCREEN  (${o.second.words} words)\n  ${o.second.support.join(' | ').slice(0, 700)}`);
   }
-  for (let i = 0; i < out.length; i++) for (let j = i + 1; j < out.length; j++) console.log(`alike: ${out[i].url} and ${out[j].url}: phone ${Math.round(100 * alike(out[i].phone.grid, out[j].phone.grid))}%, desktop ${Math.round(100 * alike(out[i].desktop.grid, out[j].desktop.grid))}%`);
   if (hist && fs.existsSync(hist)) for (const o of out) fs.readFileSync(hist, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone).forEach(h => console.log(`${o.url} against build ${h.id} (${h.opening || 'before dealing'}): phone ${Math.round(100 * alike(o.phone.grid, h.phone))}%, desktop ${Math.round(100 * alike(o.desktop.grid, h.desktop))}%`));
   if (json) fs.writeFileSync(json, JSON.stringify(out, null, 1));
 })();

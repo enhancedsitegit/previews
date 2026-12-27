@@ -31,7 +31,7 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
   const browser = await chromium.launch();
   const R = { url, when: new Date().toISOString(), widths: {}, load: null, phone: null };
 
-  for (const [w, h] of WIDTHS) {
+  const atWidth = async ([w, h]) => {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, hasTouch: w < 800, isMobile: w < 800 });
     const page = await ctx.newPage();
     const errors = [], failed = [], bad = [], embed = [];
@@ -256,7 +256,9 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
       R.phone = { firstScreen: first, telAt: scrollTel, mapsAt: scrollMaps };
     }
     await ctx.close();
-  }
+  };
+  const todo = [...WIDTHS];   // three widths at a time: most of a width is waiting for the page to settle
+  await Promise.all([0, 1, 2].map(async () => { while (todo.length) await atWidth(todo.shift()); }));
   await browser.close();
 
   // ---- report ----
