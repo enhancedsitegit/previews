@@ -66,6 +66,7 @@ Decide it once, in this order, and don't add to it later:
 4. **Their second colour,** if the logo has one, in one job: the action, or the motif, or one band. When the logo has a red and a blue, the red can be the action.
 5. **Ink:** a very dark version of the brand colour for headings and the footer, a softer grey of the same family for text.
 
+- **A logo without colour** (black, grey, gold on black): take one colour from something of theirs a customer would recognise (the front door, the awning, the uniform, a wall, the cloth they are known for), and ask the owner about it in Facts to confirm.
 - **Two hues and their neutrals.** Stars are gold, and a scale that means something (green, yellow, red) keeps its colours in its own section. Every other colour comes from the photos.
 - **A bright yellow, orange or lime** is beautiful as a band with dark text on it or as a stripe, and unreadable as text on white. Use it that way round.
 - **Contrast** for every pair in use, at every width: 4.5:1 for text, 3:1 for large text and controls.
@@ -196,7 +197,7 @@ The photos make or break the page. Choose them before the layout.
 Each of these makes a page look generated or cheap. Look for them on your screenshots:
 
 **Template:**
-- a plain rectangle of a photo beside, above or behind the headline as the whole idea of the opening;
+- a plain rectangle of a photo beside, above or behind the headline as the whole idea of the opening; the founding year set huge;
 - the stock order: services, person, review band, steps, map, closing panel;
 - a grid of identical icon cards; a row of four facts in cells under the opening; 01 / 02 / 03 on what isn't a sequence;
 - a small label above every heading, a pill above the headline, three check marks under the buttons, a rating card stuck on a photo's corner;

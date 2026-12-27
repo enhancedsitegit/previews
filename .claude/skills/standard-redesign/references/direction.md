@@ -43,7 +43,7 @@ The opening is the first thing an owner compares with the last site they saw, so
 | `line-up` | The real set standing together as one picture: the team, the vans, the cakes, the finished chairs | Five or more photos taken alike |
 | `object` | One thing of theirs or of the customer's, large and clean, that does part of the layout's work | A sharp photo of it on a plain ground, or a drawing simple enough to do well |
 | `picture` | One photo good enough to be the whole opening, with their edge, their lettering or their own words in it | A photo 2000px wide with a quiet area, a person or the result in it |
-| `lettering` | Their own word, name or number as the picture, with people or work in and around it | A short word that means something to a customer |
+| `lettering` | Their own word or name as the picture, with people or work in and around it | A short word that already means something to a customer. Never the founding year |
 | `change` | Before and after, as the opening | A true pair, taken from the same angle |
 | `tool` | The first thing the customer does, drawn from their material: point at what hurts, pick the room, enter the town | A question with four to six answers that sends people to the right page |
 
@@ -52,8 +52,9 @@ Rules that keep it both clean and theirs:
 - **One idea.** Say it in a sentence a child would follow: "a paper boat folded from their menu", "the ferry's stripe with the crew standing on it". If it needs explaining, it's convoluted. Drop it.
 - **The photos stay whole.** Faces entire, at a size where you can read the expression. If the shape cuts someone's head, change the shape's proportions or the photo, not the head.
 - **The swap test.** Put another business's logo, photo and headline into this layout in your mind. If it works as well, you have made a template: go back to the material. A plain photo beside, above or behind a headline always fails, however good the photo.
+- **The formula test.** Now say the idea with the business taken out: "the year they opened, made of what the trade works with", "their tools laid out in a row". If the next client could have that sentence too, it's a formula, however beautifully it's made, and two clients who meet will see it. A date is the first idea everyone has about an old business: keep it small, in the text. The idea has to need *this* logo, *these* people, *that* wall.
 - **It says the reason,** or stands right beside it. The headline is plain words, never a riddle for the picture to solve.
-- **Not a way the last two builds used,** and not a layout an earlier build had (§6): `python3 scripts/history.py show`.
+- **Not a way the last three builds used,** and not a layout an earlier build had (§6): `python3 scripts/history.py show`.
 
 The examples in this file are made up. They show what kind of thing to look for; using one is copying a template.
 
@@ -82,13 +83,13 @@ The home page is the argument from `message.md` §6. Its sections come from this
 
 ## 6. Two first screens, one choice
 
-Write three openings as one sentence each, from three different things on your list and in at least two different ways. Build the best two as scratch HTML outside the delivered folder: real logo, words, photos and face; the first two phone screens and the first desktop screen. **Phone first.** Whatever the idea, each one delivers:
+Write three openings as one sentence each, from three different things on your list, in three different ways, and put each through the swap test and the formula test. Build the best two as scratch HTML outside the delivered folder: real logo, words, photos and face; the first two phone screens and the first desktop screen. **Phone first.** Whatever the idea, each one delivers:
 
 - **The message,** as `message.md` §5 lays it out: trade and town, the claim, the lead, one main action, all readable at a glance.
 - **A face, or the work people come for,** about a third of the first phone screen or more.
 - **Each action once.** The header doesn't repeat a button that sits with the words; it takes over once those scroll away (`patterns.md` §2).
 - **The main action visible at 390×664,** and at 360×640.
-- **Six things at most** on the first phone screen, and one of them clearly the largest.
+- **Six things at most** on the first phone screen, and one of them clearly the largest. When a short phone is tight, the rating moves to the second screen first, then the lead loses a line; the picture shrinks last.
 
 Measure and photograph both:
 

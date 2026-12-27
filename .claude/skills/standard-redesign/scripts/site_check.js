@@ -82,7 +82,11 @@ const desktopLayout = () => {
   const sideOf = r => r.left > innerWidth * 0.45 && hb.left < r.left - 200 && acts.some(b => b.right <= r.left + 8 && across(r, b)) ? 'right'
     : r.right < innerWidth * 0.55 && hb.left >= r.right - 8 && acts.some(b => b.left >= r.right - 8 && across(r, b)) ? 'left' : '';
   const framed = !heroImg && hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight * 0.6 && r.width > innerWidth * 0.2 && r.height > innerHeight * 0.4 && sideOf(r));
-  const plainHero = heroImg || framed ? ['a plain photo beside the headline'] : [];
+  // a drawing in the opening, or a photo cut to a shape, is already more than a plain photo
+  const drawn = [...document.querySelectorAll('main svg, main img[src*=".svg"]')].some(e => { const r = e.getBoundingClientRect(); return vis(e) && r.width > 160 && r.height > 60 && r.top < innerHeight * 0.9 && r.bottom > 0; })
+    || [...document.querySelectorAll('main img, main picture')].some(e => { const r = e.getBoundingClientRect(); return r.top < innerHeight && r.width > 200 && [e, e.parentElement].some(x => { const s = getComputedStyle(x); return s.clipPath !== 'none' || (s.maskImage && s.maskImage !== 'none'); }); })
+    || [...document.querySelectorAll('main img')].filter(e => { const r = e.getBoundingClientRect(); return vis(e) && r.top < innerHeight * 0.8 && r.width > 100 && r.height > 60; }).length > 1;
+  const plainHero = (heroImg || framed) && !drawn ? ['a plain photo beside the headline'] : [];
   // colour: one white or very pale ground, one tint, one or two full bands
   const strong = c => { const v = rgb(c), M = Math.max(...v), m = Math.min(...v); return M - m > 40 && lum(c) < 0.8; };
   const wide = bands.filter(e => e.getBoundingClientRect().width > innerWidth * 0.95);
@@ -231,6 +235,14 @@ const LEAK = [
       return [...new Set(out)];
     }).catch(() => []);
     bar.forEach(x => should.push(`/${pg}: at 360, the phone bar's "${x}" is cut off or runs off the screen; shorten its label or drop to icons with labels under them`));
+    // the narrowest phones: what runs off the side, even where the page hides it
+    await p.setViewportSize({ width: 320, height: 640 }); await p.waitForTimeout(250);
+    const off = await p.evaluate(() => {
+      const inScroller = e => { for (let x = e.parentElement; x && x !== document.body; x = x.parentElement) { const s = getComputedStyle(x); if (/auto|scroll/.test(s.overflowX) && x.scrollWidth > x.clientWidth + 2) return true; } return false; };
+      return [...document.querySelectorAll('main h1, main h2, main h3, main p, main img, main a, main button')].filter(e => { const s = getComputedStyle(e); let r = e.getBoundingClientRect(); if (e.tagName !== 'IMG' && r.width > 20) { const g = document.createRange(); g.selectNodeContents(e); r = g.getBoundingClientRect(); } return r.width > 20 && r.height > 8 && s.visibility !== 'hidden' && r.right > innerWidth + 2 && r.left < innerWidth && !inScroller(e) && !e.closest('[aria-hidden=true], [hidden], dialog, .bar'); })
+        .map(e => (e.tagName === 'IMG' ? (e.currentSrc || e.src).split('/').pop() : '"' + e.textContent.trim().replace(/\s+/g, ' ').slice(0, 40) + '"')).slice(0, 5);
+    }).catch(() => []);
+    if (off.length) should.push(`/${pg}: at 320, ${off.join(', ')} ${off.length > 1 ? 'run' : 'runs'} off the right edge; size it to the screen`);
     await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
     const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], tints: [], ruledQuotes: [], plainHero: [], colour: [], sliced: [] }));

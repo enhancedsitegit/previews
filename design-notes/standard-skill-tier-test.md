@@ -292,3 +292,14 @@ So there are two halves, and the skill now says it that way: a **base** that is 
 What it took each time was looking, not inventing: the logo at 600px, the portraits in a row, the photos of the rooms. The stripe on the wall had been in the photos through ten earlier builds.
 
 In the skill: `direction.md` rewritten (material list, eight ways to make an opening, the swap test, motif, signature, the page's own order), `design.md` rewritten around the calm base, the random deal and its worlds removed, `history.py` to keep builds apart. Gate rules that pushed pages the wrong way are gone (photo beside a headline flagged only when it is a plain one, portrait line-ups and centred halves allowed) and new ones flag tinted pages, more than three bands, more than two band colours and sliced photos.
+
+**The first two fresh builds on the rewritten skill** (home page only, each agent given the skill, the name and an identifier; not published).
+
+| | Opening | Signature | Verdict from the pictures |
+|---|---|---|---|
+| Second plumber | "1978" bent from copper pipe, running down into a photo of their own boiler | A shut valve after "The price": the pipe beyond it stays dark until it's opened | Clean, clearly its own idea. No person anywhere (none found), and the opening photo is a busy boiler wall |
+| Upholsterer | "1932" cut from four of their showroom fabrics and stitched down, over a man smiling at his Singer | A chair whose cloth pulls back to show frame, springs and foam | The strongest page so far: warm, bright, people throughout |
+
+**What went wrong:** each is good alone, but side by side both open with the founding year made of what the trade works with. That is a formula, and a formula is a template one level up. Neither agent could see the other's page, so only the skill could have stopped it. Now: the founding year is banned as an opening, a **formula test** sits beside the swap test (say the idea with the business taken out; if the next client could have the sentence too, it's a formula), the three trial openings come from three different ways, the no-repeat window is three builds, and `history.py` flags dates.
+
+Also fixed from what the agents reported: colour words no longer count as a shared motif; drawings and cut-out photos count as more than "a plain photo beside the headline"; a check for anything running off the side at 320px (tested on a page broken on purpose); where to take a colour when the logo has none; what to do when Google hides the review count; what gives way first on a short phone; tested code for a services menu.

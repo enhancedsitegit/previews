@@ -4,7 +4,7 @@
 Usage:
   python3 review_tally.py <reviews.json|reviews.csv|reviews.md> \
       [--themes "fast:quick|fast|same day;price:price|fair|cost"] \
-      [--names] [--exclude "Marzano Plumbing Heating"] [--phrases] [--samples 2]
+      [--names] [--exclude "Words From The Business Name"] [--phrases] [--samples 2]
 
 Input:
   JSON  a list of objects; text in "text" (or "review"/"comment"/"body"),

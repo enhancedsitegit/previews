@@ -14,7 +14,7 @@ The code is plain ES5-style JS, so there's no build step, and it all runs inside
 
 ## Contents
 1. Base: tokens, focus, reduced motion
-2. Header edge on scroll
+2. Header edge on scroll, services menu
 3. Slide-over panel (menu, booking, quote)
 4. Phone action bar
 5. Filter chips (reviews, gallery, services)
@@ -79,6 +79,30 @@ if(cta&&'IntersectionObserver' in window)new IntersectionObserver(function(es){e
 else hdr.classList.add('has-action');
 ```
 Inner pages with no buttons in their opening start with `has-action` on.
+
+**Services menu** (desktop): a button that opens a small panel; `pages.md` §3 has what goes in it.
+
+```html
+<div class="svc"><button type="button" id="svc-btn" aria-expanded="false" aria-controls="svc-menu">Services</button>
+  <div class="svc-menu" id="svc-menu"><a href="…"><b>Name</b><span>One line</span></a> …</div></div>
+```
+```css
+.svc{position:relative}
+.svc-menu{position:absolute;top:calc(100% + 10px);left:0;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .15s var(--in),transform .15s var(--in),visibility 0s linear .15s}
+.svc.is-open .svc-menu,html:not(.js) .svc:focus-within .svc-menu{visibility:visible;opacity:1;transform:none;transition:opacity .25s var(--out),transform .25s var(--out),visibility 0s}
+```
+```js
+var svc=d.querySelector('.svc'),sb=d.getElementById('svc-btn'),st;
+var setSvc=function(on){svc.classList.toggle('is-open',on);sb.setAttribute('aria-expanded',on?'true':'false')};
+sb.addEventListener('click',function(){clearTimeout(st);setSvc(!svc.classList.contains('is-open'))});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  svc.addEventListener('pointerenter',function(){clearTimeout(st);st=setTimeout(function(){setSvc(true)},140)});
+  svc.addEventListener('pointerleave',function(){clearTimeout(st);st=setTimeout(function(){setSvc(false)},220)});
+}
+svc.addEventListener('focusout',function(e){if(!svc.contains(e.relatedTarget))setSvc(false)});
+svc.addEventListener('keydown',function(e){if(e.key==='Escape'){setSvc(false);sb.focus()}});
+d.addEventListener('click',function(e){if(!svc.contains(e.target))setSvc(false)});
+```
 
 ---
 
