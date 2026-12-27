@@ -58,21 +58,14 @@ const desktopLayout = () => {
     const t0 = Math.min(...side.map(o => o.t)), band = side.filter(o => o.t - t0 < 120);
     if (band.length < 2) return;
     const bs = band.map(o => Math.max(...o.k.map(contentBottom))), gap = Math.max(...bs) - Math.min(...bs);
-    if (gap > 280) emptyCol.push(`"${head(c)}": one column ends ${Math.round(gap)}px above the other`);
+    if (gap > (getComputedStyle(c).alignItems === 'center' ? 520 : 280)) emptyCol.push(`"${head(c)}": one column ends ${Math.round(gap)}px above the other`);
   });
-  const smallPhoto = [], frames = {};
+  const smallPhoto = [];
   document.querySelectorAll('img').forEach(i => {
     if (skip(i) || !vis(i) || /\.svg(\?|$)/i.test(i.currentSrc || i.src)) return;
     const w = i.getBoundingClientRect().width;
-    if (w >= 72 && w < 200) smallPhoto.push(`${(i.currentSrc || i.src).split('/').pop().split('?')[0]} at ${Math.round(w)}px in "${head(i)}"`);
-    for (let e = i, n = 0; e && n < 4; e = e.parentElement, n++) {
-      const s = getComputedStyle(e), r = e.getBoundingClientRect(), tl = s.borderTopLeftRadius;
-      const px = tl.endsWith('%') ? parseFloat(tl) / 100 * r.width : parseFloat(tl);
-      if (px >= 0.3 * r.width && r.width >= 72) { const k = Math.round(r.width / 24) * 24; (frames[k] = frames[k] || []).push((i.currentSrc || i.src).split('/').pop().split('?')[0]); break; }
-    }
+    if (w >= 60 && w < 100) smallPhoto.push(`${(i.currentSrc || i.src).split('/').pop().split('?')[0]} at ${Math.round(w)}px in "${head(i)}"`);
   });
-  const sizes = Object.keys(frames).map(Number).sort((a, b) => b - a);
-  const roundFrames = sizes.length > 2 ? [`${sizes.length} sizes (${sizes.map(s => s + 'px').join(', ')})`] : [];
   const rgb = c => (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number);
   const lum = c => { const v = rgb(c).map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
   const bgOf = e => { for (let x = e; x; x = x.parentElement) { const c = getComputedStyle(x).backgroundColor; if (!/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c; } return 'rgb(255, 255, 255)'; };
@@ -89,16 +82,22 @@ const desktopLayout = () => {
   const sideOf = r => r.left > innerWidth * 0.45 && hb.left < r.left - 200 && acts.some(b => b.right <= r.left + 8 && across(r, b)) ? 'right'
     : r.right < innerWidth * 0.55 && hb.left >= r.right - 8 && acts.some(b => b.left >= r.right - 8 && across(r, b)) ? 'left' : '';
   const framed = !heroImg && hb && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect()).find(r => r.top < innerHeight * 0.6 && r.width > innerWidth * 0.2 && r.height > innerHeight * 0.4 && sideOf(r));
-  // the poster: the claim centred across the width, one framed photo centred under it, words on one side of it and the actions on the other
-  const tb = h1 && (() => { const g = document.createRange(); g.selectNodeContents(h1); return g.getBoundingClientRect(); })();
-  const mid = r => Math.abs((r.left + r.right) / 2 - innerWidth / 2);
-  const poster = !heroImg && !framed && tb && tb.width > innerWidth * 0.45 && mid(tb) < innerWidth * 0.06 && [...document.querySelectorAll('img, picture, video')].filter(vis).map(e => e.getBoundingClientRect())
-    .find(r => r.top >= tb.bottom - 40 && r.top < innerHeight * 0.75 && r.width > innerWidth * 0.18 && r.width < innerWidth * 0.55 && mid(r) < innerWidth * 0.08
-      && acts.some(b => across(r, b) && (b.left >= r.right - 8 || b.right <= r.left + 8)));
-  const houseHero = heroImg ? [`the H1 sits left of a photo that runs from about ${Math.round(heroImg.left / innerWidth * 100)}% of the width to the right edge`]
-    : framed ? [`the claim and buttons sit beside one framed photo in the ${sideOf(framed)} half; moving the photo to the other side is the same layout`]
-    : poster ? ['the poster: the claim centred across the width, one photo centred under it, the lead on one side and the rating and actions on the other'] : [];
-  return { emptyCol: [...new Set(emptyCol)], smallPhoto, roundFrames, tints, ruledQuotes, houseHero };
+  const plainHero = heroImg || framed ? ['a plain photo beside the headline'] : [];
+  // colour: one white or very pale ground, one tint, one or two full bands
+  const strong = c => { const v = rgb(c), M = Math.max(...v), m = Math.min(...v); return M - m > 40 && lum(c) < 0.8; };
+  const wide = bands.filter(e => e.getBoundingClientRect().width > innerWidth * 0.95);
+  const ground = lum(bgOf(document.body)) < 0.85 || wide.filter(e => lum(bgOf(e)) < 0.85).length > wide.length / 2 ? ['most of the page is on a coloured or dark ground'] : [];
+  const volume = wide.map(bgOf).filter(c => lum(c) <= 0.85), loud = volume.length > 3 ? [`${volume.length} full bands of colour`] : [];
+  const hues = [...new Set(wide.map(bgOf).filter(strong))], many = hues.length > 2 ? [`bands in ${hues.length} different colours (${hues.join(', ')})`] : [];
+  // photos that hide much of themselves in their box, or sit under words
+  const sliced = [];
+  document.querySelectorAll('main img').forEach(i => {
+    if (skip(i) || !vis(i) || !i.naturalWidth || /\.svg(\?|$)/i.test(i.currentSrc || i.src) || getComputedStyle(i).objectFit !== 'cover') return;
+    const r = i.getBoundingClientRect(); if (r.width < 200) return;
+    const a = r.width / r.height, n = i.naturalWidth / i.naturalHeight, shown = Math.min(a / n, n / a);
+    if (shown < 0.6 && r.width < innerWidth * 0.98) sliced.push(`${(i.currentSrc || i.src).split('/').pop().split('?')[0]} shows ${Math.round(shown * 100)}% of itself in "${head(i)}"`);
+  });
+  return { emptyCol: [...new Set(emptyCol)], smallPhoto, tints, ruledQuotes, plainHero, colour: [...ground, ...loud, ...many], sliced };
 };
 
 const phoneAlign = () => {
@@ -234,7 +233,7 @@ const LEAK = [
     bar.forEach(x => should.push(`/${pg}: at 360, the phone bar's "${x}" is cut off or runs off the screen; shorten its label or drop to icons with labels under them`));
     await p.evaluate(() => scrollTo(0, 0));
     await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(300);
-    const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], roundFrames: [], tints: [], ruledQuotes: [], houseHero: [] }));
+    const dl = await p.evaluate(desktopLayout).catch(() => ({ emptyCol: [], smallPhoto: [], tints: [], ruledQuotes: [], plainHero: [], colour: [], sliced: [] }));
     // the first screens: every action once, the message there, the layout not one an earlier build used
     const home = pg === pages[0] || pg === '', fs1 = await measure(p).catch(() => null);
     if (fs1) {
@@ -242,28 +241,29 @@ const LEAK = [
       for (const [k, v] of Object.entries(fs1.desktop.actions)) if (v.length > 1) should.push(`/${pg}: at 1440×900, the "${k}" action is on the first screen ${v.length} times (${v.map(x => `"${x}"`).join(', ')}); the header's copy arrives once the opening's own has scrolled away (patterns.md §2)`);
       if (home) {
         const n = fs1.phone.words, two = n + fs1.second.words;
-        if (n < 20) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; a visitor can't tell from that why to choose this business. Give it 20 to 40, with at least two specific reasons (message.md §5)`);
-        if (n > 55) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; keep the strongest 20 to 40 and move the rest to the second screen, so a face or the work has room (message.md §5)`);
+        if (n < 15) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; a visitor can't tell from that why to choose this business. Give it 15 to 40, with at least two specific reasons (message.md §5)`);
+        if (n > 55) should.push(`/${pg}: at 390×664, the first screen has ${n} words besides the headline and the buttons; keep the strongest 15 to 40 and move the rest to the second screen, so a face or the work has room (message.md §5)`);
         const lost = Object.keys(fs1.desktop.actions).filter(k => !(k in fs1.laptop.actions));
         if (fs1.laptop.lines > 4 || lost.length) should.push(`/${pg}: at 1024×768, the headline takes ${fs1.laptop.lines} lines${lost.length ? ` and the first screen loses its ${lost.join(' and ')} action` : ''}; size the opening for that width too`);
-        if (two < (fs1.foot > 30 ? 50 : 60)) should.push(`/${pg}: the first two phone screens hold ${two} words together; the second makes the case, with three to five reasons and their proof (message.md §5)`);
+        if (two < 45) should.push(`/${pg}: the first two phone screens hold ${two} words together; the second makes the case, with three to five reasons and their proof (message.md §5)`);
         reads.push(`**First phone screen.** ${fs1.phone.h1}`, `> ${fs1.phone.support.join(' ') || '(no words besides the headline)'}`, `Actions: ${Object.entries(fs1.phone.actions).map(([k, v]) => `${k} ×${v.length}`).join(', ') || 'none'}. Photo: about ${fs1.phone.photo}% of the screen.`, '', '**Second phone screen.**', `> ${fs1.second.support.join(' ')}`);
         const past = fs.existsSync(HISTORY) ? fs.readFileSync(HISTORY, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone) : [];
         const near = past.map(h => ({ h, a: alike(fs1.phone.grid, h.phone), d: alike(fs1.desktop.grid, h.desktop) })).filter(x => !(x.a > 0.995 && x.d > 0.995)).sort((x, y) => y.a - x.a)[0];   // itself, once recorded
         if (near) reads.push('', `Layout against ${past.length} earlier builds: the nearest is ${Math.round(100 * near.a)}% alike on the phone, ${Math.round(100 * near.d)}% on the desktop.`);
         const wide = past.map(h => ({ h, d: alike(fs1.desktop.grid, h.desktop), a: alike(fs1.phone.grid, h.phone) })).filter(x => !(x.a > 0.995 && x.d > 0.995)).sort((x, y) => y.d - x.d)[0];
-        if (wide && wide.d > 0.75) should.push(`/${pg}: at 1440×900, the first screen is laid out ${Math.round(100 * wide.d)}% like an earlier build (${wide.h.date}); change where things sit (direction.md §4)`);
-        if (fs1.phone.photo < 15 && fs1.second.photo < 30) should.push(`/${pg}: a phone visitor sees almost no photo in the first two screens (${fs1.phone.photo}% and ${fs1.second.photo}%); people answer to people, so give a face or the work real room (direction.md §4)`);
-        if (near && near.a > 0.75) should.push(`/${pg}: at 390×664, the first screen is laid out ${Math.round(100 * near.a)}% like an earlier build (${near.h.date}); change where things sit, not the colours (direction.md §4)`);
+        if (wide && wide.d > 0.75) should.push(`/${pg}: at 1440×900, the first screen is laid out ${Math.round(100 * wide.d)}% like an earlier build (${wide.h.date}); change where things sit (direction.md §6)`);
+        if (fs1.phone.photo < 15 && fs1.second.photo < 30) should.push(`/${pg}: a phone visitor sees almost no photo in the first two screens (${fs1.phone.photo}% and ${fs1.second.photo}%); people answer to people, so give a face or the work real room (direction.md §6)`);
+        if (near && near.a > 0.75) should.push(`/${pg}: at 390×664, the first screen is laid out ${Math.round(100 * near.a)}% like an earlier build (${near.h.date}); change where things sit, not the colours (direction.md §6)`);
       }
     }
     await p.setViewportSize({ width: 390, height: 844 });
     dl.emptyCol.forEach(x => should.push(`/${pg}: at 1440, ${x}; balance the columns, stack them, or make the short one sticky (design.md §11)`));
-    dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it at about 200px or more, or leave it out (design.md §5)`));
-    if (home) (dl.houseHero || []).forEach(x => should.push(`/${pg}: at 1440, the first screen has drifted back to the usual page (${x}); build the opening that was dealt (direction.md §3, §4)`));
+    dl.smallPhoto.forEach(x => should.push(`/${pg}: at 1440, small photo ${x}; show it larger or leave it out (design.md §5)`));
+    if (home) (dl.plainHero || []).forEach(x => should.push(`/${pg}: at 1440, the opening is ${x}, the layout every business has; let its shape, its line or its people make the opening theirs (direction.md §2)`));
+    (dl.colour || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; white ground, one pale tint, one or two bands of the brand colour (design.md §4)`));
+    (dl.sliced || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; keep the photo near its own shape (design.md §5)`));
     (dl.tints || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; near-identical tints blur into each other: keep the ground and one second tint (design.md §4)`));
     (dl.ruledQuotes || []).forEach(x => should.push(`/${pg}: at 1440, ${x}; a left-ruled blockquote on every quote reads as a blog default (design.md §12)`));
-    dl.roundFrames.forEach(x => should.push(`/${pg}: at 1440, arch or round photo frames at ${x}; keep the round shape for one or two lead portraits and use rectangles elsewhere (design.md §5)`));
     if (al.statusN > 2) should.push(`/${pg}: at 390, the open-now status shows ${al.statusN} times; keep it where people decide to come and beside the hours (design.md §10)`);
     (al.credit || []).forEach(x => should.push(`/${pg}: the footer credits a font, tool or builder ("${x}"); leave credits out of the page, licences stay in assets/fonts (design.md §9)`));
     al.alignMix.forEach(x => should.push(`/${pg}: at 390, ${x}; one alignment per block (design.md §11)`));

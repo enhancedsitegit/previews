@@ -81,7 +81,7 @@ Then every candidate meets six tests:
 
 "Every smile is different.", "Family comes first." and "Baking since 1962." pass only the fourth and fifth: nice, true of anyone, no reason to choose. The business's own slogan is usually one of these, and belongs lower down.
 
-The claim is as long as its reason needs, 4 to 14 words. The design sizes the type to the words, not the other way round.
+**Plain beats clever.** The best local headlines name the trade and the town and add the one reason: a stranger gets it at a glance. If a line needs the picture or the next sentence to make sense, it's a riddle. 4 to 10 words, three lines on a phone. And not the sentence shape of the last builds (`scripts/history.py show` lists their headlines): "The [town] [trade] that…" on every site is a template too.
 
 **The lead** is the 15 to 35 words that go with it: the trade and the town if the claim doesn't name them, then the two strongest reasons as plain facts, the way a friend would text them. ("Two-chair dental practice on Elm Street, Oakdale. The same dentist every visit, the price in writing before any treatment, and evening appointments on Tuesdays.") Never a row of adjectives. When the opening itself carries reasons (captions, answers, a list), the lead shrinks to what they leave out: nothing is said twice.
 
@@ -89,18 +89,18 @@ A signed note uses the owner's own published words, exactly. Plainer wording of 
 
 ## 5. The first two phone screens
 
-Most visitors arrive on a phone, where only the words that earn their place fit. **Write both screens as plain text first.** The order is the opening's to decide (`direction.md` §3): a small line, a claim, a paragraph, a row of stars and a button, stacked in that order on every site, is a template however good the words are.
+Most visitors arrive on a phone, where only the words that earn their place fit. **Write both screens as plain text first.** The opening (`direction.md` §2) decides whether the picture or the words come first and how they sit together.
 
 **The first screen (390×664)** holds:
 
 - who this is, the trade and the town;
 - the claim;
 - the lead, with at least two specific reasons in it;
-- a face or the work, large: about a third of the screen, more when the photo is good (a quarter when the opening leads with something else);
-- the rating with its count, when it is 4.0 or higher, said the way this opening talks (part of a sentence, a large figure, a line on the object, beside the quote), in wording of its own each time, here or at the top of the second screen;
+- a face or the work, large: about a third of the screen or more;
+- the rating with its count, when it is 4.0 or higher, here or at the top of the second screen;
 - one main action, and a second if customers really use both. **Each action appears once;** a phone number anywhere is the call action. The same "Call" or "Book" in the header and again under the headline spends the reader's attention twice and takes the room the message needs.
 
-That is about 20 to 40 words besides the headline and the button labels. More, and the screen turns into a form. Hours, the address and the open status come after the case is made, unless getting in right now is the reason.
+That is about 15 to 40 words besides the headline and the button labels. More, and the screen turns into a form. Hours, the address and the open status come after the case is made, unless getting in right now is the reason.
 
 **The second screen** makes the case: the three to five reasons, each stated as a point with its proof (a customer's sentence, a photo, a price, a named person, a published policy).
 

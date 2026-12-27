@@ -5,7 +5,7 @@
 //   Prints, for the first phone screen (390×664): the headline, the words of support under it, each action with how many
 //   times it appears, and the photo's share; then the second phone screen's words. Read it as a stranger who sees only that text.
 //   --shots saves both phone screens and the desktop one as a-phone1.png, a-phone2.png, a-desktop.png, b-… in the order of the URLs.
-//   With --history, compares with earlier builds (deal.py keeps the file).
+//   With --history, compares with earlier builds (history.py keeps the file).
 //
 // site_check.js uses measure() and alike() for its first-screen checks.
 
@@ -51,7 +51,7 @@ const readScreen = ([COLS, ROWS]) => {
     if (same) return;
     (actions[job] = actions[job] || []).push(name.slice(0, 40) || job);
   });
-  document.querySelectorAll('img, video, picture, svg').forEach(i => { if (/^svg$/i.test(i.tagName) || !seen(i)) return; const r = i.getBoundingClientRect(); if (r.width < 60 || r.height < 60 || r.top >= H || r.bottom <= 0 || i.closest('header')) return; boxes.push(['P', clip(r)]); });
+  document.querySelectorAll('img, video, picture, svg image').forEach(i => { if (!seen(i)) return; const r = i.getBoundingClientRect(); if (r.width < 60 || r.height < 60 || r.top >= H || r.bottom <= 0 || i.closest('header')) return; boxes.push(['P', clip(r)]); });
   document.querySelectorAll('body *').forEach(e => { const s = getComputedStyle(e); if (!/url\(/.test(s.backgroundImage) || /svg|gradient/.test(s.backgroundImage) || !seen(e)) return; const r = e.getBoundingClientRect(); if (r.width > 80 && r.height > 80 && r.top < H) boxes.push(['P', clip(r)]); });
   // the layout as a coarse grid: is there a photo in this cell, and what is set in it?
   const cw = W / COLS, ch = H / ROWS, grid = []; let photo = 0;
@@ -109,6 +109,6 @@ if (require.main === module) (async () => {
     for (const [k, v] of Object.entries(o.phone.actions)) console.log(`  ${k}: ${v.length > 1 ? 'SHOWN ' + v.length + ' TIMES' : 'once'} (${v.join(' / ')})`);
     console.log(`SECOND PHONE SCREEN  (${o.second.words} words)\n  ${o.second.support.join(' | ').slice(0, 700)}`);
   }
-  if (hist && fs.existsSync(hist)) for (const o of out) fs.readFileSync(hist, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone).forEach(h => console.log(`${o.url} against build ${h.id} (${h.opening || 'before dealing'}): phone ${Math.round(100 * alike(o.phone.grid, h.phone))}%, desktop ${Math.round(100 * alike(o.desktop.grid, h.desktop))}%`));
+  if (hist && fs.existsSync(hist)) for (const o of out) fs.readFileSync(hist, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => h.phone).forEach(h => console.log(`${o.url} against build ${h.id} (${h.way ? h.way + ': ' + h.opening : 'an older design'}): phone ${Math.round(100 * alike(o.phone.grid, h.phone))}%, desktop ${Math.round(100 * alike(o.desktop.grid, h.desktop))}%`));
   if (json) fs.writeFileSync(json, JSON.stringify(out, null, 1));
 })();

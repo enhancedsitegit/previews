@@ -1,104 +1,129 @@
-# The direction: worlds, a deal, two first screens
+# The look: a calm base, and what only they have
 
-Left to choose, you will make the page you always make: cream or navy, one photo beside the headline, two buttons, a strip of facts. Each looks fine alone; side by side, a garage, a vet and a barber turn out to be one template in different colours. Owners notice. So the direction isn't chosen from habit. You list what could fit this business, a script deals from the list, and you build what it deals as well as you can.
+Two ways to fail, both seen often:
 
-Start only when the message is written (`message.md`): the direction exists to deliver it. Read `design.md` §1 to §5 first, and look at the photo sheet (`scripts/photo_sheet.py`): what the photos can carry decides half of this.
+- **Convoluted:** a theme laid over everything, a new idea in every section, five background colours, photos sliced to fit shapes. It's original and nobody wants to look at it.
+- **A template:** clean, bright, and identical to the last site apart from the logo. Whole photo beside a headline, tiles of services, a portrait, a coloured band of review cards, three steps, a map, a closing panel.
+
+Good sites do two things at once. **The base** is calm and always disciplined in the same way: white ground, their colour, big whole photos, plain bold type (`design.md` §1 to §5). On it stand **a few moments made of material only this business has**. The base makes it beautiful; the moments make it theirs. This file is about the moments.
+
+Start when the message is written (`message.md`).
 
 ## Contents
 
-1. The rut
-2. Seven worlds
-3. The deal
-4. Two first screens
-5. Choose and write it down
-6. Carry it through the site
+1. Lay the material out
+2. The opening
+3. The motif
+4. The signature
+5. The page's own order
+6. Two first screens, one choice
+7. Write it down
 
-## 1. The rut
+## 1. Lay the material out
 
-Write two sentences: the page this trade always gets, and the tasteful opposite you would reach for to avoid it (usually a cream or pale ground, a serif headline and one warm accent, all together). Both are out, and so is a dealt direction that has slid back into either.
+Make one picture and look at it for a while: their logo enlarged to about 600px, every photo of their people in a row, every photo of the place and the work, and any picture on their current website (`scripts/photo_sheet.py` makes the sheet; put the logo in the folder too). Then list in `<scratch>/material.md` at least ten things that are theirs, each with where you saw it:
 
-## 2. Seven worlds
+- **In the logo and sign:** its shapes, its curve or border, a drawing in it, how the letters are cut, its two or three colours.
+- **In the place:** a stripe on the wall, the floor, the counter, the front door, the van, what they wear.
+- **People and work as a set:** who has a photo, what they look like standing side by side; the finished pieces; the animals, cakes, cars.
+- **Facts with a shape:** a scale (green, yellow, red), a sequence, a count, a distance, a before and an after, a map, a day by the hour.
+- **Words:** what is painted on the van, what customers keep saying, what staff say on the phone, a nickname.
+- **What the customer holds or looks at:** the ticket, the sample book, the report, the key tag.
 
-A **world** is a way of making things look that already exists and that this business's customers know by heart: the way swimming clubs print their certificates, the way a harbour marks its berths, the way seed packets are drawn, the way a town's bus timetable is set. It gives the site its ground, colours, type voices, photo shapes, labels and small marks, all related, which is what makes a design look intended rather than assembled.
+Mark the three that are most beautiful and the three that say the main reason. Something in both lists is your opening.
 
-**Take each world at its finest.** Every tradition has a cheap version and a beautiful one: the museum's poster, not the supermarket's; the good hotel's key card, not the raffle ticket. The site has to look expensive (`design.md` §1), so write down what makes the best-made version worth keeping, and build that. Handbills, price tags, warning signs and discount posters are out.
+## 2. The opening
 
-**Find them in the customers' lives and the town,** not only in the trade: what they read, collect, play, watch and queue for; the town's buildings, industry, water, sport and signs; the years the business comes from; the graphic traditions of its craft (its notation, manuals, labels, maps). The trade's own tools and paperwork are the first idea everyone has, so at most one world comes from there. The region's postcards (its railway, its coast on a chart, its ballpark, its road signs) are the second, and they fit every business in town equally: at most two, and the other worlds come from this business's own customers, people and history.
+The opening is the first thing an owner compares with the last site they saw, so it has to be impossible anywhere else. Choose the **way** their material makes it:
 
-Write at least seven to `<scratch>/worlds.json`, from at least four families (print, signage, books and maps, transport, sport, household, landscape, textile, architecture, instruments, packaging, broadcast, craft, school, music, food and so on):
+| Way | What it is | Needs |
+|---|---|---|
+| `shape` | Their photos inside a shape from their logo | A simple silhouette people know at once, photos that crop well into it |
+| `line` | A curve, stripe or edge from their logo or walls that runs through the opening, cuts the photo and carries on down the page | A logo or a place with a strong line, a bright photo |
+| `line-up` | The real set standing together as one picture: the team, the vans, the cakes, the finished chairs | Five or more photos taken alike |
+| `object` | One thing of theirs or of the customer's, large and clean, that does part of the layout's work | A sharp photo of it on a plain ground, or a drawing simple enough to do well |
+| `picture` | One photo good enough to be the whole opening, with their edge, their lettering or their own words in it | A photo 2000px wide with a quiet area, a person or the result in it |
+| `lettering` | Their own word, name or number as the picture, with people or work in and around it | A short word that means something to a customer |
+| `change` | Before and after, as the opening | A true pair, taken from the same angle |
+| `tool` | The first thing the customer does, drawn from their material: point at what hurts, pick the room, enter the town | A question with four to six answers that sends people to the right page |
 
-```json
-[{ "name": "County swimming certificates",
-   "family": "school", "theme": "certificate",
-   "from": "half the reviews are parents; lessons run at the town pool since 1988",
-   "why": "the feeling of being handed one: proof you can do it now",
-   "ground": "#CFE6EA",
-   "colour": "two-colour: pool blue in large areas, their red for the action and the seals",
-   "display": "Petrona", "text": "Work Sans",
-   "photo": "square, hung straight on with a wide even border, caption centred under it",
-   "marks": "lane lines as dividers; the award's ruled name line under headings",
-   "finest": "the county championship's: heavy paper, one seal, a lot of empty space, small perfect type",
-   "trade": false }]
-```
+Rules that keep it both clean and theirs:
 
-- **Their identity stays.** The logo is untouched, their main colour stays the main colour or the action colour, and their photos lead. The world is how those are set. A customer of ten years should know at once whose site it is.
-- **A system, not a costume.** Take the proportions, the spacing, the type, the way information is ordered. No paper texture, tape, torn edges, wood grain or props drawn in CSS.
-- **`theme`** is one everyday noun for the thing itself (certificate, sea chart, timetable, seed packet). The deal refuses one a recent build used.
-- **Colour plans differ:** quiet (near-neutral, colour only for the action), committed (their colour carries a third or more of the page), two-colour, drenched (the colour is the ground), photo-led. Grounds differ too: at most two of the seven are cream or warm off-white, and at least two have real colour or depth. A loud colour at full strength is never the ground: use its deep or its soft version, and let the loud one be small.
-- **Faces differ, and so do their voices.** A visitor doesn't tell two plain sans faces apart: heavy sans headlines on three sites in a row are one design. So the list needs at least four of the six voices (plain sans, wide sans, narrow, slab, serif, sign), and the deal is made only from worlds whose headline voice the last two builds didn't use, on a ground they didn't both have. `python3 scripts/deal.py faces` says which those are, and lists open-licence faces by voice without the recent ones. Look at the name of the business set in each before writing it down.
+- **One idea.** Say it in a sentence a child would follow: "a paper boat folded from their menu", "the ferry's stripe with the crew standing on it". If it needs explaining, it's convoluted. Drop it.
+- **The photos stay whole.** Faces entire, at a size where you can read the expression. If the shape cuts someone's head, change the shape's proportions or the photo, not the head.
+- **The swap test.** Put another business's logo, photo and headline into this layout in your mind. If it works as well, you have made a template: go back to the material. A plain photo beside, above or behind a headline always fails, however good the photo.
+- **It says the reason,** or stands right beside it. The headline is plain words, never a riddle for the picture to solve.
+- **Not a way the last two builds used,** and not a layout an earlier build had (§6): `python3 scripts/history.py show`.
 
-## 3. The deal
+The examples in this file are made up. They show what kind of thing to look for; using one is copying a template.
 
-```bash
-python3 scripts/deal.py deal <scratch>/worlds.json --phone "<the business's number>" --lead <kind>[,<kind>] \
-  --has <what the inputs hold> --out <scratch>/deal.json
-```
+## 3. The motif
 
-`--lead` is the kind of the main reason (`message.md` §3); `--has` is what the facts and photos can support (`--help` lists both). It checks the list, then deals **two complete directions,** each with a world, an opening (how the first screen makes its case), a masthead, where the actions sit on a phone, a form for the reasons and a page layout. It leaves out what recent builds used, and everything this business had before.
+Take one line or shape from the opening and let it do **two to four jobs** further down the home page, and one on each inner page: the edge where a band begins, the spine a list hangs on, the mask of the service photos, the path between steps. It always does a job. Scattered as decoration, tiled as a background or put on everything, it becomes wallpaper.
 
-**Keep what you are dealt.** The combination you wouldn't have picked is the point: working it out is the design. The opening is the boss, above all in **what the eye meets first on a phone;** the other parts bend to it, and where two disagree the one named first in the deal wins. When the opening already lists the reasons or the steps, the opening and the form for the reasons become one piece that runs from the first screen into the second: don't make the case twice. When a fact or a photo truly rules a part out, `deal.py redeal` deals that part again and records why. "It would look more usual another way" is not a reason.
+Draw it once as inline SVG or a clip path and reuse it, always in their own colours and always the same proportions.
 
-## 4. Two first screens
+## 4. The signature
 
-Build both, as well as each other, in two scratch HTML files outside the delivered folder: real logo, words, photos and faces. The first two phone screens and the first desktop screen of each; what a desktop shows below that can stay rough. No motion, no other sections. **Phone first,** composed for a phone, not a desktop page folded up.
+One section, usually the second or third, turns the strongest fact into something you **understand in two seconds without reading**: a clock face with one coloured hour, for a dentist who sees one patient at a time; the whole bill at its real size with one line on it, for a mover with one price; a street drawn from end to end with their door on it, for a shop that never moved. Large, simple, in the brand colours, with one heading that says it and a sentence of proof under it.
 
-What every first screen delivers, whatever its form:
+- It comes from a fact in the inputs, with its numbers right.
+- No instructions, no legend, no controls needed to get it. Usually it is also the proof piece (`design.md` §7), so the home page has one of these, not two.
+- Drawn with the finish of the rest: the page's radius, its line weight, its colours. A diagram that looks like a school worksheet is worse than none.
 
-- **The message, whole:** what `message.md` §5 says the first two screens hold. Space is tight, so spend it in this order: the claim, the face or the work, the lead, the action; the rating moves to the second screen before the photo shrinks. If the words don't fit the form, change the form, not the message.
-- **Each action once,** on the phone and on the desktop. The header doesn't repeat what sits with the words; once those scroll away, the header or the phone bar takes the action over (`patterns.md` §2 and §4). On a desktop the phone number stands in the header as text you can click.
-- **Someone to feel something about:** a face, hands at work or the result people come for, on the first phone screen, about a third of it, big enough to read the expression. A quarter is the least, for an opening that leads with words, a list or an object, and then the second screen gives the person or the work half. A thumbnail in a corner is not a person. When the reason is about one person and no photo of them is good enough, say "we", show the colleague who is with the customer too, and put a proper photo of that person first in Facts to confirm.
-- **One thing dominates, with room around it.** Squint: one element wins. Count what's on the phone's first screen: past six separate things (logo, claim, lead, photo, action, one more), take something off.
-- **Type sized to the words:** a three-word claim can run 120px on a desktop and 64px on a phone; a fourteen-word claim is stronger at 64 and 38 than broken over seven lines. The lead is at least 18px on a phone.
-- **The main action is visible at 360×640.**
-- The H1 holds the claim and, somewhere in it, the trade and the town (a smaller first line does it).
+## 5. The page's own order
 
-Then measure both, which also saves the screenshots of the two phone screens and the desktop one:
+The home page is the argument from `message.md` §6. Its sections come from this business's customers, so the order and the set differ from site to site.
+
+- **Three moments, the rest calm.** The opening, the signature and one more section pass the swap test on their own. The other sections are plain and well set, in at most three repeated forms (a heading and a photo; a list; a band). A new form in every section is noise.
+- **The services list is the easiest place to be yourself.** How do *these* customers choose? By what's wrong, said the way they'd say it. By looking at a picture of it. By price. By room, by animal, by season. The list takes that form, on the motif if it fits. A grid of icon cards is the form for a business you know nothing about.
+- **The reviews too:** one sentence very large; beside the thing they praise; three cards under the photo they talk about; the count as the headline. Not always a coloured band of cards.
+- **Avoid the stock order:** services, person, review band, steps, map, closing panel. If yours has come out that way, the argument in `message.md` was generic: fix it there.
+
+## 6. Two first screens, one choice
+
+Write three openings as one sentence each, from three different things on your list and in at least two different ways. Build the best two as scratch HTML outside the delivered folder: real logo, words, photos and face; the first two phone screens and the first desktop screen. **Phone first.** Whatever the idea, each one delivers:
+
+- **The message,** as `message.md` §5 lays it out: trade and town, the claim, the lead, one main action, all readable at a glance.
+- **A face, or the work people come for,** about a third of the first phone screen or more.
+- **Each action once.** The header doesn't repeat a button that sits with the words; it takes over once those scroll away (`patterns.md` §2).
+- **The main action visible at 390×664,** and at 360×640.
+- **Six things at most** on the first phone screen, and one of them clearly the largest.
+
+Measure and photograph both:
 
 ```bash
 node scripts/first_screen.js <url A> <url B> --history <skill>/history.jsonl --json <scratch>/first.json --shots <scratch>/first
 ```
 
-It prints the words a visitor gets, any action shown twice, and how alike the layout is to earlier builds. Above about 75% on either, the layout is one you have made before: change where things sit, not the colours. The grid sees only where things are, so look at the two side by side before you move something that works; if they plainly differ, keep it and say so. (A and B being alike doesn't matter; only one of them will exist.)
+It prints the words a visitor gets, any action shown twice, and how alike the layout is to earlier builds. Above about 75%, look at the two side by side: if they'd feel related to a stranger, change where things sit; if they plainly differ, keep yours and say so in DESIGN.md.
 
-## 5. Choose and write it down
+Then look at the two beside the business's current site, and answer in this order:
 
-Look at the two beside their current site and ask two questions. **Which one would make you call this business? Which one looks as if it cost five times more than the site they have?** The one that wins both. If they split, fix what the better message lacks in finish: finish can be worked on, a weak message can't. If it's close, take the one less like anything you have seen for this trade. Don't blend the two. If neither looks expensive, or both are flyers, list new worlds and deal once more.
+1. **Is it beautiful?** Would you be glad to have made it? Bright, balanced, nothing cut off, nothing fighting. If neither is, the idea is too clever or the photo too weak: take the third.
+2. **Is it theirs?** The swap test, with your eyes this time.
+3. **Would it make you call?**
 
-Then write **Direction** in DESIGN.md, short enough to hold in mind while building:
+The one that wins the first two. Don't blend them.
 
-1. **Thesis:** one sentence joining the main reason to the world.
-2. **World:** ground, colours with hex values and what each is for (contrast checked), faces and scale, photo treatment, label style, marks, and where each comes from.
-3. **First screen:** phone and desktop, sketched in ASCII, with what dominates.
-4. **The page:** the headings from `message.md` §6, each with its form (§6 below).
-5. **The proof piece** (`design.md` §7) and the reason it proves.
-6. **The deal:** what was dealt, what was dealt again and why, which one won and why.
+## 7. Write it down
 
-## 6. Carry it through the site
+**The look** in DESIGN.md, half a page:
 
-The first screen is a promise; most sites break it one scroll later with the same rows of cards as everyone else.
+1. The opening in one sentence, its way, and where its material comes from.
+2. The motif and each job it does.
+3. The signature and the fact behind it.
+4. The base: ground, colours with hex values and jobs, typeface and sizes, radius, photo treatment.
+5. The home page: each heading with its form, and which three sections pass the swap test.
+6. What you built and didn't choose, and why.
 
-- **Give each section the form its content asks for,** in the world's terms and on the dealt layout. Write the form beside each heading before building ("prices: the timetable, departures down the left"; "reviews: three large, set like programme notes"). No two sections share a form, and none is a form you'd expect with the logo hidden.
-- **The dealt form for the reasons** is the second phone screen and the matching part of the desktop page.
-- **Let sections differ in height, density and ground:** one very full, one nearly empty, one all photograph.
-- **Inner pages** share the world, the masthead and the parts, and open in their own way: a service page opens on that service's own reason, not on a smaller copy of the home page.
-- When the site is finished, record it so the next one differs: `python3 scripts/deal.py keep <scratch>/deal.json --chose A --screens <scratch>/first.json` with the finished home page measured, and commit the skill's `history.jsonl` with the site. A business is known there by a code made from its phone number, so a second build of the same one is kept away from everything its first one used.
+Put the same in `<scratch>/look.json` and check it against earlier builds **before** building the page:
+
+```json
+{ "phone": "(555) 010-0199", "way": "line-up", "opening": "the crew standing on the ferry's stripe",
+  "motif": "the stripe", "signature": "tide clock with today's crossings", "services": "by-price", "reviews": "one-large",
+  "claim": "The [town] ferry that leaves on time",
+  "order": ["opening", "crossings", "prices", "review", "crew", "visit"], "face": "Outfit", "brand": "#0A5BA8" }
+```
+
+`python3 scripts/history.py check <scratch>/look.json` says what repeats a recent build. When the site is finished: `python3 scripts/history.py keep <scratch>/look.json --screens <scratch>/first.json`, with the finished home page measured, and commit `history.jsonl` with the site. The history is public: no business names, people or towns in it ("The [town] ferry that leaves on time").

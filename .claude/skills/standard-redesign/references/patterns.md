@@ -57,7 +57,7 @@ Any entrance animation should only hide its content under `.js`, so the page sti
 
 ## 2. Header edge on scroll
 
-The header shows an edge (a border or shadow) only once the page has scrolled. At the top it sits flat on the opening. **The main button isn't in the header while the opening shows it** (each action once per screen, `direction.md` §4): it arrives when the opening's own has scrolled away.
+The header shows an edge (a border or shadow) only once the page has scrolled. At the top it sits flat on the opening. **The main button isn't in the header while the opening shows it** (each action once per screen, `direction.md` §6): it arrives when the opening's own has scrolled away.
 
 ```js
 var hdr=d.querySelector('.hdr');
@@ -72,7 +72,7 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 .hdr.has-action .late{visibility:visible;opacity:1;transition:opacity .2s var(--out)}
 ```
 ```js
-// #hero-cta wraps the opening's own buttons (on the phone too, unless they sit in the bar)
+// #hero-cta wraps the opening's own buttons (on the phone too)
 var cta=d.getElementById('hero-cta');
 if(cta&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){
   hdr.classList.toggle('has-action',!e.isIntersecting&&e.boundingClientRect.top<0)})}).observe(cta);
@@ -160,10 +160,7 @@ If one panel opens another (for example a menu item that opens the booking panel
 
 ## 4. Phone action bar
 
-On phones only, a bar fixed to the bottom shows the one or two main actions, in one of two ways (the deal says which, `direction.md` §3):
-
-- **Docked:** the bar is there from the start and the opening has no buttons of its own on a phone. Leave out `#hero-cta`, start with `hero:false`, and keep the bar's height clear of the words at 360×640.
-- **Any other deal:** it appears **only after the opening's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise.
+On phones only, a bar fixed to the bottom shows the one or two main actions. It appears **only after the opening's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise.
 
 It doesn't repeat what the header carries: give it the other actions (design.md §9). It hides:
 
@@ -185,7 +182,7 @@ It doesn't repeat what the header carries: give it the other actions (design.md 
 .bar .btn{min-height:50px}
 @media (min-width:760px){.bar{display:none}}
 ```
-If customers come to the business, one of the bar's buttons is Directions, linking to Google Maps (see design.md, "Location and hours"). With three actions (Call, Book, Directions), make Directions a compact icon-and-word button so all three fit at 360px. A bar docked from the start follows the same rule.
+If customers come to the business, one of the bar's buttons is Directions, linking to Google Maps (see design.md, "Location and hours"). With three actions (Call, Book, Directions), make Directions a compact icon-and-word button so all three fit at 360px.
 
 Don't add bottom padding to `body` for the bar. The bar hides over the footer, so the end of the page is never covered. Padding on `body` would also show the body's colour as a strip under a dark footer.
 
