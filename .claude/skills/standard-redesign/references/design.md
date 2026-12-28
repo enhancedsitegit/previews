@@ -119,7 +119,7 @@ The photos make or break the page. Choose them before the layout.
 - **When every readable review is over two years old,** the rating stays compact and four to six short dated quotes carry the proof.
 - **When only the rating is readable,** set the number large, with the stars, count, source and link, beside their own photos of the work.
 - **Press, awards, credentials:** only what the inputs state, with source and year. Nothing that looks like a seal they don't have.
-- **The business speaks, not the researcher.** How the reviews were read stays in DESIGN.md and the pitch.
+- **The business speaks, not the researcher.** How the reviews were read stays in DESIGN.md.
 
 ## 7. Services, the work and the proof piece
 

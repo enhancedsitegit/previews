@@ -319,3 +319,5 @@ Good idea, weaker finish. On a desktop the headline is cut in two around the pho
 - **For the owner to confirm:** that "can wait" and the gauge's thresholds are right for their cars, which phone number is theirs to keep, 1978 or 1960, one location or three.
 
 Five fresh builds on the rebuilt skill (plumber, upholsterer, locksmith, barber, auto shop): five openings nobody would call the same template.
+
+**After round 44: no more pitches.** The user wants sites only from now on. The skill no longer makes a pitch page: `references/pitch.md` is gone (it is in the Git history), its audit checklist moved into step 2 of SKILL.md as the list of problems the new site has to clear, the listing gaps go in DESIGN.md, and the drag slider became `assets/compare.html`, a before and after of the business's own work. Pitch pages already published stay as they are. Checked: the slider by mouse, key and button, and the gate on the auto shop site without its pitch.

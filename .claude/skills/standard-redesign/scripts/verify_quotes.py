@@ -24,7 +24,7 @@ Quotes not found in the reviews are looked up in the --also files (the business'
 words, press). Those get no attribution check: check the attribution by hand.
 Finally it lists curly-quoted text of six words or more that is NOT inside a quote
 element, so nothing quoted escapes the check. Quoted text that isn't anyone's words
-(a search phrase, a page title in the pitch) goes in an element with data-phrase.
+(a search phrase, a page title) goes in an element with data-phrase.
 
 Exit code 1 if any quote fails.
 """

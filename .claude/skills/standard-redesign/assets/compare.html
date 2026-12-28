@@ -1,16 +1,13 @@
 <!--
-  Before/after compare for the owner pitch: "Today" (their current site) and "New site" (ours), one image clipped over the other.
-  Proven on an earlier pitch the owner liked. Copy the three parts into pitch/index.html and restyle with the new site's tokens.
-  - Both screenshots must be the same size, taken at the same viewport (audit_site.js shoots 390x664 phones and 1440x900 desktops).
-  - Export them as WebP: phones at 780 x 1328 (390x664 at 2x), desktops at 1440 x 900. Set width and height on each img.
-  - Add class "wide" to the figure for the desktop pair.
-  - Alt text says what each screenshot shows that matters (where the rating, the phone number and the main action are).
-  - The caption key says, in one line each, what Today and New site show on that screen, and the date the screenshots were taken.
-  - On load it shows Today, then sweeps to New site once and settles in the middle, unless the visitor prefers reduced motion or has touched it.
-  - The labels are "Today" and "New site"; keep the same words in the buttons, the hint, the key and the slider's aria-valuetext.
+  A before and after to drag: one photo clipped over the other. For the site's own pages, as a proof piece,
+  when the business has a true pair: the same piece, room or yard, from the same angle. Never two different jobs.
+  - Copy the three parts into the page and the shared files, and restyle with the site's tokens.
+  - Both photos are the same size and crop, as WebP, with width and height set on each img. Class "wide" for a landscape pair.
+  - Alt text says what each photo shows. The caption says only what is visible, plus what the source says about the job.
+  - On load it shows Before, then sweeps to After once and settles in the middle, unless the visitor prefers reduced motion or has touched it.
 -->
 <style>
-:root{--cmp-today:#9a2b2b;--cmp-new:#1f5f4a;--cmp-tint:#eef1f0;--cmp-line:#d6dcda;--cmp-ink:#1a1f1e;--cmp-muted:#4d5755}
+:root{--cmp-before:#9a2b2b;--cmp-after:#1f5f4a;--cmp-tint:#eef1f0;--cmp-line:#d6dcda;--cmp-ink:#1a1f1e;--cmp-muted:#4d5755}
 @property --p{syntax:"<percentage>";inherits:true;initial-value:50%}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .cmpx{--p:50%;margin:0;max-width:400px}
@@ -18,8 +15,8 @@
 .cmpx.anim{transition:--p var(--t-move,.42s) var(--ease-move,cubic-bezier(.32,.08,.24,1))}
 .cmpx-legend{display:flex;justify-content:space-between;margin:0 -8px 8px}
 .cmpx-legend button{appearance:none;border:0;background:none;font-family:inherit;font-weight:650;font-size:15px;line-height:1;color:var(--cmp-muted);min-height:44px;padding:0 12px;border-radius:999px;display:inline-flex;align-items:center;gap:9px;cursor:pointer;transition:background-color var(--t-hover,.24s) var(--ease,cubic-bezier(.25,.1,.25,1)),color var(--t-hover,.24s) var(--ease,cubic-bezier(.25,.1,.25,1))}
-.cmpx-legend button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cmp-today)}
-.cmpx-legend [data-show=after]::before{background:var(--cmp-new)}
+.cmpx-legend button::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--cmp-before)}
+.cmpx-legend [data-show=after]::before{background:var(--cmp-after)}
 .cmpx-legend button:hover,.cmpx-legend button[aria-pressed=true]{background:var(--cmp-tint);color:var(--cmp-ink)}
 .cmpx-frame{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--cmp-line);background:var(--cmp-tint);box-shadow:0 24px 50px -28px rgb(0 0 0/.45);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
 .wide .cmpx-frame{border-radius:14px}
@@ -29,29 +26,21 @@
 .cmpx-rule{position:absolute;inset:0;transform:translateX(var(--p));pointer-events:none}
 .cmpx-rule::before{content:"";position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#fff;box-shadow:0 0 0 1px rgb(0 0 0/.2)}
 .cmpx-knob{position:absolute;top:50%;left:clamp(calc(26px - var(--p)),0px,calc(100% - 26px - var(--p)));width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#fff;color:var(--cmp-ink);display:grid;place-items:center;box-shadow:0 8px 20px -8px rgb(0 0 0/.55),0 0 0 1px rgb(0 0 0/.14);pointer-events:auto;touch-action:none;cursor:ew-resize}
-.cmpx-knob:focus-visible{outline:3px solid var(--cmp-new);outline-offset:3px;border-radius:50%}
+.cmpx-knob:focus-visible{outline:3px solid var(--cmp-after);outline-offset:3px;border-radius:50%}
 .cmpx figcaption{margin-top:16px}
 .cmpx-hint{font-size:15px;color:var(--cmp-muted)}
-.cmpx-key{margin:14px 0 0;display:grid;gap:12px}
-.wide .cmpx-key{gap:12px 40px}
-@media (min-width:760px){.wide .cmpx-key{grid-template-columns:1fr 1fr}}
-.cmpx-key div{font-size:15.5px;line-height:1.5;color:var(--cmp-muted)}
-.cmpx-key dt{display:inline;font-weight:700;color:var(--cmp-ink)}
-.cmpx-key dt::after{content:": "}
-.cmpx-key dd{display:inline;margin:0}
 </style>
 
-<figure class="cmpx" aria-label="Your home page on a phone, today and on the new site">
-      <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Today</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show the </span>New site</button></div>
+<figure class="cmpx" aria-label="WHAT THE PAIR SHOWS, before and after">
+      <div class="cmpx-legend"><button type="button" data-show="before" aria-pressed="false"><span class="vh">Show </span>Before</button><button type="button" data-show="after" aria-pressed="false"><span class="vh">Show </span>After</button></div>
       <div class="cmpx-frame">
-        <img src="img/today-phone.webp" width="780" height="1328" alt="Today, on a phone: SAY WHAT IS AND ISN'T ON THE FIRST SCREEN (rating? phone? main action?)" draggable="false">
-        <div class="cmpx-after"><img src="img/new-phone.webp" width="780" height="1328" alt="The new site, on a phone: SAY WHAT THE FIRST SCREEN SHOWS" draggable="false"></div>
-        <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between today’s site and the new site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+        <img src="assets/img/NAME-before.webp" width="1200" height="900" alt="Before: WHAT IT SHOWS" draggable="false">
+        <div class="cmpx-after"><img src="assets/img/NAME-after.webp" width="1200" height="900" alt="After: WHAT IT SHOWS" draggable="false"></div>
+        <div class="cmpx-rule"><div class="cmpx-knob" role="slider" tabindex="0" aria-label="Divider between before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
       </div>
       <figcaption>
-        <p class="cmpx-hint">Drag the line to compare, or tap Today or New site.</p>
-        <dl class="cmpx-key"><div><dt>Today</dt><dd>ONE LINE: what the first screen lacks.</dd></div><div><dt>New site</dt><dd>ONE LINE: what it shows before any scrolling.</dd></div></dl>
-        <p class="note">Both taken at the same phone screen size on DATE.</p>
+        <p class="cmpx-hint">Drag the line to compare.</p>
+        <p class="note">ONE LINE: the job, as the source describes it.</p>
       </figcaption>
     </figure>
 
@@ -68,7 +57,7 @@
       c.style.setProperty('--p',p+'%');
       var r=Math.round(p);
       k.setAttribute('aria-valuenow',r);
-      k.setAttribute('aria-valuetext',r===100?'Today’s site only':r===0?'New site only':r+'% today, '+(100-r)+'% new site');
+      k.setAttribute('aria-valuetext',r===100?'Before only':r===0?'After only':r+'% before, '+(100-r)+'% after');
       bB.setAttribute('aria-pressed',String(r===100));
       bA.setAttribute('aria-pressed',String(r===0));
     }
