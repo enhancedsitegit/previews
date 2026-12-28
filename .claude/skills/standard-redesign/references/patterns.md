@@ -14,7 +14,7 @@ The code is plain ES5-style JS, so there's no build step, and it all runs inside
 
 ## Contents
 1. Base: tokens, focus, reduced motion
-2. Header edge on scroll
+2. Header edge on scroll, services menu
 3. Slide-over panel (menu, booking, quote)
 4. Phone action bar
 5. Filter chips (reviews, gallery, services)
@@ -57,7 +57,7 @@ Any entrance animation should only hide its content under `.js`, so the page sti
 
 ## 2. Header edge on scroll
 
-The header shows an edge (a border or shadow) only once the page has scrolled. At the top it sits flat on the opening. **The main button isn't in the header while the opening shows it** (each action once per screen, `direction.md` §4): it arrives when the opening's own has scrolled away.
+The header shows an edge (a border or shadow) only once the page has scrolled. At the top it sits flat on the opening. **The main button isn't in the header while the opening shows it** (each action once per screen, `direction.md` §6): it arrives when the opening's own has scrolled away.
 
 ```js
 var hdr=d.querySelector('.hdr');
@@ -72,13 +72,37 @@ addEventListener('scroll',onScroll,{passive:true}); onScroll();
 .hdr.has-action .late{visibility:visible;opacity:1;transition:opacity .2s var(--out)}
 ```
 ```js
-// #hero-cta wraps the opening's own buttons (on the phone too, unless they sit in the bar)
+// #hero-cta wraps the opening's own buttons (on the phone too)
 var cta=d.getElementById('hero-cta');
 if(cta&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){
   hdr.classList.toggle('has-action',!e.isIntersecting&&e.boundingClientRect.top<0)})}).observe(cta);
 else hdr.classList.add('has-action');
 ```
 Inner pages with no buttons in their opening start with `has-action` on.
+
+**Services menu** (desktop): a button that opens a small panel; `pages.md` §3 has what goes in it.
+
+```html
+<div class="svc"><button type="button" id="svc-btn" aria-expanded="false" aria-controls="svc-menu">Services</button>
+  <div class="svc-menu" id="svc-menu"><a href="…"><b>Name</b><span>One line</span></a> …</div></div>
+```
+```css
+.svc{position:relative}
+.svc-menu{position:absolute;top:calc(100% + 10px);left:0;visibility:hidden;opacity:0;transform:translateY(-6px);transition:opacity .15s var(--in),transform .15s var(--in),visibility 0s linear .15s}
+.svc.is-open .svc-menu,html:not(.js) .svc:focus-within .svc-menu{visibility:visible;opacity:1;transform:none;transition:opacity .25s var(--out),transform .25s var(--out),visibility 0s}
+```
+```js
+var svc=d.querySelector('.svc'),sb=d.getElementById('svc-btn'),st;
+var setSvc=function(on){svc.classList.toggle('is-open',on);sb.setAttribute('aria-expanded',on?'true':'false')};
+sb.addEventListener('click',function(){clearTimeout(st);setSvc(!svc.classList.contains('is-open'))});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  svc.addEventListener('pointerenter',function(){clearTimeout(st);st=setTimeout(function(){setSvc(true)},140)});
+  svc.addEventListener('pointerleave',function(){clearTimeout(st);st=setTimeout(function(){setSvc(false)},220)});
+}
+svc.addEventListener('focusout',function(e){if(!svc.contains(e.relatedTarget))setSvc(false)});
+svc.addEventListener('keydown',function(e){if(e.key==='Escape'){setSvc(false);sb.focus()}});
+d.addEventListener('click',function(e){if(!svc.contains(e.target))setSvc(false)});
+```
 
 ---
 
@@ -160,10 +184,7 @@ If one panel opens another (for example a menu item that opens the booking panel
 
 ## 4. Phone action bar
 
-On phones only, a bar fixed to the bottom shows the one or two main actions, in one of two ways (the deal says which, `direction.md` §3):
-
-- **Docked:** the bar is there from the start and the opening has no buttons of its own on a phone. Leave out `#hero-cta`, start with `hero:false`, and keep the bar's height clear of the words at 360×640.
-- **Any other deal:** it appears **only after the opening's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise.
+On phones only, a bar fixed to the bottom shows the one or two main actions. It appears **only after the opening's own buttons have scrolled away**, because two copies of the same buttons on one screen are noise.
 
 It doesn't repeat what the header carries: give it the other actions (design.md §9). It hides:
 
@@ -185,7 +206,7 @@ It doesn't repeat what the header carries: give it the other actions (design.md 
 .bar .btn{min-height:50px}
 @media (min-width:760px){.bar{display:none}}
 ```
-If customers come to the business, one of the bar's buttons is Directions, linking to Google Maps (see design.md, "Location and hours"). With three actions (Call, Book, Directions), make Directions a compact icon-and-word button so all three fit at 360px. A bar docked from the start follows the same rule.
+If customers come to the business, one of the bar's buttons is Directions, linking to Google Maps (see design.md, "Location and hours"). With three actions (Call, Book, Directions), make Directions a compact icon-and-word button so all three fit at 360px.
 
 Don't add bottom padding to `body` for the bar. The bar hides over the footer, so the end of the page is never covered. Padding on `body` would also show the body's colour as a strip under a dark footer.
 

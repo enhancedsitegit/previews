@@ -27,7 +27,7 @@ const CONFIG = {
   success: '#done',                         // element shown on success
   bar: '#bar',                              // phone action bar (null if none)
   barOnClass: 'on',                         // class the bar gets when shown
-  heroCta: '#hero-cta',                     // the opening's own buttons; null when the deal docks the actions in the bar from the start
+  heroCta: '#hero-cta',                     // the opening's own buttons; null if the opening has none
   closing: '#closing',                      // YOUR closing call-to-action band's selector (the bar hides over it); null on a page without one
   // Every other way into a panel. Each flow starts from a fresh page load:
   //   name, opener (selector), panel (the dialog it opens),

@@ -253,3 +253,69 @@ What the round changed: a claim can't hang on a name the reader hasn't met; no e
 - **By eye:** beside the first design, nobody would take them for one template: type, ground, arrangement and claim all differ, on the desktop and the phone. A is the calmest, B has the best words and opens on a boiler on the phone. Neither can be better than its photos: a van and two boilers.
 
 **Fixed after it:** a role that only customers describe can carry the claim without names, once two recent reviews agree, and is the first thing to confirm; a face painted on a van belongs to the van; the claim is about twice the lead on a phone; the deal says which worlds were left out and how many openings are really free. A business with few photos had only two fresh openings left, so three join that need words and facts alone: one customer's true story, promises paired with the customers who saw them kept, and the towns they cover. A fourth, a drawing of the house cut through, was tried and dropped: drawn in code it looks like clip art, and it puts a diagram where a person belongs. The three new openings have been dealt but not yet built.
+
+**Round 41, the owner of Enhanced Site opens the three published sites on a phone.** The verdict: "The designs are ugly. And they feel convoluted. And they dont look balanced. And the use of colors is a disaster." Two sites were given as the example of images and colours done well: californiahvacs.com and veg.com. Every gate had passed and the notes above called the same pages strong, so neither the gates nor my eye measure beauty.
+
+Measured at 390px, full page:
+
+| | The two examples | Our three |
+|---|---|---|
+| Ground | White, or white and one very pale grey | The whole page tinted: navy, teal, or sage and cream |
+| Loud colour | One or two brand colours, on buttons, a few words and one or two full bands | Three to five grounds that keep swapping |
+| Photos | Whole, bright, rounded, the full column wide, never covered or cut; people and animals facing us | Small, sliced by rows, half a column wide, tabbed over, or dark |
+| Section forms | Three or four, repeated: heading, a line or two, picture or cards | A new structure each time: tab letters, a gauge, a picker, ledgers, frames |
+| Headline | Says the trade and place in plain words | A riddle first, the trade in small type |
+| Words between pictures | One short paragraph | Whole screens of type |
+
+**The cause is the skill.** It makes the builder invent themes, deals two at random, demands grounds with "real colour or depth", rewards odd structure and says to keep what was dealt. It treated different as the goal. The visitor should notice the people, the offer and the button, and never the theme.
+
+**Two home pages designed by hand to test the opposite** (the vet and the plumber; not published): white ground, one brand colour taken from the logo, one plain bold sans, whole photos in one corner shape, the trade and town in the headline with the key words in the brand colour, four section forms, one coloured band for the reviews. They still differ from each other: photo below the words against photo on top (behind the words on a desktop), pills against square buttons, photo tiles against icon rows, a map against a list of towns.
+
+Also learned:
+- The plumber's own website had a bright picture of a smiling woman on her phone. Earlier builds dismissed it as stock and led with a dim van. Pictures a business already uses on its site are the first place to look; the owner confirms the licence.
+- `height` attributes on images without `height:auto` in the CSS crop the photo to the attribute.
+- Star rows must show the real average, not five full stars.
+- A photo of one person beside "the vet who…" says that person is the vet.
+
+The skill gets rebuilt on this once the look is approved.
+
+**Round 42, "clean" turns out to be a template too.** On the two hand-made pages: yes, rebuild the skill around this look, "but make sure you are careful not to make it a template. Especially the landing page add unique elements… which right now they do." Fair: both opened with a headline, a rounded photo and two buttons, then tiles, a portrait, a coloured review band, steps and a closing panel.
+
+So there are two halves, and the skill now says it that way: a **base** that is the same discipline for everyone (white, their colour, whole bright photos, plain bold type, few forms), and **three moments** on the home page made of material only that business has. Done by hand first, on three businesses:
+
+| | Opening | Motif, reused | Signature |
+|---|---|---|---|
+| Vet | The paw from the logo, filled with their pets and a technician holding a puppy | Oval toe shapes hold the service photos; paw prints cross the review band | A trail of prints over "Some people drive an hour to see us" |
+| Plumber | The ribbon from the logo carries the photo's lower edge | The same curve starts the blue band; services hang on a pipe ending in a drop | Eight phone icons, seven missed, one answered |
+| Auto shop | All eleven staff standing on the yellow and blue stripe painted on the waiting room wall | The stripe closes the page above the footer | Three brake pads, green, yellow and red, at their real thresholds |
+
+What it took each time was looking, not inventing: the logo at 600px, the portraits in a row, the photos of the rooms. The stripe on the wall had been in the photos through ten earlier builds.
+
+In the skill: `direction.md` rewritten (material list, eight ways to make an opening, the swap test, motif, signature, the page's own order), `design.md` rewritten around the calm base, the random deal and its worlds removed, `history.py` to keep builds apart. Gate rules that pushed pages the wrong way are gone (photo beside a headline flagged only when it is a plain one, portrait line-ups and centred halves allowed) and new ones flag tinted pages, more than three bands, more than two band colours and sliced photos.
+
+**The first two fresh builds on the rewritten skill** (home page only, each agent given the skill, the name and an identifier; not published).
+
+| | Opening | Signature | Verdict from the pictures |
+|---|---|---|---|
+| Second plumber | "1978" bent from copper pipe, running down into a photo of their own boiler | A shut valve after "The price": the pipe beyond it stays dark until it's opened | Clean, clearly its own idea. No person anywhere (none found), and the opening photo is a busy boiler wall |
+| Upholsterer | "1932" cut from four of their showroom fabrics and stitched down, over a man smiling at his Singer | A chair whose cloth pulls back to show frame, springs and foam | The strongest page so far: warm, bright, people throughout |
+
+**What went wrong:** each is good alone, but side by side both open with the founding year made of what the trade works with. That is a formula, and a formula is a template one level up. Neither agent could see the other's page, so only the skill could have stopped it. Now: the founding year is banned as an opening, a **formula test** sits beside the swap test (say the idea with the business taken out; if the next client could have the sentence too, it's a formula), the three trial openings come from three different ways, the no-repeat window is three builds, and `history.py` flags dates.
+
+Also fixed from what the agents reported: colour words no longer count as a shared motif; drawings and cut-out photos count as more than "a plain photo beside the headline"; a check for anything running off the side at 320px (tested on a page broken on purpose); where to take a colour when the logo has none; what to do when Google hides the review count; what gives way first on a short phone; tested code for a services menu.
+
+**Round 43, the locksmith** (fresh agent, updated skill, home page only; no working website of its own, two usable photos). Opening: him leaning on his van, with the yellow Call button drawn as a key tag, tied by string to the phone number painted on the door. Signature: six tagged keys to one front door, five of them other people's; switch to "Locks changed" and only yours works. "Since 1945" stayed in the text, so the fix held on a business that puts its year on the van. This is what the skill is for: thin material, and an opening no other business could use.
+
+Its weakness was reading: 680 words and 9 full quotes, one in nearly every row of every list, where the pages that feel calm hold 270 to 450 words. `design.md` now sets 300 to 500 words and four to six quotes for a home page, and `site_check.js` measures both (tested: it flags this page and passes the upholsterer's).
+
+**Round 43, the barber** (fresh agent, same version as the locksmith). Opening: two of their own customers face to face in the shop's red capes, one slicked back, one faded. Signature: a price board with a red "Walk in" column and a dark "Book" column, $5 apart on every line. The founding year stayed in the text again.
+
+Good idea, weaker finish. On a desktop the headline is cut in two around the photo, the text beside it is right-aligned and runs past the page's side margins; on a phone the order (photo, headline, text, two buttons, rating) is 86% like an earlier build, which the agent noticed, explained and kept. Now: a headline is one block, no right-aligned text, no text outside the margins (the first two measured in the gate, tested on this page and three clean ones), and above 85% alike on the phone is a must-fix instead of something to explain. Layouts are compared with the last six builds only, so old designs nobody will see again don't rule out good ones.
+
+**Round 44, the auto shop, the first full site on the rebuilt skill** (fresh agent, name and website only; ten pages, the pitch, DESIGN.md; not published). Opening: the logo has a small car inside its A; the agent drew that car large and sat the three people from the counter in the windscreen, names on the bumper, over "We'll tell you which repairs can wait". The same car is the signature (slide the bumper to a battery's age, belt miles or pad thickness and the windscreen turns green, yellow or red, with the shop's own numbers), the services list (lit where the trouble is), and the two test drives after a brake repair.
+
+- **Inner pages** each have their own subject and their own use of the car (the pad gauge on brakes, "60 days to fix it and retest" on emissions, father and son on About, "Your car, in good company" as the twelfth face on the staff page). Weakest: tires and engine open on a dim workshop photo, because the shop has no better one.
+- **Checked again by hand:** gate 0 must-fix and 0 should-fix on all pages, every quote found in its source, slider and both menus work, nothing runs off the side at 320, 390, 768, 1024 or 1440.
+- **For the owner to confirm:** that "can wait" and the gauge's thresholds are right for their cars, which phone number is theirs to keep, 1978 or 1960, one location or three.
+
+Five fresh builds on the rebuilt skill (plumber, upholsterer, locksmith, barber, auto shop): five openings nobody would call the same template.

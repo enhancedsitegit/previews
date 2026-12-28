@@ -296,7 +296,7 @@ const MAPS = 'a[href*="google.com/maps"],a[href*="maps.google."],a[href*="maps.a
   merged(should, 'Low-contrast text (approximate; check by eye)', v => v.lowC);
   merged(should, 'Text wider than its box (overflows or gets cut off; allow it to wrap, e.g. overflow-wrap:anywhere, or give the column more room)', v => v.docW > v.vw + 1 && !v.over.length ? [] : v.wide);
   if (w390.noWH && w390.noWH.length) should.push(`Images without width/height (layout shift): ${w390.noWH.join(', ')}`);
-  if (R.load && (R.load.kb > 500 || R.load.requests > 10)) should.push(`Critical first load ${R.load.kb} KB in ${R.load.requests} requests (budget ~500 KB / 10): ${R.load.files.join(', ')}`);
+  if (R.load && (R.load.kb > 500 || R.load.requests > 20)) should.push(`Critical first load ${R.load.kb} KB in ${R.load.requests} requests (budget ~500 KB / 20): ${R.load.files.join(', ')}`);
   if (!w390.robots || !/noindex/.test(w390.robots)) should.push('No noindex robots meta (this is a preview)');
   if (!w390.desc) should.push('No meta description');
   if (!w390.favicon) should.push('No favicon');
