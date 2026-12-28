@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Audit a business's CURRENT website the way a customer meets it: on a phone, on a mobile network.
-// The findings feed the owner pitch ("issues you never knew you had"), so every number here is measured, not guessed.
+// The findings are the list of problems the new site has to clear, so every number here is measured, not guessed.
 //
 // Usage: node audit_site.js <url> <out-dir>
 // Writes <out-dir>/audit.json, <out-dir>/audit.md and screenshots:
 //   phone-first.png (390x664 at 2x, what a phone shows before scrolling), phone-full.png (first 9000px), desktop-first.png (1440x900).
-// Run it on the new site too (served locally): the pitch compares the two with the same measurements and the same screenshots.
+// Run it on the new site too (served locally), to see that each problem is gone.
 // Needs Playwright (require('playwright')). If the page needs JavaScript to render, it gets it, like a real browser.
 // The browser keeps its own identity on a phone-sized screen. Never give it a borrowed user-agent string or a stealth plugin.
 // If the site answers it with a human check or a refusal, the script says so and measures nothing: don't measure a copy fetched another way.
@@ -185,9 +185,9 @@ fs.mkdirSync(out, { recursive: true });
   R.findings = F;
   fs.writeFileSync(path.join(out, 'audit.json'), JSON.stringify(R, null, 2));
   const md = [`# Site audit`, ``, `${url}, measured ${R.measuredAt.slice(0, 10)}. ${R.network}.`, ``,
-    R.hostsThatFailedHere && R.hostsThatFailedHere.length ? `**Blocked here:** this machine could not reach ${R.hostsThatFailedHere.join(', ')} (tracking and analytics hosts are left out of this list: they don't change what a visitor sees). If any of them serves the site's fonts, images or booking widget, the screenshots and timings differ from what customers get: ask for access to those hosts (gather.md, Network access) and run this again, or don't use the screenshots to show how the site looks. A review or social widget's host (Yelp, Instagram, Facebook) usually fails because that site refuses robots, not because of this network: don't ask for it, and don't call the widget broken in the pitch.\n` : '',
+    R.hostsThatFailedHere && R.hostsThatFailedHere.length ? `**Blocked here:** this machine could not reach ${R.hostsThatFailedHere.join(', ')} (tracking and analytics hosts are left out of this list: they don't change what a visitor sees). If any of them serves the site's fonts, images or booking widget, the screenshots and timings differ from what customers get: ask for access to those hosts (gather.md, Network access) and run this again, or don't use the screenshots to show how the site looks. A review or social widget's host (Yelp, Instagram, Facebook) usually fails because that site refuses robots, not because of this network: don't ask for it, and don't call the widget broken.\n` : '',
     R.otherFailedHosts && R.otherFailedHosts.length ? `**Failed, not because of this network:** ${R.otherFailedHosts.join(', ')}. These were refused or cut off by the site or the browser itself (an aborted request, a bot block), so asking for network access won't change them.\n` : '',
-    R.refused ? `**${R.refused}** Nothing was measured. This is the site refusing automated visitors, not this network: don't work around it (no copy fetched another way, no borrowed identity). Leave the measured comparisons and the current-site compares out of the pitch, say why in DESIGN.md, and build the pitch on what you could see (the listing, the pages gather read). phone-first.png shows what the browser got.` : R.error ? `**${R.error}**` : `Load: ${R.loadSeconds}s to load, main content at ${R.lcpSeconds}s, ${R.transferKB} KB in ${R.requests} requests. Title: "${R.title}". H1: ${R.h1.length ? R.h1.map(h => '"' + h + '"').join(', ') : 'none'}.`, ``,
+    R.refused ? `**${R.refused}** Nothing was measured. This is the site refusing automated visitors, not this network: don't work around it (no copy fetched another way, no borrowed identity). Say so in DESIGN.md and work from what you could see (the listing, the pages gather read). phone-first.png shows what the browser got.` : R.error ? `**${R.error}**` : `Load: ${R.loadSeconds}s to load, main content at ${R.lcpSeconds}s, ${R.transferKB} KB in ${R.requests} requests. Title: "${R.title}". H1: ${R.h1.length ? R.h1.map(h => '"' + h + '"').join(', ') : 'none'}.`, ``,
     `## Findings, most serious first`, ``,
     ...['critical', 'high', 'medium', 'low', 'info', 'unverified'].flatMap(s => F.filter(f => f.sev === s).map(f => `- **${s}**: ${f.what} ${f.why}`)),
     ``, `Screenshots: phone-first.png, phone-full.png, desktop-first.png. Check every finding against them before using it; a script can misread a page.`].join('\n');

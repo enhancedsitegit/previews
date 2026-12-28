@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// The gate for a Standard site: every page must pass before the site is handed off or the pitch is written.
+// The gate for a Standard site: every page must pass before the site is handed off.
 //
 // Usage: node site_check.js <site-url> <site-dir> <out-dir> [--skip-page-checks]
 //   <site-url>  the site's home page as served locally, e.g. http://localhost:8820/standard-site-previews/example/
-//   <site-dir>  the same folder on disk (to find every page: each folder with an index.html; assets/ and pitch/ are skipped)
+//   <site-dir>  the same folder on disk (to find every page: each folder with an index.html; assets/ is skipped, and so is pitch/, which older builds have)
 //   <out-dir>   where reports go: one folder per page from check.js, plus gate.md
 //
 // For every page it runs ./check.js (screens at phone, tablet and desktop widths,

@@ -60,8 +60,8 @@ Each Essential folder holds `index.html`, `assets/` and a `DESIGN.md` with the r
 `.claude/skills/standard-redesign/` builds a Standard-plan site: the full page set (up to ten pages) for one local business, a clear visual step up from Essential.
 
 - **Use:** in a Claude Code session on this repository, ask for a Standard site and give the business name plus a town, address or phone number, as for Essential. It gathers the facts the same way, audits the business's current site on a simulated phone, and art-directs the site from the business's own identity (sign, logo, premises, colours).
-- **What it delivers:** a folder under `standard-site-previews/<business>/` with one folder per page, `assets/`, a `DESIGN.md` with the design direction and the Facts to confirm, and `pitch/`: a page written to the owner showing what's wrong with their current site (measured), why the new one brings in more customers, and how it helps on Google Maps. The pitch is not linked from the site and is kept out of search.
-- `SKILL.md` is the process; `references/` holds gathering the brief, customer research, design, pages, local search, motion, the pitch and tested code patterns; `scripts/` holds the current-site audit (`audit_site.js`), the page and whole-site checks (`check.js`, `site_check.js`), the photo sheet and set, the review tally and the quote check (`verify_quotes.py`). It is complete on its own and doesn't read the Essential skill.
+- **What it delivers:** a folder under `standard-site-previews/<business>/` with one folder per page, `assets/`, and a `DESIGN.md` with the design direction and the Facts to confirm. It makes the site only, no owner pitch page (older previews still have one in `pitch/`).
+- `SKILL.md` is the process; `references/` holds gathering the brief, customer research, design, pages, local search, motion and tested code patterns; `scripts/` holds the current-site audit (`audit_site.js`), the page and whole-site checks (`check.js`, `site_check.js`), the photo sheet and set, the review tally and the quote check (`verify_quotes.py`). It is complete on its own and doesn't read the Essential skill.
 
 ## Notes and tests in detail
 

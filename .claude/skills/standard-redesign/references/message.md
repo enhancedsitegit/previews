@@ -121,7 +121,7 @@ As many sections as there are questions, usually six to nine. Every service page
 
 A small business that has published little still has reasons. Look at who answers the phone and does the work, how a job goes, what they won't do, how long they've been on the same street, what customers keep repeating, what the photos show. The rating and count are a reason by themselves.
 
-Never fill the gap with adjectives. Write the page on the two or three reasons that stand, and put the questions that would give better ones at the top of Facts to confirm ("Do you give the price before starting?", "Who will the customer deal with?"). They go in the pitch too: an owner answers those gladly.
+Never fill the gap with adjectives. Write the page on the two or three reasons that stand, and put the questions that would give better ones at the top of Facts to confirm ("Do you give the price before starting?", "Who will the customer deal with?").
 
 ## 8. The words
 
