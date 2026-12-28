@@ -60,7 +60,7 @@ The examples in this file are made up. They show what kind of thing to look for;
 
 ## 3. The motif
 
-Take one line or shape from the opening and let it do **two to four jobs** further down the home page, and one on each inner page: the edge where a band begins, the spine a list hangs on, the mask of the service photos, the path between steps. It always does a job. Scattered as decoration, tiled as a background or put on everything, it becomes wallpaper.
+Take one line or shape from the opening and let it do **two to four jobs** further down the home page, and one on each inner page: the edge where a band begins, the spine a list hangs on, the mask of the service photos, the path between steps. It comes from *their* logo, building or work, in the exact form it has there. What every competitor could also draw (a pipe, a wrench, a pair of scissors) belongs to the trade, not to them. It always does a job. Scattered as decoration, tiled as a background or put on everything, it becomes wallpaper.
 
 Draw it once as inline SVG or a clip path and reuse it, always in their own colours and always the same proportions.
 
